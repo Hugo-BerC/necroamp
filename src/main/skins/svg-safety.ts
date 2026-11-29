@@ -33,7 +33,7 @@ const ATTRIBUTES: ReadonlySet<string> = new Set(
     'diffuseConstant specularConstant specularExponent lighting-color azimuth elevation z ' +
     'pointsAtX pointsAtY pointsAtZ limitingConeAngle radius font-family font-size font-weight ' +
     'letter-spacing text-anchor dominant-baseline href xmlns xml:space xlink:href xmlns:xlink ' +
-    'markerWidth markerHeight markerUnits refX refY orient'
+    'markerWidth markerHeight markerUnits refX refY orient color-interpolation-filters'
   ).split(' '),
 );
 

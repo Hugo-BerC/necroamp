@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useEffect } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { STRINGS } from '@renderer/app/strings/en';
@@ -58,6 +58,10 @@ describe('SkinProvider', () => {
     });
     expect(screen.getByTestId('probe')).toHaveTextContent('next');
     expect(onMount).toHaveBeenCalledTimes(1);
+    const root = document.querySelector<HTMLElement>('[data-part="skin-root"]');
+    expect(root?.className).toMatch(/entering/);
+    fireEvent.animationEnd(root as HTMLElement);
+    expect(root?.className).not.toMatch(/entering/);
     expect(document.querySelector('[data-part="skin-announcer"]')).toHaveTextContent(
       STRINGS.skins.changedTo(next.manifest.name),
     );

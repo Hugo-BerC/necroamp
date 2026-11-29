@@ -136,7 +136,7 @@ test.describe('IPC sender validation against the real main process', () => {
     const probe = await openProbeWindow(app, 'app://renderer/index.html', false);
     expectInvalidSender(await probe.evaluate(() => window.necroamp.app.getInfo()));
     await expect(probe.getByText('The application refused the request.')).toBeVisible();
-    await expect(probe.getByRole('region')).toHaveCount(6);
+    await expect(probe.getByRole('region')).toHaveCount(9);
   });
 
   test('the app window still works after refusing the probes', async ({ app, page }) => {

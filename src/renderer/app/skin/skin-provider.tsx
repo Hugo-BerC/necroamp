@@ -3,6 +3,7 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
+  useState,
   type ErrorInfo,
   type ReactNode,
 } from 'react';
@@ -78,6 +79,34 @@ export function SkinProvider({ store, children }: SkinProviderProps) {
   const activeId = useStore(store, (s) => s.activeId);
   const announcement = useStore(store, (s) => s.announcement);
 
+  // Restrained fade on a skin change. The element is kept, so nothing remounts; reduced motion
+  // shortens the animation to near zero through the global media query.
+  const [entering, setEntering] = useState(false);
+  const previousId = useRef(activeId);
+  useLayoutEffect(() => {
+    if (previousId.current !== activeId) {
+      previousId.current = activeId;
+      setEntering(true);
+    }
+  }, [activeId]);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!entering || root === null) {
+      return;
+    }
+    const done = (event?: Event): void => {
+      if (event === undefined || event.target === root) {
+        setEntering(false);
+      }
+    };
+    // The timer ends the transition even when no animation runs (hidden window, reduced motion).
+    const timer = window.setTimeout(done, 400);
+    root.addEventListener('animationend', done);
+    return () => {
+      window.clearTimeout(timer);
+      root.removeEventListener('animationend', done);
+    };
+  }, [entering]);
   useEffect(() => {
     void store.getState().initialize();
   }, [store]);
@@ -120,7 +149,7 @@ export function SkinProvider({ store, children }: SkinProviderProps) {
       <SkinContext.Provider value={active}>
         <div
           ref={rootRef}
-          className={styles.root}
+          className={entering ? `${styles.root} ${styles.entering}` : styles.root}
           data-skin={activeId}
           data-part="skin-root"
           data-skin-status={status}

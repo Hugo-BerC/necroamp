@@ -403,11 +403,11 @@
           { "kind": "px", "value": 140 }
         ],
         "rows": [
-          { "kind": "px", "value": 76 },
+          { "kind": "px", "value": 68 },
+          { "kind": "px", "value": 50 },
           { "kind": "px", "value": 56 },
-          { "kind": "px", "value": 64 },
-          { "kind": "px", "value": 196 },
-          { "kind": "minmax", "min": 110, "maxFr": 1 }
+          { "kind": "px", "value": 160 },
+          { "kind": "minmax", "min": 150, "maxFr": 1 }
         ],
         "areas": [
           ["artwork", "track-info", "visualization", "volume"],

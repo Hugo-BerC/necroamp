@@ -240,7 +240,7 @@ const FOUNDATION_CANDIDATE = {
     playlist: {
       rowVariant: 'compact',
       rowHeight: 24,
-      columns: { index: true, duration: true, thumbnail: false },
+      columns: { index: true, duration: true, thumbnail: true },
       header: true,
       toolbarButton: 'toolbar',
       scrollbarWidth: 10,

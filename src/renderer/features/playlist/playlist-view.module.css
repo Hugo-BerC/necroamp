@@ -213,6 +213,17 @@
   color: inherit;
 }
 
+/* On the selected background the muted color can vanish (D-006): the index and the row
+   actions follow the selected-row foreground at full opacity, so they keep 3:1 contrast. */
+.row[data-current='true'] .index,
+.row[data-current='true'] .rowButton {
+  color: inherit;
+}
+
+.row[data-current='true'] .rowButton:not([aria-disabled='true']) {
+  opacity: 1;
+}
+
 .rowActions {
   display: flex;
   flex: 0 0 auto;

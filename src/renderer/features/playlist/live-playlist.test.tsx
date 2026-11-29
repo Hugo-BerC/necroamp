@@ -178,9 +178,10 @@ describe('live playlist region', () => {
     expect(root).toHaveAttribute('data-variant', 'compact');
     expect(root?.style.getPropertyValue('--na-row-height')).toBe('24px');
     const item = rows().getAllByRole('listitem')[0] as HTMLElement;
-    // Foundation shows the index and the duration, not thumbnails.
+    // Foundation shows the index, a per-row artwork thumbnail and the duration (D-004).
+    expect(root).toHaveAttribute('data-thumbnails', 'true');
     expect(item.querySelector('[data-part="track-duration"]')).toHaveTextContent('1:02');
-    expect(item.querySelector('[data-part="playlist-artwork"]')).toBeNull();
+    expect(item.querySelector('[data-part="playlist-artwork"]')).not.toBeNull();
   });
 
   it('marks missing files and announces why they cannot play', async () => {

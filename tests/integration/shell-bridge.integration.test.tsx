@@ -53,8 +53,7 @@ function mount(options: {
 describe('shell + bridge + main handlers', () => {
   it('shows version and platform that main reported, through every layer', async () => {
     const store = mount({ platform: 'darwin' });
-    expect(await screen.findByText('4.5.6')).toBeInTheDocument();
-    expect(screen.getByText('macOS')).toBeInTheDocument();
+    expect(await screen.findByText(/4\.5\.6 · macOS/)).toBeInTheDocument();
     expect(store.getState().status).toBe('loaded');
   });
 
@@ -71,7 +70,7 @@ describe('shell + bridge + main handlers', () => {
       failure: 'ipc-error',
       data: undefined,
     });
-    expect(screen.getAllByRole('region')).toHaveLength(6);
+    expect(screen.getAllByRole('region')).toHaveLength(9);
   });
 
   it('an unsupported platform becomes a plain failure, not a crash', async () => {
@@ -84,6 +83,6 @@ describe('shell + bridge + main handlers', () => {
     const store = createAppInfoStore(createNecroampClient({}));
     render(<AppShell appInfoStore={store} />);
     expect(await screen.findByText(STRINGS.bridgeStatus.unavailable)).toBeInTheDocument();
-    expect(screen.getAllByRole('region')).toHaveLength(6);
+    expect(screen.getAllByRole('region')).toHaveLength(9);
   });
 });
