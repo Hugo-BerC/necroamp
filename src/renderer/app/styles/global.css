@@ -13,8 +13,6 @@ body,
 }
 
 body {
-  min-width: 800px;
-  min-height: 600px;
   background: var(--na-color-app-bg);
   color: var(--na-color-text);
   font-family: var(--na-font-family-ui);
@@ -27,7 +25,8 @@ h1,
 h2,
 p,
 dl,
-dd {
+dd,
+figure {
   margin: 0;
 }
 
@@ -39,5 +38,27 @@ dd {
 @media (forced-colors: active) {
   :focus-visible {
     outline-color: Highlight;
+  }
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form controls inherit the skin typography instead of the user agent defaults. */
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

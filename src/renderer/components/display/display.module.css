@@ -1,0 +1,65 @@
+.display {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--na-display-color, var(--na-color-text));
+  font-family: var(--na-display-font, var(--na-font-family-ui));
+  font-size: var(--na-display-size, 14px);
+  letter-spacing: var(--na-display-spacing, 0);
+  line-height: 1.25;
+  text-shadow: 0 0 var(--na-display-glow, 0px) currentColor;
+}
+
+.display[data-surface='true'] {
+  padding: 2px var(--na-space-3);
+}
+
+.display[data-uppercase='true'] {
+  text-transform: uppercase;
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.display[data-scanlines='true']::after {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 22%) 0 1px, transparent 1px 3px);
+  content: '';
+  pointer-events: none;
+}
+
+/* Seven-segment readout: the glyph height follows the font size of the style. */
+.display[data-kind='seven-segment'] [data-part='seven-segment'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  height: calc(var(--na-display-size, 14px) * 1.2);
+}
+
+.display[data-kind='seven-segment'] [data-part='seven-segment'] svg {
+  height: 100%;
+}
+
+.display[data-kind='seven-segment'] [data-glyph='digit'] {
+  width: calc(var(--na-display-size, 14px) * 0.7);
+}
+
+.display[data-kind='seven-segment'] [data-glyph='colon'] {
+  width: calc(var(--na-display-size, 14px) * 0.28);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

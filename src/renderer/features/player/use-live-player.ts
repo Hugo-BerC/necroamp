@@ -4,7 +4,8 @@ import { formatTime } from '@shared/audio/time-format';
 import { STRINGS } from '@renderer/app/strings/en';
 import type { PlayerStore } from '@renderer/stores/player-store';
 import type { PlaylistStore } from '@renderer/stores/playlist-store';
-import type { TransportControlId } from './use-player';
+
+export type TransportControlId = 'previous' | 'play' | 'pause' | 'stop' | 'next';
 
 export interface LiveTransportControl {
   readonly id: TransportControlId;
@@ -39,7 +40,10 @@ export interface LivePlayer {
   readonly artworkUrl: string | null;
   readonly hasPlaylist: boolean;
   readonly open: () => void;
+  /** Previous, Stop and Next. Play and Pause share one toggle in playPause. */
   readonly controls: readonly LiveTransportControl[];
+  readonly playPause: LiveTransportControl;
+  readonly isPlaying: boolean;
   readonly title: string;
   readonly artist: string;
   readonly elapsed: string;
@@ -69,6 +73,7 @@ export function useLivePlayer(
   return useMemo(() => {
     const hasTrack = track !== null && playback.status !== 'idle';
     const canPlay = hasTrack && playback.status !== 'playing' && playback.status !== 'loading';
+    const playing = playback.status === 'playing';
     const controls: LiveTransportControl[] = [
       {
         id: 'previous',
@@ -77,20 +82,6 @@ export function useLivePlayer(
         onActivate: () => {
           void playlist?.getState().previous();
         },
-      },
-      {
-        id: 'play',
-        label: STRINGS.player.controls.play,
-        unavailable: !canPlay,
-        onActivate: () => {
-          void play();
-        },
-      },
-      {
-        id: 'pause',
-        label: STRINGS.player.controls.pause,
-        unavailable: playback.status !== 'playing',
-        onActivate: pause,
       },
       {
         id: 'stop',
@@ -107,6 +98,21 @@ export function useLivePlayer(
         },
       },
     ];
+    const playPause: LiveTransportControl = playing
+      ? {
+          id: 'pause',
+          label: STRINGS.player.controls.pause,
+          unavailable: false,
+          onActivate: pause,
+        }
+      : {
+          id: 'play',
+          label: STRINGS.player.controls.play,
+          unavailable: !canPlay,
+          onActivate: () => {
+            void play();
+          },
+        };
     const message =
       playback.error !== null
         ? STRINGS.player.errors[playback.error]
@@ -118,6 +124,8 @@ export function useLivePlayer(
         void open();
       },
       controls,
+      playPause,
+      isPlaying: playing,
       hasPlaylist: playlist !== null,
       album: track === null || track.album === '' ? STRINGS.player.noAlbum : track.album,
       artworkUrl: track?.artworkUrl ?? null,

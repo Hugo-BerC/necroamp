@@ -36,14 +36,14 @@ describe('ControlButton', () => {
 describe('RegionFrame', () => {
   it('renders a section labelled by its heading with stable hooks', () => {
     render(
-      <RegionFrame id="player" titleId="player-heading" heading="Player">
+      <RegionFrame id="transport" titleId="transport-heading" heading="Transport">
         <p>body</p>
       </RegionFrame>,
     );
-    const section = screen.getByRole('region', { name: 'Player' });
-    expect(section).toHaveAttribute('data-testid', 'player');
-    expect(section).toHaveAttribute('data-region', 'player');
-    expect(screen.getByRole('heading', { level: 2, name: 'Player' })).toHaveAttribute(
+    const section = screen.getByRole('region', { name: 'Transport' });
+    expect(section).toHaveAttribute('data-testid', 'transport');
+    expect(section).toHaveAttribute('data-region', 'transport');
+    expect(screen.getByRole('heading', { level: 2, name: 'Transport' })).toHaveAttribute(
       'data-part',
       'heading',
     );

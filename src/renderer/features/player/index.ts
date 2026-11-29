@@ -1,1 +1,8 @@
-export { PlayerRegion } from './player-region';
+export {
+  ArtworkRegion,
+  PlayerMessage,
+  SeekRegion,
+  TrackInfoRegion,
+  TransportRegion,
+  VolumeRegion,
+} from './player-regions';

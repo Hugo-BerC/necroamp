@@ -1,70 +1,127 @@
 .root {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  gap: var(--na-space-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Bypass and preset on one line above the board. */
+.bar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--na-space-3);
   min-width: 0;
 }
 
-.root [data-part='unavailable-note'] {
-  color: var(--na-color-text-muted);
-}
-
-.root [data-part='eq-bands'] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+.preset {
+  display: flex;
+  align-items: center;
   gap: var(--na-space-2);
+  min-width: 0;
+  color: var(--na-color-text-muted);
+  font-size: var(--na-font-size-1);
 }
 
-.root [data-part='eq-band'] {
+.select {
+  min-width: 0;
+  max-width: 10rem;
+  height: 24px;
+  padding: 0 var(--na-space-2);
+  border: var(--na-border-width) solid var(--na-color-border-control);
+  border-radius: var(--na-radius-1);
+  background: var(--na-color-surface-inset);
+  color: var(--na-color-text);
+  font: inherit;
+  font-size: var(--na-font-size-2);
+}
+
+.board {
+  display: flex;
+  flex: 1 1 auto;
+  /* Faders stop growing on large windows so the board keeps hardware proportions. */
+  max-height: 280px;
+  align-items: stretch;
+  gap: var(--na-space-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+.bands {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--na-space-1);
+  min-width: 0;
+  min-height: 0;
+}
+
+.column {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--na-space-1);
+  gap: 2px;
   min-width: 0;
-  padding: var(--na-space-2);
-  border: var(--na-border-width) dashed var(--na-color-border-control);
-  border-radius: var(--na-radius-1);
-  background: var(--na-color-surface-inset);
-  text-align: center;
+  min-height: 0;
 }
 
-.root [data-part='eq-band-frequency'] {
-  font-family: var(--na-font-family-mono);
+.board > .column {
+  flex: 0 0 auto;
+  min-width: 36px;
 }
 
-.root [data-part='eq-band-state'] {
-  color: var(--na-color-text-muted);
-  font-size: var(--na-font-size-1);
-}
-
-.root [data-part='eq-controls'] {
+.control {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--na-space-3) var(--na-space-5);
+  flex: 1 1 auto;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 0;
 }
-.root [data-part='eq-preset'],
-.root [data-part='eq-bypass'],
-.root [data-part='eq-preamp'] {
-  display: flex;
+
+.root[data-control='knob'] .control {
   align-items: center;
-  gap: var(--na-space-2);
 }
-.root [data-part='eq-preamp-value'],
-.root [data-part='eq-band-gain'] {
+
+.value,
+.label {
+  max-width: 100%;
+  overflow: hidden;
   color: var(--na-color-text-muted);
   font-family: var(--na-font-family-mono);
   font-size: var(--na-font-size-1);
+  line-height: 1.2;
+  text-overflow: clip;
+  white-space: nowrap;
 }
-.root [data-part='eq-band-slider'] {
-  writing-mode: vertical-lr;
-  direction: rtl;
-  height: 8rem;
-  inline-size: 1.5rem;
+
+.root:not([data-show-labels='true']) .label {
+  visibility: hidden;
 }
-.root input[type='range']:focus-visible,
-.root input[type='checkbox']:focus-visible,
-.root select:focus-visible {
-  outline: var(--na-focus-ring-width) solid var(--na-color-focus);
-  outline-offset: var(--na-focus-ring-offset);
+
+.label {
+  font-family: var(--na-font-family-ui);
+  letter-spacing: 0.02em;
+}
+
+.scale {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: calc(var(--na-font-size-1) * 1.4) calc(var(--na-font-size-1) * 1.4);
+  color: var(--na-color-text-muted);
+  font-family: var(--na-font-family-mono);
+  font-size: var(--na-font-size-1);
+  line-height: 1;
+  text-align: right;
+}
+
+.divider {
+  flex: 0 0 auto;
+  width: 1px;
+  margin-block: var(--na-space-2);
+  background: var(--na-color-border-subtle);
 }

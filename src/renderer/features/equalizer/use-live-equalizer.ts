@@ -16,8 +16,12 @@ export interface LiveEqBand {
   readonly index: number;
   readonly label: string;
   readonly frequencyText: string;
+  /** Compact frequency for dense labels, for example 1k. */
+  readonly shortText: string;
   readonly gainDb: number;
   readonly valueText: string;
+  /** Signed number without the unit, for dense value labels (the slider keeps the full text). */
+  readonly shortValue: string;
   readonly set: (gainDb: number) => void;
 }
 
@@ -28,6 +32,7 @@ export interface LiveEqualizer {
   readonly preamp: {
     readonly valueDb: number;
     readonly valueText: string;
+    readonly shortValue: string;
     readonly min: number;
     readonly max: number;
     readonly set: (db: number) => void;
@@ -55,8 +60,10 @@ export function useLiveEqualizer(store: EqStore): LiveEqualizer {
           index,
           label: STRINGS.equalizer.bandSlider(frequencyText),
           frequencyText,
+          shortText: band.label,
           gainDb,
           valueText: STRINGS.equalizer.gainText(gainDb),
+          shortValue: STRINGS.equalizer.gainShort(gainDb),
           set: (value) => {
             setBand(index, value);
           },
@@ -67,6 +74,7 @@ export function useLiveEqualizer(store: EqStore): LiveEqualizer {
       preamp: {
         valueDb: settings.preampDb,
         valueText: STRINGS.equalizer.gainText(settings.preampDb),
+        shortValue: STRINGS.equalizer.gainShort(settings.preampDb),
         min: EQ_PREAMP_MIN_DB,
         max: EQ_PREAMP_MAX_DB,
         set: setPreamp,

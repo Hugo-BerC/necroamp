@@ -1,195 +1,258 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import type { TrackInfo } from '@shared/ipc';
+import type { RegionId, ResolvedSkin } from '@shared/skins';
+import type { AudioEngine } from '@renderer/audio';
 import {
   createAppInfoStore,
   type AppInfoClient,
   type AppInfoClientResult,
 } from '@renderer/stores/app-info-store';
-import { AppShell } from './app-shell';
-import { REGION_IDS } from './shell-layout';
+import { createEqStore } from '@renderer/stores/eq-store';
+import { createPlayerPort } from '@renderer/stores/player-port';
+import { createPlayerStore } from '@renderer/stores/player-store';
+import { createPlaylistStore } from '@renderer/stores/playlist-store';
+import { AppShell, buildMenus } from './app-shell';
+import { FOUNDATION_RESOLVED, FOUNDATION_SKIN } from './skin/foundation-skin';
+import { activeOf, fakeSkinPort, makeTestSkin, summaryOf } from './skin/skin-fixtures.test.support';
+import { placedRegions, selectLayoutVariant } from './skin/layout-engine';
+import { createSkinStore } from './skin/skin-store';
 import { STRINGS } from './strings/en';
-
-function renderShell(result: AppInfoClientResult | Promise<AppInfoClientResult>) {
-  const client: AppInfoClient = { getAppInfo: () => Promise.resolve(result) };
-  const store = createAppInfoStore(client);
-  return { store, ...render(<AppShell appInfoStore={store} />) };
-}
 
 const LOADED: AppInfoClientResult = {
   ok: true,
   data: { name: 'NecroAmp', version: '9.9.9', platform: 'win32' },
 };
 
+function appInfo(result: AppInfoClientResult | Promise<AppInfoClientResult> = LOADED) {
+  const client: AppInfoClient = { getAppInfo: () => Promise.resolve(result) };
+  return createAppInfoStore(client);
+}
+
+const uuid = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
+const track = (n: number): TrackInfo => ({
+  trackId: uuid(n),
+  mediaUrl: `media://track/${uuid(n)}`,
+  fileName: `t${String(n)}.mp3`,
+  title: `Song ${String(n)}`,
+  artist: 'Band',
+  album: 'Record',
+  durationSec: 100,
+  artworkUrl: null,
+  available: true,
+});
+
+function fakeEngine(): AudioEngine {
+  return {
+    load: vi.fn(),
+    play: vi.fn(() => Promise.resolve()),
+    pause: vi.fn(),
+    stop: vi.fn(),
+    seek: vi.fn(),
+    setVolume: vi.fn(),
+    setMuted: vi.fn(),
+    subscribe: () => () => undefined,
+    dispose: vi.fn(),
+  };
+}
+
+/** A second skin with a different layout: one column, playlist last. */
+function otherLayoutSkin(): ResolvedSkin {
+  const base = makeTestSkin('stacked');
+  return {
+    manifest: {
+      ...base.manifest,
+      layout: {
+        decor: [],
+        variants: [
+          {
+            minWidth: 0,
+            columns: [{ kind: 'fr' as const, value: 1 }],
+            rows: [
+              { kind: 'px' as const, value: 40 },
+              { kind: 'px' as const, value: 40 },
+              { kind: 'px' as const, value: 30 },
+              { kind: 'px' as const, value: 30 },
+              { kind: 'minmax' as const, min: 100, maxFr: 1 },
+            ],
+            areas: [
+              ['track-info'],
+              ['transport'],
+              ['seek'],
+              ['volume'],
+              ['playlist'],
+            ] satisfies RegionId[][],
+            gap: 4,
+            padding: 4,
+          },
+        ],
+      },
+    },
+    assetUrls: {},
+  };
+}
+
 describe('AppShell structure', () => {
-  it('shows one h1, the exact tagline and one labelled region per id', async () => {
-    renderShell(LOADED);
+  it('shows one h1 in the title bar and one labelled region per placed region', async () => {
+    render(<AppShell appInfoStore={appInfo()} />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('NecroAmp');
-    expect(screen.getByText('Code. Listen. Repeat.')).toBeInTheDocument();
-    for (const id of REGION_IDS) {
+    const variant = selectLayoutVariant(FOUNDATION_SKIN.layout.variants, window.innerWidth);
+    for (const id of placedRegions(variant)) {
       const region = screen.getByTestId(id);
       expect(region.tagName).toBe('SECTION');
       expect(screen.getByRole('region', { name: STRINGS.regions[id] })).toBe(region);
     }
-    expect(await screen.findByText('9.9.9')).toBeInTheDocument();
+    expect(await screen.findByText(/9\.9\.9/)).toBeInTheDocument();
   });
 
-  it('has banner and main landmarks and six sections inside main', async () => {
-    renderShell(LOADED);
-    expect(screen.getByRole('banner')).toBeInTheDocument();
-    const main = screen.getByRole('main');
-    expect(main.querySelectorAll(':scope > section')).toHaveLength(6);
-    await screen.findByText('9.9.9');
+  it('has a main landmark, a menubar and no skin selector region', async () => {
+    render(<AppShell appInfoStore={appInfo()} />);
+    expect(screen.getByRole('main')).toBeInTheDocument();
+    expect(screen.getByRole('menubar', { name: STRINGS.menu.bar })).toBeInTheDocument();
+    expect(screen.queryByTestId('skin-selector')).toBeNull();
+    expect(screen.queryByTestId('player')).toBeNull();
+    await screen.findByText(/9\.9\.9/);
   });
 
-  it('keeps DOM order equal to the layout order', async () => {
-    renderShell(LOADED);
-    const ids = screen.getAllByRole('region').map((el) => el.getAttribute('data-region'));
-    expect(ids).toEqual([...REGION_IDS]);
-    await screen.findByText('9.9.9');
-  });
-
-  it('uses no inline style attributes (CSP)', async () => {
-    const { container } = renderShell(LOADED);
-    await screen.findByText('9.9.9');
-    expect(container.querySelector('[style]')).toBeNull();
-  });
-
-  it('shows ten labelled equalizer band placeholders that are not form controls', async () => {
-    renderShell(LOADED);
-    const eq = screen.getByTestId('equalizer');
-    for (let i = 1; i <= 10; i += 1) {
-      expect(within(eq).getByRole('group', { name: `Band ${i}` })).toBeInTheDocument();
+  it('keeps graphical transport buttons with accessible names', async () => {
+    render(<AppShell appInfoStore={appInfo()} />);
+    const transport = within(screen.getByTestId('transport'));
+    for (const name of ['Previous', 'Play', 'Stop', 'Next', STRINGS.player.open]) {
+      const button = transport.getByRole('button', { name });
+      expect(button.querySelector('svg')).not.toBeNull();
     }
-    expect(within(eq).queryAllByRole('slider')).toHaveLength(0);
-    expect(eq.querySelectorAll('input, button')).toHaveLength(0);
-    await screen.findByText('9.9.9');
+    await screen.findByText(/9\.9\.9/);
   });
 
-  it('shows spectrum and waveform panes without a canvas', async () => {
-    renderShell(LOADED);
-    const viz = screen.getByTestId('visualization');
-    expect(viz.querySelector('[data-part="spectrum"]')).not.toBeNull();
-    expect(viz.querySelector('[data-part="waveform"]')).not.toBeNull();
-    expect(viz.querySelector('canvas')).toBeNull();
-    await screen.findByText('9.9.9');
-  });
-
-  it('states that audio is not implemented and skins are a placeholder', async () => {
-    renderShell(LOADED);
-    const indicators = screen.getByRole('group', { name: STRINGS.header.statusLabel });
-    expect(within(indicators).getByText(STRINGS.header.audioEngineValue)).toBeInTheDocument();
+  it('shows the bridge state in the status region', async () => {
+    render(<AppShell appInfoStore={appInfo({ ok: false, reason: 'rejected' })} />);
+    const status = within(screen.getByTestId('status'));
     expect(
-      within(screen.getByTestId('skin-selector')).getByText(STRINGS.skins.none),
+      await status.findByText(`${STRINGS.bridgeStatus.failed}. ${STRINGS.bridgeFailure.rejected}`),
     ).toBeInTheDocument();
-    await screen.findByText('9.9.9');
   });
 });
 
-describe('AppShell bridge states', () => {
-  it('shows version and platform when loaded', async () => {
-    renderShell(LOADED);
-    expect(await screen.findByText('Windows')).toBeInTheDocument();
-    expect(screen.getByText('9.9.9')).toBeInTheDocument();
-    expect(screen.getAllByRole('status')[0]).toHaveTextContent(STRINGS.bridgeStatus.loaded);
+describe('AppShell skins', () => {
+  it('opens the skin picker from the in-app View menu', async () => {
+    const skinStore = createSkinStore(fakeSkinPort({}));
+    render(<AppShell appInfoStore={appInfo()} skinStore={skinStore} />);
+    await userEvent.click(await screen.findByRole('menuitem', { name: STRINGS.menu.view }));
+    await userEvent.click(screen.getByRole('menuitem', { name: STRINGS.menu.skins }));
+    expect(screen.getByRole('dialog', { name: STRINGS.skins.dialogTitle })).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('shows the unavailable state and still renders every region', async () => {
-    renderShell({ ok: false, reason: 'unavailable' });
-    expect(await screen.findByText(STRINGS.bridgeStatus.unavailable)).toBeInTheDocument();
-    for (const id of REGION_IDS) {
-      expect(screen.getByTestId(id)).toBeInTheDocument();
-    }
-  });
-
-  it.each(['rejected', 'invalid-response', 'ipc-error'] as const)(
-    'shows a plain failure for %s',
-    async (reason) => {
-      renderShell({ ok: false, reason });
-      const text = `${STRINGS.bridgeStatus.failed}. ${STRINGS.bridgeFailure[reason]}`;
-      expect(await screen.findByText(text)).toBeInTheDocument();
-    },
-  );
-
-  it('shows the loading state before the client resolves', () => {
-    const store = createAppInfoStore({ getAppInfo: () => new Promise(() => undefined) });
-    render(<AppShell appInfoStore={store} />);
-    expect(screen.getAllByRole('status')[0]).toHaveTextContent(STRINGS.bridgeStatus.loading);
-  });
-
-  it('loads only once under StrictMode', async () => {
-    let calls = 0;
-    const store = createAppInfoStore({
-      getAppInfo: () => {
-        calls += 1;
-        return Promise.resolve(LOADED);
-      },
+  it('switches skin at runtime without touching playback, the playlist or the equalizer', async () => {
+    const engine = fakeEngine();
+    const library = {
+      openFiles: () =>
+        Promise.resolve({ ok: true as const, data: { tracks: [track(1), track(2)] } }),
+    };
+    const playerStore = createPlayerStore(engine, library);
+    const playlistStore = createPlaylistStore(createPlayerPort(playerStore), library, {
+      load: () => Promise.resolve({ ok: true, items: [] }),
+      save: () => Promise.resolve({ ok: true }),
     });
-    const { StrictMode } = await import('react');
-    render(
-      <StrictMode>
-        <AppShell appInfoStore={store} />
-      </StrictMode>,
+    const setEq = vi.fn();
+    const eqStore = createEqStore({ setEq });
+    const other = otherLayoutSkin();
+    const skinStore = createSkinStore(
+      fakeSkinPort({
+        setActive: () =>
+          Promise.resolve({
+            ok: true,
+            data: { applied: true, active: activeOf(other), persisted: true },
+          }),
+        list: () =>
+          Promise.resolve({
+            ok: true,
+            data: {
+              skins: [summaryOf(FOUNDATION_RESOLVED), summaryOf(other)],
+              activeId: 'foundation',
+            },
+          }),
+      }),
     );
-    await screen.findByText('9.9.9');
-    expect(calls).toBe(1);
+    render(
+      <AppShell
+        appInfoStore={appInfo()}
+        skinStore={skinStore}
+        playerStore={playerStore}
+        playlistStore={playlistStore}
+        eqStore={eqStore}
+      />,
+    );
+    await screen.findByTestId('playlist');
+    await act(async () => {
+      await playlistStore.getState().addFiles();
+      await playlistStore.getState().playIndex(1);
+    });
+    playerStore.getState().setVolume(0.4);
+    eqStore.getState().applyPreset('Rock');
+    const loads = vi.mocked(engine.load).mock.calls.length;
+    const plays = vi.mocked(engine.play).mock.calls.length;
+    const eqCalls = setEq.mock.calls.length;
+    const playlistRegion = screen.getByTestId('playlist');
+
+    await act(async () => {
+      await skinStore.getState().select('stacked');
+    });
+
+    expect(document.querySelector('[data-part="skin-root"]')).toHaveAttribute(
+      'data-skin',
+      'stacked',
+    );
+    // The new layout has no equalizer or visualizer; the playlist region stays the same element.
+    expect(screen.queryByTestId('equalizer')).toBeNull();
+    expect(screen.getByTestId('playlist')).toBe(playlistRegion);
+    expect(engine.load).toHaveBeenCalledTimes(loads);
+    expect(engine.play).toHaveBeenCalledTimes(plays);
+    expect(engine.pause).not.toHaveBeenCalled();
+    expect(engine.stop).not.toHaveBeenCalled();
+    expect(engine.dispose).not.toHaveBeenCalled();
+    expect(setEq).toHaveBeenCalledTimes(eqCalls);
+    expect(playerStore.getState().track?.title).toBe('Song 2');
+    expect(playerStore.getState().playback.volume).toBe(0.4);
+    expect(eqStore.getState().settings.preset).toBe('Rock');
+    expect(playlistStore.getState().items.map((item) => item.title)).toEqual(['Song 1', 'Song 2']);
+    expect(document.querySelector('[data-part="now-playing-title"] dd')).toHaveTextContent(
+      'Song 2',
+    );
   });
 });
 
-describe('AppShell placeholder controls', () => {
-  it('lists the five transport controls as unavailable but focusable', async () => {
-    renderShell(LOADED);
-    const transport = screen.getByRole('group', { name: STRINGS.player.transport });
-    const buttons = within(transport).getAllByRole('button');
-    expect(buttons.map((b) => b.textContent)).toEqual([
-      'Previous',
-      'Play',
-      'Pause',
-      'Stop',
-      'Next',
-    ]);
-    for (const button of buttons) {
-      expect(button).toHaveAttribute('aria-disabled', 'true');
-      expect(button).not.toBeDisabled();
-      expect(button).toHaveAccessibleDescription(STRINGS.notImplemented);
-    }
-    await screen.findByText('9.9.9');
+describe('buildMenus', () => {
+  const noop = (): void => undefined;
+  const base = {
+    hasTracks: false,
+    skins: [summaryOf(FOUNDATION_RESOLVED), summaryOf(makeTestSkin('bad'), 'invalid')],
+    activeId: 'foundation',
+    onOpenFiles: noop,
+    onOpenFolder: noop,
+    onClear: noop,
+    onSelectSkin: noop,
+    onOpenPicker: noop,
+  };
+
+  it('builds File and View with radio skins and a disabled Clear without tracks', () => {
+    const [file, view] = buildMenus({ ...base, collapsed: false });
+    expect(file?.entries.find((entry) => entry.id === 'clear-playlist')).toMatchObject({
+      disabled: true,
+    });
+    const radios = view?.entries.filter((entry) => entry.kind === 'radio') ?? [];
+    expect(radios).toHaveLength(2);
+    expect(radios[0]).toMatchObject({ checked: true, disabled: false });
+    expect(radios[1]).toMatchObject({ checked: false, disabled: true });
   });
 
-  it('updates the region status text on activation and changes nothing else', async () => {
-    renderShell(LOADED);
-    await screen.findByText('9.9.9');
-    const player = screen.getByTestId('player');
-    const status = within(player).getByRole('status');
-    expect(status).toBeEmptyDOMElement();
-    await userEvent.click(within(player).getByRole('button', { name: 'Play' }));
-    expect(status).toHaveTextContent('Play: not implemented in this phase.');
-    expect(within(player).getByText(STRINGS.player.noTrack)).toBeInTheDocument();
-  });
-
-  it('is operable by keyboard in DOM order', async () => {
-    renderShell(LOADED);
-    await screen.findByText('9.9.9');
-    await userEvent.tab();
-    expect(screen.getByRole('button', { name: 'Previous' })).toHaveFocus();
-    await userEvent.keyboard('{Enter}');
-    expect(within(screen.getByTestId('player')).getByRole('status')).toHaveTextContent(
-      'Previous: not implemented in this phase.',
-    );
-    await userEvent.tab();
-    expect(screen.getByRole('button', { name: 'Play' })).toHaveFocus();
-  });
-
-  it.each([
-    ['playlist', STRINGS.playlist.addFiles],
-    ['skin-selector', STRINGS.skins.choose],
-    ['github', STRINGS.github.signIn],
-  ] as const)('%s placeholder activation updates its status', async (id, label) => {
-    renderShell(LOADED);
-    await screen.findByText('9.9.9');
-    const region = screen.getByTestId(id);
-    await userEvent.click(within(region).getByRole('button', { name: label }));
-    expect(within(region).getByRole('status')).toHaveTextContent(STRINGS.activationMessage(label));
+  it('collapses both menus into one for compact title bars', () => {
+    const menus = buildMenus({ ...base, collapsed: true });
+    expect(menus).toHaveLength(1);
+    expect(menus[0]?.entries.some((entry) => entry.id === 'open-skin-picker')).toBe(true);
+    expect(menus[0]?.entries.some((entry) => entry.id === 'open-files')).toBe(true);
   });
 });

@@ -1,0 +1,152 @@
+.wrap {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--na-space-2);
+}
+
+.wrap[data-label='above'] {
+  flex-direction: column;
+  align-items: center;
+}
+
+.wrap[data-label='below'] {
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.label {
+  color: var(--na-color-text-muted);
+  font-size: var(--na-font-size-1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: var(--na-switch-w, 56px);
+  height: var(--na-switch-h, 26px);
+  padding: 0;
+  border: var(--na-border-width) solid var(--na-color-border-control);
+  border-radius: var(--na-radius-2);
+  background-color: var(--na-color-surface-inset);
+  background-image: var(--na-switch-off-art, none);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--na-color-text);
+  cursor: pointer;
+}
+
+.switch[data-checked='true'] {
+  background-image: var(--na-switch-on-art, var(--na-switch-off-art, none));
+}
+
+.body {
+  position: absolute;
+  inset: 2px;
+}
+
+.handle {
+  position: absolute;
+  background: var(--na-color-text-muted);
+  transition:
+    left var(--na-duration-fast, 100ms),
+    top var(--na-duration-fast, 100ms);
+}
+
+/* LED: lit when checked. State is also carried by aria-checked and the handle position. */
+.led {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--na-switch-led, var(--na-color-accent)) 20%, transparent);
+}
+
+.switch[data-checked='true'] .led {
+  background: var(--na-switch-led, var(--na-color-accent));
+  box-shadow: 0 0 6px var(--na-switch-led, var(--na-color-accent));
+}
+
+/* led-button: a plain pushbutton with a lit indicator. */
+.switch[data-kind='led-button'] .handle {
+  display: none;
+}
+.switch[data-kind='led-button'] .led {
+  top: 50%;
+  left: 8px;
+  translate: 0 -50%;
+}
+.switch[data-kind='led-button'][data-checked='true'] {
+  background-color: var(--na-color-surface-raised);
+}
+.switch[data-kind='led-button']::after {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  color: var(--na-color-text-muted);
+  font-size: var(--na-font-size-1);
+  content: 'OFF';
+  translate: 0 -50%;
+}
+.switch[data-kind='led-button'][data-checked='true']::after {
+  color: var(--na-color-text);
+  content: 'ON';
+}
+
+/* lever: a short lever that tips up (on) or down (off). */
+.switch[data-kind='lever'] .handle {
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 55%;
+  border-radius: 3px;
+}
+.switch[data-kind='lever'][data-checked='false'] .handle {
+  top: 45%;
+}
+.switch[data-kind='lever'][data-checked='true'] .handle {
+  top: 0;
+  background: var(--na-color-text);
+}
+.switch[data-kind='lever'] .led {
+  top: 3px;
+  right: 3px;
+}
+
+/* latch and rocker: a sliding block. */
+.switch[data-kind='latch'] .handle,
+.switch[data-kind='rocker'] .handle {
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border-radius: var(--na-radius-1);
+}
+.switch[data-kind='latch'][data-checked='false'] .handle,
+.switch[data-kind='rocker'][data-checked='false'] .handle {
+  left: 0;
+}
+.switch[data-kind='latch'][data-checked='true'] .handle,
+.switch[data-kind='rocker'][data-checked='true'] .handle {
+  left: 50%;
+  background: var(--na-color-text);
+}
+.switch[data-kind='latch'] .led,
+.switch[data-kind='rocker'] .led {
+  top: 3px;
+  right: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handle {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .switch {
+    border-color: CanvasText;
+  }
+}

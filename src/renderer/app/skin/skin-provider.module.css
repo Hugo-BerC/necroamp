@@ -1,0 +1,25 @@
+/* The skin root fills the window and carries the skin's token custom properties. */
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--na-color-app-bg);
+  color: var(--na-color-text);
+  font-family: var(--na-font-family-ui);
+}
+
+.announcer {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.failed {
+  padding: var(--na-space-4);
+  color: var(--na-color-warning);
+}

@@ -1,0 +1,106 @@
+.trackInfo,
+.artwork,
+.transport,
+.seek,
+.volume {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.trackInfo {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.trackInfo > * {
+  flex: 1 1 auto;
+}
+
+.artwork {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Row: main controls left, extra controls right. Cluster: everything centered together. */
+.transport {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--na-transport-gap, var(--na-space-3));
+}
+
+.transport[data-variant='cluster'] {
+  justify-content: center;
+  gap: calc(var(--na-transport-gap, var(--na-space-3)) * 2);
+}
+
+.cluster {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--na-transport-gap, var(--na-space-2));
+}
+
+.seek {
+  align-items: center;
+  gap: var(--na-space-3);
+}
+
+.seek[data-variant='above'] {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--na-space-1);
+}
+
+.seekTrack {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+
+.time {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--na-space-1);
+  white-space: nowrap;
+}
+
+.seek[data-variant='above'] .time {
+  justify-content: flex-end;
+}
+
+.separator {
+  color: var(--na-color-text-muted);
+}
+
+.volume {
+  align-items: center;
+  justify-content: center;
+  gap: var(--na-space-3);
+}
+
+.volumeControl {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.volume[data-variant='knob'] .volumeControl {
+  flex: 0 0 auto;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

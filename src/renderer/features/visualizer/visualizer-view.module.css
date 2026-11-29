@@ -1,51 +1,56 @@
-.root {
-  display: flex;
-  flex-direction: column;
-  gap: var(--na-space-3);
-  min-width: 0;
-}
-
-.root [data-part='unavailable-note'] {
-  color: var(--na-color-text-muted);
-}
-
-.root [role='group'] {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--na-space-1);
-  min-height: 4rem;
-  border: var(--na-border-width) dashed var(--na-color-border-control);
-  border-radius: var(--na-radius-1);
-  background: var(--na-color-surface-inset);
-}
-
-.root [data-part='pane-state'] {
-  color: var(--na-color-text-muted);
-}
-
 .live {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--na-space-3);
+  flex: 1 1 auto;
+  flex-direction: column;
   min-width: 0;
+  min-height: 0;
 }
-.live figure {
-  flex: 1 1 12rem;
-  min-width: 0;
-  margin: 0;
+
+.screen {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
 }
-.live canvas {
+
+.screen[data-needles='true'] {
+  background-image: var(--na-viz-dial), var(--na-s-image, none);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.screen[data-scanlines='true']::after {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 25%) 0 1px, transparent 1px 3px);
+  content: '';
+  pointer-events: none;
+}
+
+.canvas {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+}
+
+/* Small mode toggle in the corner of the screen. */
+.toggle {
+  position: absolute;
+  right: var(--na-space-2);
+  bottom: var(--na-space-2);
+  z-index: 2;
+  padding: 1px var(--na-space-2);
   border: var(--na-border-width) solid var(--na-color-border-control);
   border-radius: var(--na-radius-1);
-  background: var(--na-color-surface-inset);
-}
-.live [data-part='pane-label'] {
-  color: var(--na-color-text-muted);
+  background: color-mix(in srgb, var(--na-color-surface-raised) 85%, transparent);
+  color: var(--na-color-text);
+  font: inherit;
   font-size: var(--na-font-size-1);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--na-color-surface-raised);
 }

@@ -49,4 +49,17 @@
   --na-font-size-4: 20px;
   --na-font-family-ui: system-ui, 'Segoe UI', Roboto, sans-serif;
   --na-font-family-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  /* Skin Engine additions. Values equal FOUNDATION_SKIN so the first paint is correct. */
+  --na-color-glow: var(--na-raw-teal);
+  --na-color-display-bg: var(--na-raw-ink-0);
+  --na-color-display-text: var(--na-raw-teal);
+  --na-color-row-alt: #171a1e;
+  --na-color-row-selected: var(--na-raw-line-1);
+  --na-color-on-row-selected: var(--na-raw-fog-1);
+  --na-font-family-display: 'Segoe UI', 'Roboto', system-ui;
+  --na-display-transform: none;
+  --na-display-caps: normal;
+  --na-display-tracking: 0em;
+  --na-duration-fast: 100ms;
+  --na-duration-slow: 250ms;
 }
