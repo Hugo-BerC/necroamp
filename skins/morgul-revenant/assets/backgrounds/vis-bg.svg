@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 192" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="glowfloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050A07"/>
+      <stop offset="0.7" stop-color="#08110C"/>
+      <stop offset="1" stop-color="#12261A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="192" fill="url(#glowfloor)"/>
+  <g fill="none" stroke="#354C3D" stroke-opacity="0.45" stroke-width="2">
+    <path d="M0 192V150C0 125 24 110 32 96C40 110 64 125 64 150V192"/>
+    <path d="M64 192V150C64 125 88 110 96 96C104 110 128 125 128 150V192"/>
+    <path d="M128 192V150C128 125 152 110 160 96C168 110 192 125 192 150V192"/>
+    <path d="M192 192V150C192 125 216 110 224 96C232 110 256 125 256 150V192"/>
+    <path d="M256 192V150C256 125 280 110 288 96C296 110 320 125 320 150V192"/>
+    <path d="M320 192V150C320 125 344 110 352 96C360 110 384 125 384 150V192"/>
+    <path d="M384 192V150C384 125 408 110 416 96C424 110 448 125 448 150V192"/>
+    <path d="M448 192V150C448 125 472 110 480 96C488 110 512 125 512 150V192"/>
+  </g>
+  <path d="M0 191H512" stroke="#6A9250" stroke-opacity="0.4" stroke-width="2"/>
+</svg>

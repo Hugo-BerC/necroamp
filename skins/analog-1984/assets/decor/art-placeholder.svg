@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<radialGradient id="vinyl" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#262421"/>
+<stop offset="1" stop-color="#0A0908"/>
+</radialGradient>
+<radialGradient id="label" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFC25A"/>
+<stop offset="1" stop-color="#C98A1E"/>
+</radialGradient>
+</defs>
+<rect width="128" height="128" fill="#14110E"/>
+<circle cx="64" cy="64" r="58" fill="url(#vinyl)"/>
+<g fill="none" stroke="#FFFFFF" stroke-opacity="0.07">
+<circle cx="64" cy="64" r="54"/>
+<circle cx="64" cy="64" r="49"/>
+<circle cx="64" cy="64" r="44"/>
+<circle cx="64" cy="64" r="39"/>
+<circle cx="64" cy="64" r="34"/>
+<circle cx="64" cy="64" r="29"/>
+</g>
+<polygon points="64,64 118,30 104,14" fill="#FFFFFF" fill-opacity="0.06"/>
+<polygon points="64,64 10,98 24,114" fill="#FFFFFF" fill-opacity="0.06"/>
+<circle cx="64" cy="64" r="20" fill="url(#label)"/>
+<circle cx="64" cy="64" r="3" fill="#14110E"/>
+</svg>

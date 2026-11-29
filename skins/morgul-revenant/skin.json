@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 1,
+  "id": "morgul-revenant",
+  "name": "Morgul Revenant",
+  "version": "1.0.0",
+  "author": "NecroAmp contributors",
+  "description": "A haunted gothic fortress: blackened stone, weathered iron, lancet arches and spectral green light. Diamond runes, lit equalizer bands and a dark playlist.",
+  "license": "MIT",
+  "preview": "preview",
+  "assets": {
+    "stone-tile": { "path": "assets/textures/stone-tile.svg", "type": "svg" },
+    "iron-tile": { "path": "assets/textures/iron-tile.svg", "type": "svg" },
+    "void-tile": { "path": "assets/textures/void-tile.svg", "type": "svg" },
+    "vault": { "path": "assets/backgrounds/vault.svg", "type": "svg" },
+    "vis-bg": { "path": "assets/backgrounds/vis-bg.svg", "type": "svg" },
+    "titlebar-tile": { "path": "assets/backgrounds/titlebar-tile.svg", "type": "svg" },
+    "titlebar-shade": { "path": "assets/backgrounds/titlebar-shade.svg", "type": "svg" },
+    "art-placeholder": { "path": "assets/backgrounds/art-placeholder.svg", "type": "svg" },
+    "preview": { "path": "assets/preview.svg", "type": "svg" },
+    "frame-carved": { "path": "assets/frames/frame-carved.svg", "type": "svg" },
+    "frame-plaque": { "path": "assets/frames/frame-plaque.svg", "type": "svg" },
+    "frame-arch": { "path": "assets/frames/frame-arch.svg", "type": "svg" },
+    "frame-window": { "path": "assets/frames/frame-window.svg", "type": "svg" },
+    "face-diamond": { "path": "assets/controls/face-diamond.svg", "type": "svg" },
+    "face-diamond-lit": { "path": "assets/controls/face-diamond-lit.svg", "type": "svg" },
+    "face-play": { "path": "assets/controls/face-play.svg", "type": "svg" },
+    "face-play-lit": { "path": "assets/controls/face-play-lit.svg", "type": "svg" },
+    "face-hex": { "path": "assets/controls/face-hex.svg", "type": "svg" },
+    "face-hex-checked": { "path": "assets/controls/face-hex-checked.svg", "type": "svg" },
+    "face-slab": { "path": "assets/controls/face-slab.svg", "type": "svg" },
+    "face-lancet": { "path": "assets/controls/face-lancet.svg", "type": "svg" },
+    "groove-h": { "path": "assets/controls/groove-h.svg", "type": "svg" },
+    "groove-v": { "path": "assets/controls/groove-v.svg", "type": "svg" },
+    "thumb-diamond": { "path": "assets/controls/thumb-diamond.svg", "type": "svg" },
+    "thumb-bar": { "path": "assets/controls/thumb-bar.svg", "type": "svg" },
+    "switch-on": { "path": "assets/controls/switch-on.svg", "type": "svg" },
+    "switch-off": { "path": "assets/controls/switch-off.svg", "type": "svg" },
+    "mist-a": { "path": "assets/decor/mist-a.svg", "type": "svg" },
+    "mist-b": { "path": "assets/decor/mist-b.svg", "type": "svg" },
+    "ward-ring": { "path": "assets/decor/ward-ring.svg", "type": "svg" },
+    "icon-play": { "path": "assets/icons/play.svg", "type": "svg" },
+    "icon-pause": { "path": "assets/icons/pause.svg", "type": "svg" },
+    "icon-stop": { "path": "assets/icons/stop.svg", "type": "svg" },
+    "icon-previous": { "path": "assets/icons/previous.svg", "type": "svg" },
+    "icon-next": { "path": "assets/icons/next.svg", "type": "svg" },
+    "icon-shuffle": { "path": "assets/icons/shuffle.svg", "type": "svg" },
+    "icon-repeat": { "path": "assets/icons/repeat.svg", "type": "svg" },
+    "icon-repeat-one": { "path": "assets/icons/repeat-one.svg", "type": "svg" },
+    "icon-volume": { "path": "assets/icons/volume.svg", "type": "svg" },
+    "icon-mute": { "path": "assets/icons/mute.svg", "type": "svg" },
+    "icon-open": { "path": "assets/icons/open.svg", "type": "svg" },
+    "icon-clear": { "path": "assets/icons/clear.svg", "type": "svg" },
+    "icon-minimize": { "path": "assets/icons/minimize.svg", "type": "svg" },
+    "icon-maximize": { "path": "assets/icons/maximize.svg", "type": "svg" },
+    "icon-restore": { "path": "assets/icons/restore.svg", "type": "svg" },
+    "icon-close": { "path": "assets/icons/close.svg", "type": "svg" }
+  },
+  "icons": {
+    "play": "icon-play",
+    "pause": "icon-pause",
+    "stop": "icon-stop",
+    "previous": "icon-previous",
+    "next": "icon-next",
+    "shuffle": "icon-shuffle",
+    "repeat": "icon-repeat",
+    "repeat-one": "icon-repeat-one",
+    "volume": "icon-volume",
+    "mute": "icon-mute",
+    "open": "icon-open",
+    "clear": "icon-clear",
+    "minimize": "icon-minimize",
+    "maximize": "icon-maximize",
+    "restore": "icon-restore",
+    "close": "icon-close"
+  },
+  "tokens": {
+    "color": {
+      "appBg": "#080D0A",
+      "surface": "#18251E",
+      "surfaceRaised": "#1F3027",
+      "surfaceInset": "#0D140F",
+      "borderSubtle": "#354C3D",
+      "borderControl": "#6A9250",
+      "text": "#DEE8D4",
+      "textMuted": "#A3B898",
+      "textDisabled": "#66786B",
+      "accent": "#6A9250",
+      "onAccent": "#080D0A",
+      "focus": "#FFE9A8",
+      "danger": "#E0705C",
+      "warning": "#E3B75A",
+      "glow": "#B6E88A",
+      "displayBg": "#050A07",
+      "displayText": "#B6E88A",
+      "rowAlt": "#101A14",
+      "rowSelected": "#2F5A33",
+      "onRowSelected": "#F2F8EA"
+    },
+    "space": { "s1": 2, "s2": 4, "s3": 6, "s4": 10, "s5": 14, "s6": 20 },
+    "shape": {
+      "radius1": 1,
+      "radius2": 3,
+      "borderWidth": 2,
+      "focusRingWidth": 3,
+      "focusRingOffset": 2,
+      "controlSize": 34
+    },
+    "font": {
+      "size1": 11,
+      "size2": 13,
+      "size3": 15,
+      "size4": 20,
+      "ui": { "families": ["Segoe UI", "Helvetica Neue", "Arial"], "generic": "sans-serif" },
+      "mono": { "families": ["Cascadia Mono", "Consolas", "Menlo"], "generic": "monospace" },
+      "display": {
+        "families": ["Palatino Linotype", "Book Antiqua", "Palatino", "Georgia"],
+        "generic": "serif"
+      },
+      "displayTransform": "small-caps",
+      "displayTracking": 0.06
+    },
+    "motion": { "durationFast": 140, "durationSlow": 420 }
+  },
+  "surfaces": {
+    "app": {
+      "color": "#080D0A",
+      "layers": [
+        {
+          "asset": "stone-tile",
+          "size": "tile",
+          "tile": { "width": 256, "height": 256 },
+          "position": "top-left",
+          "opacity": 0.4,
+          "blend": "soft-light"
+        },
+        {
+          "asset": "vault",
+          "size": "cover",
+          "position": "center",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "none"
+    },
+    "stone": {
+      "color": "#18251E",
+      "layers": [
+        {
+          "asset": "stone-tile",
+          "size": "tile",
+          "tile": { "width": 256, "height": 256 },
+          "position": "top-left",
+          "opacity": 0.7,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-carved",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "fill": false
+      },
+      "shadow": "inset"
+    },
+    "iron": {
+      "color": "#101813",
+      "layers": [
+        {
+          "asset": "iron-tile",
+          "size": "tile",
+          "tile": { "width": 128, "height": 128 },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-carved",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "fill": false
+      },
+      "shadow": "raised"
+    },
+    "plaque": {
+      "color": "#121C16",
+      "layers": [
+        {
+          "asset": "stone-tile",
+          "size": "tile",
+          "tile": { "width": 256, "height": 256 },
+          "position": "top-left",
+          "opacity": 0.55,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-plaque",
+        "slice": { "top": 20, "right": 20, "bottom": 20, "left": 20 },
+        "width": { "top": 10, "right": 10, "bottom": 10, "left": 10 },
+        "fill": false
+      },
+      "shadow": "raised"
+    },
+    "vault": {
+      "color": "#0D140F",
+      "layers": [
+        {
+          "asset": "stone-tile",
+          "size": "tile",
+          "tile": { "width": 256, "height": 256 },
+          "position": "top-left",
+          "opacity": 0.4,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "inset"
+    },
+    "artframe": {
+      "color": "#050A07",
+      "layers": [],
+      "frame": {
+        "asset": "frame-arch",
+        "slice": { "top": 20, "right": 20, "bottom": 20, "left": 20 },
+        "width": { "top": 10, "right": 10, "bottom": 10, "left": 10 },
+        "fill": false
+      },
+      "shadow": "glow"
+    },
+    "playlist": {
+      "color": "#0A110D",
+      "layers": [
+        {
+          "asset": "void-tile",
+          "size": "tile",
+          "tile": { "width": 64, "height": 64 },
+          "position": "top-left",
+          "opacity": 0.5,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-carved",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "fill": false
+      },
+      "shadow": "inset"
+    },
+    "vis": {
+      "color": "#050A07",
+      "layers": [
+        {
+          "asset": "vis-bg",
+          "size": "cover",
+          "position": "bottom",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-carved",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "fill": false
+      },
+      "shadow": "inset"
+    },
+    "well": {
+      "color": "#050A07",
+      "layers": [
+        {
+          "asset": "void-tile",
+          "size": "tile",
+          "tile": { "width": 64, "height": 64 },
+          "position": "top-left",
+          "opacity": 0.6,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "inset"
+    },
+    "titlebar": {
+      "color": "#0E1612",
+      "layers": [
+        {
+          "asset": "titlebar-shade",
+          "size": "cover",
+          "position": "center",
+          "opacity": 1,
+          "blend": "normal"
+        },
+        {
+          "asset": "titlebar-tile",
+          "size": "tile",
+          "tile": { "width": 128, "height": 36 },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "none"
+    },
+    "window-frame": {
+      "layers": [],
+      "frame": {
+        "asset": "frame-window",
+        "slice": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "width": { "top": 4, "right": 4, "bottom": 4, "left": 4 },
+        "fill": false
+      },
+      "shadow": "none"
+    },
+    "status": {
+      "color": "#0A110D",
+      "layers": [
+        {
+          "asset": "void-tile",
+          "size": "tile",
+          "tile": { "width": 64, "height": 64 },
+          "position": "top-left",
+          "opacity": 0.5,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "inset"
+    }
+  },
+  "controls": {
+    "buttons": {
+      "rune": {
+        "shape": "diamond",
+        "width": 34,
+        "height": 34,
+        "face": "face-diamond",
+        "iconScale": 0.46,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0.1 },
+          "hover": { "face": "face-diamond-lit", "brightness": 1.15, "offsetY": 0, "glow": 0.7 },
+          "pressed": { "brightness": 0.75, "offsetY": 1, "glow": 0.2 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
+          "checked": { "face": "face-diamond-lit", "brightness": 1.1, "offsetY": 0, "glow": 0.8 }
+        }
+      },
+      "rune-play": {
+        "shape": "diamond",
+        "width": 46,
+        "height": 46,
+        "face": "face-play",
+        "iconScale": 0.42,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0.25 },
+          "hover": { "face": "face-play-lit", "brightness": 1.15, "offsetY": 0, "glow": 0.9 },
+          "pressed": { "brightness": 0.75, "offsetY": 1, "glow": 0.3 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
+          "checked": { "face": "face-play-lit", "brightness": 1.1, "offsetY": 0, "glow": 1 }
+        }
+      },
+      "rune-toggle": {
+        "shape": "hexagon",
+        "width": 34,
+        "height": 34,
+        "face": "face-hex",
+        "iconScale": 0.48,
+        "states": {
+          "normal": { "brightness": 0.95, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.25, "offsetY": 0, "glow": 0.5 },
+          "pressed": { "brightness": 0.75, "offsetY": 1, "glow": 0.2 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
+          "checked": { "face": "face-hex-checked", "brightness": 1.1, "offsetY": 0, "glow": 0.85 }
+        }
+      },
+      "rune-sm": {
+        "shape": "diamond",
+        "width": 28,
+        "height": 28,
+        "face": "face-diamond",
+        "iconScale": 0.5,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0.1 },
+          "hover": { "face": "face-diamond-lit", "brightness": 1.15, "offsetY": 0, "glow": 0.7 },
+          "pressed": { "brightness": 0.75, "offsetY": 1, "glow": 0.2 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
+          "checked": { "face": "face-diamond-lit", "brightness": 1.1, "offsetY": 0, "glow": 0.8 }
+        }
+      },
+      "slab": {
+        "shape": "rect",
+        "width": 28,
+        "height": 28,
+        "face": "face-slab",
+        "iconScale": 0.6,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.3, "offsetY": 0, "glow": 0.5 },
+          "pressed": { "brightness": 0.7, "offsetY": 2, "glow": 0 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
+          "checked": { "brightness": 1.2, "offsetY": 1, "glow": 0.6 }
+        }
+      },
+      "lancet": {
+        "shape": "arch",
+        "width": 30,
+        "height": 26,
+        "face": "face-lancet",
+        "iconScale": 0.52,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.35, "offsetY": 0, "glow": 0.6 },
+          "pressed": { "brightness": 0.7, "offsetY": 1, "glow": 0.1 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 }
+        }
+      }
+    },
+    "sliders": {
+      "seek": {
+        "orientation": "horizontal",
+        "thickness": 10,
+        "trackAsset": "groove-h",
+        "fill": "solid",
+        "fillColor": "glow",
+        "thumb": { "shape": "diamond", "width": 20, "height": 20, "asset": "thumb-diamond" },
+        "ticks": false
+      },
+      "volume": {
+        "orientation": "horizontal",
+        "thickness": 10,
+        "trackAsset": "groove-h",
+        "fill": "segmented",
+        "segments": 16,
+        "fillColor": "glow",
+        "thumb": { "shape": "diamond", "width": 16, "height": 16, "asset": "thumb-diamond" },
+        "ticks": false
+      },
+      "eq-band": {
+        "orientation": "vertical",
+        "thickness": 10,
+        "trackAsset": "groove-v",
+        "fill": "segmented",
+        "segments": 20,
+        "fillColor": "glow",
+        "thumb": { "shape": "diamond", "width": 20, "height": 20, "asset": "thumb-diamond" },
+        "ticks": false
+      },
+      "eq-preamp": {
+        "orientation": "vertical",
+        "thickness": 10,
+        "trackAsset": "groove-v",
+        "fill": "solid",
+        "fillColor": "accent",
+        "thumb": { "shape": "rect", "width": 26, "height": 12, "asset": "thumb-bar" },
+        "ticks": true
+      }
+    },
+    "knobs": {},
+    "switches": {
+      "bypass": {
+        "kind": "latch",
+        "width": 56,
+        "height": 28,
+        "onAsset": "switch-on",
+        "offAsset": "switch-off",
+        "ledColor": "glow",
+        "label": "inline"
+      }
+    },
+    "displays": {
+      "plaque-text": {
+        "kind": "text",
+        "font": "display",
+        "fontSize": 18,
+        "color": "displayText",
+        "background": "well",
+        "glowRadius": 4,
+        "letterSpacing": 0.04,
+        "uppercase": false,
+        "scanlines": false
+      },
+      "time-text": {
+        "kind": "text",
+        "font": "mono",
+        "fontSize": 14,
+        "color": "displayText",
+        "background": "well",
+        "glowRadius": 3,
+        "letterSpacing": 0.06,
+        "uppercase": false,
+        "scanlines": false
+      },
+      "status-text": {
+        "kind": "text",
+        "font": "ui",
+        "fontSize": 12,
+        "color": "textMuted",
+        "background": "status",
+        "glowRadius": 0,
+        "letterSpacing": 0.02,
+        "uppercase": false,
+        "scanlines": false
+      }
+    }
+  },
+  "layout": {
+    "variants": [
+      {
+        "minWidth": 0,
+        "columns": [
+          { "kind": "px", "value": 264 },
+          { "kind": "minmax", "min": 250, "maxFr": 1 },
+          { "kind": "minmax", "min": 320, "maxFr": 1.2 }
+        ],
+        "rows": [
+          { "kind": "px", "value": 96 },
+          { "kind": "minmax", "min": 96, "maxFr": 0.9 },
+          { "kind": "px", "value": 68 },
+          { "kind": "minmax", "min": 250, "maxFr": 1.6 },
+          { "kind": "px", "value": 28 }
+        ],
+        "areas": [
+          ["artwork", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization"],
+          ["transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer"],
+          ["status", "status", "status"]
+        ],
+        "gap": 8,
+        "padding": 12
+      },
+      {
+        "minWidth": 1180,
+        "columns": [
+          { "kind": "px", "value": 300 },
+          { "kind": "minmax", "min": 320, "maxFr": 1 },
+          { "kind": "minmax", "min": 440, "maxFr": 1.3 }
+        ],
+        "rows": [
+          { "kind": "px", "value": 112 },
+          { "kind": "minmax", "min": 120, "maxFr": 0.9 },
+          { "kind": "px", "value": 72 },
+          { "kind": "minmax", "min": 260, "maxFr": 1.6 },
+          { "kind": "px", "value": 28 }
+        ],
+        "areas": [
+          ["artwork", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization"],
+          ["transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer"],
+          ["status", "status", "status"]
+        ],
+        "gap": 10,
+        "padding": 14
+      }
+    ],
+    "decor": [
+      {
+        "asset": "mist-a",
+        "target": "app",
+        "anchor": "bottom",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 1800,
+        "height": 320,
+        "opacity": 0.22,
+        "blend": "screen",
+        "layer": "above",
+        "motion": "drift"
+      },
+      {
+        "asset": "mist-b",
+        "target": "app",
+        "anchor": "top",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 1800,
+        "height": 240,
+        "opacity": 0.16,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "drift"
+      },
+      {
+        "asset": "ward-ring",
+        "target": "artwork",
+        "anchor": "center",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 188,
+        "height": 188,
+        "opacity": 0.35,
+        "blend": "screen",
+        "layer": "above",
+        "motion": "pulse"
+      }
+    ]
+  },
+  "components": {
+    "regions": {
+      "artwork": { "surface": "vault", "inset": 6, "heading": "visually-hidden" },
+      "track-info": { "surface": "plaque", "inset": 6, "heading": "visually-hidden" },
+      "visualization": { "surface": "vis", "inset": 4, "heading": "visually-hidden" },
+      "transport": { "surface": "iron", "inset": 4, "heading": "visually-hidden" },
+      "seek": { "surface": "iron", "inset": 6, "heading": "visually-hidden" },
+      "volume": { "surface": "iron", "inset": 6, "heading": "visually-hidden" },
+      "playlist": { "surface": "playlist", "inset": 4, "heading": "visible" },
+      "equalizer": { "surface": "stone", "inset": 4, "heading": "visible" },
+      "status": { "surface": "status", "inset": 4, "heading": "visually-hidden" }
+    },
+    "transport": {
+      "arrangement": "cluster",
+      "button": "rune",
+      "playButton": "rune-play",
+      "toggleButton": "rune-toggle",
+      "gap": 3
+    },
+    "seek": { "control": "seek", "time": "time-text", "timePlacement": "above" },
+    "volume": { "control": { "kind": "slider", "style": "volume" }, "muteButton": "rune-sm" },
+    "trackInfo": { "variant": "plaque", "display": "plaque-text", "showAlbum": true },
+    "artwork": { "variant": "arched", "frame": "artframe", "placeholder": "art-placeholder" },
+    "equalizer": {
+      "arrangement": "preamp-first",
+      "band": { "kind": "slider", "style": "eq-band" },
+      "preamp": { "kind": "slider", "style": "eq-preamp" },
+      "bypass": "bypass",
+      "presets": "select",
+      "showGainScale": true,
+      "showFrequencyLabels": true,
+      "showValues": false
+    },
+    "playlist": {
+      "rowVariant": "compact",
+      "rowHeight": 24,
+      "columns": { "index": true, "duration": true, "thumbnail": false },
+      "header": true,
+      "toolbarButton": "slab",
+      "scrollbarWidth": 10
+    },
+    "status": { "display": "status-text" }
+  },
+  "visualization": {
+    "defaultMode": "spectrum",
+    "allowToggle": true,
+    "spectrum": {
+      "style": "segments",
+      "bars": 32,
+      "barGap": 2,
+      "segmentHeight": 4,
+      "peakHold": true,
+      "mirror": true,
+      "stops": [
+        { "at": 0, "color": "#354C3D" },
+        { "at": 0.5, "color": "#6A9250" },
+        { "at": 0.85, "color": "#B6E88A" },
+        { "at": 1, "color": "#DEE8D4" }
+      ]
+    },
+    "waveform": { "style": "line", "lineWidth": 2, "color": "glow", "glowRadius": 8 },
+    "surface": "vis",
+    "grid": true,
+    "scanlines": false,
+    "frameRate": 30
+  },
+  "window": {
+    "decoration": "custom",
+    "minSize": { "width": 880, "height": 640 },
+    "preferredSize": { "width": 1180, "height": 760 },
+    "titleBar": {
+      "height": 36,
+      "surface": "titlebar",
+      "align": "center",
+      "controlsSide": "end",
+      "buttonStyle": "lancet",
+      "menu": "inline",
+      "titleVisible": true
+    },
+    "frame": "window-frame",
+    "resizeGrip": true
+  }
+}

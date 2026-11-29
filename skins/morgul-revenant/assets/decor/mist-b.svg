@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 240" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="wisp" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6A9250" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#6A9250" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="300" cy="90" rx="420" ry="60" fill="url(#wisp)"/>
+  <ellipse cx="900" cy="130" rx="500" ry="70" fill="url(#wisp)"/>
+  <ellipse cx="1400" cy="80" rx="360" ry="55" fill="url(#wisp)"/>
+</svg>

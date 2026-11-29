@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+<defs>
+<radialGradient id="lamp" cx="0.5" cy="1" r="0.95">
+<stop offset="0" stop-color="#FFE9A8"/>
+<stop offset="0.55" stop-color="#F0C766"/>
+<stop offset="1" stop-color="#B9852B"/>
+</radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+<stop offset="0.6" stop-color="#000000" stop-opacity="0"/>
+<stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+</radialGradient>
+<g id="meterScale">
+<path d="M33.1 115.7A100 100 0 0 1 166.9 115.7" fill="none" stroke="#2A1B08" stroke-width="1.6"/>
+<path d="M139.6 105.9A93 93 0 0 1 162.2 120.9" fill="none" stroke="#B3261E" stroke-width="5"/>
+<path d="M42.5 126.1L33.1 115.7M63.4 112.2L57.4 99.5M87.4 104.9L85.4 91.1M112.6 104.9L114.6 91.1M136.6 112.2L142.6 99.5M157.5 126.1L166.9 115.7" fill="none" stroke="#2A1B08" stroke-width="2"/>
+<path d="M49.7 114.2L44.7 106.7M73.7 102.9L71.1 94.3M100 99L100 90M126.3 102.9L128.9 94.3M150.3 114.2L155.3 106.7" fill="none" stroke="#2A1B08" stroke-width="1"/>
+<text x="23.7" y="105.3" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#2A1B08">-20</text>
+<text x="51.5" y="86.9" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#2A1B08">-10</text>
+<text x="83.3" y="77.2" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#2A1B08">-7</text>
+<text x="116.7" y="77.2" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#2A1B08">-3</text>
+<text x="148.5" y="86.9" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#B3261E">0</text>
+<text x="176.3" y="105.3" font-family="sans-serif" font-size="13" text-anchor="middle" fill="#B3261E">+3</text>
+</g>
+</defs>
+<rect width="400" height="200" fill="url(#lamp)"/>
+<path d="M200 12V188" fill="none" stroke="#7A5A1C" stroke-opacity="0.6"/>
+<use href="#meterScale"/>
+<use href="#meterScale" transform="translate(200 0)"/>
+<text x="200" y="62" font-family="sans-serif" font-size="26" font-weight="bold" letter-spacing="3" text-anchor="middle" fill="#2A1B08">VU</text>
+<text x="200" y="82" font-family="sans-serif" font-size="11" letter-spacing="2" text-anchor="middle" fill="#2A1B08">dB</text>
+<text x="100" y="152" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#2A1B08">L</text>
+<text x="300" y="152" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#2A1B08">R</text>
+<rect width="400" height="90" fill="url(#glass)"/>
+<rect width="400" height="200" fill="url(#vig)"/>
+</svg>

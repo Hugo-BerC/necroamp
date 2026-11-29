@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="68" viewBox="0 0 88 68">
+<defs>
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#3A2F20"/>
+<stop offset="1" stop-color="#14100B"/>
+</linearGradient>
+<linearGradient id="slotglow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFB02E" stop-opacity="0.85"/>
+<stop offset="1" stop-color="#FFB02E" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="1" y="1" width="86" height="66" rx="8" fill="url(#plate)"/>
+<rect x="1.5" y="1.5" width="85" height="65" rx="7.5" fill="none" stroke="#B8893A" stroke-opacity="0.7"/>
+<rect x="38" y="8" width="12" height="52" rx="6" fill="#000000"/>
+<rect x="38" y="8" width="12" height="52" rx="6" fill="url(#slotglow)"/>
+<path d="M20 14H30M20 34H30M20 54H30M58 14H68M58 34H68M58 54H68" fill="none" stroke="#E8D4A0" stroke-opacity="0.6"/>
+</svg>

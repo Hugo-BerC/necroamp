@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "id": "analog-1984",
+  "name": "Analog 1984",
+  "version": "1.0.0",
+  "author": "NecroAmp contributors",
+  "description": "A 1980s hi-fi stereo rack: brushed aluminum faceplate, black equipment panels, amber displays, a twin VU meter, machined knobs and graphic equalizer faders.",
+  "license": "MIT",
+  "preview": "preview",
+  "assets": {
+    "preview": { "path": "assets/preview.svg", "type": "svg" },
+    "brushed-aluminum": { "path": "assets/textures/brushed-aluminum.svg", "type": "svg" },
+    "dark-panel": { "path": "assets/textures/dark-panel.svg", "type": "svg" },
+    "dot-matrix": { "path": "assets/textures/dot-matrix.svg", "type": "svg" },
+    "wood-cheek": { "path": "assets/decor/wood-cheek.svg", "type": "svg" },
+    "screw": { "path": "assets/decor/screw.svg", "type": "svg" },
+    "lamp-glow": { "path": "assets/decor/lamp-glow.svg", "type": "svg" },
+    "art-placeholder": { "path": "assets/decor/art-placeholder.svg", "type": "svg" },
+    "frame-silver": { "path": "assets/frames/frame-silver.svg", "type": "svg" },
+    "frame-display": { "path": "assets/frames/frame-display.svg", "type": "svg" },
+    "knob-cap-volume": { "path": "assets/controls/knob-cap-volume.svg", "type": "svg" },
+    "knob-cap-gain": { "path": "assets/controls/knob-cap-gain.svg", "type": "svg" },
+    "btn-key": { "path": "assets/controls/btn-key.svg", "type": "svg" },
+    "btn-key-lit": { "path": "assets/controls/btn-key-lit.svg", "type": "svg" },
+    "btn-play": { "path": "assets/controls/btn-play.svg", "type": "svg" },
+    "btn-play-lit": { "path": "assets/controls/btn-play-lit.svg", "type": "svg" },
+    "fader-track": { "path": "assets/controls/fader-track.svg", "type": "svg" },
+    "fader-cap": { "path": "assets/controls/fader-cap.svg", "type": "svg" },
+    "slot-horizontal": { "path": "assets/controls/slot-horizontal.svg", "type": "svg" },
+    "switch-plate-off": { "path": "assets/controls/switch-plate-off.svg", "type": "svg" },
+    "switch-plate-on": { "path": "assets/controls/switch-plate-on.svg", "type": "svg" },
+    "dial-vu": { "path": "assets/controls/dial-vu.svg", "type": "svg" },
+    "icon-play": { "path": "assets/icons/play.svg", "type": "svg" },
+    "icon-pause": { "path": "assets/icons/pause.svg", "type": "svg" },
+    "icon-stop": { "path": "assets/icons/stop.svg", "type": "svg" },
+    "icon-previous": { "path": "assets/icons/previous.svg", "type": "svg" },
+    "icon-next": { "path": "assets/icons/next.svg", "type": "svg" }
+  },
+  "icons": {
+    "play": "icon-play",
+    "pause": "icon-pause",
+    "stop": "icon-stop",
+    "previous": "icon-previous",
+    "next": "icon-next"
+  },
+  "tokens": {
+    "color": {
+      "appBg": "#141210",
+      "surface": "#1C1915",
+      "surfaceRaised": "#2B2722",
+      "surfaceInset": "#0B0907",
+      "borderSubtle": "#3B352D",
+      "borderControl": "#7C756A",
+      "text": "#EDE6D6",
+      "textMuted": "#B4AC9A",
+      "textDisabled": "#6E675B",
+      "accent": "#FFB02E",
+      "onAccent": "#1A1208",
+      "focus": "#7FD8FF",
+      "danger": "#FF6B5A",
+      "warning": "#FFD23C",
+      "glow": "#FFA81F",
+      "displayBg": "#0F0A04",
+      "displayText": "#FFB02E",
+      "rowAlt": "#231F1B",
+      "rowSelected": "#FFB02E",
+      "onRowSelected": "#1A1208"
+    },
+    "space": { "s1": 2, "s2": 4, "s3": 6, "s4": 10, "s5": 14, "s6": 20 },
+    "shape": {
+      "radius1": 2,
+      "radius2": 6,
+      "borderWidth": 1,
+      "focusRingWidth": 2,
+      "focusRingOffset": 2,
+      "controlSize": 36
+    },
+    "font": {
+      "size1": 11,
+      "size2": 12,
+      "size3": 14,
+      "size4": 20,
+      "ui": { "families": ["Segoe UI", "Helvetica Neue", "Arial"], "generic": "sans-serif" },
+      "mono": { "families": ["Consolas", "Menlo", "DejaVu Sans Mono"], "generic": "monospace" },
+      "display": { "families": ["Bahnschrift", "DIN Alternate", "Arial"], "generic": "sans-serif" },
+      "displayTransform": "uppercase",
+      "displayTracking": 0.12
+    },
+    "motion": { "durationFast": 90, "durationSlow": 240 }
+  },
+  "surfaces": {
+    "app": {
+      "color": "#9FA3A8",
+      "layers": [
+        {
+          "asset": "brushed-aluminum",
+          "size": "tile",
+          "tile": { "width": 256, "height": 256 },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "none"
+    },
+    "chassis": {
+      "layers": [],
+      "frame": {
+        "asset": "frame-silver",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 3, "right": 3, "bottom": 3, "left": 3 },
+        "fill": false
+      },
+      "shadow": "none"
+    },
+    "titlebar": {
+      "color": "#0E0C0A",
+      "layers": [
+        {
+          "asset": "dark-panel",
+          "size": "tile",
+          "tile": { "width": 128, "height": 128 },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "raised"
+    },
+    "panel": {
+      "color": "#14110E",
+      "layers": [
+        {
+          "asset": "dark-panel",
+          "size": "tile",
+          "tile": { "width": 128, "height": 128 },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-silver",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "fill": false
+      },
+      "shadow": "raised"
+    },
+    "panel-slim": {
+      "color": "#14110E",
+      "layers": [
+        {
+          "asset": "dark-panel",
+          "size": "tile",
+          "tile": { "width": 128, "height": 128 },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-silver",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 4, "right": 4, "bottom": 4, "left": 4 },
+        "fill": false
+      },
+      "shadow": "raised"
+    },
+    "panel-lcd": {
+      "color": "#0F0A04",
+      "layers": [],
+      "frame": {
+        "asset": "frame-display",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "fill": false
+      },
+      "shadow": "inset"
+    },
+    "panel-viz": {
+      "color": "#0F0A04",
+      "layers": [],
+      "frame": {
+        "asset": "frame-display",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "fill": false
+      },
+      "shadow": "inset"
+    },
+    "lcd": {
+      "color": "#0F0A04",
+      "layers": [
+        {
+          "asset": "dot-matrix",
+          "size": "tile",
+          "tile": { "width": 8, "height": 8 },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "inset"
+    },
+    "viz": {
+      "color": "#1A1208",
+      "layers": [],
+      "shadow": "inset"
+    },
+    "art-bezel": {
+      "color": "#0B0907",
+      "layers": [],
+      "frame": {
+        "asset": "frame-display",
+        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "width": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
+        "fill": false
+      },
+      "shadow": "inset"
+    }
+  },
+  "controls": {
+    "buttons": {
+      "key": {
+        "shape": "rounded-rect",
+        "width": 46,
+        "height": 34,
+        "face": "btn-key",
+        "iconScale": 0.55,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.2, "offsetY": 0, "glow": 0.25 },
+          "pressed": { "brightness": 0.85, "offsetY": 2, "glow": 0 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 }
+        }
+      },
+      "play": {
+        "shape": "circle",
+        "width": 46,
+        "height": 46,
+        "face": "btn-play",
+        "iconScale": 0.5,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.2, "offsetY": 0, "glow": 0.3 },
+          "pressed": { "brightness": 0.85, "offsetY": 2, "glow": 0 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
+          "checked": { "face": "btn-play-lit", "brightness": 1.1, "offsetY": 0, "glow": 0.6 }
+        }
+      },
+      "toggle": {
+        "shape": "rounded-rect",
+        "width": 42,
+        "height": 30,
+        "face": "btn-key",
+        "iconScale": 0.55,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.2, "offsetY": 0, "glow": 0.25 },
+          "pressed": { "brightness": 0.85, "offsetY": 2, "glow": 0 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
+          "checked": { "face": "btn-key-lit", "brightness": 1.1, "offsetY": 1, "glow": 0.5 }
+        }
+      },
+      "mute": {
+        "shape": "circle",
+        "width": 28,
+        "height": 28,
+        "face": "btn-play",
+        "iconScale": 0.55,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.2, "offsetY": 0, "glow": 0.3 },
+          "pressed": { "brightness": 0.85, "offsetY": 1, "glow": 0 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
+          "checked": { "face": "btn-play-lit", "brightness": 1.1, "offsetY": 0, "glow": 0.6 }
+        }
+      },
+      "win": {
+        "shape": "rect",
+        "width": 30,
+        "height": 20,
+        "face": "btn-key",
+        "iconScale": 0.6,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.3, "offsetY": 0, "glow": 0.2 },
+          "pressed": { "brightness": 0.85, "offsetY": 1, "glow": 0 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 }
+        }
+      },
+      "tool": {
+        "shape": "rounded-rect",
+        "width": 36,
+        "height": 26,
+        "face": "btn-key",
+        "iconScale": 0.55,
+        "states": {
+          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
+          "hover": { "brightness": 1.2, "offsetY": 0, "glow": 0.25 },
+          "pressed": { "brightness": 0.85, "offsetY": 1, "glow": 0 },
+          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 }
+        }
+      }
+    },
+    "sliders": {
+      "fader": {
+        "orientation": "vertical",
+        "thickness": 10,
+        "trackAsset": "fader-track",
+        "fill": "none",
+        "fillColor": "accent",
+        "thumb": { "shape": "bar", "width": 28, "height": 16, "asset": "fader-cap" },
+        "ticks": true
+      },
+      "seek-bar": {
+        "orientation": "horizontal",
+        "thickness": 12,
+        "trackAsset": "slot-horizontal",
+        "fill": "segmented",
+        "fillColor": "accent",
+        "segments": 36,
+        "thumb": { "shape": "rect", "width": 8, "height": 20 },
+        "ticks": false
+      }
+    },
+    "knobs": {
+      "volume": {
+        "size": 76,
+        "capAsset": "knob-cap-volume",
+        "indicator": "line",
+        "indicatorColor": "accent",
+        "sweepStart": -135,
+        "sweepEnd": 135,
+        "ticks": true
+      },
+      "gain": {
+        "size": 60,
+        "capAsset": "knob-cap-gain",
+        "indicator": "dot",
+        "indicatorColor": "warning",
+        "sweepStart": -130,
+        "sweepEnd": 130,
+        "ticks": true
+      }
+    },
+    "switches": {
+      "bypass": {
+        "kind": "lever",
+        "width": 40,
+        "height": 30,
+        "onAsset": "switch-plate-on",
+        "offAsset": "switch-plate-off",
+        "ledColor": "accent",
+        "label": "inline"
+      }
+    },
+    "displays": {
+      "lcd-main": {
+        "kind": "text",
+        "font": "mono",
+        "fontSize": 14,
+        "color": "displayText",
+        "background": "lcd",
+        "glowRadius": 6,
+        "letterSpacing": 0.06,
+        "uppercase": true,
+        "scanlines": false
+      },
+      "seg-time": {
+        "kind": "seven-segment",
+        "font": "mono",
+        "fontSize": 24,
+        "color": "displayText",
+        "background": "lcd",
+        "glowRadius": 8,
+        "letterSpacing": 0.06,
+        "uppercase": false,
+        "scanlines": false
+      },
+      "status-led": {
+        "kind": "text",
+        "font": "mono",
+        "fontSize": 12,
+        "color": "displayText",
+        "background": "lcd",
+        "glowRadius": 4,
+        "letterSpacing": 0.08,
+        "uppercase": true,
+        "scanlines": false
+      }
+    }
+  },
+  "layout": {
+    "variants": [
+      {
+        "minWidth": 0,
+        "columns": [
+          { "kind": "px", "value": 148 },
+          { "kind": "fr", "value": 1 },
+          { "kind": "px", "value": 260 },
+          { "kind": "px", "value": 140 }
+        ],
+        "rows": [
+          { "kind": "px", "value": 76 },
+          { "kind": "px", "value": 56 },
+          { "kind": "px", "value": 64 },
+          { "kind": "px", "value": 196 },
+          { "kind": "minmax", "min": 110, "maxFr": 1 }
+        ],
+        "areas": [
+          ["artwork", "track-info", "visualization", "volume"],
+          ["artwork", "seek", "visualization", "volume"],
+          ["transport", "transport", "status", "status"],
+          ["equalizer", "equalizer", "equalizer", "equalizer"],
+          ["playlist", "playlist", "playlist", "playlist"]
+        ],
+        "gap": 8,
+        "padding": 14
+      },
+      {
+        "minWidth": 1280,
+        "columns": [
+          { "kind": "px", "value": 148 },
+          { "kind": "fr", "value": 1 },
+          { "kind": "px", "value": 260 },
+          { "kind": "px", "value": 140 },
+          { "kind": "minmax", "min": 340, "maxFr": 0.8 }
+        ],
+        "rows": [
+          { "kind": "px", "value": 76 },
+          { "kind": "px", "value": 56 },
+          { "kind": "px", "value": 64 },
+          { "kind": "minmax", "min": 196, "maxFr": 1 }
+        ],
+        "areas": [
+          ["artwork", "track-info", "visualization", "volume", "playlist"],
+          ["artwork", "seek", "visualization", "volume", "playlist"],
+          ["transport", "transport", "status", "status", "playlist"],
+          ["equalizer", "equalizer", "equalizer", "equalizer", "playlist"]
+        ],
+        "gap": 8,
+        "padding": 14
+      }
+    ],
+    "decor": [
+      {
+        "asset": "wood-cheek",
+        "target": "app",
+        "anchor": "left",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 14,
+        "height": 1400,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "behind",
+        "motion": "none"
+      },
+      {
+        "asset": "wood-cheek",
+        "target": "app",
+        "anchor": "right",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 14,
+        "height": 1400,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "behind",
+        "motion": "none"
+      },
+      {
+        "asset": "screw",
+        "target": "app",
+        "anchor": "top-left",
+        "offsetX": 1,
+        "offsetY": 40,
+        "width": 12,
+        "height": 12,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none"
+      },
+      {
+        "asset": "screw",
+        "target": "app",
+        "anchor": "top-right",
+        "offsetX": -1,
+        "offsetY": 40,
+        "width": 12,
+        "height": 12,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none"
+      },
+      {
+        "asset": "screw",
+        "target": "app",
+        "anchor": "bottom-left",
+        "offsetX": 1,
+        "offsetY": -10,
+        "width": 12,
+        "height": 12,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none"
+      },
+      {
+        "asset": "screw",
+        "target": "app",
+        "anchor": "bottom-right",
+        "offsetX": -1,
+        "offsetY": -10,
+        "width": 12,
+        "height": 12,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none"
+      },
+      {
+        "asset": "lamp-glow",
+        "target": "visualization",
+        "anchor": "center",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 260,
+        "height": 140,
+        "opacity": 0.16,
+        "blend": "screen",
+        "layer": "above",
+        "motion": "pulse"
+      }
+    ]
+  },
+  "components": {
+    "regions": {
+      "artwork": { "surface": "panel-slim", "inset": 4, "heading": "visually-hidden" },
+      "track-info": { "surface": "panel-lcd", "inset": 4, "heading": "visually-hidden" },
+      "seek": { "surface": "panel-slim", "inset": 4, "heading": "visually-hidden" },
+      "volume": { "surface": "panel", "inset": 4, "heading": "visually-hidden" },
+      "visualization": { "surface": "panel-viz", "inset": 4, "heading": "visually-hidden" },
+      "transport": { "surface": "panel", "inset": 4, "heading": "visually-hidden" },
+      "status": { "surface": "panel-lcd", "inset": 4, "heading": "visually-hidden" },
+      "equalizer": { "surface": "panel", "inset": 6, "heading": "visually-hidden" },
+      "playlist": { "surface": "panel", "inset": 8, "heading": "visually-hidden" }
+    },
+    "transport": {
+      "arrangement": "row",
+      "button": "key",
+      "playButton": "play",
+      "toggleButton": "toggle",
+      "gap": 10
+    },
+    "seek": {
+      "control": "seek-bar",
+      "time": "seg-time",
+      "timePlacement": "inline-end"
+    },
+    "volume": {
+      "control": { "kind": "knob", "style": "volume" },
+      "muteButton": "mute"
+    },
+    "trackInfo": {
+      "variant": "lcd-two-line",
+      "display": "lcd-main",
+      "showAlbum": false
+    },
+    "artwork": {
+      "variant": "bezel",
+      "frame": "art-bezel",
+      "placeholder": "art-placeholder"
+    },
+    "equalizer": {
+      "arrangement": "preamp-first",
+      "band": { "kind": "slider", "style": "fader" },
+      "preamp": { "kind": "knob", "style": "gain" },
+      "bypass": "bypass",
+      "presets": "cycle-button",
+      "presetButton": "tool",
+      "showGainScale": true,
+      "showFrequencyLabels": true,
+      "showValues": true
+    },
+    "playlist": {
+      "rowVariant": "two-line",
+      "rowHeight": 36,
+      "columns": { "index": true, "duration": true, "thumbnail": false },
+      "header": true,
+      "toolbarButton": "tool",
+      "scrollbarWidth": 10
+    },
+    "status": { "display": "status-led" }
+  },
+  "visualization": {
+    "defaultMode": "spectrum",
+    "allowToggle": true,
+    "spectrum": {
+      "style": "needles",
+      "bars": 32,
+      "barGap": 1,
+      "segmentHeight": 4,
+      "peakHold": true,
+      "mirror": false,
+      "stops": [
+        { "at": 0, "color": "#FFB02E" },
+        { "at": 1, "color": "#FF6B5A" }
+      ]
+    },
+    "waveform": { "style": "line", "lineWidth": 2, "color": "accent", "glowRadius": 6 },
+    "needles": {
+      "dial": "dial-vu",
+      "needleColor": "#1A0F05",
+      "sweepStart": -42,
+      "sweepEnd": 42,
+      "lengthRatio": 0.95
+    },
+    "surface": "viz",
+    "grid": false,
+    "scanlines": false,
+    "frameRate": 30
+  },
+  "window": {
+    "decoration": "custom",
+    "minSize": { "width": 880, "height": 600 },
+    "preferredSize": { "width": 1040, "height": 720 },
+    "titleBar": {
+      "height": 30,
+      "surface": "titlebar",
+      "align": "start",
+      "controlsSide": "end",
+      "buttonStyle": "win",
+      "menu": "inline",
+      "titleVisible": true
+    },
+    "frame": "chassis",
+    "resizeGrip": true
+  }
+}

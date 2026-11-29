@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1511"/>
+      <stop offset="1" stop-color="#070B09"/>
+    </linearGradient>
+    <linearGradient id="bars" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#354C3D"/>
+      <stop offset="0.5" stop-color="#6A9250"/>
+      <stop offset="1" stop-color="#B6E88A"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#B6E88A" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#B6E88A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <rect x="0" y="0" width="640" height="28" fill="#0E1612" stroke="#354C3D"/>
+  <rect x="290" y="10" width="60" height="8" fill="#354C3D"/>
+  <g fill="#0A110D" stroke="#6A9250" stroke-width="2">
+    <path d="M16 40H168V196H16Z"/>
+    <path d="M176 40H624V100H176Z"/>
+    <path d="M176 108H624V196H176Z"/>
+    <path d="M16 204H168V256H16Z"/>
+    <path d="M176 204H400V256H176Z"/>
+    <path d="M408 204H624V256H408Z"/>
+    <path d="M16 264H400V380H16Z"/>
+    <path d="M408 264H624V380H408Z"/>
+  </g>
+  <ellipse cx="92" cy="118" rx="60" ry="60" fill="url(#halo)"/>
+  <path d="M42 186V100C42 76 76 70 92 48C108 70 142 76 142 186Z" fill="#16271D" stroke="#B6E88A" stroke-width="2"/>
+  <rect x="190" y="56" width="200" height="12" fill="#B6E88A"/>
+  <rect x="190" y="76" width="130" height="8" fill="#A3B898"/>
+  <g fill="url(#bars)">
+    <rect x="190" y="160" width="10" height="28"/>
+    <rect x="206" y="140" width="10" height="48"/>
+    <rect x="222" y="124" width="10" height="64"/>
+    <rect x="238" y="150" width="10" height="38"/>
+    <rect x="254" y="132" width="10" height="56"/>
+    <rect x="270" y="118" width="10" height="70"/>
+    <rect x="286" y="146" width="10" height="42"/>
+    <rect x="302" y="156" width="10" height="32"/>
+    <rect x="318" y="128" width="10" height="60"/>
+    <rect x="334" y="142" width="10" height="46"/>
+    <rect x="350" y="158" width="10" height="30"/>
+    <rect x="366" y="150" width="10" height="38"/>
+    <rect x="382" y="162" width="10" height="26"/>
+    <rect x="398" y="154" width="10" height="34"/>
+    <rect x="414" y="140" width="10" height="48"/>
+    <rect x="430" y="160" width="10" height="28"/>
+  </g>
+  <g fill="#18251E" stroke="#6A9250" stroke-width="2">
+    <polygon points="34,230 52,212 70,230 52,248"/>
+    <polygon points="86,230 104,212 122,230 104,248"/>
+    <polygon points="190,230 208,212 226,230 208,248"/>
+  </g>
+  <polygon points="130,230 154,206 178,230 154,254" fill="#2A4A36" stroke="#B6E88A" stroke-width="2"/>
+  <rect x="240" y="226" width="150" height="8" fill="#050A07" stroke="#6A9250"/>
+  <rect x="240" y="226" width="86" height="8" fill="#B6E88A"/>
+  <rect x="440" y="226" width="120" height="8" fill="#050A07" stroke="#6A9250"/>
+  <rect x="440" y="226" width="70" height="8" fill="#6A9250"/>
+  <g fill="#050A07" stroke="#6A9250">
+    <rect x="428" y="280" width="12" height="84"/>
+    <rect x="452" y="280" width="12" height="84"/>
+    <rect x="476" y="280" width="12" height="84"/>
+    <rect x="500" y="280" width="12" height="84"/>
+    <rect x="524" y="280" width="12" height="84"/>
+    <rect x="548" y="280" width="12" height="84"/>
+    <rect x="572" y="280" width="12" height="84"/>
+    <rect x="596" y="280" width="12" height="84"/>
+  </g>
+  <g fill="#B6E88A">
+    <rect x="429" y="330" width="10" height="33"/>
+    <rect x="453" y="310" width="10" height="53"/>
+    <rect x="477" y="296" width="10" height="67"/>
+    <rect x="501" y="322" width="10" height="41"/>
+    <rect x="525" y="338" width="10" height="25"/>
+    <rect x="549" y="318" width="10" height="45"/>
+    <rect x="573" y="304" width="10" height="59"/>
+    <rect x="597" y="326" width="10" height="37"/>
+  </g>
+  <g fill="#DEE8D4" fill-opacity="0.85">
+    <rect x="32" y="284" width="220" height="6"/>
+    <rect x="32" y="304" width="180" height="6"/>
+    <rect x="32" y="324" width="240" height="6"/>
+    <rect x="32" y="344" width="160" height="6"/>
+  </g>
+  <rect x="24" y="298" width="368" height="18" fill="#2F5A33" fill-opacity="0.85"/>
+  <rect x="32" y="304" width="220" height="6" fill="#F2F8EA"/>
+</svg>
