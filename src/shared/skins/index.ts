@@ -33,3 +33,4 @@ export {
 } from './manifest';
 export { resolvedSkinSchema, skinAssetUrlSchema, type ResolvedSkin } from './resolved';
 export { SKIN_ISSUE_CODES, type SkinIssue, type SkinIssueCode } from './semantic';
+export { CONTRAST_FLOORS, contrastFailures, hexContrast } from './contrast';

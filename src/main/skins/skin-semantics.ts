@@ -1,5 +1,6 @@
 import {
   MANDATORY_REGIONS,
+  contrastFailures,
   SKIN_LIMITS,
   type SkinIssue,
   type SkinIssueCode,
@@ -11,8 +12,9 @@ import {
  * types match their extension, style references resolve, layout shape). Pure, never throws.
  *
  * Contract note: the contract defines `validateSkinSemantics` in `@shared/skins/semantic.ts`
- * (including layout rectangles, fit and contrast checks). It is not exported yet, so this
- * main-local subset covers what confinement and registration depend on. Swap it for the shared
+ * (including layout rectangle and fit checks). It is not exported yet, so this
+ * main-local subset covers what confinement and registration depend on, plus the shared contrast floors. Layout
+ * rectangle and fit checks are not implemented (residual risk, see the security review). Swap it for the shared
  * function when that lands.
  */
 export interface SemanticOptions {
@@ -184,5 +186,7 @@ export function validateSkinSemantics(
     }
   }
   if (base !== 1) add('LAYOUT_NO_BASE_VARIANT', 'layout.variants');
+  // ---- contrast floors (ADR 0007 item 4)
+  for (const path of contrastFailures(manifest)) add('CONTRAST', path);
   return issues;
 }
