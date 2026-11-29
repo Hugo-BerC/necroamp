@@ -105,3 +105,52 @@ Accepted by the maintainer for the current MVP when authorizing the merge of PR 
 | AUD-3 | Low | qa-engineer | Eight symlink tests are skipped without privilege; junction and mocked-realpath equivalents run. | Open (see V-12). |
 | AUD-4 | Low | orchestrator | docs/assets.md does not exist. The fixture license note is in 	ests/fixtures/audio/README.md. | Open (see V-16). |
 | H-AUD-1 | human | human | H.1 ADR 0006 review is not confirmed. H.2 per-format listening and H.3 visual check of spectrum and waveform are not confirmed. Playlist behaviors other than automatic first-track loading (double-click plays, add keeps the current track, restart restores the selection, File menu parity, Open Folder) are not confirmed by a human. | Open. Not marked as passed. |
+
+## Skin Engine (branch `feature/skin-engine`): open findings and deferred items
+
+Sources: `docs/security/skin-engine-review.md`, `docs/security/skin-engine-recheck.md` (verdict PASS WITH ACCEPTED RISKS), `docs/testing/skin-engine-qa-report.md`. Only the built-in skin root is enabled. The findings below that are marked "before third-party" must be closed before any other skin root, archive or import is enabled.
+
+### Security findings
+
+| ID | Severity | Owner | Finding | Status |
+|---|---|---|---|---|
+| SK-01 | Medium | necro-architect, desktop-engineer, frontend-engineer | Contrast floors are enforced (fixed in `c06a190`). Layout rectangle and fit checks are not implemented (`LAYOUT_AREA_NOT_RECT`, `LAYOUT_DOES_NOT_FIT` are never emitted). ADR 0007 item 4, R4, R24 and the spec design still describe them as enforced. | Layout and fit part open. Accepted for the built-in root. Before third-party. Close with SK-08. Also check that window controls stay reachable under a hostile `titleBar.buttonStyle`. |
+| SK-02 | Medium | desktop-engineer | SVG validator does not bound the expanded `use` instance count or the filter parameters (`radius`, `order`, `kernelMatrix`, `scale`, `baseFrequency`, filter region). | Open. Before third-party. |
+| SK-03 | Medium | desktop-engineer | `setActive` persists the skin before the renderer shows it. A skin that crashes or hangs the renderer is reloaded once, then the app quits, and the next start loads it again. Needs a boot-attempt marker. | Open. Before third-party. |
+| SK-04 | Low | desktop-engineer | Scanner reads every declared asset even after a limit code or when the total passes 8 MiB. | Open. Before third-party. |
+| SK-05 | Low | desktop-engineer | `media://skin` accepts requests without `Sec-Fetch-Dest`. Responses send `Cross-Origin-Resource-Policy: cross-origin`. | Open, may be accepted. |
+| SK-06 | Low | desktop-engineer | `woff2` header length fields are not checked against the file size. No bundled skin has a font. | Open. Before bundled or third-party fonts and before third-party. |
+| SK-07 | Low | desktop-engineer | No decoded pixel cap per skin for raster assets. No bundled skin has raster assets. | Open. Before third-party. |
+| SK-08 | Info | necro-architect | Two hand-written semantic validators (main and renderer) and the SVG validator are not in `@shared/skins`, with stale "not exported yet" comments. | Open. Close with SK-01. |
+| SK-09 | Info | release-engineer | No `extraResources` entry for `skins/`. A packaged build has no skins and runs on Foundation. | Open. Review when packaging adds it. |
+| SK-10 | Info | desktop-engineer | `setActive` is not serialized and writes the file even when the id is unchanged. | Open. |
+
+### QA defects (automated findings, none accepted by a human)
+
+| ID | Severity | Owner | Finding | Status |
+|---|---|---|---|---|
+| D-002 | Low | frontend-engineer | Analog 1984 at 880x600 shows two of three playlist rows and a scrollbar. | Open. |
+| D-006 | Low | art-director, frontend-engineer | Analog 1984 move-up icon on the amber current row is nearly invisible. | Open. |
+| D-008 | Low | frontend-engineer | Analog 1984 waveform toggle overlaps the VU meter face. | Open. |
+| D-003 | Low | desktop-engineer | `app://` may not be served until after the skin scan completes. Not re-verified. | Open. |
+| D-005 | Low | frontend-engineer | Intermittent initial current row in a playlist E2E test. Not reproduced in the last run. | Open, unconfirmed. |
+
+### Deferred items
+
+- **Third-party skin installation** (user skin folder, archive import, `.wsz` import). Not implemented and not enabled. Needs SK-01 (layout and fit), SK-02, SK-03, SK-04, SK-06, SK-07 closed, a security re-review and a human decision on distribution and signing (open decisions 6 and 7).
+- **Packaging of bundled skins** (SK-09). Part of the packaging milestone.
+- **EQ and skin-independent settings persistence** (AUD-1). Still deferred.
+- **Platform verification.** Frameless chrome and skins were exercised on Windows x64 only. macOS and Linux behavior (traffic lights, menu bar, accelerators, fonts) is untested (ADR 0009).
+- **Documentation amendments.** ADR 0007 item 4, R4, R24 and `.kiro/specs/skin-engine/design.md` should state that layout and fit checks are not implemented until SK-01 closes.
+- **Human decisions still open** (`structure.md`): 6 skin format, 7 skin packaging, 8 styling, 14 artwork production, 16 window chrome. They were resolved provisionally under the autonomous engineering authorization. No human has confirmed them.
+
+### Human acceptance gates (not confirmed)
+
+| ID | Gate | Status |
+|---|---|---|
+| H-SKIN-1 | Human visual review of Foundation, Morgul Revenant and Analog 1984 in the running app, including the screenshots in `docs/screenshots/skin-engine/` | Not confirmed. Automated capture and agent inspection only. |
+| H-SKIN-2 | Human check of switching skins during playback (audio continuity, no glitch) | Not confirmed. |
+| H-SKIN-3 | Human review of ADRs 0007 to 0010 and the provisional decisions above | Not confirmed. |
+| H-SKIN-4 | Human check of keyboard operation and focus visibility in each skin | Not confirmed. |
+
+The existing gates (H-AUD-1 and the earlier Desktop Foundation gates) keep their recorded status. No gate was closed by this documentation step.
