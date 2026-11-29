@@ -6,7 +6,7 @@ Branch `feature/skin-engine`, baseline `main` at `648826f`. Gates were run on th
 
 ## Pull request
 
-PR URL: see the section "PR status" at the end of this file. The PR targets `main`.
+PR URL: https://github.com/Hugo-BerC/necroamp/pull/8 (targets `main`).
 
 ## Milestone commits (`git log 648826f..879eb7b`)
 
@@ -107,4 +107,4 @@ Source: `docs/security/skin-engine-recheck.md`. **PASS WITH ACCEPTED RISKS.** SK
 
 ## PR status
 
-(filled in after the PR is created)
+PR #8: https://github.com/Hugo-BerC/necroamp/pull/8 (open, targets main, not merged). Created with gh.
