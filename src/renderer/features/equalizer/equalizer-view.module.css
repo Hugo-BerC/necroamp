@@ -24,10 +24,11 @@
   min-width: 0;
   color: var(--na-color-text-muted);
   font-size: var(--na-font-size-1);
+  white-space: nowrap;
 }
 
 .select {
-  min-width: 0;
+  min-width: 6rem;
   max-width: 10rem;
   height: 24px;
   padding: 0 var(--na-space-2);
