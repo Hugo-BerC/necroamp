@@ -284,6 +284,23 @@
 .root[data-variant='two-line'] .title {
   line-height: 1.3;
 }
+/* The "Now playing" marker shares the meta line, so the current row keeps the two-line height (D-002). */
+.root[data-variant='two-line'] .info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--na-space-3);
+}
+.root[data-variant='two-line'] .title {
+  grid-column: 1 / -1;
+}
+.root[data-variant='two-line'] .meta {
+  grid-column: 1;
+}
+.root[data-variant='two-line'] .marker,
+.root[data-variant='two-line'] .missing {
+  grid-column: 2;
+  grid-row: 2;
+}
 
 .root[data-variant='two-line'] .meta {
   flex: 0 0 auto;

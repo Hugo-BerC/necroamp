@@ -63,8 +63,8 @@
       "displayBg": "#0F0A04",
       "displayText": "#FFB02E",
       "rowAlt": "#231F1B",
-      "rowSelected": "#FFB02E",
-      "onRowSelected": "#1A1208"
+      "rowSelected": "#4A3510",
+      "onRowSelected": "#FFC85A"
     },
     "space": { "s1": 2, "s2": 4, "s3": 6, "s4": 10, "s5": 14, "s6": 20 },
     "shape": {
@@ -406,8 +406,8 @@
           { "kind": "px", "value": 68 },
           { "kind": "px", "value": 50 },
           { "kind": "px", "value": 56 },
-          { "kind": "px", "value": 160 },
-          { "kind": "minmax", "min": 150, "maxFr": 1 }
+          { "kind": "px", "value": 150 },
+          { "kind": "minmax", "min": 190, "maxFr": 1 }
         ],
         "areas": [
           ["artwork", "track-info", "visualization", "volume"],
@@ -416,8 +416,8 @@
           ["equalizer", "equalizer", "equalizer", "equalizer"],
           ["playlist", "playlist", "playlist", "playlist"]
         ],
-        "gap": 8,
-        "padding": 14
+        "gap": 6,
+        "padding": 10
       },
       {
         "minWidth": 1280,
@@ -548,7 +548,7 @@
       "transport": { "surface": "panel", "inset": 4, "heading": "visually-hidden" },
       "status": { "surface": "panel-lcd", "inset": 4, "heading": "visually-hidden" },
       "equalizer": { "surface": "panel", "inset": 6, "heading": "visually-hidden" },
-      "playlist": { "surface": "panel", "inset": 8, "heading": "visually-hidden" }
+      "playlist": { "surface": "panel-slim", "inset": 6, "heading": "visually-hidden" }
     },
     "transport": {
       "arrangement": "row",

@@ -35,19 +35,21 @@
   height: 100%;
 }
 
-/* Small mode toggle in the corner of the screen. */
+/* Mode toggle sits below the screen in normal flow so it never covers the dial or the plot (D-008). */
 .toggle {
-  position: absolute;
-  right: var(--na-space-2);
-  bottom: var(--na-space-2);
+  position: relative;
   z-index: 2;
+  flex: 0 0 auto;
+  align-self: flex-end;
+  margin: var(--na-space-1) var(--na-space-2) 0 0;
   padding: 1px var(--na-space-2);
   border: var(--na-border-width) solid var(--na-color-border-control);
   border-radius: var(--na-radius-1);
-  background: color-mix(in srgb, var(--na-color-surface-raised) 85%, transparent);
+  background: var(--na-color-surface-raised);
   color: var(--na-color-text);
   font: inherit;
   font-size: var(--na-font-size-1);
+  line-height: 1.2;
   cursor: pointer;
 }
 

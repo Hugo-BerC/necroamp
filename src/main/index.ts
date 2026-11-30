@@ -153,6 +153,16 @@ if (acquireSingleInstance(app, () => focusOrCreateWindow(mainWindow, openMainWin
   // 7. Everything that needs `ready`.
   void app.whenReady().then(async () => {
     installPermissionHandlers(session.defaultSession);
+    // The app:// scheme is served before the skin scan so it never answers late (D-003).
+    disposers.push(
+      installAppProtocol(protocol, {
+        fs,
+        pathApi: path,
+        rendererRoot,
+        csp: buildCsp({ mode: 'production' }),
+        log,
+      }),
+    );
     // Skin preference and scan run before the window exists, so the first window uses the skin's
     // size (ADR 0008). Any failure leaves Foundation active.
     const skinFs: SkinFs = {
@@ -185,15 +195,6 @@ if (acquireSingleInstance(app, () => focusOrCreateWindow(mainWindow, openMainWin
     });
     await service.initialize();
     skinService = service;
-    disposers.push(
-      installAppProtocol(protocol, {
-        fs,
-        pathApi: path,
-        rendererRoot,
-        csp: buildCsp({ mode: 'production' }),
-        log,
-      }),
-    );
     disposers.push(
       installMediaProtocol(protocol, {
         registry: mediaRegistry,
