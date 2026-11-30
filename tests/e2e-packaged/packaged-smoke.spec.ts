@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -56,22 +56,24 @@ async function litColors(page: Page): Promise<number> {
 
 const IS_MAC = process.platform === 'darwin';
 /**
- * Switches the skin the way the platform offers it. Windows and Linux use the in-app View menu. macOS has no in-app menu
- * bar (the native application menu replaces it, and a native menu cannot be driven from the renderer), so the same
- * `skins:set-active` IPC action the native menu item runs is invoked through the preload bridge.
+ * macOS has no in-app menu bar: the native application menu replaces it, and a native menu cannot be driven from the
+ * renderer or over CDP. It is driven through the macOS accessibility API (System Events via osascript), which is what a
+ * user's click on the menu does. This needs the Accessibility permission for the process that runs the tests.
+ */
+function macMenu(statement: string): string {
+  const script = `tell application "System Events" to tell process "NecroAmp" to ${statement}`;
+  const r = spawnSync('osascript', ['-e', script], { encoding: 'utf8', timeout: 20_000 });
+  if (r.status !== 0) throw new Error(`osascript failed (${String(r.status)}): ${r.stderr}`);
+  return r.stdout.trim();
+}
+const MAC_SKIN_MENU = 'menu "Skin" of menu item "Skin" of menu "View" of menu bar 1';
+/**
+ * Switches the skin the way the platform offers it: the in-app View menu on Windows and Linux, the native View > Skin
+ * menu item on macOS.
  */
 async function switchSkin(page: Page, id: SkinId, name: string): Promise<void> {
   if (IS_MAC) {
-    const result = await page.evaluate(
-      (skinId) =>
-        (
-          window.necroamp as unknown as {
-            skins: { setActive(request: { skinId: string }): Promise<unknown> };
-          }
-        ).skins.setActive({ skinId }),
-      id,
-    );
-    expect(JSON.stringify(result), `skins.setActive(${id}) response`).toContain('"ok":true');
+    macMenu(`click menu item "${name}" of ${MAC_SKIN_MENU}`);
   } else {
     await page.getByRole('menuitem', { name: 'View', exact: true }).click();
     await page.getByRole('menuitemradio', { name, exact: true }).click();
@@ -323,7 +325,12 @@ test.describe('packaged executable: runtime (harness build; renderer-observable,
   }) => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     if (IS_MAC) {
-      // The native application menu is not reachable from the renderer; its content is covered by app-menu.test.ts.
+      // Native application menu, read through the accessibility API.
+      const bar = macMenu('get name of every menu bar item of menu bar 1');
+      for (const title of ['File', 'View']) expect(bar).toContain(title);
+      const skins = macMenu(`get name of every menu item of ${MAC_SKIN_MENU}`);
+      for (const name of ['Foundation', 'Morgul Revenant', 'Analog 1984'])
+        expect(skins).toContain(name);
       await expect(page.locator('[data-part="title-bar"]')).toHaveAttribute(
         'data-platform',
         'darwin',
