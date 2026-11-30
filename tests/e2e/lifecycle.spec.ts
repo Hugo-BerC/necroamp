@@ -72,12 +72,15 @@ test.describe('renderer crash policy (R7.4)', () => {
       );
     await crash();
     // The crashed Playwright page handle is dead. The reloaded renderer is observed from main.
+    // A frame disposed while the reload is in flight counts as "not ready yet" and is polled again.
     const probe = () =>
-      app.evaluate(async ({ BrowserWindow }) => {
-        const wc = BrowserWindow.getAllWindows()[0]?.webContents;
-        if (wc === undefined || wc.isCrashed() || wc.isLoading()) return null;
-        return (await wc.executeJavaScript('window.necroamp.app.getInfo()')) as unknown;
-      });
+      app
+        .evaluate(async ({ BrowserWindow }) => {
+          const wc = BrowserWindow.getAllWindows()[0]?.webContents;
+          if (wc === undefined || wc.isCrashed() || wc.isLoading()) return null;
+          return (await wc.executeJavaScript('window.necroamp.app.getInfo()')) as unknown;
+        })
+        .catch(() => null);
     await expect.poll(probe).toMatchObject({ ok: true, data: { name: 'NecroAmp' } });
     expect(launched.child.exitCode).toBeNull();
     await crash();
