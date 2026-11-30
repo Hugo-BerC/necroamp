@@ -29,11 +29,11 @@ Supported platforms are Windows, macOS and Linux (x64, and arm64 on macOS). Only
 
 - Audio: MP3, WAV, FLAC and OGG are targeted. Decoding per platform is not verified outside Windows (ADR 0006, finding AUD-2), for example Ogg Opus. No gapless promise. No audio notifications.
 - Human acceptance of audio quality, skin appearance and NecroGit is pending. ADRs 0007 to 0014 are Proposed or provisional.
-- NecroGit: no GitHub App is registered by the project and the device flow was validated with mocks only (`docs/engineering/github-auth-setup.md`). Packaged builds read `NECROAMP_GITHUB_CLIENT_ID` (finding NG-03, open). Linux without a keyring cannot store a token (ADR 0001).
+- NecroGit: no GitHub App is registered by the project and the device flow was validated with mocks only (`docs/engineering/github-auth-setup.md`). Packaged builds ignore `NECROAMP_GITHUB_CLIENT_ID` (NG-03, fixed in code), so the packaged beta shows sign-in as unavailable until the maintainer registers a GitHub App and sets `BUILT_IN_CLIENT_ID`. Public browsing works. Linux without a keyring cannot store a token (ADR 0001).
 - Linux AppImage may not start on distributions that restrict unprivileged user namespaces (for example Ubuntu 24.04). Use the DEB. Unverified on a real runner.
 - Skins: only the three built-in skins. Third-party skin installation, archives and Winamp `.wsz` import are not supported.
-- Packaged build exposes Chromium switches such as `--remote-debugging-port` and `--user-data-dir` to a local process of the same user (findings PK-1, PK-2). Open, awaiting a human security decision.
-- File protocol race (F-3, Low, accepted temporarily): mandatory reassessment before the first public release. Pending.
+- Packaged builds reject `--remote-debugging-port`, `--inspect` and other debug or sandbox-disabling switches (PK-1, fixed in code, exit 78). Chromium may start before the application code runs; the measured behavior on the Windows build is in ADR 0017. `--user-data-dir` stays allowed (PK-2, accepted by design). Both decisions are Proposed and need human acceptance.
+- File protocol race (F-3, Low): reassessed and accepted for packaged builds, because the renderer is served from inside `app.asar`. The `media://` path serves the user's own files and keeps a same-user residual (ADR 0017, Proposed).
 
 ## Open follow-ups
 

@@ -73,7 +73,7 @@ F-1 and F-2 are corrected in code with regression tests (accepted by the human).
 Source: `docs/architecture/review-desktop-foundation-final-dispositions.md`. Open items from the final quality review (V-IDs) and the architecture gate (A-IDs, `docs/architecture/desktop-foundation-architecture-gate.md`).
 | ID | Owner | Item | Trigger |
 |---|---|---|---|
-| V-4 | release-engineer, security-reviewer | Fuses, ASAR integrity, `electron-builder.yml`, F-3 reassessment. | Before first packaging or public release. |
+| V-4 | release-engineer, security-reviewer | Fuses, ASAR integrity, `electron-builder.yml`, F-3 reassessment. | Before first packaging or public release. F-3 reassessed: accepted permanently for packaged builds (ADR 0017, Proposed). Fuse and ASAR evidence for all platforms: FEAT-002. |
 | V-5 | release-engineer | Add CI (matrix, SHA-pinned actions, least-privilege `permissions:`, `--frozen-lockfile`, YAML lint). Verify macOS and Linux install, build, unit and E2E. | Next phase. |
 | V-6 | desktop-engineer | Navigation guards: allow only the entry URL, not any same-origin URL. | When routing or the Skin Engine adds origins. |
 | V-8 | desktop-engineer, release-engineer | Add `package` script with `--publish never`. | When `electron-builder.yml` exists. |
@@ -170,7 +170,7 @@ Source: `docs/security/necrogit-security-review.md` (APPROVED, no Critical, High
 |---|---|---|---|---|---|
 | NG-01 | Low | github-engineer | `transport/destinations.ts` | The allow-list admits any GET under `/repos/` and the whole `/user` subtree. Narrow it to the exact shapes built in `endpoints.ts`. | Open. Defense in depth, main builds every URL today. |
 | NG-02 | Low | desktop-engineer | `github-service.ts` `resolveExternal`, `external-link.ts` | Any `github.com` URL from a README opens without a confirm. Confirm when the path is outside the open repository and show the full URL. | Open. |
-| NG-03 | Low | desktop-engineer | `index.ts`, `github/config.ts` | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Read it only when `!app.isPackaged`. | Open. |
+| NG-03 | Low | desktop-engineer | `index.ts`, `github/config.ts` | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Read it only when `!app.isPackaged`. | Fixed in code: `clientIdEnv(env, isPackaged)` in `github/config.ts`, unit tested; packaged builds ignore the variable. ADR 0017 (Proposed, human acceptance pending). |
 | NG-04 | Low | github-engineer, desktop-engineer | token size limits | Device-flow schema accepts 2048 characters, token store 512. Use one shared maximum. | Open. Latent, current GitHub tokens are shorter. |
 | NG-05 | Low | frontend-engineer | `highlight.ts`, `markdown.ts` | Shiki and `marked` run on the renderer thread. A crafted file can stall the UI briefly. | Open, accept or lower the Markdown bound. |
 | NG-06 to NG-08 | Info | orchestrator, desktop-engineer, frontend-engineer | residual risk, dialog queueing, bidi controls | See the security review. | Open, optional. |
@@ -199,12 +199,12 @@ Sources: `docs/release/*`, `docs/testing/packaged-smoke-report.md`, ADR 0015, AD
 ### Open
 | ID | Severity | Owner | Item | Status |
 |---|---|---|---|---|
-| PK-1 | Low | desktop-engineer, security-reviewer, human | Packaged build honors `--remote-debugging-port`; the packaged harness depends on it. | Open. Needs human decision before release. |
-| PK-2 | Info | desktop-engineer | Packaged build honors `--user-data-dir` (standard Chromium). | Open. Record with PK-1. |
+| PK-1 | Low | desktop-engineer, security-reviewer, human | Packaged build honors `--remote-debugging-port`; the packaged harness depends on it. | Fixed in code: `evaluateSwitchPolicy` rejects debug and sandbox-disabling switches in packaged builds (exit 78) unless the asar `package.json` carries `necroampTestHarness` (harness build only). Tested on the shipped binary. Measured pre-exit behavior in ADR 0017 (Proposed, human acceptance pending). |
+| PK-2 | Info | desktop-engineer | Packaged build honors `--user-data-dir` (standard Chromium). | Accepted by design (ADR 0017, Proposed): moves only the invoking user's own data and is needed for test isolation. Human acceptance pending. |
 | PK-4 | Low | qa-engineer | macOS packaged static tests (fuses offset -1, asar/skins layout) assume the win/linux layout. mac-arm64 and mac-x64 packaged smoke jobs fail (non-required). | Open. |
 | PK-5 | Medium | qa-engineer, human | Installers unverified: NSIS install/uninstall, portable, macOS DMG launch, AppImage sandbox, DEB install. Only Windows x64 `win-unpacked` was run. | Open. |
-| F-3 | Low | desktop-engineer, security-reviewer | `app://` TOCTOU reassessment, mandatory before first public release. | Open. |
-| NG-03 | Low | desktop-engineer | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Product frozen. | Open. |
+| F-3 | Low | desktop-engineer, security-reviewer | `app://` TOCTOU reassessment, mandatory before first public release. | Reassessed: accepted permanently for packaged builds (renderer served from inside `app.asar`). `media://` keeps a same-user residual. ADR 0017 (Proposed, human acceptance pending). |
+| NG-03 | Low | desktop-engineer | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Product frozen. | Fixed in code, see the NG-03 row above. |
 | NGB-7 | Info | release-engineer | `pnpm audit` and license check before tagging. | Open. |
 | F2 | Low | release-engineer | YAML lint in CI. | Open. |
 | A9 | Low | release-engineer | macOS x64 built on a native `macos-15-intel` runner (run 46457758609); launch unverified. | Open. |

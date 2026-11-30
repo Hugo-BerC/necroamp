@@ -73,3 +73,11 @@ pnpm exec playwright test -c playwright.packaged.config.ts   # set NECROAMP_PACK
 - Dependency audit runs in the CI workflow (`pnpm audit --audit-level high`). Run `pnpm audit` again before tagging.
 - No auto-update, telemetry or crash reporting is included (open decision 10 stays unresolved, no network call was added).
 - A release is not accepted by humans until a maintainer says so. Nothing in this workflow or document records human acceptance.
+
+## Kiro CLI pin (optional review workflow)
+
+`.github/workflows/kiro-review.yml` installs Kiro CLI from a downloaded, SHA-256-verified installer script with a pinned version. The update procedure and its limit (integrity in transit only, no publisher signature documented) are in `docs/kiroween/kiro-cli.md`. The workflow is manual, outside the release path, and was not run on GitHub.
+
+## Harness build
+
+`pnpm package:harness` builds `dist-harness/` with the same code, fuses and asar settings as `pnpm package`, plus `necroampTestHarness: true` in the asar `package.json`. Only the runtime packaged tests use it. Never upload it. The shipped build rejects debugging switches (ADR 0017).

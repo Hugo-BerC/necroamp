@@ -17,7 +17,7 @@ NecroAmp is a local desktop application. The project operates no server, no tele
 - Installers are unsigned (Windows, Linux) or ad-hoc signed and not notarized (macOS). Your operating system will warn you. `SHA256SUMS.txt` proves transfer integrity only, because it is served from the same release page.
 - Only Windows x64 has automated checks of the packaged build. macOS and Linux builds are unverified for fuses and package contents.
 - ASAR integrity validation is supported by Electron on Windows and macOS only, and covers `app.asar` only.
-- A process running as the same user can start the packaged app with `--remote-debugging-port` or `--user-data-dir` and drive it. This is treated as same-user risk and is tracked in `docs/engineering/backlog.md`.
+- Packaged builds reject debugging and sandbox-disabling switches such as `--remote-debugging-port`, `--inspect` and `--no-sandbox` (exit code 78). Test-only harness builds, never distributed, are the exception. `--user-data-dir` stays allowed: it moves only the invoking user's own data (ADR 0017, Proposed). `NECROAMP_GITHUB_CLIENT_ID` is ignored by packaged builds. A process running as the same user can still read that user's files, which is outside this threat model.
 - No auto-update exists. Download new versions manually.
 
 See `docs/release/signing-assessment.md` and `docs/release/known-limitations.md`.
