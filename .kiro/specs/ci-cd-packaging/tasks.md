@@ -16,7 +16,7 @@ Status: Done (evidence in logs or reports), Pending, or Needs human. No task is 
 | T8 | Release process, signing assessment, release notes | release-engineer | R11 | Done (`docs/release/`). |
 | T9 | Verify rehearsal checksums | release-engineer | R9 | Done for 6 installers (local SHA-256 equals `SHA256SUMS.txt`). |
 | T10 | Kiro headless review script and workflow | release-engineer | none | Done locally. GitHub run not executed (no `KIRO_API_KEY`). |
-| T11 | Spec, ADR 0015, ADR 0016, backlog, journal | necro-architect, orchestrator | all | ADRs written. Spec, backlog and journal text in `docs/requirements/ci-cd-packaging-spec/` pending move by the orchestrator. |
+| T11 | Spec, ADR 0015, ADR 0016, backlog, journal | necro-architect, orchestrator | all | Done. Spec moved to `.kiro/specs/ci-cd-packaging/`; backlog and journal sections appended by the orchestrator. |
 | T12 | Fix macOS packaged static tests (PK-4) | qa-engineer | R8 | Pending. |
 | T13 | Verify installers on macOS and Linux (launch, AppImage sandbox, DEB) | qa-engineer, human | R8, R11 | Pending. |
 | T14 | Windows installer tests (NSIS, shortcuts, uninstall, portable) | qa-engineer, human | R8 | Pending. |
