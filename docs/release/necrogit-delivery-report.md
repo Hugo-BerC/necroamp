@@ -106,3 +106,22 @@ Prerequisites: Node 24 LTS and pnpm 10 installed. Use `pnpm` only.
 | NG-01, NG-04 | github-engineer |
 | NG-02, NG-03, NG-07 | desktop-engineer |
 | NG-05, NG-08 | frontend-engineer |
+
+## Correction after merge: nested directory navigation (hotfix)
+
+- **Problem:** manual testing found that expanding nested directories failed with "The request failed. Try again."
+- **Root cause:** the IPC scope was built from the directory path. The `/` in nested paths is outside the scope schema alphabet, so main rejected the payload as `INVALID_PAYLOAD` and no GitHub request was sent.
+- **Fix:** branch `hotfix/necrogit-nested-navigation`, based on `main` at `07a0280`.
+- **Fix details:**
+  - Scopes are sanitized and hashed.
+  - The UI shows distinct invalid-request, invalid-response, rate-limit and network messages.
+  - No security control changed.
+- **Tests added:**
+  - scope unit and property tests;
+  - a mocked e2e test that expands nested directories and opens a source file;
+  - an opt-in live smoke test against Hugo-BerC/necroamp. It passed.
+- **Validation on the hotfix branch:** typecheck, lint, format:check, build, targeted unit tests, the live smoke test and the NecroGit e2e spec. The full gates passed on the same code on `feature/necrogit` (test:e2e: 125 passed).
+- **Manual acceptance:**
+  1. Open NecroGit and enter `Hugo-BerC/necroamp`.
+  2. Expand `src` > `main` > `github`.
+  3. Open `github-service.ts`. The source must appear highlighted, with no error.
