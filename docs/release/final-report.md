@@ -59,6 +59,9 @@ Release run 46470083638 packaged smoke: win-x64 success (required), linux-x64 su
 
 Local: `pnpm package` then `pnpm test:e2e:packaged` 11 passed (Windows). Final gate (`docs/release/final-gate-validation.md`, base `8496011`): typecheck, lint, format (fixed in `1ffe154`), `test:coverage` 2582 passed and 9 skipped, build, `test:e2e` 131 passed, `pnpm audit --audit-level high` exit 0 (2 moderate dev-only minimatch advisories), `pnpm audit --prod` clean. No installer, AppImage, DEB or DMG was installed or launched by hand.
 
+## Update: runs on the report commit `c234715`
+
+After the report was committed, CI run 46478663244 on `c234715` finished: success, all 5 jobs (Quality, Dependency audit, ubuntu-24.04, windows-2025 and macos-15 all success). Release build run 46478663234 on `c234715`: success, all 6 jobs, after one rerun of the failed job (attempt 1: Build mac-arm64 cancelled, "job was not acquired by Runner of type hosted", capacity). So the macOS CI job is observed green on `c234715`, which differs from `ef6ac55` only by this report. The artifacts of run 46478663234 were not downloaded, so the SHA-256 table above stays the one for run 46470083638. The commit that adds this section is docs-only and its own runs were not awaited.
 ## Final gate security verdict
 
 From `docs/security/ci-cd-release-readiness-review.md` (independent security-reviewer, revised): "No High or Medium finding is open. Approved for this PR. RR-1 and RR-2 are recommended before a release tag. RR-4 needs a human decision."
