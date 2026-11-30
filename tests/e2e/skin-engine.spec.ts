@@ -139,6 +139,10 @@ test.describe('File menu and playback', () => {
     app,
     page,
   }) => {
+    test.skip(
+      process.platform === 'darwin',
+      'macOS has no in-app menu bar (ADR 0009); the native menu is covered by the native View > Skin test',
+    );
     await waitForSkin(page, 'foundation');
     await loadAndPlay(app, page);
     await page.getByRole('menuitem', { name: 'File', exact: true }).click();
@@ -163,6 +167,7 @@ test.describe('runtime skin switching', () => {
   });
 
   test('switches through every bundled skin with the in-app View menu', async ({ page }) => {
+    // On macOS the helper uses the native menu, the only menu there.
     await waitForSkin(page, 'foundation');
     for (const id of ['analog-1984', 'foundation', 'morgul-revenant'] as const) {
       await switchSkinViaMenu(page, id);
@@ -188,6 +193,10 @@ test.describe('runtime skin switching', () => {
   test('switches with the Skins picker dialog and lists every skin with identity', async ({
     page,
   }) => {
+    test.skip(
+      process.platform === 'darwin',
+      'macOS has no in-app menu bar (ADR 0009); the native menu is covered by the native View > Skin test',
+    );
     await waitForSkin(page, 'foundation');
     await page.getByRole('menuitem', { name: 'View', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Skins…' }).click();
@@ -424,6 +433,10 @@ test.describe('keyboard navigation and focus indicators', () => {
   }
 
   test('the in-app menu bar follows the WAI-ARIA menubar keys', async ({ page }) => {
+    test.skip(
+      process.platform === 'darwin',
+      'macOS has no in-app menu bar (ADR 0009); the native menu is covered by the native View > Skin test',
+    );
     await waitForSkin(page, 'foundation');
     await page.getByRole('menuitem', { name: 'File', exact: true }).focus();
     await page.keyboard.press('ArrowRight');

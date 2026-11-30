@@ -80,6 +80,8 @@ export async function firstWindow(app: ElectronApplication): Promise<Page> {
   return page;
 }
 
+/** The app each page belongs to, so helpers that need the main process can take only the page. */
+export const appOfPage = new WeakMap<Page, ElectronApplication>();
 interface Fixtures {
   launched: LaunchedApp;
   app: ElectronApplication;
@@ -101,7 +103,9 @@ export const test = base.extend<Fixtures>({
     await use(launched.app);
   },
   page: async ({ app }, use) => {
-    await use(await firstWindow(app));
+    const page = await firstWindow(app);
+    appOfPage.set(page, app);
+    await use(page);
   },
 });
 

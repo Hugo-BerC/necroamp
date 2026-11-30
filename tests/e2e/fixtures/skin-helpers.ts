@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { ElectronApplication, Page } from '@playwright/test';
-import { test } from './launch';
+import { appOfPage, test } from './launch';
 import { makeWav } from '../../fixtures/audio/generate-audio';
 import { makeArtworkPng, makeTaggedMp3, makeTaggedWav } from '../../fixtures/audio/generate-tagged';
 
@@ -123,8 +123,20 @@ export async function requireUsableSkin(page: Page, id: SkinId): Promise<void> {
   }
 }
 
-/** Switches skin through the in-app View menu (the frameless window menu bar). */
+/**
+ * Switches skin through the in-app View menu (the frameless window menu bar). macOS has no in-app
+ * menu bar (ADR 0009: native menu bar and traffic lights), so there the same View > Skin command is
+ * invoked through the native application menu.
+ */
 export async function switchSkinViaMenu(page: Page, id: SkinId): Promise<void> {
+  if (process.platform === 'darwin') {
+    const app = appOfPage.get(page);
+    if (app === undefined) throw new Error('page was not created by the launch fixture');
+    if (!(await switchSkinViaNativeMenu(app, page, id))) {
+      throw new Error('native menu has no skin item for ' + id);
+    }
+    return;
+  }
   await requireUsableSkin(page, id);
   await page.getByRole('menuitem', { name: 'View', exact: true }).click();
   await page.getByRole('menuitemradio', { name: SKIN_NAMES[id], exact: true }).click();
