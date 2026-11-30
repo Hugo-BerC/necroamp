@@ -1,4 +1,36 @@
 import {
+  githubAuthCancelRequestSchema,
+  githubAuthStartRequestSchema,
+  githubAuthStartResponseSchema,
+  githubCancelRequestSchema,
+  githubCancelResponseSchema,
+  githubGetFileRequestSchema,
+  githubGetFileResponseSchema,
+  githubGetReadmeRequestSchema,
+  githubGetReadmeResponseSchema,
+  githubGetRepoRequestSchema,
+  githubGetRepoResponseSchema,
+  githubGetStateRequestSchema,
+  githubGetStateResponseSchema,
+  githubListBranchesRequestSchema,
+  githubListBranchesResponseSchema,
+  githubListDirRequestSchema,
+  githubListDirResponseSchema,
+  githubListMyReposRequestSchema,
+  githubListMyReposResponseSchema,
+  githubListRunsRequestSchema,
+  githubListRunsResponseSchema,
+  githubListWorkflowsRequestSchema,
+  githubListWorkflowsResponseSchema,
+  githubOkResponseSchema,
+  githubOpenExternalRequestSchema,
+  githubOpenExternalResponseSchema,
+  githubSearchReposRequestSchema,
+  githubSearchReposResponseSchema,
+  githubSignOutRequestSchema,
+  githubStateChangedEventSchema,
+} from '@shared/github';
+import {
   IPC_CHANNELS,
   IPC_EVENT_CHANNELS,
   appInfoRequestSchema,
@@ -32,7 +64,7 @@ import {
   type IpcChannel,
   type IpcEventChannel,
 } from '@shared/ipc';
-import type { NecroampBridge, SkinsBridge, WindowBridge } from './bridge-types';
+import type { GithubBridge, NecroampBridge, SkinsBridge, WindowBridge } from './bridge-types';
 
 /**
  * The only IPC capability the bridge receives: invoke one named channel with validated arguments.
@@ -296,9 +328,112 @@ export function createNecroampApi(
         listener,
       ),
   } as WindowBridge);
+  /** One structured request tuple in, parsed and re-built by the schema, one validated reply out. */
+  const withRequest =
+    (
+      channel: IpcChannel,
+      requestSchema: {
+        safeParse(value: unknown): { success: true; data: unknown[] } | { success: false };
+      },
+      responseSchema: {
+        safeParse(value: unknown): { success: true; data: unknown } | { success: false };
+      },
+    ) =>
+    async (...args: unknown[]): Promise<unknown> => {
+      const request = requestSchema.safeParse(args);
+      if (!request.success) return invalidPayload();
+      // Zod builds a fresh object, so no extra property can travel across the bridge.
+      return call(channel, request.data, responseSchema);
+    };
+  const github: GithubBridge = Object.freeze({
+    getState: (...args: unknown[]) =>
+      noArgs(
+        IPC_CHANNELS.githubGetState,
+        githubGetStateRequestSchema,
+        githubGetStateResponseSchema,
+        args,
+      ),
+    searchRepos: withRequest(
+      IPC_CHANNELS.githubSearchRepos,
+      githubSearchReposRequestSchema,
+      githubSearchReposResponseSchema,
+    ),
+    getRepo: withRequest(
+      IPC_CHANNELS.githubGetRepo,
+      githubGetRepoRequestSchema,
+      githubGetRepoResponseSchema,
+    ),
+    listBranches: withRequest(
+      IPC_CHANNELS.githubListBranches,
+      githubListBranchesRequestSchema,
+      githubListBranchesResponseSchema,
+    ),
+    listDir: withRequest(
+      IPC_CHANNELS.githubListDir,
+      githubListDirRequestSchema,
+      githubListDirResponseSchema,
+    ),
+    getFile: withRequest(
+      IPC_CHANNELS.githubGetFile,
+      githubGetFileRequestSchema,
+      githubGetFileResponseSchema,
+    ),
+    getReadme: withRequest(
+      IPC_CHANNELS.githubGetReadme,
+      githubGetReadmeRequestSchema,
+      githubGetReadmeResponseSchema,
+    ),
+    listWorkflows: withRequest(
+      IPC_CHANNELS.githubListWorkflows,
+      githubListWorkflowsRequestSchema,
+      githubListWorkflowsResponseSchema,
+    ),
+    listRuns: withRequest(
+      IPC_CHANNELS.githubListRuns,
+      githubListRunsRequestSchema,
+      githubListRunsResponseSchema,
+    ),
+    listMyRepos: withRequest(
+      IPC_CHANNELS.githubListMyRepos,
+      githubListMyReposRequestSchema,
+      githubListMyReposResponseSchema,
+    ),
+    openExternal: withRequest(
+      IPC_CHANNELS.githubOpenExternal,
+      githubOpenExternalRequestSchema,
+      githubOpenExternalResponseSchema,
+    ),
+    cancel: withRequest(
+      IPC_CHANNELS.githubCancel,
+      githubCancelRequestSchema,
+      githubCancelResponseSchema,
+    ),
+    authStart: (...args: unknown[]) =>
+      noArgs(
+        IPC_CHANNELS.githubAuthStart,
+        githubAuthStartRequestSchema,
+        githubAuthStartResponseSchema,
+        args,
+      ),
+    authCancel: (...args: unknown[]) =>
+      noArgs(
+        IPC_CHANNELS.githubAuthCancel,
+        githubAuthCancelRequestSchema,
+        githubOkResponseSchema,
+        args,
+      ),
+    signOut: (...args: unknown[]) =>
+      noArgs(IPC_CHANNELS.githubSignOut, githubSignOutRequestSchema, githubOkResponseSchema, args),
+    onStateChanged: (listener: unknown) =>
+      subscribeValidated(
+        IPC_EVENT_CHANNELS.githubStateChanged,
+        githubStateChangedEventSchema,
+        listener,
+      ),
+  } as GithubBridge);
   const app = Object.freeze({ getInfo });
   const library = Object.freeze({ openFiles, openFolder, resolveTrack });
   const playlist = Object.freeze({ load: playlistLoad, save: playlistSave });
   const menu = Object.freeze({ onCommand, reportPlaylistState });
-  return Object.freeze({ app, library, playlist, menu, skins, window: windowBridge });
+  return Object.freeze({ app, library, playlist, menu, skins, window: windowBridge, github });
 }
