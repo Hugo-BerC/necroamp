@@ -288,7 +288,9 @@ jobs:
           done
           # No file may be left out of the combined checksum list.
           for f in *.exe *.dmg *.AppImage *.deb; do
-            grep -q " $f\$" SHA256SUMS-*.txt || { echo "::error::$f is not covered by any checksum file"; exit 1; }
+            # sha256sum on the Windows runner writes "hash *name" (binary marker); accept both forms.
+            awk -v f="$f" '{ n = $2; sub(/^\*/, "", n); if (n == f) found = 1 } END { exit !found }' SHA256SUMS-*.txt \
+              || { echo "::error::$f is not covered by any checksum file"; exit 1; }
           done
           cat SHA256SUMS-*.txt | LC_ALL=C sort -k2 > ../bundle/SHA256SUMS.txt
           cp -- *.exe *.dmg *.AppImage *.deb ../bundle/
