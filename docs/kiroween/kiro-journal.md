@@ -410,3 +410,21 @@ Ruled out, with evidence:
 
 - **Live smoke test:** run from the developer machine against public data. It is not part of CI.
 - **Acceptance:** human acceptance of the fix is pending.
+
+
+## 2026-11-30: Hooks review and MCP/Powers inventory (PR #12, feature/ci-cd-packaging)
+
+### Hooks
+- **Schema check:** both files in `.kiro/hooks/` match the documented v1 schema (`version`, `hooks[].name/trigger/matcher/action`), using Kiro's `PostTaskExec` and `PostFileSave` trigger names. No schema change was needed.
+- **Problem found:** every hook was enabled by default (`enabled` was absent). `ipc-security-check` would start a model call on each save under `src/shared/ipc` or `src/preload`. The three `post-task-quality` hooks included the full `vitest run`, with no timeout.
+- **Change:** exactly one hook is now enabled, `post-task-quality-typecheck`. Its trigger is `PostTaskExec`, so it fires when a spec task completes. It never fires on file saves and cannot trigger itself. Its action is the command `pnpm run --if-present typecheck` (`tsc -b`), with a 300 s timeout. `post-task-quality-lint`, `post-task-quality-test` and `ipc-security-check` are set to `enabled: false`. Their definitions stay in place for later use.
+- **Execution evidence (action only, not the trigger):** I ran the enabled hook's command by hand from the repository root with `pnpm.cmd run --if-present typecheck`. It printed `tsc -b`, exited 0 and took 1 s (started 2026-11-30T17:34:47+01:00, incremental build). That shows the hook's action works in this workspace. Kiro did **not** fire the hook. `PostTaskExec` fires only when a spec task finishes inside a Kiro session, and this session cannot produce that event. Status: **configured, trigger not fired; action verified manually.**
+
+### MCP and Powers
+| Item | Status | Detail |
+|---|---|---|
+| Workspace MCP (`.kiro/settings/mcp.json`) | Not configured | File does not exist. |
+| User MCP (`~/.kiro/settings/mcp.json`) | Not configured | File does not exist. |
+| `kiro-cli mcp list` | Attempted, succeeded | Lists the `kiro_default`, `kiro_help` and `kiro_planner` agents, each with no MCP servers. |
+| Installed Powers | Not installed | `~/.kiro/powers` holds only `registries/`. `kiro-cli powers list` is not a valid subcommand in 3.7.1. |
+| Use of MCP or Powers in this task | Not used | Nothing was configured and no part of the task needed one. A GitHub MCP server would only duplicate `gh`, which is already authenticated. |

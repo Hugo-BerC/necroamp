@@ -18,8 +18,8 @@ Report locations: `docs/requirements`, `docs/architecture`, `docs/security`, `do
 
 | Hook file | Trigger | Action | Notes |
 |---|---|---|---|
-| `post-task-quality.json` | `PostTaskExec` | Three commands: `pnpm run --if-present` for `typecheck`, `lint`, `test` | No model calls. No install, build, fix or write |
-| `ipc-security-check.json` | `PostFileSave`, matcher on `src/shared/ipc` and `src/preload` | Agent prompt, read-only security review of the saved file | One model turn per matching save. Inert until those paths exist |
+| `post-task-quality.json` | `PostTaskExec` | Three commands: `pnpm run --if-present` for `typecheck`, `lint`, `test` | Only `typecheck` is enabled (300 s timeout); `lint` and `test` have `enabled: false`. No model calls. No install, build, fix or write |
+| `ipc-security-check.json` | `PostFileSave`, matcher on `src/shared/ipc` and `src/preload` | Agent prompt, read-only security review of the saved file | `enabled: false`. When enabled: one model turn per matching save |
 
 Deferred: `dependency-review`. No `package.json` or lockfile exists to build or test it against, and `PostFileSave` is not expected to fire on agent edits. Dependency changes are already covered by the security-reviewer step in `release-validation` and by `package-script-policy.md`. Revisit at scaffold time with matcher `(^|[\\/])(package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|\.npmrc)$` and a read-only agent prompt.
 
@@ -39,7 +39,7 @@ Third-party facts in the evaluation are ASSUMED, and Cloud Session compatibility
 ## How to use
 
 - Launch a recipe from the Kiro workflow panel or ask the orchestrator to launch it by path, supplying the inputs. Do this only once application code exists, and answer each approval prompt.
-- Hooks run automatically after the matching event. To disable one, remove its file or entry.
+- Hooks run automatically after the matching event. To disable one, set `"enabled": false` on its entry.
 - To adopt Context7, approve it explicitly, then add it to `~/.kiro/settings/mcp.json` with a pinned version and no key.
 
 ## Known limitations
