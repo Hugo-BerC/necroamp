@@ -1,6 +1,6 @@
 # NecroGit skin presentation
 
-Status: design and contrast report. No skin file was changed for this document (reasons below).
+Status: design and contrast report. Base-token contrast fixes applied to the two bundled skins.
 Scope: the NecroGit workspace (explorer, viewer, Actions, sign-in) and mini player, in Foundation,
 Morgul Revenant and Analog 1984. Skin principles: `product.md` (principle 5, skins are data) and the
 skin engine rules in `tech.md` (closed manifest, no unknown fields, no executable content).
@@ -22,7 +22,8 @@ Measured from `src/shared/skins/{manifest,css-vars,ids}.ts` and `necrogit.module
 
 Consequence: the only skin-specific effect available now is the base tokens, which already apply.
 Adding art assets would create unreferenced files with no visible result, so I added none.
-`docs/assets.md` and both `LICENSE-ASSETS.md` files are unchanged and still accurate.
+`docs/assets.md` and both `LICENSE-ASSETS.md` files are unchanged and still accurate. The tables
+below show the pre-fix values; the applied fixes follow them.
 
 ## Contrast of the fallback pairs (WCAG 2.x, hand-computed)
 
@@ -51,20 +52,39 @@ label and glyph, the card border differs in style (dotted queued, dashed in prog
 double failed, dotted cancelled) and cancelled text is struck through. The failure is legibility of
 the label color, not identification.
 
-## Fixes, by owner
+## Token changes applied (base tokens only, schema unchanged)
 
-Neither fix is in `skins/**` without a schema change or a renderer change.
+Orchestrator approved editing base tokens. All ratios hand-computed with the WCAG 2.x formula used
+by `hexContrast`, on `surfaceRaised` (Morgul `#1F3027`, L 0.0256; Analog `#2B2722`, L 0.0208).
+Not machine-verified: no shell here, so re-run the skin tests.
 
-1. frontend-engineer, renderer: change the cancelled fallback from `--na-color-text-disabled` to
-   `--na-color-text-muted`. The strike-through and the dotted border already separate it from
-   queued. This fixes cancelled in all three skins.
-2. frontend-engineer, schema (see `skin-engine-requirements.md`): add an optional, validated
-   `tokens.necrogit` block so each skin can set run colors and code colors. Then art-director sets the
-   values below and `contrastFailures` checks them.
-3. Until item 2 lands, Morgul success and failed need a base token change: lighter `accent`
-   (about `#78A45C` reaches 4.8:1) and `danger` (about `#E8806C` reaches 5.1:1). I did not apply it.
-   `accent` also feeds borders, the spectrum stops (`#6A9250` is hard-coded there) and `onAccent`,
-   and I cannot run the skin tests here, so the change is unverified.
+| Skin | Token | Before | After | Ratio before | Ratio after |
+| --- | --- | --- | --- | --- | --- |
+| Morgul Revenant | `accent` (success) | `#6A9250` | `#78A45C` | 3.87 | 4.81 |
+| Morgul Revenant | `danger` (failed) | `#E0705C` | `#E8806C` | 4.39 | 5.12 |
+| Morgul Revenant | `textDisabled` (cancelled) | `#66786B` | `#889A84` | 2.95 | 4.63 |
+| Analog 1984 | `textDisabled` (cancelled) | `#6E675B` | `#999180` | 2.65 | 4.75 |
+| Foundation | `textDisabled` (cancelled) | `#7A8391` | not changed, see below | 3.87 | 4.65 with `#8791A0` |
+
+Unchanged and already passing: queued (`textMuted`) 6.5 Morgul and 6.6 Analog; in progress
+(`warning`) 7.4 Morgul; Analog success (`accent`) and failed (`danger` 5.30).
+
+Side effects to check: `borderControl` (`#6A9250`) and the hard-coded spectrum stops keep the old
+green, so Morgul controls and accent differ slightly; `onAccent` on the lighter accent only gains
+contrast. Disabled text is now close to muted text (Morgul 4.6 against 6.5), so disabled controls
+must keep their dimmed `brightness` state and not rely on text color alone.
+
+Foundation is not edited. `FOUNDATION_SKIN` lives in `src/renderer/app/skin/foundation-skin.ts` and
+must match `tokens.css` (tested), both outside my write scope. Request to frontend-engineer: set
+`textDisabled` to `#8791A0` in both files (4.65:1 on `#232830`), or change the cancelled fallback
+to `--na-color-text-muted`, which fixes all three skins without token edits.
+
+## Limitation: no schema or renderer token extension
+
+The `tokens.necrogit` block, `--na-code-*` and `--na-run-*` per skin, surface and frame chrome in
+the workspace and the new icon ids are deferred by decision. Until then, skins style NecroGit only
+through base tokens, and `contrastFailures()` still does not check run and code pairs. Requests are
+in `skin-engine-requirements.md`.
 
 ## Planned values once `tokens.necrogit` exists
 
