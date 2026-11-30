@@ -100,9 +100,12 @@ Author: NecroAmp contributors (SVG written by an AI coding agent in Kiro under t
 | Path | Source | Status |
 |---|---|---|
 | `resources/icons/icon.svg` | Original SVG: spectral green gothic arch, play triangle and three equalizer bars on a dark rounded square | Created |
-| `resources/icon.png` | Rasterized from `resources/icons/icon.svg` by the generator | Pending: needs a command run |
-| `resources/icon.ico` | Generated from the same SVG, sizes 16, 24, 32, 48, 64, 128, 256 | Pending: needs a command run |
-| `resources/icon.icns` | Generated from the same SVG | Pending: needs a command run |
+| `resources/icon.png` | Rendered from `resources/icons/icon.svg` by `scripts/generate-icons.mjs` (offscreen Electron), 1024 px | Created (d1e921e) |
+| `resources/icon.ico` | Same generator, sizes 16 to 256 | Created (d1e921e) |
+| `resources/icon.icns` | Same generator, sizes 128 to 1024 | Created (d1e921e) |
+| `resources/icons/NxN.png` | Same generator, per-size PNGs (for example Linux icon set) | Created (d1e921e) |
+
+Regenerate with `node scripts/generate-icons.mjs`.
 
 ## NecroGit runtime dependencies
 Added to `package.json` since `b70dc9d`. Versions and licenses read from `node_modules/<name>/package.json`. All are exact pins. Transitive licenses were not audited (see `docs/security/necrogit-security-review.md`).
