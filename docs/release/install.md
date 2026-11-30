@@ -23,7 +23,17 @@ Compare the SHA-256 of the file with `SHA256SUMS.txt` from the same bundle.
 - Linux: `sha256sum -c SHA256SUMS.txt`
 - macOS: `shasum -a 256 -c SHA256SUMS.txt`
 
-A checksum proves the file matches the CI build. It does not prove who built it. There is no signature.
+`SHA256SUMS.txt` covers every file in the bundle (installers, `sbom.cdx.json`, `release-metadata.json`, `RELEASE_NOTES.md`, the dependency inventory and licenses, and the per-platform `smoke-*.txt`), so `sha256sum -c SHA256SUMS.txt` verifies the whole bundle. In PowerShell, run this loop in the bundle folder:
+
+```
+Get-Content .\SHA256SUMS.txt | ForEach-Object {
+  $hash, $name = $_ -split '\s+', 2
+  $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $name).Hash.ToLower()
+  '{0} {1}' -f $(if ($actual -eq $hash) { 'OK  ' } else { 'FAIL' }), $name
+}
+```
+
+`release-metadata.json` records the exact source commit (`commit`; for a pull request run this is the pull request head commit and `workflowCommit` is the synthetic merge commit), the run id, toolchain versions, and the size and SHA-256 of each file. A checksum proves the file matches the CI build. It does not prove who built it. There is no signature.
 
 ## Windows (x64)
 
@@ -43,7 +53,7 @@ Minimum supported OS versions are not verified by any test. Use the DMG that mat
    - macOS 15 and later: try to open the app once. Then open **System Settings, Privacy & Security** and choose **Open Anyway** next to NecroAmp, and confirm.
 3. These are the operating system's own approval prompts. This guide does not tell you to strip the quarantine attribute. Doing that weakens a protection for that file and is your choice.
 
-No macOS installer has been launched by hand. The macOS packaged smoke test failed in CI (see `known-limitations.md`).
+No macOS installer has been launched by hand. The CI release build mounts each DMG, copies the app, runs the packaged static checks on the copy and checks that it starts and stays alive (`scripts/verify-installers.mjs`). That is automation, not human acceptance.
 
 ## Linux x64
 
@@ -61,6 +71,10 @@ sudo apt install ./NecroAmp-1.0.0-beta.1-linux-x64.deb
 ```
 
 AppImages need FUSE 2 (`libfuse2`) on some distributions. On systems that restrict unprivileged user namespaces (for example Ubuntu 24.04 with its AppArmor policy), the AppImage may fail to start because Electron's sandbox helper cannot be set up. Use the DEB there. Do not run with `--no-sandbox`: it disables a renderer protection. Neither behavior was tested here (pending). Linux has no signature gate, so no OS warning is expected. Without a system keyring (Secret Service or kwallet), GitHub sign-in cannot store a token: storage fails closed and never writes a plain-text token.
+
+## Licenses and SBOM
+
+Every installed app carries the project `LICENSE` and `THIRD_PARTY_NOTICES.md` in its `resources` directory (macOS: `NecroAmp.app/Contents/Resources`). Windows and Linux builds also carry Electron's own license (`LICENSE.electron.txt`) and the Chromium notices (`LICENSES.chromium.html`) next to the executable. The bundle also holds `sbom.cdx.json`, a CycloneDX 1.6 JSON SBOM of the production dependencies and the Electron runtime, tied to the source commit. To regenerate it after `pnpm install`: `node scripts/generate-sbom.mjs sbom.cdx.json`. NecroAmp has no auto-update: download new versions manually.
 
 ## Build from source
 
