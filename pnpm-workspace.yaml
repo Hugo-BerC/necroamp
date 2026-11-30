@@ -11,3 +11,6 @@ onlyBuiltDependencies:
 ignoredBuiltDependencies:
   - fsevents
   - electron-winstaller
+# GHSA-g3hv-75wg-m249 (minimatch >=7.0.0 <11.0.1) reaches us only through electron-builder tooling (ADR 0017).
+overrides:
+  'minimatch@>=7.0.0 <11.0.1': 11.0.9
