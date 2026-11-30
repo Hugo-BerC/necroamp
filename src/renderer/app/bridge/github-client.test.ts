@@ -65,7 +65,7 @@ describe('createGithubClient', () => {
     });
   });
 
-  it('turns IPC errors, invalid shapes and exceptions into FAILED without leaking text', async () => {
+  it('distinguishes IPC errors, invalid shapes and exceptions without leaking text', async () => {
     const ipcError = vi.fn(() =>
       Promise.resolve({
         ok: false,
@@ -85,9 +85,22 @@ describe('createGithubClient', () => {
         },
       }),
     );
-    for (const getState of [ipcError, wrongShape, throwing, extra]) {
+    const invalidPayload = vi.fn(() =>
+      Promise.resolve({
+        ok: false,
+        error: { code: 'INVALID_PAYLOAD', message: 'The request payload is invalid.' },
+      }),
+    );
+    const cases = [
+      [ipcError, 'FAILED'],
+      [throwing, 'FAILED'],
+      [wrongShape, 'INVALID_RESPONSE'],
+      [extra, 'INVALID_RESPONSE'],
+      [invalidPayload, 'INVALID_REQUEST'],
+    ] as const;
+    for (const [getState, code] of cases) {
       const result = await createGithubClient(host({ getState })).getState();
-      expect(result).toEqual({ ok: false, error: { code: 'FAILED' } });
+      expect(result).toEqual({ ok: false, error: { code } });
       expect(JSON.stringify(result)).not.toMatch(/secret/);
     }
   });

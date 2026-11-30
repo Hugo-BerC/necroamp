@@ -33,6 +33,17 @@ function readGroup(host: BridgeHost): Readonly<Record<string, unknown>> | undefi
 
 const UNAVAILABLE = { ok: false, error: { code: 'UNAVAILABLE' } } as const;
 const FAILED = { ok: false, error: { code: 'FAILED' } } as const;
+const INVALID_RESPONSE = { ok: false, error: { code: 'INVALID_RESPONSE' } } as const;
+const INVALID_REQUEST = { ok: false, error: { code: 'INVALID_REQUEST' } } as const;
+
+/** Maps a bridge answer that is not a successful envelope to a distinguishable UI error. */
+function envelopeFailure(raw: unknown): typeof FAILED | typeof INVALID_REQUEST {
+  const code: unknown =
+    typeof raw === 'object' && raw !== null && 'error' in raw
+      ? (raw as { error?: { code?: unknown } }).error?.code
+      : undefined;
+  return code === 'INVALID_PAYLOAD' ? INVALID_REQUEST : FAILED;
+}
 
 /** Data type of a `{ ok, data: { ok, data } }` response (IPC envelope around a GitHub outcome). */
 type OkData<O> = O extends { readonly ok: true; readonly data: infer D } ? D : never;
@@ -75,7 +86,8 @@ export function createGithubClient(host: BridgeHost): GithubClient {
         }
       | { ok: false }
     >;
-    if (!parsed.success || !parsed.data.ok) return FAILED;
+    if (!parsed.success) return INVALID_RESPONSE;
+    if (!parsed.data.ok) return envelopeFailure(sent.raw);
     const inner = parsed.data.data;
     if (inner.ok) {
       return { ok: true, data: inner.data };
@@ -96,7 +108,8 @@ export function createGithubClient(host: BridgeHost): GithubClient {
     const parsed = schema.safeParse(sent.raw) as z.ZodSafeParseResult<
       { ok: true; data: EnvelopeData<z.output<S>> } | { ok: false }
     >;
-    if (!parsed.success || !parsed.data.ok) return FAILED;
+    if (!parsed.success) return INVALID_RESPONSE;
+    if (!parsed.data.ok) return envelopeFailure(sent.raw);
     return { ok: true, data: parsed.data.data };
   }
 

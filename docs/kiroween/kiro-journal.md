@@ -374,3 +374,39 @@ Fresh on Windows x64 (Node 24.22.3, pnpm 10.34.9): typecheck, lint, format:check
 - **Hooks:** `.kiro/hooks/` holds `ipc-security-check.json` and `post-task-quality.json`. They were not observed to fire during this milestone.
 ### Limits of this entry
 - All evidence is mocked. No GitHub App is registered, so real sign-in is unvalidated. ADRs 0011 to 0014 are Proposed. No human has accepted anything. Windows only.
+
+## 21. NecroGit nested directory hotfix (branch `hotfix/necrogit-nested-navigation`)
+
+### What was done
+
+During manual testing after PR #10 merged, the maintainer found that expanding a nested directory in Hugo-BerC/necroamp showed "The request failed. Try again." The orchestrator session diagnosed and fixed the bug directly, without a workflow, to keep the change small.
+
+### Root cause
+
+The renderer used the request key `dir:<path>` as the IPC `scope`. A nested path contains `/`, which the shared scope schema (`^[A-Za-z0-9_.:-]{1,64}$`) rejects. Main therefore answered `INVALID_PAYLOAD` before any GitHub request was sent. Top-level directories worked because their keys had no `/`.
+
+Ruled out, with evidence:
+
+- **API status and rate limits:** live calls returned 200 for `src`, `src/main/github` and `.kiro/steering`, with rate limit remaining.
+- **Path encoding:** request URLs were built from correctly encoded path segments.
+- **Response validation:** the upstream schemas accepted the live responses.
+- **Cancellation:** supersede-by-scope was not involved.
+
+### What each changed
+
+- `scopeFor()` reduces a key to the allowed alphabet plus a hash of the full key. The scope schema is unchanged.
+- The bridge client reports `INVALID_REQUEST` and `INVALID_RESPONSE` separately from `FAILED`. The rate-limit, network and invalid-upstream messages are clearer.
+- Tests:
+  - unit tests and a fast-check property test (any key yields a valid scope);
+  - a mocked e2e test that expands `src` > `audio` and opens a nested source file;
+  - an opt-in live smoke test (`NECROGIT_LIVE=1`, unauthenticated) that lists `src/main` in Hugo-BerC/necroamp and opens a source file.
+
+### Results
+
+- **Before cherry-picking:** the full gates ran on `feature/necrogit` and all passed. test:coverage ran 2574 tests; test:e2e had 125 passed and 6 skipped.
+- **On the hotfix branch:** typecheck, lint, format:check, build, targeted unit tests (450 passed), the live smoke test (passed) and the NecroGit e2e spec (5 passed) were re-run.
+
+### Limits of this entry
+
+- **Live smoke test:** run from the developer machine against public data. It is not part of CI.
+- **Acceptance:** human acceptance of the fix is pending.
