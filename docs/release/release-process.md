@@ -9,7 +9,7 @@ Applies to `1.0.0-beta.1` and later. The version comes from `package.json` (`1.0
 | Job | Runner | Result |
 |---|---|---|
 | `prepare` | ubuntu-24.04 | Reads `package.json` version. On a tag run: tag must equal `v<version>` and the tagged commit must be reachable from `main`. On a dispatch run (pull request runs skip the tag and ancestry checks and use the `package.json` version): input `expected_version` must equal the version. `docs/release/RELEASE_NOTES-<version>.md` must exist |
-| `build` (matrix) | windows-2025, macos-15 (arm64), macos-15-intel (x64), ubuntu-24.04 | Frozen install, `pnpm package --<arch>`, packaged smoke test, per-platform `SHA256SUMS-<id>.txt`, artifact `installers-<id>` |
+| `build` (matrix) | windows-2025, macos-15 (arm64), macos-15-intel (x64), ubuntu-24.04 | Frozen install, `pnpm package --<arch>`, harness build (`pnpm package:harness`), packaged smoke test, installer verification (`scripts/verify-installers.mjs`), per-platform `SHA256SUMS-<id>.txt`, artifact `installers-<id>` |
 | `validate` | ubuntu-24.04 | Exactly one file per expected installer, every checksum verifies, no file lacks a checksum, required smoke tests passed. Writes `SHA256SUMS.txt`, `release-metadata.json`, `RELEASE_NOTES.md`, `dependency-inventory.json`, `dependency-licenses.json`. Uploads artifact `release-bundle-<version>` (30 days) |
 Expected installers:
 | Platform | Files | Signing state |
@@ -19,7 +19,7 @@ Expected installers:
 | macOS x64 | `NecroAmp-<v>-mac-x64.dmg` | ad-hoc signed, not notarized |
 | Linux x64 | `NecroAmp-<v>-linux-x64.AppImage`, one `.deb` | unsigned |
 Signing details and the future signing plan: `docs/release/signing-assessment.md`. No signing or notarization is claimed without evidence.
-Packaged smoke test status: the suite in `tests/e2e-packaged/` is required to pass on Windows x64 (validated by hand, `docs/testing/packaged-smoke-report.md`). On macOS and Linux it runs but is not required, because those platforms have never been validated. The result per platform is stored in `release-metadata.json` (`packagedSmokeTest`). Do not claim macOS or Linux packaged validation unless that field says `success` for the platform. Installer-level tests (install, uninstall) and human acceptance are not automated.
+Packaged smoke test status: the suite in `tests/e2e-packaged/` and the installer verification are required gates on all four platforms (win-x64, mac-arm64, mac-x64, linux-x64); the `validate` job fails when either did not succeed. The result per platform is stored in `release-metadata.json` (`packagedSmokeTest`: `smoke` and `installers`). Making these jobs required status checks in branch protection is a repository setting that only a human can change. Shortcuts, SmartScreen and Gatekeeper prompts and human acceptance are not automated.
 SBOM: `dependency-inventory.json` (`pnpm list --prod`) and `dependency-licenses.json` (`pnpm licenses list --prod`) list the production dependency graph. They are inventories, not a CycloneDX or SPDX document. A formal SBOM generator is not part of this beta.
 ## Human publish steps
 All steps below are run by a maintainer. Agents do not run steps 1, 3 and 5.

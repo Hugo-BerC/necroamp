@@ -9,7 +9,7 @@ Date: 2026-11-30. Branch `feature/ci-cd-packaging`. Author: qa-engineer.
 | Development-mode tests | `pnpm dev` with a Vite dev server | manual only | not covered here |
 | Production-build tests | `pnpm test:e2e`: Playwright Electron mode against `out/` (unpackaged) | `tests/e2e/` | existing suite, not re-run here |
 | **Packaged-executable tests** | the electron-builder output `dist/win-unpacked/NecroAmp.exe` | `tests/e2e-packaged/` | **this report** |
-| Installer tests | NSIS setup install, launch, uninstall; portable `.exe` | none | **not automated, not run** |
+| Installer tests | NSIS silent install and uninstall, portable `.exe`, DMG, AppImage, DEB: static suite on the installed layout plus a liveness check | `scripts/verify-installers.mjs` | see the platform matrix below |
 | Human acceptance | listening, visual judgment, real dialogs | humans only | **pending; not granted by this report** |
 
 ## How to run
@@ -60,12 +60,11 @@ Two consecutive full runs: **11 passed, 0 failed, 0 skipped** each (about 1.0 to
 ## Not verified (gaps)
 
 - **Audibility.** Automation proves the media element advances and the analyser produces data. No one listened. Human acceptance is still pending.
-- **Native application menu of the packaged build.** It was not read, because the packaged build gives no main-process handle. Only the in-app menu bar was exercised. The native menu is covered by the production-build suite (`native-menu.spec.ts`). Whether the packaged View menu still lists Reload or Toggle DevTools was not observed.
+- **Native application menu of the packaged build.** On macOS the suite reads it and clicks View > Skin through System Events (accessibility API). On Windows and Linux the native menu is hidden behind the in-app menu bar and only the in-app menu is exercised; the native menu is covered by the production-build suite (`native-menu.spec.ts`).
 - **Real native file dialogs, drag and drop, folder scan in the packaged build.**
 - **NecroGit against GitHub** (sign-in, browsing). Only workspace availability was checked, offline. The status bar shows "Connected" in a fresh profile without a token. This was not investigated; a human should check the label's meaning.
-- **Installer tests**: NSIS install, Start menu and desktop shortcuts, uninstall, portable `.exe`. None were run.
-- **Platforms**: only Windows x64 was validated. macOS (arm64, x64) and Linux (AppImage, DEB) were **not** validated. The launcher has default paths for them, and the runtime suite skips off Windows.
-- CI: the suite has not been run on a GitHub Actions runner. It needs a desktop session, which Windows runners have.
+- **Installer shortcuts**: Start menu and desktop shortcuts, file associations and the Gatekeeper/SmartScreen prompts are not checked. The installers themselves are exercised by `scripts/verify-installers.mjs` (see matrix).
+- **Platforms**: see the platform matrix. Everything past the section "Results (Windows x64 ...)" below was written when only Windows was validated; the matrix supersedes it.
 
 ## Defects and findings
 
@@ -81,3 +80,18 @@ No functional product defect was found in the packaged Windows x64 build within 
 - The associated icon of `dist/win-unpacked/NecroAmp.exe` differs from the stock `electron.exe` icon (PNG hash comparison of the extracted 32x32 icon). Visual quality of the icon was not judged.
 - `pnpm.cmd test:e2e:packaged`: **11 passed, 0 failed, 0 skipped** (1.6 min).
 - `app.asar` inspected with `@electron/asar` 3.4.1 `list`: 333 entries, containing only `out/main`, `out/preload`, `out/renderer`, `package.json` and `node_modules/zod`. A search for `wasm-media`, `tests`, `fixture`, `__fixtures__`, `docs`, `.agents`, `.kiro`, `axe-core`, `.map` and `.d.` found no match. The `files` allow-list already excludes all of these, so no extra negative patterns were added.
+
+## Platform matrix (FEAT-002, GitHub Actions, 2026-11-30)
+
+Workflow: `.github/workflows/release.yml` job `build` (matrix). Packaged tests: `tests/e2e-packaged`. The shipped build gets the static, switch-guard and tamper tests. The harness build (`pnpm package:harness`, same code, fuses and asar settings plus `necroampTestHarness` in `app.asar/package.json`) gets the runtime tests. Installers come from `scripts/verify-installers.mjs`.
+
+| Platform | Runner | Smoke suite (run 46511597029) | Installer verification | Tamper test | Not automated |
+|---|---|---|---|---|---|
+| win-x64 | windows-2025 | 18 passed, 1 skipped (opt-in screenshots) | NSIS silent install, static suite on the installed dir, liveness, silent uninstall, portable liveness (6 checks) | tamper refused, control alive | SmartScreen, shortcuts |
+| mac-arm64 | macos-15 | 18 passed, 1 skipped | DMG mounted, app copied, static suite, liveness (4 checks) | tamper refused, control alive | Gatekeeper (ad-hoc signed, not notarized) |
+| mac-x64 | macos-15-intel | 18 passed, 1 skipped | same as mac-arm64 | tamper refused, control alive | Gatekeeper |
+| linux-x64 | ubuntu-24.04 | 17 passed, 2 skipped (tamper on Linux, opt-in screenshots) | DEB control fields, payload, icons, desktop entry; AppImage extracted, static suite, liveness under xvfb (8 checks) | skipped: Electron does not enforce ASAR integrity on Linux (official docs); control alive | package manager install of the DEB |
+
+Runs on head `0c36dac` (smoke not yet required): Release build `46508767871` attempt 1 and attempt 2 (`gh run rerun`) both green on all four jobs, CI `46508767807` green. Required flip at `4ccd636`: Release build `46511597029` green with `smoke_required=true` on all four platforms (`smoke-<id>.txt`: smoke_outcome=success, installers_outcome=success), CI `46511596892` green. Earlier diagnostic runs: `46502648262` and `46505354757` (macOS runtime failures: no in-app menu bar on macOS, and the renderer ignores a bare `skins.setActive`), fixed by driving the native menu through System Events.
+
+Findings: the macOS tamper test requires the header hash in `Info.plist` `ElectronAsarIntegrity` to equal the SHA-256 of the real `app.asar` header (tested on both mac jobs); on Windows the same hash is found in the exe resource (tested). Linux behavior comes from https://www.electronjs.org/docs/latest/tutorial/asar-integrity (macOS >= 16, Windows >= 30 only). The tamper test flips one hex digit of a per-file hash inside the asar JSON header, so only the integrity check can reject the copy. No product defect was found.
