@@ -4,7 +4,16 @@
 // writes Chromium profile files, then cleans up. It never publishes anything and needs no network or secrets.
 // Usage: node scripts/verify-installers.mjs [--dist dist]
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +45,7 @@ function run(cmd, args, options = {}) {
 
 /** Static packaged suite (fuses, contents, ASAR integrity metadata, icon, harness flag) against an installed layout. */
 function staticSuite(exe) {
-  const grep = 'static package contents|ASAR integrity metadata and icons';
+  const grep = 'static package contents|license notices|ASAR integrity metadata and icons';
   const cli = path.join(root, 'node_modules', '@playwright', 'test', 'cli.js');
   const args = [cli, 'test', '-c', 'playwright.packaged.config.ts', '--grep', grep];
   const [cmd, rest] =
@@ -55,6 +64,86 @@ function staticSuite(exe) {
   return { ok: r.status === 0, output: `${r.stdout}\n${r.stderr}` };
 }
 
+const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+/** Walks a directory and returns every path relative to it (files and directories, not following symlinks). */
+function walk(dir, base = dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    out.push(path.relative(base, full).split(path.sep).join('/'));
+    if (entry.isDirectory()) walk(full, base, out);
+  }
+  return out;
+}
+const BANNED_SEGMENTS = new Set([
+  'tests',
+  'fixtures',
+  'docs',
+  '.agents',
+  '.kiro',
+  '.worktrees',
+  'wasm-media-encoders',
+  'axe-core',
+]);
+/**
+ * Test-only and internal-resource exclusion plus license and skin record checks on an installed or unpacked layout:
+ * no test, fixture, docs, agent or source-map paths anywhere on disk, no test-only dependency or harness flag inside
+ * app.asar, and LICENSE, THIRD_PARTY_NOTICES.md and the skin license records present in resources.
+ */
+function checkContents(label, appRoot, resourcesDir) {
+  const paths = walk(appRoot);
+  const offenders = paths.filter(
+    (p) => p.endsWith('.map') || p.split('/').some((segment) => BANNED_SEGMENTS.has(segment)),
+  );
+  record(
+    label +
+      ': no test, fixture, docs, agent or source-map paths on disk (' +
+      paths.length +
+      ' entries scanned)',
+    offenders.length === 0,
+    offenders.slice(0, 10).join(', '),
+  );
+  const asar = readFileSync(path.join(resourcesDir, 'app.asar')).toString('latin1');
+  const banned = [
+    'wasm-media-encoders',
+    'axe-core',
+    'tests/fixtures',
+    '.agents/',
+    '.kiro/',
+    '.worktrees',
+  ];
+  const found = banned.filter((n) => asar.includes(n));
+  if (/"necroampTestHarness"\s*:\s*true/.test(asar)) found.push('necroampTestHarness: true');
+  record(
+    label + ': app.asar has no test-only dependency, internal path or harness flag',
+    found.length === 0,
+    found.join(', '),
+  );
+  const needed = [
+    'LICENSE',
+    'THIRD_PARTY_NOTICES.md',
+    'skins/morgul-revenant/LICENSE-ASSETS.md',
+    'skins/morgul-revenant/PROVENANCE.md',
+    'skins/analog-1984/LICENSE-ASSETS.md',
+  ];
+  const missing = needed.filter((n) => !existsSync(path.join(resourcesDir, n)));
+  record(
+    label + ': resources carry the license notices and skin license records',
+    missing.length === 0,
+    missing.join(', '),
+  );
+}
+/** Icon files bundled by the repository (resources/icons/*.png and resources/icon.png) keyed by SHA-256. */
+function repoIconHashes() {
+  const dir = path.join(root, 'resources', 'icons');
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.png'))
+    .map((f) => path.join(dir, f));
+  files.push(path.join(root, 'resources', 'icon.png'));
+  return new Set(files.map(sha256));
+}
+function parseDesktopIcon(desktopFile) {
+  return /^Icon=(.+)$/m.exec(readFileSync(desktopFile, 'utf8'))?.[1]?.trim();
+}
 function killTree(child) {
   if (process.platform === 'win32') {
     spawnSync('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' });
@@ -92,6 +181,12 @@ async function liveness(exe, extraArgs = []) {
 }
 
 async function checkInstalled(label, exe, extraArgs = []) {
+  if (process.platform === 'darwin') {
+    const contents = path.dirname(path.dirname(exe));
+    checkContents(label, path.dirname(contents), path.join(contents, 'Resources'));
+  } else {
+    checkContents(label, path.dirname(exe), path.join(path.dirname(exe), 'resources'));
+  }
   const s = staticSuite(exe);
   record(
     `${label}: static packaged suite on the installed layout`,
@@ -165,6 +260,33 @@ async function linux() {
     /\/usr\/share\/applications\/.*\.desktop/.test(files) &&
       /\/usr\/share\/icons\/hicolor\/.*\/apps\/.*\.png/.test(files),
   );
+  const debIcons = walk(path.join(debRoot, 'usr', 'share', 'icons', 'hicolor')).filter((p) =>
+    p.endsWith('.png'),
+  );
+  const desktops = walk(path.join(debRoot, 'usr', 'share', 'applications')).filter((p) =>
+    p.endsWith('.desktop'),
+  );
+  const iconName =
+    desktops.length === 1
+      ? parseDesktopIcon(path.join(debRoot, 'usr', 'share', 'applications', desktops[0]))
+      : undefined;
+  const ours = repoIconHashes();
+  const debIconHashes = debIcons.map((p) =>
+    sha256(path.join(debRoot, 'usr', 'share', 'icons', 'hicolor', p)),
+  );
+  record(
+    'DEB: .desktop Icon= names a hicolor icon and the icons are the repository icons, not stock Electron',
+    iconName !== undefined &&
+      debIcons.some((p) => path.basename(p, '.png') === iconName) &&
+      debIconHashes.length > 0 &&
+      debIconHashes.every((h) => ours.has(h)),
+    'Icon=' +
+      String(iconName) +
+      ', ' +
+      debIcons.length +
+      ' hicolor PNGs, matching repository icons: ' +
+      debIconHashes.filter((h) => ours.has(h)).length,
+  );
   const debExe = path.join(debRoot, 'opt', 'NecroAmp', 'necroamp');
   record(
     'DEB: payload contains necroamp and resources/app.asar',
@@ -182,6 +304,14 @@ async function linux() {
     existsSync(aiExe) &&
       existsSync(path.join(appDir, 'squashfs-root', 'resources', 'app.asar')) &&
       readdirSync(path.join(appDir, 'squashfs-root')).some((f) => /\.(png|svg)$/.test(f)),
+  );
+  const aiIcons = readdirSync(path.join(appDir, 'squashfs-root')).filter((f) => f.endsWith('.png'));
+  const aiOurs = repoIconHashes();
+  record(
+    'AppImage: top-level icon is a repository icon, not stock Electron',
+    aiIcons.length > 0 &&
+      aiIcons.every((f) => aiOurs.has(sha256(path.join(appDir, 'squashfs-root', f)))),
+    aiIcons.join(', '),
   );
   if (existsSync(aiExe)) await checkInstalled('AppImage', aiExe);
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });

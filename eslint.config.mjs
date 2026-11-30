@@ -63,6 +63,7 @@ export default tseslint.config(
       'out',
       'dist',
       'dist-harness',
+      'dist-repro',
       'coverage',
       'test-results',
       'playwright-report',
