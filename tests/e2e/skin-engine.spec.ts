@@ -500,6 +500,7 @@ test.describe('accessibility scan per skin', () => {
           id: v.id,
           impact: v.impact,
           nodes: v.nodes.map((n) => n.target.join(' ')).slice(0, 6),
+          detail: v.nodes.flatMap((n) => n.any.map((a) => a.message)).slice(0, 6),
         }));
       test.info().annotations.push({
         type: 'axe',

@@ -76,6 +76,7 @@ export async function shutdownApp(launched: LaunchedApp): Promise<void> {
 
 export async function firstWindow(app: ElectronApplication): Promise<Page> {
   const page = await app.firstWindow();
+  appOfPage.set(page, app);
   await page.waitForLoadState('domcontentloaded');
   return page;
 }
@@ -103,9 +104,7 @@ export const test = base.extend<Fixtures>({
     await use(launched.app);
   },
   page: async ({ app }, use) => {
-    const page = await firstWindow(app);
-    appOfPage.set(page, app);
-    await use(page);
+    await use(await firstWindow(app));
   },
 });
 
