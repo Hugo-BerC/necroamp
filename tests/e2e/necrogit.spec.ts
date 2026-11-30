@@ -89,7 +89,12 @@ async function startMock(mode: 'ok' | 'rate-limited' = 'ok'): Promise<MockGithub
       reply(res, 200, fileFixture('package.json', '{\n  "name": "spectral-amp"\n}\n'));
     else if (p === '/repos/necro-test/spectral-amp/contents/logo.png')
       reply(res, 200, binaryFileFixture);
-    else if (p === '/repos/necro-test/spectral-amp/contents/src') reply(res, 200, []);
+    else if (p === '/repos/necro-test/spectral-amp/contents/src')
+      reply(res, 200, [{ type: 'dir', name: 'audio', path: 'src/audio', sha: 'a1', size: 0 }]);
+    else if (p === '/repos/necro-test/spectral-amp/contents/src/audio')
+      reply(res, 200, [fileFixture('src/audio/nested-engine.ts', NESTED_SOURCE)]);
+    else if (p === '/repos/necro-test/spectral-amp/contents/src/audio/nested-engine.ts')
+      reply(res, 200, fileFixture('src/audio/nested-engine.ts', NESTED_SOURCE));
     else if (p === '/repos/necro-test/spectral-amp/actions/workflows')
       reply(res, 200, workflowsFixture);
     else if (p.startsWith('/repos/necro-test/spectral-amp/actions/')) reply(res, 200, runsFixture);
@@ -112,6 +117,7 @@ async function redirectGithub(app: ElectronApplication, port: number): Promise<v
     }) as typeof ses.fetch;
   }, port);
 }
+const NESTED_SOURCE = 'export const nestedMarker = 42;\n';
 let files: AudioFiles;
 let mock: MockGithub | null = null;
 
@@ -171,6 +177,18 @@ test.describe('NecroGit (mocked GitHub)', () => {
     await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
     // No Authorization header ever reached the mock (anonymous browsing).
     expect(mock.requests.length).toBeGreaterThan(0);
+  });
+
+  test('expands nested directories and opens a nested source file', async ({ app, page }) => {
+    mock = await startMock();
+    await redirectGithub(app, mock.port);
+    await waitForSkin(page, 'foundation');
+    await openRepo(page);
+    await page.getByText('src', { exact: true }).first().click();
+    await page.getByText('audio', { exact: true }).first().click();
+    await page.getByText('nested-engine.ts', { exact: true }).first().click();
+    await expect(page.getByText('nestedMarker').first()).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
   });
 
   test('skin switch keeps playback and GitHub navigation', async ({ app, page }) => {
