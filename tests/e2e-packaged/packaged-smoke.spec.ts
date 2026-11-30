@@ -62,7 +62,7 @@ const IS_MAC = process.platform === 'darwin';
  */
 async function switchSkin(page: Page, id: SkinId, name: string): Promise<void> {
   if (IS_MAC) {
-    await page.evaluate(
+    const result = await page.evaluate(
       (skinId) =>
         (
           window.necroamp as unknown as {
@@ -71,11 +71,22 @@ async function switchSkin(page: Page, id: SkinId, name: string): Promise<void> {
         ).skins.setActive({ skinId }),
       id,
     );
+    expect(JSON.stringify(result), `skins.setActive(${id}) response`).toContain('"ok":true');
   } else {
     await page.getByRole('menuitem', { name: 'View', exact: true }).click();
     await page.getByRole('menuitemradio', { name, exact: true }).click();
   }
-  await waitForSkin(page, id);
+  try {
+    await waitForSkin(page, id);
+  } catch (error) {
+    const seen = await page
+      .evaluate(() => {
+        const root = document.querySelector<HTMLElement>('[data-part="skin-root"]');
+        return root === null ? 'no skin root' : JSON.stringify({ ...root.dataset });
+      })
+      .catch(() => 'page unavailable');
+    throw new Error(`skin ${id} did not become ready; skin root: ${seen}`, { cause: error });
+  }
 }
 test.describe('packaged executable: static package contents', () => {
   test('fuses read from the binary match the production policy', () => {
