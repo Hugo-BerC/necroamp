@@ -19,8 +19,8 @@ const PRODUCTION_CSP = [
   "default-src 'none'",
   "script-src 'self'",
   "style-src 'self'",
-  "img-src 'self' media://art",
-  "font-src 'self'",
+  "img-src 'self' media://art media://skin",
+  "font-src 'self' media://skin",
   "connect-src 'none'",
   "object-src 'none'",
   "base-uri 'none'",
@@ -31,7 +31,18 @@ const PRODUCTION_CSP = [
   'media-src media://track',
   "manifest-src 'none'",
 ].join('; ');
-const REGIONS = ['Player', 'Playlist', 'Equalizer', 'Visualizer', 'Skins', 'GitHub (optional)'];
+// Skin Engine: the skin shell names nine player regions (track info to status).
+const REGIONS = [
+  'Now playing',
+  'Artwork',
+  'Transport',
+  'Seek',
+  'Volume',
+  'Visualizer',
+  'Equalizer',
+  'Playlist',
+  'Status',
+];
 
 test.describe('startup and visible regions', () => {
   test('opens exactly one visible window on app://renderer with the product title', async ({
@@ -48,21 +59,19 @@ test.describe('startup and visible regions', () => {
     expect(state).toEqual({ count: 1, visible: true });
   });
 
-  test('renders the heading, tagline and six labelled regions', async ({ page }) => {
+  test('renders the heading and nine labelled regions', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('NecroAmp');
-    await expect(page.getByText('Code. Listen. Repeat.')).toBeVisible();
     for (const name of REGIONS) {
       await expect(page.getByRole('region', { name })).toBeVisible();
     }
-    await expect(page.getByRole('region')).toHaveCount(6);
+    await expect(page.getByRole('region')).toHaveCount(9);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
   test('shows the version and platform reported by main over real IPC', async ({ page }) => {
-    await expect(page.getByText(pkg.version, { exact: true })).toBeVisible();
-    await expect(
-      page.getByText(PLATFORM_LABEL[process.platform] ?? '?', { exact: true }),
-    ).toBeVisible();
+    await expect(page.locator('[data-part="app-version"]')).toHaveText(
+      `NecroAmp ${pkg.version} · ${PLATFORM_LABEL[process.platform] ?? '?'}`,
+    );
     await expect(page.getByText('Connected')).toBeVisible();
   });
 
@@ -143,13 +152,15 @@ test.describe('sandboxed preload and live web preferences', () => {
           Object.isFrozen(app) &&
           Object.isFrozen(bridge['library']) &&
           Object.isFrozen(bridge['playlist']) &&
-          Object.isFrozen(bridge['menu']),
+          Object.isFrozen(bridge['menu']) &&
+          Object.isFrozen(bridge['skins']) &&
+          Object.isFrozen(bridge['window']),
         getInfoType: typeof app['getInfo'],
         rawIpc: Object.keys(window).filter((k) => /ipc|invoke|send/i.test(k)),
       };
     });
     expect(shape).toEqual({
-      keys: ['app', 'library', 'playlist', 'menu'],
+      keys: ['app', 'library', 'playlist', 'menu', 'skins', 'window'],
       appKeys: ['getInfo'],
       frozen: true,
       getInfoType: 'function',
@@ -171,7 +182,12 @@ test.describe('sandboxed preload and live web preferences', () => {
 });
 
 test.describe('production CSP and app:// loading', () => {
-  test('serves index.html with the frozen production CSP header and nosniff', async ({ app }) => {
+  test('serves index.html with the frozen production CSP header and nosniff', async ({
+    app,
+    page,
+  }) => {
+    // Skin Engine: app:// is installed after the skin scan (D-003), so wait for the first window.
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const headers = await app.evaluate(async ({ net }) => {
       const res = await net.fetch('app://renderer/index.html');
       return {
@@ -189,7 +205,9 @@ test.describe('production CSP and app:// loading', () => {
 
   test('allows only self and media://art for images and only media://track for media', async ({
     app,
+    page,
   }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const csp = await app.evaluate(async ({ net }) => {
       const res = await net.fetch('app://renderer/index.html');
       return res.headers.get('content-security-policy') ?? '';
@@ -198,12 +216,14 @@ test.describe('production CSP and app:// loading', () => {
       const directive = csp.split('; ').find((d) => d.startsWith(name + ' '));
       return directive === undefined ? [] : directive.split(' ').slice(1);
     };
-    expect(sources('img-src')).toEqual(["'self'", 'media://art']);
+    expect(sources('img-src')).toEqual(["'self'", 'media://art', 'media://skin']);
     expect(sources('media-src')).toEqual(['media://track']);
     // Everything in img-src other than the two allowed sources must be absent, including every
     // other media:// host and every network, data, blob and file source.
     const img = sources('img-src')
-      .filter((source) => source !== "'self'" && source !== 'media://art')
+      .filter(
+        (source) => source !== "'self'" && source !== 'media://art' && source !== 'media://skin',
+      )
       .join(' ');
     expect(img).toBe('');
     const imgAll = sources('img-src').join(' ');
@@ -228,6 +248,11 @@ test.describe('production CSP and app:// loading', () => {
     for (const directive of csp.split('; ')) {
       const [name = '', ...values] = directive.split(' ');
       if (name === 'img-src' || name === 'media-src') continue;
+      // Skin Engine: font-src admits media://skin (bundled skin fonts) and nothing else from media.
+      if (name === 'font-src') {
+        expect(values, name).toEqual(["'self'", 'media://skin']);
+        continue;
+      }
       expect(values.join(' '), name).not.toContain('media:');
     }
   });
@@ -409,6 +434,6 @@ test.describe('navigation, new windows and permissions', () => {
     for (const frame of subframes) {
       expect(frame.url()).not.toBe('app://renderer/index.html');
     }
-    await expect(page.getByRole('region')).toHaveCount(6);
+    await expect(page.getByRole('region')).toHaveCount(9);
   });
 });

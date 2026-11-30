@@ -1,0 +1,52 @@
+/* Grid template, gap and padding are written by LayoutEngine from the skin descriptor. */
+.grid {
+  display: grid;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  /* No scrolling shell: only the playlist body scrolls. */
+  overflow: hidden;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.slot > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.slot[data-slot-region='track-info'] {
+  grid-area: track-info;
+}
+.slot[data-slot-region='artwork'] {
+  grid-area: artwork;
+}
+.slot[data-slot-region='transport'] {
+  grid-area: transport;
+}
+.slot[data-slot-region='seek'] {
+  grid-area: seek;
+}
+.slot[data-slot-region='volume'] {
+  grid-area: volume;
+}
+.slot[data-slot-region='visualization'] {
+  grid-area: visualization;
+}
+.slot[data-slot-region='equalizer'] {
+  grid-area: equalizer;
+}
+.slot[data-slot-region='playlist'] {
+  grid-area: playlist;
+}
+.slot[data-slot-region='status'] {
+  grid-area: status;
+}
+.slot[data-slot-region='github'] {
+  grid-area: github;
+}

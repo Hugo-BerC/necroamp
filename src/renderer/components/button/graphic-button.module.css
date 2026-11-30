@@ -1,0 +1,168 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--na-btn-w, var(--na-control-size));
+  height: var(--na-btn-h, var(--na-control-size));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--na-color-text);
+  font: inherit;
+  font-size: var(--na-font-size-2);
+  cursor: pointer;
+  filter: brightness(var(--na-btn-b-normal, 1))
+    drop-shadow(0 0 calc(var(--na-btn-g-normal, 0) * 8px) var(--na-color-glow));
+  transform: translateY(calc(var(--na-btn-y-normal, 0) * 1px));
+  transition:
+    filter var(--na-duration-fast, 100ms),
+    transform var(--na-duration-fast, 100ms);
+}
+
+.button[data-has-text='true'] {
+  padding: 0 var(--na-space-3);
+}
+
+/* Outer layer: the control border. Inner layer: the face. Both follow the shape. */
+.face,
+.fill {
+  position: absolute;
+  pointer-events: none;
+}
+
+.face {
+  inset: 0;
+  background: var(--na-color-border-control);
+}
+
+.fill {
+  inset: var(--na-border-width);
+  background-color: var(--na-color-surface-raised);
+  background-image: var(--na-btn-face, none);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--na-space-2);
+  min-width: 0;
+}
+
+.icon {
+  display: inline-flex;
+  width: calc(min(var(--na-btn-w, 36px), var(--na-btn-h, 36px)) * var(--na-btn-icon-scale, 0.55));
+  height: calc(min(var(--na-btn-w, 36px), var(--na-btn-h, 36px)) * var(--na-btn-icon-scale, 0.55));
+}
+
+.text {
+  white-space: nowrap;
+}
+
+/* Shapes. Clipped shapes clip both layers so the border follows the outline. */
+.button[data-shape='rect'] .face,
+.button[data-shape='rect'] .fill {
+  border-radius: var(--na-radius-1);
+}
+.button[data-shape='rounded-rect'] .face,
+.button[data-shape='rounded-rect'] .fill {
+  border-radius: calc(var(--na-radius-2) + 2px);
+}
+.button[data-shape='circle'] .face,
+.button[data-shape='circle'] .fill {
+  border-radius: 50%;
+}
+.button[data-shape='arch'] .face,
+.button[data-shape='arch'] .fill {
+  border-radius: 50% 50% var(--na-radius-1) var(--na-radius-1) / 45% 45% var(--na-radius-1)
+    var(--na-radius-1);
+}
+.button[data-shape='diamond'] .face,
+.button[data-shape='diamond'] .fill {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.button[data-shape='hexagon'] .face,
+.button[data-shape='hexagon'] .fill {
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+/* Inset more on clipped shapes so the border stays visible along diagonal edges. */
+.button[data-shape='diamond'] .fill,
+.button[data-shape='hexagon'] .fill {
+  inset: calc(var(--na-border-width) + 1px);
+}
+
+/* States. Order matters: checked, hover, pressed, then disabled. */
+.button[aria-pressed='true'] {
+  filter: brightness(var(--na-btn-b-checked, 1))
+    drop-shadow(0 0 calc(var(--na-btn-g-checked, 0) * 8px) var(--na-color-glow));
+  transform: translateY(calc(var(--na-btn-y-checked, 0) * 1px));
+}
+.button[aria-pressed='true'] .fill {
+  background-image: var(--na-btn-face-checked, var(--na-btn-face, none));
+}
+.button:hover:not([aria-disabled='true']) {
+  filter: brightness(var(--na-btn-b-hover, 1.2))
+    drop-shadow(0 0 calc(var(--na-btn-g-hover, 0) * 8px) var(--na-color-glow));
+  transform: translateY(calc(var(--na-btn-y-hover, 0) * 1px));
+}
+.button:hover:not([aria-disabled='true']) .fill {
+  background-image: var(--na-btn-face-hover, var(--na-btn-face, none));
+}
+.button:active:not([aria-disabled='true']) {
+  filter: brightness(var(--na-btn-b-pressed, 0.85))
+    drop-shadow(0 0 calc(var(--na-btn-g-pressed, 0) * 8px) var(--na-color-glow));
+  transform: translateY(calc(var(--na-btn-y-pressed, 1) * 1px));
+}
+.button:active:not([aria-disabled='true']) .fill {
+  background-image: var(--na-btn-face-pressed, var(--na-btn-face, none));
+}
+/* Unavailable is shown by dimming and a dashed outline, not by color alone. */
+.button[aria-disabled='true'] {
+  color: var(--na-color-text-disabled);
+  cursor: not-allowed;
+  filter: brightness(var(--na-btn-b-disabled, 0.6));
+  transform: translateY(calc(var(--na-btn-y-disabled, 0) * 1px));
+}
+.button[aria-disabled='true'] .fill {
+  background-image: var(--na-btn-face-disabled, var(--na-btn-face, none));
+}
+.button[aria-disabled='true'] .face {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--na-color-border-control) 0 3px,
+    transparent 3px 5px
+  );
+}
+
+@media (forced-colors: active) {
+  .face {
+    background: CanvasText;
+  }
+  .fill {
+    background: ButtonFace;
+  }
+  .button {
+    color: ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

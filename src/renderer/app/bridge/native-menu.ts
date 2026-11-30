@@ -6,7 +6,11 @@ import type { MenuClient } from './necroamp-client';
  * action as the matching in-app control, so there is one code path per behavior. Returns a
  * disposer that unsubscribes from both directions.
  */
-export function connectNativeMenu(menu: MenuClient, playlist: PlaylistStore): () => void {
+export function connectNativeMenu(
+  menu: MenuClient,
+  playlist: PlaylistStore,
+  openSkinPicker: () => void = () => undefined,
+): () => void {
   const stopCommands = menu.onCommand((command) => {
     const state = playlist.getState();
     switch (command) {
@@ -18,6 +22,9 @@ export function connectNativeMenu(menu: MenuClient, playlist: PlaylistStore): ()
         break;
       case 'clear-playlist':
         void state.clearAndSave();
+        break;
+      case 'open-skin-picker':
+        openSkinPicker();
         break;
     }
   });

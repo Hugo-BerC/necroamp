@@ -25,7 +25,7 @@ export interface NecroampApi {
      */
     readonly onCommand: (
       listener: (command: {
-        readonly command: 'open-files' | 'open-folder' | 'clear-playlist';
+        readonly command: 'open-files' | 'open-folder' | 'clear-playlist' | 'open-skin-picker';
       }) => void,
     ) => () => void;
     /** Reports whether the playlist has tracks. Resolves to `menuReportStateResponseSchema`. */

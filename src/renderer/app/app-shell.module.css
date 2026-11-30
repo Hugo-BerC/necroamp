@@ -1,113 +1,80 @@
-.shell {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  height: 100%;
-  min-width: 0;
-  padding: var(--na-space-3);
-  gap: var(--na-space-3);
-}
-
-.header {
+/* Window: title bar on top, the skinned grid below. Nothing here scrolls. */
+.window {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--na-space-3) var(--na-space-5);
-  min-width: 0;
-  padding: var(--na-space-2) var(--na-space-3);
-  border: var(--na-border-width) solid var(--na-color-border-subtle);
-  border-radius: var(--na-radius-1);
-  background: var(--na-color-surface);
-}
-
-.header h1 {
-  font-size: var(--na-font-size-3);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.header [data-part='tagline'] {
-  color: var(--na-color-text-muted);
-}
-
-.header [data-part='app-info'],
-.header [data-part='status-indicators'] {
-  min-width: 0;
-}
-
-.header [data-part='app-info'] {
-  margin-inline-start: auto;
-}
-
-.header dl {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--na-space-2) var(--na-space-5);
-}
-
-.header dl > div {
-  display: flex;
-  gap: var(--na-space-2);
-  min-width: 0;
-}
-
-.header dt {
-  color: var(--na-color-text-muted);
-}
-
-.header dd {
-  overflow-wrap: anywhere;
-}
-
-.regions {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1fr);
-  /* min-content, not auto: frames have min-height 0, so an auto row could collapse to 0. */
-  grid-template-rows: min-content minmax(min-content, 1fr) minmax(min-content, 1fr) min-content;
-  grid-template-areas:
-    'player        player        player'
-    'playlist      visualization equalizer'
-    'playlist      visualization equalizer'
-    'skin-selector skin-selector github';
-  gap: var(--na-space-3);
+  flex: 1 1 auto;
+  flex-direction: column;
   min-width: 0;
   min-height: 0;
-  /* Regions size to their content; the window scrolls here, not inside each body. */
-  overflow: auto;
+  overflow: hidden;
+  border-width: 0;
+  border-radius: 0;
 }
 
-.regions > [data-region='player'] {
-  grid-area: player;
+.shell {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-width: 0;
+  border-radius: 0;
 }
 
-.regions > [data-region='playlist'] {
-  grid-area: playlist;
+.shell > main {
+  flex: 1 1 auto;
+  z-index: 1;
 }
 
-.regions > [data-region='visualization'] {
-  grid-area: visualization;
+.status {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--na-space-4);
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--na-font-size-1);
+  white-space: nowrap;
 }
 
-.regions > [data-region='equalizer'] {
-  grid-area: equalizer;
+.statusItem {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.regions > [data-region='skin-selector'] {
-  grid-area: skin-selector;
+.statusItem:empty,
+.statusItem > p:empty {
+  display: none;
 }
 
-.regions > [data-region='github'] {
-  grid-area: github;
+.statusItem > p {
+  overflow: hidden;
+  font-size: var(--na-font-size-1);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-@media (max-width: 899px) {
-  .regions {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: min-content repeat(3, minmax(min-content, 1fr)) min-content;
-    grid-template-areas:
-      'player        player'
-      'playlist      visualization'
-      'playlist      visualization'
-      'equalizer     equalizer'
-      'skin-selector github';
-  }
+.version {
+  margin-inline-start: auto;
+  color: var(--na-color-text-muted);
+}
+
+.grip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(
+    135deg,
+    transparent 0 45%,
+    var(--na-color-border-control) 45% 55%,
+    transparent 55% 70%,
+    var(--na-color-border-control) 70% 80%,
+    transparent 80%
+  );
+  pointer-events: none;
 }

@@ -1,0 +1,27 @@
+/*
+ * Generic skin surface. The --na-s-* properties are set per element by useSurface and point at the
+ * skin's --na-surface-<key>-* properties. Without a declared surface the token defaults apply.
+ */
+.surface {
+  position: relative;
+  border: var(--na-border-width) solid var(--na-color-border-subtle);
+  border-radius: var(--na-s-radius, var(--na-radius-1));
+  background-color: var(--na-s-color, var(--na-color-surface));
+  background-image: var(--na-s-image, none);
+  background-size: var(--na-s-size, auto);
+  background-position: var(--na-s-position, 0 0);
+  background-repeat: var(--na-s-repeat, no-repeat);
+  background-blend-mode: var(--na-s-blend, normal);
+  box-shadow: var(--na-s-shadow, none);
+}
+
+.surface[data-framed='true'] {
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--na-s-frame-width);
+  border-image-source: var(--na-s-frame-source);
+  border-image-slice: var(--na-s-frame-slice);
+  border-image-repeat: stretch;
+  /* The nine-slice frame replaces the border, so the radius would only clip the art. */
+  border-radius: 0;
+}

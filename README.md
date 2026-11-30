@@ -95,6 +95,8 @@ Project-specific Kiro configuration is maintained in the
 
 Desktop Foundation (branch `feature/desktop-foundation`): the Electron main process, sandboxed preload, typed IPC and a React shell with six placeholder regions are implemented and tested on Windows x64. Playback, playlists, equalizer, visualizer, skins and GitHub features are not implemented yet. macOS and Linux are not verified. Installers are not built. See `docs/engineering/desktop-foundation-delivery-report.md`.
 
+Skin Engine (branch `feature/skin-engine`, not merged): declarative skins with two bundled original skins, Morgul Revenant and Analog 1984, and the embedded Foundation fallback. Switch skins from View > Skin. Skin installation from outside the repository is not supported. Packaged builds do not yet include the skins. Docs: [manifest reference](docs/design/skin-manifest.md), [authoring guide](docs/design/skin-authoring-guide.md), [architecture](docs/architecture/skin-engine.md), [screenshots](docs/screenshots/skin-engine/). Open findings: docs/engineering/backlog.md. Human acceptance has not been given.
+
 To launch the production build locally: `pnpm.cmd build; pnpm.cmd exec electron-vite preview`.
 
 ## License

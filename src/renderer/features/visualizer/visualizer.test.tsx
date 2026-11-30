@@ -1,8 +1,11 @@
 import { act, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'zustand';
 import type { AudioProcessing } from '@renderer/audio';
 import { STRINGS } from '@renderer/app/strings/en';
+import { SkinContext } from '@renderer/app/skin/skin-context';
+import { makeTestSkin } from '@renderer/app/skin/skin-fixtures.test.support';
 import { AudioProcessingProvider } from '@renderer/stores/audio-processing-context';
 import type { PlayerStore } from '@renderer/stores/player-store';
 import { PlayerStoreProvider } from '@renderer/stores/player-store-context';
@@ -10,10 +13,12 @@ import { VisualizerRegion } from './visualizer-region';
 
 const fills: string[] = [];
 let frameCallbacks: ((t: number) => void)[] = [];
+let clock = 0;
 
-function fakeProcessing(active: boolean): AudioProcessing {
+function fakeProcessing(active: boolean): AudioProcessing & { readonly disposed: () => boolean } {
   const frequency = new Uint8Array(1024).fill(200);
   const waveform = new Uint8Array(2048).fill(200);
+  let disposed = false;
   return {
     ensureReady: () => Promise.resolve(true),
     setEq: () => undefined,
@@ -27,7 +32,10 @@ function fakeProcessing(active: boolean): AudioProcessing {
     getFrequencyData: () => (active ? frequency : null),
     getWaveformData: () => (active ? waveform : null),
     getSampleRate: () => 48000,
-    dispose: () => undefined,
+    dispose: () => {
+      disposed = true;
+    },
+    disposed: () => disposed,
   };
 }
 
@@ -39,9 +47,10 @@ function fakePlayer(status: string): PlayerStore {
 function runFrame(): void {
   const callbacks = frameCallbacks;
   frameCallbacks = [];
+  clock += 40;
   act(() => {
     callbacks.forEach((cb) => {
-      cb(0);
+      cb(clock);
     });
   });
 }
@@ -53,19 +62,29 @@ beforeEach(() => {
   vi.stubGlobal('cancelAnimationFrame', () => {
     frameCallbacks = [];
   });
+  const gradient = { addColorStop: vi.fn() };
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
     () =>
       ({
         set fillStyle(value: string) {
-          fills.push(value);
+          fills.push(String(value));
         },
         strokeStyle: '',
         lineWidth: 0,
+        globalAlpha: 1,
+        shadowBlur: 0,
+        shadowColor: '',
+        lineCap: 'butt',
         fillRect: vi.fn(),
+        clearRect: vi.fn(),
         beginPath: vi.fn(),
+        closePath: vi.fn(),
         moveTo: vi.fn(),
         lineTo: vi.fn(),
+        arc: vi.fn(),
         stroke: vi.fn(),
+        fill: vi.fn(),
+        createLinearGradient: () => gradient,
       }) as unknown as CanvasRenderingContext2D,
   );
 });
@@ -87,15 +106,22 @@ function renderWith(processing: AudioProcessing, player: PlayerStore) {
 }
 
 describe('visualizer region', () => {
-  it('shows the inert placeholder without audio processing', () => {
+  it('shows a labelled canvas and schedules nothing without audio processing', () => {
     render(<VisualizerRegion />);
-    expect(screen.getByText(STRINGS.visualizer.unavailable)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: STRINGS.visualizer.spectrumDescription })).toBeTruthy();
+    expect(frameCallbacks).toHaveLength(0);
   });
 
-  it('renders two labelled canvases', () => {
+  it('toggles between spectrum and waveform when the skin allows it', async () => {
     renderWith(fakeProcessing(true), fakePlayer('idle'));
+    const canvas = screen.getByRole('img', { name: STRINGS.visualizer.spectrumDescription });
+    expect(canvas).toHaveAttribute('data-part', 'spectrum-canvas');
+    await userEvent.click(screen.getByRole('button', { name: STRINGS.visualizer.showWaveform }));
+    expect(
+      screen.getByRole('img', { name: STRINGS.visualizer.waveformDescription }),
+    ).toHaveAttribute('data-part', 'waveform-canvas');
+    await userEvent.click(screen.getByRole('button', { name: STRINGS.visualizer.showSpectrum }));
     expect(screen.getByRole('img', { name: STRINGS.visualizer.spectrumDescription })).toBeTruthy();
-    expect(screen.getByRole('img', { name: STRINGS.visualizer.waveformDescription })).toBeTruthy();
   });
 
   it('schedules no frames while not playing', () => {
@@ -147,10 +173,55 @@ describe('visualizer region', () => {
     expect(fills.length).toBe(before);
   });
 
-  it('cancels the loop on unmount', () => {
-    const { unmount } = renderWith(fakeProcessing(true), fakePlayer('playing'));
+  it('cancels the loop on unmount and never disposes the audio processing', () => {
+    const processing = fakeProcessing(true);
+    const { unmount } = renderWith(processing, fakePlayer('playing'));
     unmount();
     expect(frameCallbacks).toHaveLength(0);
+    expect(processing.disposed()).toBe(false);
+  });
+
+  it('restarts drawing with the new skin settings on a skin change, keeping the graph', () => {
+    const processing = fakeProcessing(true);
+    const player = fakePlayer('playing');
+    const base = makeTestSkin('viz');
+    const skin = {
+      manifest: {
+        ...base.manifest,
+        visualization: {
+          ...base.manifest.visualization,
+          allowToggle: false,
+          defaultMode: 'waveform' as const,
+          waveform: { style: 'filled' as const, lineWidth: 2, color: '#b6e88a', glowRadius: 4 },
+          frameRate: 30 as const,
+        },
+      },
+      assetUrls: {},
+    };
+    const view = render(
+      <AudioProcessingProvider processing={processing}>
+        <PlayerStoreProvider store={player}>
+          <VisualizerRegion />
+        </PlayerStoreProvider>
+      </AudioProcessingProvider>,
+    );
+    view.rerender(
+      <SkinContext.Provider value={skin}>
+        <AudioProcessingProvider processing={processing}>
+          <PlayerStoreProvider store={player}>
+            <VisualizerRegion />
+          </PlayerStoreProvider>
+        </AudioProcessingProvider>
+      </SkinContext.Provider>,
+    );
+    expect(screen.queryByRole('button', { name: STRINGS.visualizer.showSpectrum })).toBeNull();
+    expect(
+      screen.getByRole('img', { name: STRINGS.visualizer.waveformDescription }),
+    ).toHaveAttribute('data-render', 'filled');
+    expect(frameCallbacks).toHaveLength(1);
+    runFrame();
+    expect(fills).toContain('#b6e88a');
+    expect(processing.disposed()).toBe(false);
   });
 
   it('works without a player store (never playing)', () => {

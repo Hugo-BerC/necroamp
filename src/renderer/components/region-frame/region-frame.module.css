@@ -3,29 +3,46 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border: var(--na-border-width) solid var(--na-color-border-subtle);
-  border-radius: var(--na-radius-1);
-  background: var(--na-color-surface);
+  overflow: hidden;
 }
 
+/* Skins hide the visible heading, never the accessible name. */
 .frame > [data-part='heading'] {
-  padding: var(--na-space-2) var(--na-space-3);
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  padding: var(--na-space-1) var(--na-space-3);
   background: var(--na-color-surface-raised);
   color: var(--na-color-text-muted);
+  font-family: var(--na-font-family-display);
   font-size: var(--na-font-size-1);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.frame[data-heading='visually-hidden'] > [data-part='heading'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .frame > [data-part='body'] {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
   flex: 1 1 auto;
-  gap: var(--na-space-3);
+  flex-direction: column;
+  gap: var(--na-space-2);
   min-width: 0;
   min-height: 0;
-  padding: var(--na-space-3);
-  overflow: auto;
+  padding: var(--na-region-inset, var(--na-space-3));
+  /* Regions fit their content by design. Only the playlist list scrolls. */
+  overflow: hidden;
   overflow-wrap: anywhere;
 }

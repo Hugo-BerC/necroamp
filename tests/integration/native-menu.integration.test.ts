@@ -138,7 +138,7 @@ describe('application menu template per platform', () => {
     },
   );
 
-  it('honours an initial enabled state and the View menu only in a development run', () => {
+  it('honours an initial enabled state and offers View > Skin always (ADR 0009), with reload and DevTools only in a development run', () => {
     const on = buildMenuTemplate({
       platform: 'linux',
       isDevRun: false,
@@ -148,10 +148,15 @@ describe('application menu template per platform', () => {
       .find((m) => m.label === 'File')
       ?.submenu?.find((i) => i.id === 'clear-playlist');
     expect(clear?.enabled).toBe(true);
-    expect(on.some((m) => m.label === 'View')).toBe(false);
-    expect(
-      buildMenuTemplate({ platform: 'linux', isDevRun: true }).some((m) => m.label === 'View'),
-    ).toBe(true);
+    const viewItems = (dev: boolean): string[] =>
+      (
+        buildMenuTemplate({ platform: 'linux', isDevRun: dev }).find((m) => m.label === 'View')
+          ?.submenu ?? []
+      ).map((i) => i.role ?? i.label ?? '');
+    expect(on.some((m) => m.label === 'View')).toBe(true);
+    expect(viewItems(false)).toContain('Skins…');
+    expect(viewItems(false)).not.toContain('reload');
+    expect(viewItems(true)).toContain('reload');
   });
 
   it('installAppMenu toggles only the Clear Playlist item on the installed menu', () => {
@@ -471,7 +476,14 @@ describe('menu:report-state', () => {
 describe('preload surface for the menu', () => {
   it('exposes exactly the typed members, frozen, and no raw IPC primitive', () => {
     const { api } = wire();
-    expect(Object.keys(api).sort()).toEqual(['app', 'library', 'menu', 'playlist']);
+    expect(Object.keys(api).sort()).toEqual([
+      'app',
+      'library',
+      'menu',
+      'playlist',
+      'skins',
+      'window',
+    ]);
     expect(Object.keys(api.menu).sort()).toEqual(['onCommand', 'reportPlaylistState']);
     expect(Object.isFrozen(api)).toBe(true);
     expect(Object.isFrozen(api.menu)).toBe(true);

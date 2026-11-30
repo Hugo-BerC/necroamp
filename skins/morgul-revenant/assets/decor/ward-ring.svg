@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
+  <g fill="none" stroke="#B6E88A">
+    <circle cx="140" cy="140" r="132" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="140" cy="140" r="122" stroke-opacity="0.8" stroke-width="3" stroke-dasharray="2 12.8"/>
+    <circle cx="140" cy="140" r="108" stroke-opacity="0.4" stroke-width="1"/>
+    <polygon points="140,40 240,140 140,240 40,140" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+  <g fill="#B6E88A" fill-opacity="0.8">
+    <polygon points="140,2 146,10 140,18 134,10"/>
+    <polygon points="278,140 270,146 262,140 270,134"/>
+    <polygon points="140,278 134,270 140,262 146,270"/>
+    <polygon points="2,140 10,134 18,140 10,146"/>
+  </g>
+</svg>

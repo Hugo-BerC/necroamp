@@ -113,7 +113,7 @@ test.describe('layout and keyboard', () => {
     [800, 600],
     [1920, 1080],
   ] as const) {
-    test(`lays out six non-overlapping regions without horizontal overflow at ${width}x${height}`, async ({
+    test(`lays out nine non-overlapping regions without horizontal overflow at ${width}x${height}`, async ({
       app,
       page,
     }) => {
@@ -134,7 +134,7 @@ test.describe('layout and keyboard', () => {
         }),
       }));
       expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth);
-      expect(metrics.boxes).toHaveLength(6);
+      expect(metrics.boxes).toHaveLength(9);
       for (const b of metrics.boxes) {
         expect(b.w, b.id ?? '').toBeGreaterThan(40);
         expect(b.h, b.id ?? '').toBeGreaterThan(20);
@@ -162,7 +162,13 @@ test.describe('layout and keyboard', () => {
     // button, input and select must be reached.
     const names = await page
       .locator('button, input:not([disabled]), select:not([disabled])')
-      .evaluateAll((els) => els.map((e) => (e.id !== '' ? e.id : e.textContent)));
+      .evaluateAll((els) =>
+        els
+          // Skin Engine: the menu bar uses a roving tabindex (WAI-ARIA menubar), so only the
+          // current menu button is in the Tab sequence.
+          .filter((e) => (e as HTMLElement).tabIndex >= 0)
+          .map((e) => (e.id !== '' ? e.id : e.textContent)),
+      );
     expect(names.length).toBeGreaterThanOrEqual(5);
     const seen: (string | null)[] = [];
     for (let i = 0; i < names.length; i += 1) {
@@ -197,13 +203,13 @@ test.describe('layout and keyboard', () => {
     ).toBe(names[names.length - 1]);
   });
 
-  test('an unavailable control stays focusable, keeps aria-disabled and reports itself', async ({
+  test('Play with an empty playlist stays focusable and keeps focus when activated', async ({
     page,
   }) => {
-    const play = page.getByTestId('player').getByRole('button', { name: 'Play', exact: true });
+    // Skin Engine successor of the Foundation placeholder test: Play is a real control now.
+    const play = page.getByRole('button', { name: 'Play', exact: true });
     await play.focus();
     await expect(play).toBeFocused();
-    await expect(play).toHaveAttribute('aria-disabled', 'true');
     await play.press('Enter');
     await expect(play).toBeFocused();
   });

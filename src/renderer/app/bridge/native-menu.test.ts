@@ -57,10 +57,12 @@ function setup(folder: OpenFolderClientResult, restored: TrackInfo[] = []) {
       },
     },
   };
-  const dispose = connectNativeMenu(createMenuClient(host), store);
+  const openSkinPicker = vi.fn();
+  const dispose = connectNativeMenu(createMenuClient(host), store, openSkinPicker);
   return {
     store,
     port,
+    openSkinPicker,
     library,
     persistence,
     unsubscribe,
@@ -82,6 +84,11 @@ const folderOk = (tracks: TrackInfo[], over = {}): OpenFolderClientResult => ({
 });
 
 describe('native menu wiring', () => {
+  it('opens the skin picker on the View menu command', () => {
+    const ctx = setup(folderOk([]));
+    ctx.send({ command: 'open-skin-picker' });
+    expect(ctx.openSkinPicker).toHaveBeenCalledOnce();
+  });
   it('reports no tracks on connect and true after Open Files', async () => {
     const ctx = setup(folderOk([]));
     expect(ctx.reportPlaylistState).toHaveBeenLastCalledWith({ hasTracks: false });

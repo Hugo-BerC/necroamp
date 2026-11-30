@@ -9,7 +9,7 @@ import { createPlayerStore } from '@renderer/stores/player-store';
 import { PlayerStoreProvider } from '@renderer/stores/player-store-context';
 import { createPlaylistStore } from '@renderer/stores/playlist-store';
 import { PlaylistStoreProvider } from '@renderer/stores/playlist-store-context';
-import { PlayerRegion } from './player-region';
+import { PlayerRegions } from './player-regions.test.support';
 
 const uuid = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const track = (n: number): TrackInfo => ({
@@ -50,7 +50,7 @@ function setup() {
   render(
     <PlayerStoreProvider store={player}>
       <PlaylistStoreProvider store={playlist}>
-        <PlayerRegion />
+        <PlayerRegions />
       </PlaylistStoreProvider>
     </PlayerStoreProvider>,
   );

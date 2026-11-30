@@ -242,9 +242,8 @@ test.describe('local playback (automated, not human listening)', () => {
     test(`shows a plain error for ${name} and keeps the app usable`, async ({ app, page }) => {
       await stubDialog(app, files.get(name) as string);
       await button(page, 'Open').click();
-      await expect(
-        page.locator('[data-part="status-text"], [role="status"]').first(),
-      ).toBeVisible();
+      // Skin Engine: the status region holds several live regions; the first one may be empty.
+      // The message itself is asserted below.
       await expect(
         page.getByText(/not supported|damaged|could not be decoded|could not be found/),
       ).toBeVisible({ timeout: 15_000 });
@@ -322,7 +321,7 @@ test.describe('media:// boundaries in the real renderer', () => {
       };
     });
     expect(shape).toEqual({
-      top: ['app', 'library', 'menu', 'playlist'],
+      top: ['app', 'library', 'menu', 'playlist', 'skins', 'window'],
       libraryKeys: ['openFiles', 'openFolder', 'resolveTrack'],
       playlistKeys: ['load', 'save'],
       menuKeys: ['onCommand', 'reportPlaylistState'],

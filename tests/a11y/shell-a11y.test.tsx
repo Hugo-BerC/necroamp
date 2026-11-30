@@ -4,7 +4,6 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { AppShell } from '@renderer/app/app-shell';
-import { REGION_IDS } from '@renderer/app/shell-layout';
 import { STRINGS } from '@renderer/app/strings/en';
 import { contrastRatio, parseHexColor, readCustomProperties } from '@renderer/app/theme/contrast';
 import { createAppInfoStore, type AppInfoClientResult } from '@renderer/stores/app-info-store';
@@ -33,8 +32,8 @@ describe('accessible names and structure (R9.1, R9.2)', () => {
     for (const group of screen.getAllByRole('group')) {
       expect(group, group.outerHTML).toHaveAccessibleName();
     }
-    for (const id of REGION_IDS) {
-      expect(screen.getByRole('region', { name: STRINGS.regions[id] })).toBeInTheDocument();
+    for (const region of screen.getAllByRole('region')) {
+      expect(region, region.outerHTML).toHaveAccessibleName();
     }
   });
 
@@ -75,14 +74,16 @@ describe('accessible names and structure (R9.1, R9.2)', () => {
 });
 
 describe('keyboard navigation (R9.2, R9.5)', () => {
-  it('reaches every control with Tab in DOM order, with no trap and no dead end', async () => {
-    const user = userEvent.setup();
-    const { container } = await renderShell();
-    const expected = [
+  const tabbable = (container: HTMLElement): HTMLElement[] =>
+    [
       ...container.querySelectorAll<HTMLElement>(
         'button, [href], input, select, textarea, [tabindex="0"]',
       ),
-    ];
+    ].filter((el) => el.tabIndex >= 0 && !el.hasAttribute('disabled'));
+  it('reaches every control with Tab in DOM order, with no trap and no dead end', async () => {
+    const user = userEvent.setup();
+    const { container } = await renderShell();
+    const expected = tabbable(container);
     expect(expected.length).toBeGreaterThan(0);
     const visited: HTMLElement[] = [];
     for (let i = 0; i < expected.length; i += 1) {
@@ -94,86 +95,55 @@ describe('keyboard navigation (R9.2, R9.5)', () => {
     await user.tab();
     expect(expected).not.toContain(document.activeElement);
   });
-
   it('moves backwards with Shift+Tab symmetrically', async () => {
     const user = userEvent.setup();
     const { container } = await renderShell();
-    const expected = [...container.querySelectorAll<HTMLElement>('button')];
+    const expected = tabbable(container);
     for (let i = 0; i < expected.length; i += 1) await user.tab();
     for (let i = expected.length - 1; i >= 0; i -= 1) {
       expect(document.activeElement).toBe(expected[i]);
       await user.tab({ shift: true });
     }
   });
-
-  it('keeps focus order equal to region order (player controls before playlist controls)', async () => {
-    await renderShell();
-    const regionsInDom = screen.getAllByRole('region').map((r) => r.getAttribute('data-region'));
-    expect(regionsInDom).toEqual([...REGION_IDS]);
-    const buttonRegions = screen
-      .getAllByRole('button')
-      .map((b) => b.closest('[data-region]')?.getAttribute('data-region'));
-    const firstSeen = [...new Set(buttonRegions)];
-    const order = firstSeen.map((id) => REGION_IDS.indexOf(id as (typeof REGION_IDS)[number]));
-    expect(order).toEqual([...order].sort((a, b) => a - b));
+  it('lists transport controls before the playlist controls in tab order', async () => {
+    const { container } = await renderShell();
+    const order = tabbable(container);
+    const play = screen.getByRole('button', { name: 'Play' });
+    const add = screen.getByRole('button', { name: 'Add files' });
+    expect(order.indexOf(play)).toBeGreaterThanOrEqual(0);
+    expect(order.indexOf(play)).toBeLessThan(order.indexOf(add));
   });
 });
-
-describe('unavailable placeholder controls (R9.4, R9.6)', () => {
-  it('are focusable, aria-disabled, never natively disabled, and explain themselves', async () => {
-    await renderShell();
-    const buttons = screen.getAllByRole('button');
-    expect(buttons.length).toBeGreaterThanOrEqual(5);
-    for (const button of buttons) {
-      expect(button).not.toBeDisabled();
-      expect(button).toHaveAttribute('aria-disabled', 'true');
-      button.focus();
-      expect(button).toHaveFocus();
-      const describedBy = button.getAttribute('aria-describedby');
-      if (describedBy !== null) {
-        expect(document.getElementById(describedBy)?.textContent?.trim()).not.toBe('');
-      }
-    }
-  });
-
+describe('controls are real, focusable and keep focus when activated (R9.4)', () => {
   it.each(['click', 'Enter', 'Space'] as const)(
-    'activation by %s does nothing destructive and keeps focus',
+    'activating Stop by %s is safe with an empty playlist and keeps focus',
     async (how) => {
       const user = userEvent.setup();
       await renderShell();
-      const play = within(screen.getByTestId('player')).getByRole('button', {
-        name: STRINGS.player.controls.play,
-      });
-      play.focus();
-      if (how === 'click') await user.click(play);
+      const stop = screen.getByRole('button', { name: 'Stop' });
+      stop.focus();
+      if (how === 'click') await user.click(stop);
       else await user.keyboard(how === 'Enter' ? '{Enter}' : ' ');
-      expect(play).toBeInTheDocument();
-      expect(play).toHaveFocus();
-      expect(play).toHaveAttribute('aria-disabled', 'true');
+      expect(stop).toBeInTheDocument();
+      expect(stop).toHaveFocus();
     },
   );
-
-  it('shows a visible text reason for each unavailable region, not only color', async () => {
+  it('shows a visible text reason for the empty playlist, not only color', async () => {
     await renderShell();
     expect(
-      within(screen.getByTestId('equalizer')).getByText(STRINGS.equalizer.unavailable),
+      within(screen.getByRole('region', { name: 'Playlist' })).getByText(/empty/i),
     ).toBeVisible();
-    expect(
-      within(screen.getByTestId('visualization')).getByText(STRINGS.visualizer.unavailable),
-    ).toBeVisible();
-    expect(within(screen.getByTestId('skin-selector')).getByText(STRINGS.skins.none)).toBeVisible();
-    expect(within(screen.getByTestId('playlist')).getByText(STRINGS.playlist.empty)).toBeVisible();
   });
 });
-
 describe('status announcements (R9.7)', () => {
   it('announces the bridge failure through a status region without raw error data', async () => {
     await renderShell({ ok: false, reason: 'invalid-response' });
-    const status = screen.getAllByRole('status')[0]!;
-    expect(status).toHaveTextContent(STRINGS.bridgeFailure['invalid-response']);
+    const statuses = screen.getAllByRole('status');
+    expect(
+      statuses.some((s) => s.textContent?.includes(STRINGS.bridgeFailure['invalid-response'])),
+    ).toBe(true);
   });
 });
-
 describe('focus indicator and text contrast from tokens (R9.3)', () => {
   const root = join(process.cwd(), 'src', 'renderer', 'app', 'styles');
   const tokens = readCustomProperties(readFileSync(join(root, 'tokens.css'), 'utf8'));

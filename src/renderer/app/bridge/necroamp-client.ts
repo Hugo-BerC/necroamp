@@ -1,5 +1,16 @@
 import type { MenuCommand } from '@shared/ipc';
 import {
+  activeSkinSchema,
+  skinsGetActiveResponseSchema,
+  skinsListResponseSchema,
+  skinsSetActiveResponseSchema,
+  windowActionResponseSchema,
+  windowGetStateResponseSchema,
+  windowStateChangedEventSchema,
+} from '@shared/ipc';
+import type { SkinPort, SkinPortResult } from '@renderer/app/skin/skin-port';
+import type { WindowPort } from '@renderer/app/chrome/window-port';
+import {
   appInfoResponseSchema,
   menuCommandSchema,
   menuReportStateResponseSchema,
@@ -255,6 +266,144 @@ export function createMenuClient(host: BridgeHost): MenuClient {
       } catch {
         return false;
       }
+    },
+  };
+}
+
+// ---- Skin Engine and window chrome adapters (same trust model as above).
+
+type Namespace = Readonly<Record<string, unknown>>;
+
+/**
+ * Adapter over `window.necroamp.skins`. The bridge is untrusted `unknown`: it is narrowed here
+ * and every reply is parsed with the shared schema. The error object of a rejection is dropped.
+ */
+export function createSkinPort(host: BridgeHost): SkinPort {
+  const skins = (): Namespace | undefined => {
+    const bridge = host.necroamp;
+    if (!isRecord(bridge)) {
+      return undefined;
+    }
+    const value = bridge['skins'];
+    return isRecord(value) ? value : undefined;
+  };
+  const call = async <T>(
+    name: string,
+    args: readonly unknown[],
+    parse: (raw: unknown) => SkinPortResult<T>,
+  ): Promise<SkinPortResult<T>> => {
+    const namespace = skins();
+    const fn = namespace?.[name];
+    if (namespace === undefined || typeof fn !== 'function') {
+      return { ok: false, reason: 'unavailable' };
+    }
+    let raw: unknown;
+    try {
+      // Call through the namespace object so `this` is preserved.
+      raw = await (fn as (...a: unknown[]) => Promise<unknown>).apply(namespace, [...args]);
+    } catch {
+      return { ok: false, reason: 'rejected' };
+    }
+    return parse(raw);
+  };
+  return {
+    getActive: () =>
+      call('getActive', [], (raw) => {
+        const parsed = skinsGetActiveResponseSchema.safeParse(raw);
+        if (!parsed.success) {
+          return { ok: false, reason: 'invalid-response' };
+        }
+        return parsed.data.ok
+          ? { ok: true, data: parsed.data.data }
+          : { ok: false, reason: 'ipc-error' };
+      }),
+    list: () =>
+      call('list', [], (raw) => {
+        const parsed = skinsListResponseSchema.safeParse(raw);
+        if (!parsed.success) {
+          return { ok: false, reason: 'invalid-response' };
+        }
+        return parsed.data.ok
+          ? { ok: true, data: parsed.data.data }
+          : { ok: false, reason: 'ipc-error' };
+      }),
+    setActive: (skinId) =>
+      call('setActive', [{ skinId }], (raw) => {
+        const parsed = skinsSetActiveResponseSchema.safeParse(raw);
+        if (!parsed.success) {
+          return { ok: false, reason: 'invalid-response' };
+        }
+        return parsed.data.ok
+          ? { ok: true, data: parsed.data.data }
+          : { ok: false, reason: 'ipc-error' };
+      }),
+    onChanged: (listener) => {
+      const namespace = skins();
+      const subscribe = namespace?.['onChanged'];
+      if (namespace === undefined || typeof subscribe !== 'function') {
+        return NOOP;
+      }
+      const unsubscribe: unknown = (subscribe as (cb: (payload: unknown) => void) => unknown).call(
+        namespace,
+        (payload: unknown) => {
+          const parsed = activeSkinSchema.safeParse(payload);
+          if (parsed.success) {
+            listener(parsed.data);
+          }
+        },
+      );
+      return typeof unsubscribe === 'function' ? (unsubscribe as () => void) : NOOP;
+    },
+  };
+}
+
+/** Adapter over `window.necroamp.window`. Same trust model as the other bridge adapters. */
+export function createWindowPort(host: BridgeHost): WindowPort {
+  const namespace = (): Namespace | undefined => {
+    const bridge = host.necroamp;
+    if (!isRecord(bridge)) {
+      return undefined;
+    }
+    const value = bridge['window'];
+    return isRecord(value) ? value : undefined;
+  };
+  const invoke = async (name: string): Promise<unknown> => {
+    const ns = namespace();
+    const fn = ns?.[name];
+    if (ns === undefined || typeof fn !== 'function') {
+      return undefined;
+    }
+    try {
+      return await (fn as () => Promise<unknown>).call(ns);
+    } catch {
+      return undefined;
+    }
+  };
+  return {
+    run: async (action) => {
+      const parsed = windowActionResponseSchema.safeParse(await invoke(action));
+      return parsed.success && parsed.data.ok;
+    },
+    getState: async () => {
+      const parsed = windowGetStateResponseSchema.safeParse(await invoke('getState'));
+      return parsed.success && parsed.data.ok ? parsed.data.data : null;
+    },
+    onStateChanged: (listener) => {
+      const ns = namespace();
+      const subscribe = ns?.['onStateChanged'];
+      if (ns === undefined || typeof subscribe !== 'function') {
+        return NOOP;
+      }
+      const unsubscribe: unknown = (subscribe as (cb: (payload: unknown) => void) => unknown).call(
+        ns,
+        (payload: unknown) => {
+          const parsed = windowStateChangedEventSchema.safeParse(payload);
+          if (parsed.success) {
+            listener(parsed.data);
+          }
+        },
+      );
+      return typeof unsubscribe === 'function' ? (unsubscribe as () => void) : NOOP;
     },
   };
 }

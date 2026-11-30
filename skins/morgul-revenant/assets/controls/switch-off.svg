@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="56" viewBox="0 0 112 56">
+  <defs>
+    <radialGradient id="bolt" cx="0.38" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#7D9A85"/>
+      <stop offset="0.55" stop-color="#2F4639"/>
+      <stop offset="1" stop-color="#0C130F"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="108" height="52" rx="26" fill="#050A07" stroke="#6A9250" stroke-width="3"/>
+  <g fill="#354C3D">
+    <polygon points="62,28 68,22 74,28 68,34"/>
+    <polygon points="80,28 86,22 92,28 86,34"/>
+  </g>
+  <circle cx="28" cy="28" r="19" fill="url(#bolt)" stroke="#DEE8D4" stroke-width="2"/>
+  <path d="M19 22H37M19 28H37M19 34H37" stroke="#050A07" stroke-width="2"/>
+</svg>

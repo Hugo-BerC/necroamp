@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <filter id="blotch" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="4" seed="11" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.02  0 0 0 0 0.05  0 0 0 0 0.03  1.5 0 0 0 -0.5"/>
+    </filter>
+    <filter id="lichen" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="23" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.57  0 0 0 0 0.31  0 3 0 0 -1.9"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" fill="#18251E"/>
+  <rect x="0" y="0" width="96" height="64" fill="#354C3D" fill-opacity="0.08"/>
+  <rect x="96" y="0" width="128" height="64" fill="#080D0A" fill-opacity="0.12"/>
+  <rect x="32" y="64" width="128" height="64" fill="#354C3D" fill-opacity="0.06"/>
+  <rect x="160" y="64" width="96" height="64" fill="#080D0A" fill-opacity="0.15"/>
+  <rect x="0" y="128" width="96" height="64" fill="#080D0A" fill-opacity="0.1"/>
+  <rect x="96" y="128" width="128" height="64" fill="#354C3D" fill-opacity="0.09"/>
+  <rect x="32" y="192" width="128" height="64" fill="#080D0A" fill-opacity="0.12"/>
+  <rect x="160" y="192" width="96" height="64" fill="#354C3D" fill-opacity="0.07"/>
+  <rect width="256" height="256" fill="none" filter="url(#blotch)"/>
+  <rect width="256" height="256" fill="none" filter="url(#lichen)" opacity="0.35"/>
+  <g transform="translate(1 1)" fill="none" stroke="#354C3D" stroke-width="1" stroke-opacity="0.45">
+    <path d="M0 0H256M0 64H256M0 128H256M0 192H256M0 256H256"/>
+    <path d="M96 0V64M224 0V64M32 64V128M160 64V128M96 128V192M224 128V192M32 192V256M160 192V256"/>
+  </g>
+  <g fill="none" stroke="#050A07" stroke-width="2" stroke-opacity="0.8">
+    <path d="M0 0H256M0 64H256M0 128H256M0 192H256M0 256H256"/>
+    <path d="M96 0V64M224 0V64M32 64V128M160 64V128M96 128V192M224 128V192M32 192V256M160 192V256"/>
+  </g>
+</svg>

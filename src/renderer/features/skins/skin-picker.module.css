@@ -1,0 +1,156 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--na-space-5);
+  background: rgb(0 0 0 / 60%);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--na-space-3);
+  width: min(560px, 100%);
+  max-height: 100%;
+  padding: var(--na-space-4);
+  overflow: hidden;
+  border: var(--na-border-width) solid var(--na-color-border-control);
+  border-radius: var(--na-radius-2);
+  background: var(--na-color-surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 60%);
+  color: var(--na-color-text);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-family: var(--na-font-family-display);
+  font-size: var(--na-font-size-3);
+  letter-spacing: 0.06em;
+}
+
+.close {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border: var(--na-border-width) solid var(--na-color-border-control);
+  border-radius: var(--na-radius-1);
+  background: var(--na-color-surface-raised);
+  color: var(--na-color-text);
+  cursor: pointer;
+}
+
+.hint,
+.warning {
+  color: var(--na-color-text-muted);
+  font-size: var(--na-font-size-2);
+}
+
+.warning {
+  color: var(--na-color-warning);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--na-space-2);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.card {
+  display: flex;
+  align-items: stretch;
+  gap: var(--na-space-3);
+  width: 100%;
+  padding: var(--na-space-2);
+  border: 2px solid var(--na-color-border-subtle);
+  border-radius: var(--na-radius-2);
+  background: var(--na-color-surface-inset);
+  color: var(--na-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card:hover:not([aria-disabled='true']) {
+  border-color: var(--na-color-border-control);
+}
+
+/* The current skin: accent border plus the "Current" badge, not color alone. */
+.card[aria-checked='true'] {
+  border-color: var(--na-color-accent);
+}
+
+.card[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--na-color-text-muted);
+  cursor: not-allowed;
+}
+
+.preview {
+  display: flex;
+  flex: 0 0 96px;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  overflow: hidden;
+  border: var(--na-border-width) solid var(--na-color-border-subtle);
+  border-radius: var(--na-radius-1);
+  background: var(--na-color-surface-raised);
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.monogram {
+  color: var(--na-color-text-muted);
+  font-family: var(--na-font-family-display);
+  font-size: 28px;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--na-space-2);
+  font-weight: 600;
+}
+
+.badge {
+  padding: 0 var(--na-space-2);
+  border-radius: var(--na-radius-1);
+  background: var(--na-color-accent);
+  color: var(--na-color-on-accent);
+  font-size: var(--na-font-size-1);
+  font-weight: 600;
+}
+
+.meta,
+.description {
+  color: var(--na-color-text-muted);
+  font-size: var(--na-font-size-1);
+}
+
+.issues {
+  color: var(--na-color-warning);
+  font-size: var(--na-font-size-1);
+}

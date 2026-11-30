@@ -1,1 +1,1 @@
-export { Artwork, type ArtworkProps } from './artwork';
+export { Artwork, type ArtworkProps, type ArtworkVariant } from './artwork';

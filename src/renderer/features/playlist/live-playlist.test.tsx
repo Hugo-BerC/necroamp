@@ -10,7 +10,24 @@ import {
 } from '@renderer/stores/playlist-store';
 import { PlaylistStoreProvider } from '@renderer/stores/playlist-store-context';
 import { createSeededRandom } from '@renderer/stores/playlist-ops';
+import type { ResolvedSkin } from '@shared/skins';
+import { FOUNDATION_RESOLVED } from '@renderer/app/skin/foundation-skin';
+import { SkinContext } from '@renderer/app/skin/skin-context';
+import { makeTestSkin } from '@renderer/app/skin/skin-fixtures.test.support';
 import { PlaylistRegion } from './playlist-region';
+
+function withThumbnails(): ResolvedSkin {
+  const base = makeTestSkin('thumbs');
+  const playlist = {
+    ...base.manifest.components.playlist,
+    rowVariant: 'two-line' as const,
+    columns: { index: false, duration: true, thumbnail: true },
+  };
+  return {
+    manifest: { ...base.manifest, components: { ...base.manifest.components, playlist } },
+    assetUrls: {},
+  };
+}
 
 const uuid = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const track = (n: number, over: Partial<TrackInfo> = {}): TrackInfo => ({
@@ -26,7 +43,7 @@ const track = (n: number, over: Partial<TrackInfo> = {}): TrackInfo => ({
   ...over,
 });
 
-function setup(tracks: TrackInfo[]) {
+function setup(tracks: TrackInfo[], skin: ResolvedSkin = FOUNDATION_RESOLVED) {
   const port: PlaylistPlayerPort = {
     playTrack: vi.fn(() => Promise.resolve()),
     stop: vi.fn(),
@@ -47,9 +64,11 @@ function setup(tracks: TrackInfo[]) {
     { random: createSeededRandom(1) },
   );
   render(
-    <PlaylistStoreProvider store={store}>
-      <PlaylistRegion />
-    </PlaylistStoreProvider>,
+    <SkinContext.Provider value={skin}>
+      <PlaylistStoreProvider store={store}>
+        <PlaylistRegion />
+      </PlaylistStoreProvider>
+    </SkinContext.Provider>,
   );
   return { port, store };
 }
@@ -134,18 +153,35 @@ describe('live playlist region', () => {
     expect(screen.getByRole('button', { name: STRINGS.playlist.addFiles })).toHaveFocus();
   });
 
-  it('toggles shuffle (aria-pressed) and cycles repeat', async () => {
+  it('removes a track with the Delete key and reorders with Alt+Arrow keys', async () => {
+    setup([track(1), track(2), track(3)]);
+    await userEvent.click(screen.getByRole('button', { name: STRINGS.playlist.addFiles }));
+    screen.getByRole('button', { name: STRINGS.playlist.play('Song 1') }).focus();
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    const order = () =>
+      rows()
+        .getAllByRole('button', { name: /^Play / })
+        .map((b) => b.getAttribute('aria-label'));
+    expect(order()).toEqual(['Play Song 2', 'Play Song 1', 'Play Song 3']);
+    expect(screen.getByRole('button', { name: STRINGS.playlist.play('Song 1') })).toHaveFocus();
+    await userEvent.keyboard('{Alt>}{ArrowUp}{/Alt}');
+    expect(order()).toEqual(['Play Song 1', 'Play Song 2', 'Play Song 3']);
+    await userEvent.keyboard('{Delete}');
+    expect(order()).toEqual(['Play Song 2', 'Play Song 3']);
+    expect(screen.getByRole('button', { name: STRINGS.playlist.play('Song 2') })).toHaveFocus();
+  });
+
+  it('follows the skin row variant, row height and columns', async () => {
     setup([track(1)]);
-    const shuffle = screen.getByRole('button', { name: STRINGS.playlist.shuffle });
-    expect(shuffle).toHaveAttribute('aria-pressed', 'false');
-    await userEvent.click(shuffle);
-    expect(shuffle).toHaveAttribute('aria-pressed', 'true');
-    const repeat = (mode: 'off' | 'track' | 'playlist') =>
-      STRINGS.playlist.repeatLabel(STRINGS.playlist.repeatValue[mode]);
-    await userEvent.click(screen.getByRole('button', { name: repeat('off') }));
-    await userEvent.click(screen.getByRole('button', { name: repeat('track') }));
-    await userEvent.click(screen.getByRole('button', { name: repeat('playlist') }));
-    expect(screen.getByRole('button', { name: repeat('off') })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: STRINGS.playlist.addFiles }));
+    const root = document.querySelector<HTMLElement>('[data-slot="playlist"]');
+    expect(root).toHaveAttribute('data-variant', 'compact');
+    expect(root?.style.getPropertyValue('--na-row-height')).toBe('24px');
+    const item = rows().getAllByRole('listitem')[0] as HTMLElement;
+    // Foundation shows the index, a per-row artwork thumbnail and the duration (D-004).
+    expect(root).toHaveAttribute('data-thumbnails', 'true');
+    expect(item.querySelector('[data-part="track-duration"]')).toHaveTextContent('1:02');
+    expect(item.querySelector('[data-part="playlist-artwork"]')).not.toBeNull();
   });
 
   it('marks missing files and announces why they cannot play', async () => {
@@ -160,7 +196,7 @@ describe('live playlist region', () => {
 
   it('renders artwork when present and falls back to a placeholder on load error', async () => {
     const url = 'media://art/22222222-2222-4222-8222-222222222222';
-    setup([track(1, { artworkUrl: url })]);
+    setup([track(1, { artworkUrl: url })], withThumbnails());
     await userEvent.click(screen.getByRole('button', { name: STRINGS.playlist.addFiles }));
     const item = rows().getAllByRole('listitem')[0] as HTMLElement;
     const image = item.querySelector('img');

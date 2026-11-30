@@ -318,3 +318,42 @@ Fresh on Windows x64 (Node 24.22.3, pnpm 10.34.9): typecheck, lint, format:check
 ### 17.5 Merge authorization
 - The maintainer confirmed audible playback, working equalization and automatic track loading after import, and explicitly authorized merging PR #7. Other human checks (H.1, H.3, per-format listening, remaining playlist behaviors) were not confirmed and are recorded as open in docs/engineering/backlog.md (H-AUD-1). Accepted limitations AE-11, AE-12, AE-13 and the unresolved flaky E2E failure (FLAKE-1) were added to the backlog.
 
+
+## 18. Skin Engine (branch `feature/skin-engine`)
+
+### What was done
+- Built a declarative, versioned skin engine and two original artistic skins, Morgul Revenant and Analog 1984, on top of a permanent embedded Foundation fallback. Switching skins at runtime keeps the same Audio Engine instance, current track, position, volume, EQ and playlist. The selection persists in `userData/skin-preference.json`.
+- Docs written in the last step: skin manifest reference (`docs/design/skin-manifest.md`), authoring guide (`docs/design/skin-authoring-guide.md`), as-built architecture (`docs/architecture/skin-engine.md`), backlog section for open findings and deferred items, README skin section.
+
+### Kiro features used
+- **Specs:** `.kiro/specs/skin-engine/` (requirements, design, tasks), written before implementation (commit `0d59002`).
+- **Steering:** `product.md`, `tech.md`, `structure.md` and `kiroween.md` bounded every decision (skins are data, original assets, no telemetry, strict CSP, typed IPC).
+- **Custom agents** (`.kiro/agents/`): necro-architect (contracts, ADRs 0007 to 0010, spec), desktop-engineer (scanner, confined asset serving, preference, frameless window bridge), frontend-engineer (skin runtime, primitives, compact shell), art-director (original SVG assets and asset register), qa-engineer (property, integration and E2E tests, real screenshots, QA report), security-reviewer (`docs/security/skin-engine-review.md` and the re-check).
+- **Skills:** the project skills (`electron-security`, `skin-development`, `typescript-standards`, `testing-strategy`) are available to the agents. This entry does not record which agent activated which skill.
+- **Workflow:** a multi-step Kiro workflow ran the milestone (this documentation step belongs to `wf_8be3a28a2df65b44`). The orchestrator owned shared contracts, integration and Git.
+
+### What each changed
+- Shared contracts and IPC (`ef8432d`, `2934bb5`), main process skin service and window bridge (`8ebdd3d`), spec (`0d59002`), renderer runtime and primitives (`c227b0b`), both skins and the asset register (`9a16be5`), layout, SVG and QA fixes with real screenshots (`09168d1`, `f2a9d04`), contrast enforcement after security finding SK-01 (`c06a190`), security review document (`fa4c863`).
+
+### Review outcome
+- Security re-check: PASS WITH ACCEPTED RISKS. SK-01 contrast part closed. Layout and fit part and SK-02 to SK-10 remain open (see `docs/engineering/backlog.md`). SK-01 (layout/fit), SK-02, SK-03, SK-04, SK-06 and SK-07 block enabling third-party skins.
+- QA: all automated gates passed in the last QA run (`docs/testing/skin-engine-qa-report.md`). Three Low visual defects in Analog 1984 were open at that time.
+
+### Decisions
+- Frameless single window with a trusted title bar (ADR 0009), CSS Modules plus `--na-*` variables, directory-only built-in skins, hand-authored SVG with an allowlist validator (ADR 0010). These resolve open decisions 6, 7, 8, 14 and 16 provisionally. No human decision has been given.
+
+### Limits of this entry
+- All checks are automated. The orchestrator authorization covered technical decisions, not acceptance. Human gates H-SKIN-1 to H-SKIN-4 (backlog) are not confirmed, and the earlier gates keep their status. Screenshots: `docs/screenshots/skin-engine/`.
+## 19. Skin Engine remediation run (PR #8, branch `feature/skin-engine`)
+### What was done
+- A remediation workflow (`wf_fd54f50a5747f906`) re-reviewed the core architecture, fixed the Low visual defects, investigated the two unreproduced defects with bounded regression tests, reconciled the docs with the real validation limits, regenerated screenshots from the running app and re-ran all gates.
+### Kiro features used
+- **Workflows and subagents:** the orchestrator delegated review, QA, art direction, security check and implementation steps, each with a hand-off file under `.agents/tasks/skin-engine/`.
+- **Custom agents:** qa-engineer (regression tests, screenshot inspection), art-director (visual differentiation), frontend-engineer and desktop-engineer (fixes), security-reviewer (`docs/security/skin-engine-remediation-check.md`).
+- **Steering:** the four steering files bounded the work (no third-party skins, no new dependencies, no human acceptance claims).
+### What each changed
+- `383e831` tests, `10a0e5e` Analog 1984 tokens, playlist and visualizer CSS and `app://` protocol ordering (D-002, D-003, D-006, D-008), `a9779a2` ADR 0007, R4, R24 and design.md reconciled with enforced validation, `e437b86` nine regenerated screenshots, `e604604` gate results, then the core review and these report updates.
+### Results
+- Core gate: APPROVED (previously a stale CHANGES_REQUESTED). Security check: PASS with Low and Info test findings. D-003 reproduced and fixed. D-005 was a test race. D-002, D-006, D-008 fixed with visual evidence. All gates passed: 2199 unit and integration tests, 123 e2e tests, audit clean.
+### Limits of this entry
+- Layout rectangle and fit validation is still not implemented, accepted for built-in skins only. Windows only. The security reviewer ran no tests. Visual findings are agent inspection, not human review. H-SKIN-1 to H-SKIN-4 remain not confirmed, and no human has accepted anything.

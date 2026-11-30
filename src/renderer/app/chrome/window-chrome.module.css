@@ -1,0 +1,95 @@
+/* The title bar drags the window. Every interactive child opts out with no-drag. */
+.titleBar {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-areas: 'menu title controls';
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  flex: 0 0 auto;
+  height: var(--na-titlebar-height, 32px);
+  min-width: 0;
+  border-width: 0 0 var(--na-border-width);
+  border-radius: 0;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.titleBar[data-align='start'] {
+  grid-template-areas: 'menu title controls';
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.titleBar[data-controls-side='start'] {
+  grid-template-areas: 'controls title menu';
+}
+
+.titleBar[data-controls-side='start'][data-align='start'] {
+  grid-template-areas: 'controls menu title';
+  grid-template-columns: auto auto minmax(0, 1fr);
+}
+
+.titleBar[data-focused='false'] {
+  filter: saturate(0.6) brightness(0.85);
+}
+
+.menu {
+  display: flex;
+  grid-area: menu;
+  min-width: 0;
+}
+
+.titleBar[data-controls-side='start'] .menu {
+  justify-content: flex-end;
+}
+
+.title {
+  grid-area: title;
+  align-self: center;
+  min-width: 0;
+  padding: 0 var(--na-space-3);
+  overflow: hidden;
+  color: var(--na-color-text);
+  font-family: var(--na-font-family-display);
+  font-size: var(--na-font-size-2);
+  font-variant-caps: var(--na-display-caps, normal);
+  font-weight: 600;
+  letter-spacing: var(--na-display-tracking, 0.08em);
+  text-align: center;
+  text-overflow: ellipsis;
+  text-transform: var(--na-display-transform, none);
+  white-space: nowrap;
+}
+
+.titleBar[data-align='start'] .title {
+  text-align: start;
+}
+
+.title[data-visible='false'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.controls {
+  display: flex;
+  grid-area: controls;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: 0 var(--na-space-1);
+  -webkit-app-region: no-drag;
+}
+
+.titleBar[data-controls-side='start'] .controls {
+  justify-content: flex-start;
+}
+
+/* Room for the native macOS traffic lights. */
+.macSpacer {
+  grid-area: menu;
+  width: 72px;
+}

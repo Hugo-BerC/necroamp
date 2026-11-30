@@ -1,1 +1,1 @@
-export { SkinsRegion } from './skins-region';
+export { SkinPicker, nextEnabledIndex, type SkinPickerProps } from './skin-picker';

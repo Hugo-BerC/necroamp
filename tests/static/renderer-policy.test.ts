@@ -90,10 +90,7 @@ describe('renderer stylesheet policy', () => {
   it.each([
     ['remote url()', /url\(\s*['"]?\s*(https?:|\/\/|data:text|javascript:)/i],
     ['@import', /@import\b/i],
-    [
-      'animation, transition or @keyframes (R9.7)',
-      /(@keyframes|\banimation(-[a-z]+)?\s*:|\btransition(-[a-z]+)?\s*:)/i,
-    ],
+
     ['expression() or behavior', /\b(expression\s*\(|behavior\s*:)/i],
     ['external @font-face source', /@font-face[^}]*url\(\s*['"]?https?:/i],
   ] as const)('contains no %s', (_label, pattern) => {
@@ -101,6 +98,19 @@ describe('renderer stylesheet policy', () => {
     expect(offenders).toEqual([]);
   });
 
+  it('allows animation and transition only behind the global reduced-motion guard (R9.7, Skin Engine)', () => {
+    const global = stylesheets.find((f) => name(f).endsWith('styles/global.css'));
+    expect(global).toBeDefined();
+    const css = stripComments(read(global as string));
+    const guard =
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*{[^@]*animation-duration:\s*0\.01ms\s*!important[^@]*transition-duration:\s*0\.01ms\s*!important/s;
+    const animated = stylesheets.some((f) =>
+      /(@keyframes|\banimation(-[a-z]+)?\s*:|\btransition(-[a-z]+)?\s*:)/i.test(
+        stripComments(read(f)),
+      ),
+    );
+    if (animated) expect(css).toMatch(guard);
+  });
   it('never removes the focus indicator without replacing it', () => {
     for (const f of stylesheets) {
       const css = stripComments(read(f));

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
+<defs>
+<linearGradient id="alu" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#BDC0C4"/>
+<stop offset="1" stop-color="#9A9EA3"/>
+</linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#7A4E2B"/>
+<stop offset="1" stop-color="#3F2714"/>
+</linearGradient>
+<radialGradient id="dial" cx="0.5" cy="1" r="0.95">
+<stop offset="0" stop-color="#FFE9A8"/>
+<stop offset="1" stop-color="#B9852B"/>
+</radialGradient>
+<radialGradient id="knob" cx="0.5" cy="0.5" r="0.6">
+<stop offset="0" stop-color="#3C3A38"/>
+<stop offset="1" stop-color="#0B0A09"/>
+</radialGradient>
+</defs>
+<rect width="320" height="200" fill="url(#alu)"/>
+<rect width="8" height="200" fill="url(#wood)"/>
+<rect x="312" width="8" height="200" fill="url(#wood)"/>
+<rect x="16" y="8" width="288" height="14" rx="2" fill="#14110E"/>
+<rect x="16" y="28" width="60" height="58" rx="3" fill="#14110E" stroke="#6C6F73"/>
+<circle cx="46" cy="57" r="20" fill="#26231F"/>
+<circle cx="46" cy="57" r="6" fill="#FFB02E"/>
+<rect x="82" y="28" width="96" height="30" rx="3" fill="#0F0A04" stroke="#6C6F73"/>
+<path d="M90 40H160M90 49H130" fill="none" stroke="#FFB02E" stroke-width="3"/>
+<rect x="82" y="62" width="96" height="24" rx="3" fill="#14110E" stroke="#6C6F73"/>
+<rect x="88" y="70" width="60" height="8" rx="2" fill="#FFB02E"/>
+<rect x="184" y="28" width="84" height="58" rx="3" fill="#14110E" stroke="#6C6F73"/>
+<rect x="188" y="32" width="76" height="50" rx="2" fill="url(#dial)"/>
+<path d="M226 76L240 48" fill="none" stroke="#1A0F05" stroke-width="2"/>
+<rect x="274" y="28" width="30" height="58" rx="3" fill="#14110E" stroke="#6C6F73"/>
+<circle cx="289" cy="57" r="11" fill="url(#knob)" stroke="#C5C8CB"/>
+<rect x="16" y="92" width="288" height="24" rx="3" fill="#14110E" stroke="#6C6F73"/>
+<circle cx="110" cy="104" r="9" fill="url(#knob)" stroke="#C5C8CB"/>
+<rect x="124" y="97" width="22" height="14" rx="3" fill="#2B2824" stroke="#6C6F73"/>
+<rect x="150" y="97" width="22" height="14" rx="3" fill="#2B2824" stroke="#6C6F73"/>
+<rect x="176" y="97" width="22" height="14" rx="3" fill="#2B2824" stroke="#6C6F73"/>
+<rect x="16" y="122" width="288" height="42" rx="3" fill="#14110E" stroke="#6C6F73"/>
+<path d="M40 130V158M62 130V158M84 130V158M106 130V158M128 130V158M150 130V158M172 130V158M194 130V158M216 130V158M238 130V158" fill="none" stroke="#000000" stroke-width="4"/>
+<rect x="35" y="138" width="10" height="5" fill="#D5D8DB"/>
+<rect x="57" y="146" width="10" height="5" fill="#D5D8DB"/>
+<rect x="79" y="140" width="10" height="5" fill="#D5D8DB"/>
+<rect x="101" y="134" width="10" height="5" fill="#D5D8DB"/>
+<rect x="123" y="142" width="10" height="5" fill="#D5D8DB"/>
+<rect x="145" y="148" width="10" height="5" fill="#D5D8DB"/>
+<rect x="167" y="144" width="10" height="5" fill="#D5D8DB"/>
+<rect x="189" y="138" width="10" height="5" fill="#D5D8DB"/>
+<rect x="211" y="136" width="10" height="5" fill="#D5D8DB"/>
+<rect x="233" y="142" width="10" height="5" fill="#D5D8DB"/>
+<rect x="16" y="170" width="288" height="22" rx="3" fill="#14110E" stroke="#6C6F73"/>
+<path d="M24 178H200M24 185H150" fill="none" stroke="#EDE6D6" stroke-opacity="0.6" stroke-width="2"/>
+</svg>

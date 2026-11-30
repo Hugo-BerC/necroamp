@@ -193,14 +193,18 @@ test.describe('playlist, metadata and artwork', () => {
     page,
   }) => {
     await addFiles(app, page, 'a.wav', 'b.wav', 'c.wav');
+    // D-005: importing into an empty list selects the first track asynchronously, after the click.
+    // Wait for that selection so the recording starts from a settled state.
+    await expect(rows(page)).toHaveCount(3);
+    await expect.poll(() => currentIndex(page)).toBe(0);
     await recordCurrent(page);
     await rows(page).nth(0).locator('[data-part="track-play"]').click();
-    await expect.poll(() => seen(page), { timeout: 30_000 }).toEqual([-1, 0, 1, 2]);
+    await expect.poll(() => seen(page), { timeout: 30_000 }).toEqual([0, 1, 2]);
     await expect.poll(async () => (await audioState(page)).paused, { timeout: 15_000 }).toBe(true);
     await expect(page.getByText(/could not be played/)).toHaveCount(0);
     expect((await audioState(page)).errorCode).toBeNull();
     // Stayed on the last item: nothing wrapped.
-    expect(await seen(page)).toEqual([-1, 0, 1, 2]);
+    expect(await seen(page)).toEqual([0, 1, 2]);
   });
 
   test('repeat cycles Off, Track, Playlist and each mode behaves as named', async ({
@@ -242,6 +246,8 @@ test.describe('playlist, metadata and artwork', () => {
     page,
   }) => {
     await addFiles(app, page, 'a.wav', 'b.wav', 'c.wav', 'd.wav');
+    await expect(rows(page)).toHaveCount(4);
+    await expect.poll(() => currentIndex(page)).toBe(0);
     const shuffle = page.locator('[data-part="playlist-shuffle"]');
     await expect(shuffle).toHaveAttribute('aria-pressed', 'false');
     await shuffle.click();

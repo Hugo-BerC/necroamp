@@ -9,6 +9,9 @@ import {
   createPlaylistClient,
 } from '@renderer/app/bridge/necroamp-client';
 import { connectNativeMenu } from '@renderer/app/bridge/native-menu';
+import { createWindowPort } from '@renderer/app/chrome/window-port';
+import { createSkinPort } from '@renderer/app/skin/skin-port';
+import { createSkinStore } from '@renderer/app/skin/skin-store';
 import { createAppInfoStore } from '@renderer/stores/app-info-store';
 import { createEqStore } from '@renderer/stores/eq-store';
 import { createPlayerPort } from '@renderer/stores/player-port';
@@ -35,12 +38,18 @@ const playlistStore = createPlaylistStore(
   libraryClient,
   createPlaylistClient(window),
 );
+// Presentation only: the skin store never touches the engine or the audio stores.
+const skinStore = createSkinStore(createSkinPort(window));
+const windowPort = createWindowPort(window);
 // Subscribe once for the app lifetime; the disposer runs on pagehide.
-const disconnectMenu = connectNativeMenu(createMenuClient(window), playlistStore);
+const disconnectMenu = connectNativeMenu(createMenuClient(window), playlistStore, () => {
+  skinStore.getState().openPicker();
+});
 void playlistStore.getState().load();
 // Release the media element and listeners when the window goes away.
 window.addEventListener('pagehide', () => {
   disconnectMenu();
+  skinStore.getState().dispose();
   void playlistStore.getState().flush();
   playlistStore.getState().dispose();
   playerStore.getState().dispose();
@@ -50,6 +59,8 @@ createRoot(container).render(
   <StrictMode>
     <AppShell
       appInfoStore={appInfoStore}
+      skinStore={skinStore}
+      windowPort={windowPort}
       playerStore={playerStore}
       playlistStore={playlistStore}
       eqStore={eqStore}

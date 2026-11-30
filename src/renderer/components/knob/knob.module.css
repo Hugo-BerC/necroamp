@@ -1,0 +1,125 @@
+.knob {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--na-knob-size, 48px);
+  height: var(--na-knob-size, 48px);
+  user-select: none;
+}
+
+.knob[data-disabled='true'] {
+  opacity: 0.55;
+}
+
+.cap {
+  position: absolute;
+  inset: 12%;
+  border: var(--na-border-width) solid var(--na-color-border-control);
+  border-radius: 50%;
+  background-color: var(--na-color-surface-raised);
+  background-image: var(--na-knob-cap, none);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 55%);
+  rotate: var(--na-knob-angle, 0deg);
+}
+
+.indicator {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  background: var(--na-knob-indicator, var(--na-color-accent));
+  translate: -50% 0;
+}
+
+.knob[data-indicator='line'] .indicator {
+  width: 3px;
+  height: 28%;
+  border-radius: 1px;
+}
+
+.knob[data-indicator='dot'] .indicator {
+  width: 18%;
+  height: 18%;
+  border-radius: 50%;
+}
+
+.ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 8%;
+  background: var(--na-color-text-muted);
+  transform-origin: 50% calc(var(--na-knob-size, 48px) / 2);
+}
+
+/* Eleven ticks spread over the sweep. */
+.tick:nth-child(1) {
+  rotate: calc(var(--na-knob-start, -135deg));
+}
+.tick:nth-child(2) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.1);
+}
+.tick:nth-child(3) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.2);
+}
+.tick:nth-child(4) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.3);
+}
+.tick:nth-child(5) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.4);
+}
+.tick:nth-child(6) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.5);
+}
+.tick:nth-child(7) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.6);
+}
+.tick:nth-child(8) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.7);
+}
+.tick:nth-child(9) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.8);
+}
+.tick:nth-child(10) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg) * 0.9);
+}
+.tick:nth-child(11) {
+  rotate: calc(var(--na-knob-start, -135deg) + var(--na-knob-span, 270deg));
+}
+
+@media (forced-colors: active) {
+  .cap {
+    border-color: CanvasText;
+  }
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ns-resize;
+  touch-action: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.knob:has(.input:focus-visible) {
+  outline: var(--na-focus-ring-width) solid var(--na-color-focus);
+  outline-offset: var(--na-focus-ring-offset);
+  border-radius: 50%;
+}

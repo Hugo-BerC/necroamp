@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1511"/>
+      <stop offset="0.6" stop-color="#09100C"/>
+      <stop offset="1" stop-color="#070B09"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#B6E88A" stop-opacity="0.3"/>
+      <stop offset="0.45" stop-color="#6A9250" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#6A9250" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pillar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050A07"/>
+      <stop offset="0.35" stop-color="#1A2A21"/>
+      <stop offset="1" stop-color="#060B08"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.45" stop-color="#050805" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050805" stop-opacity="0.88"/>
+    </radialGradient>
+    <linearGradient id="floorfog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A9250" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6A9250" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <ellipse cx="800" cy="150" rx="420" ry="300" fill="url(#halo)"/>
+  <g fill="none" stroke="#354C3D" stroke-opacity="0.4" stroke-width="3">
+    <circle cx="800" cy="150" r="100"/>
+    <circle cx="800" cy="150" r="66"/>
+    <circle cx="800" cy="150" r="28"/>
+    <path d="M800 50V250M700 150H900M729 79L871 221M871 79L729 221"/>
+  </g>
+  <g fill="none" stroke="#1B2B22" stroke-width="6" stroke-opacity="0.7">
+    <path d="M0 0C300 120 600 200 800 250M1600 0C1300 120 1000 200 800 250"/>
+    <path d="M0 140C260 200 560 250 800 330M1600 140C1340 200 1040 250 800 330"/>
+    <path d="M400 0C520 100 680 190 800 250M1200 0C1080 100 920 190 800 250"/>
+  </g>
+  <g fill="#0A110D" stroke="#1D2E24" stroke-width="12">
+    <path d="M10 620C10 455 130 350 160 320C190 350 310 455 310 620Z"/>
+    <path d="M330 620C330 455 450 350 480 320C510 350 630 455 630 620Z"/>
+    <path d="M650 620C650 440 770 300 800 250C830 300 950 440 950 620Z"/>
+    <path d="M970 620C970 455 1090 350 1120 320C1150 350 1270 455 1270 620Z"/>
+    <path d="M1290 620C1290 455 1410 350 1440 320C1470 350 1590 455 1590 620Z"/>
+  </g>
+  <g fill="none" stroke="#6A9250" stroke-opacity="0.14" stroke-width="3">
+    <path d="M40 620C40 480 135 385 160 360C185 385 280 480 280 620"/>
+    <path d="M360 620C360 480 455 385 480 360C505 385 600 480 600 620"/>
+    <path d="M680 620C680 465 775 345 800 300C825 345 920 465 920 620"/>
+    <path d="M1000 620C1000 480 1095 385 1120 360C1145 385 1240 480 1240 620"/>
+    <path d="M1320 620C1320 480 1415 385 1440 360C1465 385 1560 480 1560 620"/>
+  </g>
+  <g fill="url(#pillar)">
+    <rect x="308" y="560" width="24" height="440"/>
+    <rect x="628" y="560" width="24" height="440"/>
+    <rect x="948" y="560" width="24" height="440"/>
+    <rect x="1268" y="560" width="24" height="440"/>
+    <rect x="0" y="600" width="12" height="400"/>
+    <rect x="1588" y="600" width="12" height="400"/>
+  </g>
+  <rect x="0" y="620" width="1600" height="380" fill="#060A08" fill-opacity="0.55"/>
+  <rect x="0" y="620" width="1600" height="380" fill="url(#floorfog)"/>
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
+</svg>
