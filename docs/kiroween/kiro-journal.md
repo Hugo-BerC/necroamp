@@ -344,3 +344,16 @@ Fresh on Windows x64 (Node 24.22.3, pnpm 10.34.9): typecheck, lint, format:check
 
 ### Limits of this entry
 - All checks are automated. The orchestrator authorization covered technical decisions, not acceptance. Human gates H-SKIN-1 to H-SKIN-4 (backlog) are not confirmed, and the earlier gates keep their status. Screenshots: `docs/screenshots/skin-engine/`.
+## 19. Skin Engine remediation run (PR #8, branch `feature/skin-engine`)
+### What was done
+- A remediation workflow (`wf_fd54f50a5747f906`) re-reviewed the core architecture, fixed the Low visual defects, investigated the two unreproduced defects with bounded regression tests, reconciled the docs with the real validation limits, regenerated screenshots from the running app and re-ran all gates.
+### Kiro features used
+- **Workflows and subagents:** the orchestrator delegated review, QA, art direction, security check and implementation steps, each with a hand-off file under `.agents/tasks/skin-engine/`.
+- **Custom agents:** qa-engineer (regression tests, screenshot inspection), art-director (visual differentiation), frontend-engineer and desktop-engineer (fixes), security-reviewer (`docs/security/skin-engine-remediation-check.md`).
+- **Steering:** the four steering files bounded the work (no third-party skins, no new dependencies, no human acceptance claims).
+### What each changed
+- `383e831` tests, `10a0e5e` Analog 1984 tokens, playlist and visualizer CSS and `app://` protocol ordering (D-002, D-003, D-006, D-008), `a9779a2` ADR 0007, R4, R24 and design.md reconciled with enforced validation, `e437b86` nine regenerated screenshots, `e604604` gate results, then the core review and these report updates.
+### Results
+- Core gate: APPROVED (previously a stale CHANGES_REQUESTED). Security check: PASS with Low and Info test findings. D-003 reproduced and fixed. D-005 was a test race. D-002, D-006, D-008 fixed with visual evidence. All gates passed: 2199 unit and integration tests, 123 e2e tests, audit clean.
+### Limits of this entry
+- Layout rectangle and fit validation is still not implemented, accepted for built-in skins only. Windows only. The security reviewer ran no tests. Visual findings are agent inspection, not human review. H-SKIN-1 to H-SKIN-4 remain not confirmed, and no human has accepted anything.

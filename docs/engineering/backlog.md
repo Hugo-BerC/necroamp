@@ -129,11 +129,11 @@ Sources: `docs/security/skin-engine-review.md`, `docs/security/skin-engine-reche
 
 | ID | Severity | Owner | Finding | Status |
 |---|---|---|---|---|
-| D-002 | Low | frontend-engineer | Analog 1984 at 880x600 shows two of three playlist rows and a scrollbar. | Open. |
-| D-006 | Low | art-director, frontend-engineer | Analog 1984 move-up icon on the amber current row is nearly invisible. | Open. |
-| D-008 | Low | frontend-engineer | Analog 1984 waveform toggle overlaps the VU meter face. | Open. |
-| D-003 | Low | desktop-engineer | `app://` may not be served until after the skin scan completes. Not re-verified. | Open. |
-| D-005 | Low | frontend-engineer | Intermittent initial current row in a playlist E2E test. Not reproduced in the last run. | Open, unconfirmed. |
+| D-002 | Low | frontend-engineer | Analog 1984 at 880x600 shows two of three playlist rows and a scrollbar. | Fixed (visual evidence only, no automated assertion). |
+| D-006 | Low | art-director, frontend-engineer | Analog 1984 move-up icon on the amber current row is nearly invisible. | Fixed (visual evidence, documented ratio about 6.0:1, not re-measured). |
+| D-008 | Low | frontend-engineer | Analog 1984 waveform toggle overlaps the VU meter face. | Fixed (visual evidence only, no bounding-box test). |
+| D-003 | Low | desktop-engineer | `app://` may not be served until after the skin scan completes. | Fixed. Reproduced 3 of 3, protocol installed before `service.initialize()`, covered by `app-protocol-ready.spec.ts`. |
+| D-005 | Low | frontend-engineer | Intermittent initial current row in a playlist E2E test. | Closed as a test race, not a product defect (`playlist.spec.ts` 15 of 15, import selection integration test). |
 
 ### Deferred items
 
@@ -154,3 +154,12 @@ Sources: `docs/security/skin-engine-review.md`, `docs/security/skin-engine-reche
 | H-SKIN-4 | Human check of keyboard operation and focus visibility in each skin | Not confirmed. |
 
 The existing gates (H-AUD-1 and the earlier Desktop Foundation gates) keep their recorded status. No gate was closed by this documentation step.
+### Remediation follow-ups (PR #8 final pass)
+No QA defect (D-002, D-003, D-005, D-006, D-008) is unresolved. The core gate is APPROVED and the security check is PASS (`docs/security/skin-engine-remediation-check.md`). Open items:
+- **Layout rectangle and fit validation** is still not implemented. ADR 0007, R4, R24 and design.md now state this. Accepted for the built-in root only. Close with SK-01 and SK-08 before any third-party root.
+- **SR-02** (Low): extend the third-party-disabled test to scan all non-test files under `src/main` for environment reads and assert every `createSkinService(` call site passes `resolveSkinRoots(`. **SR-05** (Info): keep the order skinService, then handlers and window, if `index.ts` changes again. Owner: qa-engineer, desktop-engineer.
+- Add automated assertions for what rests on visual inspection: three playlist rows visible for Analog 1984 at 880x600 (D-002) and a bounding-box check that the waveform toggle stays off the VU scales (D-008). Owner: qa-engineer.
+- Morgul Revenant non-current row action icons are faint. Low. Owner: art-director, frontend-engineer.
+- Analog 1984 seek track is short at 880x600. Info.
+- Re-measure the documented Analog contrast ratios (about 7.4:1 text, about 6.0:1 icons) with a tool. Owner: art-director.
+- Human acceptance gates H-SKIN-1 to H-SKIN-4 remain not confirmed.
