@@ -192,5 +192,10 @@ export default tseslint.config(
       ...restrictedImports([deepRelative]),
     },
   },
+  {
+    // Repository scripts run under Node.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
+  },
   prettier,
 );
