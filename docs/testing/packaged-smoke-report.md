@@ -16,12 +16,11 @@ Date: 2026-11-30. Branch `feature/ci-cd-packaging`. Author: qa-engineer.
 
 ```powershell
 pnpm.cmd package                                   # produces dist/win-unpacked
-pnpm.cmd exec playwright test -c playwright.packaged.config.ts
-$env:NECROAMP_CAPTURE_SCREENSHOTS='1'; pnpm.cmd exec playwright test -c playwright.packaged.config.ts   # also writes docs/screenshots/packaged-*.png
+pnpm.cmd test:e2e:packaged
+$env:NECROAMP_CAPTURE_SCREENSHOTS='1'; pnpm.cmd test:e2e:packaged   # also writes docs/screenshots/packaged-*.png
 ```
 
-`NECROAMP_PACKAGED_EXE` overrides the executable path. Requested script (qa-engineer may not write `package.json`; owner desktop-engineer or orchestrator):
-`"test:e2e:packaged": "playwright test -c playwright.packaged.config.ts"`.
+`NECROAMP_PACKAGED_EXE` overrides the executable path. The `test:e2e:packaged` script (`playwright test -c playwright.packaged.config.ts`) is in `package.json`.
 
 Do not run the suite while a separately launched NecroAmp is open.
 
@@ -72,8 +71,13 @@ Two consecutive full runs: **11 passed, 0 failed, 0 skipped** each (about 1.0 to
 
 | ID | Severity | Owner | Finding | Reproduction |
 |---|---|---|---|---|
-| PK-1 | Low (security decision) | desktop-engineer + security-reviewer | The packaged build honors Chromium's `--remote-debugging-port`. A local process running as the same user can start NecroAmp with it and drive the renderer and the preload bridge over CDP, even though `devTools: false` and the inspect fuse is off. This harness depends on that behavior. Options: accept it and document it (same-user local attacker), or reject the switch when `app.isPackaged`, in which case this suite needs another driver. | `dist\win-unpacked\NecroAmp.exe --remote-debugging-port=0`, then the printed `ws://` endpoint accepts `connectOverCDP` (test 3) |
-| PK-2 | Info | desktop-engineer | The packaged build honors `--user-data-dir`, which is standard Chromium behavior. The harness relies on it for isolation. Record it alongside the PK-1 decision. | test fixture `launch.ts` |
-| PK-3 | Info (tooling) | desktop-engineer / orchestrator | `test:e2e:packaged` script not added (qa-engineer may not write `package.json`). `playwright.packaged.config.ts` is not in `tsconfig.tests.json` `include`. `test-results-packaged/` is not in `.gitignore`. | `git status` after a run |
+| PK-1 | Low (security decision) | desktop-engineer + security-reviewer | The packaged build honors Chromium's `--remote-debugging-port`. A local process running as the same user can start NecroAmp with it and drive the renderer and the preload bridge over CDP, even though `devTools: false` and the inspect fuse is off. This harness depends on that behavior. Options: accept it and document it (same-user local attacker), or reject the switch when `app.isPackaged`, in which case this suite needs another driver. | Left open on purpose. Fixing it means changing main-process behavior (product frozen) and replacing this harness. Needs a human security decision before release. | `dist\win-unpacked\NecroAmp.exe --remote-debugging-port=0`, then the printed `ws://` endpoint accepts `connectOverCDP` (test 3) |
+| PK-2 | Info | desktop-engineer | The packaged build honors `--user-data-dir`, which is standard Chromium behavior. The harness relies on it for isolation. Record it alongside the PK-1 decision. | Left on purpose. Standard Chromium behavior, no product change. | test fixture `launch.ts` |
+| PK-3 | Info (tooling) | resolved | `test:e2e:packaged` script added to `package.json`; `playwright.packaged.config.ts` added to `tsconfig.tests.json` `include`; `test-results-packaged/` was already in `.gitignore`. | n/a |
 
 No functional product defect was found in the packaged Windows x64 build within the scope above.
+## Re-run after icon embedding (2026-11-30)
+- Rebuilt with `pnpm.cmd package` (electron-vite build and electron-builder, win x64: NSIS, portable, `win-unpacked`) from the branch head with the generated icons.
+- The associated icon of `dist/win-unpacked/NecroAmp.exe` differs from the stock `electron.exe` icon (PNG hash comparison of the extracted 32x32 icon). Visual quality of the icon was not judged.
+- `pnpm.cmd test:e2e:packaged`: **11 passed, 0 failed, 0 skipped** (1.6 min).
+- `app.asar` inspected with `@electron/asar` 3.4.1 `list`: 333 entries, containing only `out/main`, `out/preload`, `out/renderer`, `package.json` and `node_modules/zod`. A search for `wasm-media`, `tests`, `fixture`, `__fixtures__`, `docs`, `.agents`, `.kiro`, `axe-core`, `.map` and `.d.` found no match. The `files` allow-list already excludes all of these, so no extra negative patterns were added.
