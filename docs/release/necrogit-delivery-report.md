@@ -1,7 +1,7 @@
 # NecroGit delivery report
 
 Branch: `feature/necrogit` (base `main`).
-PR: see orchestrator
+PR: https://github.com/Hugo-BerC/necroamp/pull/10
 Human acceptance: **NOT given.** All human gates stay open. This report does not claim acceptance, merge, tag or release.
 
 Author: release engineering. Scope of this report: gate results and delivery state. The journal, as-built document, backlog and assets register are owned by the orchestrator.
