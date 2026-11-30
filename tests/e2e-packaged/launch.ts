@@ -18,27 +18,49 @@ export const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 const exited = (c: ChildProcess): boolean => c.exitCode !== null || c.signalCode !== null;
 
+/** macOS: electron-builder writes dist/mac-arm64 for arm64 and dist/mac for x64. Pick the one that exists. */
+function macExecutable(root: string): string {
+  const dirs = process.arch === 'arm64' ? ['mac-arm64', 'mac'] : ['mac', 'mac-arm64'];
+  const candidates = dirs.map((d) =>
+    path.join(root, d, 'NecroAmp.app', 'Contents', 'MacOS', 'NecroAmp'),
+  );
+  return candidates.find((c) => existsSync(c)) ?? (candidates[0] as string);
+}
+function defaultExecutable(root: string): string {
+  if (process.platform === 'win32') return path.join(root, 'win-unpacked', 'NecroAmp.exe');
+  if (process.platform === 'linux') return path.join(root, 'linux-unpacked', 'necroamp');
+  return macExecutable(root);
+}
 export function packagedExecutable(): string {
   const fromEnv = process.env['NECROAMP_PACKAGED_EXE'];
   if (fromEnv !== undefined && fromEnv !== '') return path.resolve(fromEnv);
-  if (process.platform === 'win32')
-    return path.join(REPO_ROOT, 'dist', 'win-unpacked', 'NecroAmp.exe');
-  if (process.platform === 'linux')
-    return path.join(REPO_ROOT, 'dist', 'linux-unpacked', 'necroamp');
-  return path.join(REPO_ROOT, 'dist', 'mac-arm64', 'NecroAmp.app', 'Contents', 'MacOS', 'NecroAmp');
+  return defaultExecutable(path.join(REPO_ROOT, 'dist'));
 }
-
 /** Harness build (pnpm package:harness): same code, fuses and asar settings plus the necroampTestHarness flag. */
 export function harnessExecutable(): string {
   const fromEnv = process.env['NECROAMP_HARNESS_EXE'];
   if (fromEnv !== undefined && fromEnv !== '') return path.resolve(fromEnv);
-  const root = path.join(REPO_ROOT, 'dist-harness');
-  if (process.platform === 'win32') return path.join(root, 'win-unpacked', 'NecroAmp.exe');
-  if (process.platform === 'linux') return path.join(root, 'linux-unpacked', 'necroamp');
-  const dir = process.arch === 'arm64' ? 'mac-arm64' : 'mac';
-  return path.join(root, dir, 'NecroAmp.app', 'Contents', 'MacOS', 'NecroAmp');
+  return defaultExecutable(path.join(REPO_ROOT, 'dist-harness'));
 }
-
+/** Stops a process and its children: taskkill on Windows, SIGTERM then SIGKILL elsewhere. */
+export async function killTree(child: ChildProcess, exit: Promise<unknown>): Promise<void> {
+  if (exited(child)) return;
+  if (process.platform === 'win32') {
+    child.kill();
+    await Promise.race([exit, new Promise((r) => setTimeout(r, 5_000))]);
+    if (!exited(child)) {
+      spawn('taskkill', ['/pid', String(child.pid), '/t', '/f'], { stdio: 'ignore' });
+      await exit;
+    }
+    return;
+  }
+  child.kill('SIGTERM');
+  await Promise.race([exit, new Promise((r) => setTimeout(r, 5_000))]);
+  if (!exited(child)) {
+    child.kill('SIGKILL');
+    await exit;
+  }
+}
 export interface PackagedApp {
   readonly browser: Browser;
   readonly profile: string;
@@ -136,12 +158,7 @@ export async function shutdownPackaged(p: PackagedApp): Promise<void> {
       p.browser.close().catch(() => undefined),
       new Promise<void>((r) => setTimeout(r, 3_000)),
     ]);
-    if (!exited(p.child)) p.child.kill();
-    await Promise.race([p.exit, new Promise((r) => setTimeout(r, 5_000))]);
-    if (!exited(p.child)) {
-      spawn('taskkill', ['/pid', String(p.child.pid), '/t', '/f'], { stdio: 'ignore' });
-      await p.exit;
-    }
+    await killTree(p.child, p.exit);
   }
   rmSync(p.profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }

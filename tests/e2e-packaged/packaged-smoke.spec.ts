@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -9,9 +10,11 @@ import {
   writeAudioFiles,
   type AudioFiles,
 } from '../e2e/fixtures/skin-helpers';
+import { readAsarFile, readAsarHeader } from './asar';
+import { resolvePackagedLayout } from './layout';
 import { REPO_ROOT, expect, packagedExecutable, test } from './launch';
 
-// PACKAGED-EXECUTABLE smoke tests (dist/win-unpacked/NecroAmp.exe by default). These are not development-mode tests,
+// PACKAGED-EXECUTABLE smoke tests (dist/win-unpacked/NecroAmp.exe, dist/linux-unpacked/necroamp or the macOS .app bundle). These are not development-mode tests,
 // not production-build (out/) tests, not installer tests and not human acceptance. Audio assertions prove the media
 // element and analyser run; nothing here proves anything is audible. Fixtures are generated into the OS temp dir at
 // run time and are not part of the package. No network, token or real dialog is used: tracks enter through the
@@ -52,7 +55,7 @@ async function litColors(page: Page): Promise<number> {
 
 test.describe('packaged executable: static package contents', () => {
   test('fuses read from the binary match the production policy', () => {
-    const buf = readFileSync(packagedExecutable());
+    const buf = readFileSync(resolvePackagedLayout(packagedExecutable()).fuseBinary);
     const at = buf.indexOf(FUSE_SENTINEL);
     expect(at).toBeGreaterThan(0);
     const len = buf[at + FUSE_SENTINEL.length + 1] as number;
@@ -72,7 +75,7 @@ test.describe('packaged executable: static package contents', () => {
   });
 
   test('ships app.asar and built-in skins outside it, and no test fixtures or engineering files', () => {
-    const resources = path.join(path.dirname(packagedExecutable()), 'resources');
+    const resources = resolvePackagedLayout(packagedExecutable()).resourcesDir;
     expect(existsSync(path.join(resources, 'app.asar'))).toBe(true);
     expect(existsSync(path.join(resources, 'app'))).toBe(false);
     for (const id of ['morgul-revenant', 'analog-1984']) {
@@ -97,9 +100,73 @@ test.describe('packaged executable: static package contents', () => {
   });
 });
 
+test.describe('packaged executable: ASAR integrity metadata and icons', () => {
+  test('the embedded ASAR integrity value equals the SHA-256 of the real app.asar header (macOS, Windows)', () => {
+    const layout = resolvePackagedLayout(packagedExecutable());
+    const { headerHash } = readAsarHeader(layout.asarPath);
+    expect(headerHash).toMatch(/^[0-9a-f]{64}$/);
+    if (layout.platform === 'darwin') {
+      const plist = readFileSync(layout.infoPlist as string, 'utf8');
+      const m =
+        /<key>ElectronAsarIntegrity<\/key>\s*<dict>\s*<key>Resources\/app\.asar<\/key>\s*<dict>\s*<key>algorithm<\/key>\s*<string>SHA256<\/string>\s*<key>hash<\/key>\s*<string>([0-9a-f]{64})<\/string>/.exec(
+          plist,
+        );
+      expect(
+        m,
+        'Info.plist must carry ElectronAsarIntegrity for Resources/app.asar',
+      ).not.toBeNull();
+      expect(m?.[1]).toBe(headerHash);
+    } else if (layout.platform === 'win32') {
+      // The ElectronAsar resource is a JSON string inside the exe; its encoding is not assumed, so search both.
+      const exe = readFileSync(layout.fuseBinary);
+      const found =
+        exe.includes(Buffer.from(headerHash, 'utf8')) ||
+        exe.includes(Buffer.from(headerHash, 'utf16le'));
+      expect(found, 'NecroAmp.exe must embed the app.asar header hash').toBe(true);
+    } else {
+      // Electron does not enforce ASAR integrity on Linux (docs: asar-integrity, "Version support"); the fuse is set
+      // but has no effect, which asar-tamper.spec.ts documents. Nothing to compare here.
+      test.info().annotations.push({
+        type: 'note',
+        description: 'ASAR integrity is not supported by Electron on Linux',
+      });
+    }
+  });
+  test('the application icon is embedded and is not the stock Electron icon', () => {
+    const layout = resolvePackagedLayout(packagedExecutable());
+    if (layout.platform === 'darwin') {
+      const plist = readFileSync(layout.infoPlist as string, 'utf8');
+      const icon = /<key>CFBundleIconFile<\/key>\s*<string>([^<]+)<\/string>/.exec(plist)?.[1];
+      expect(icon, 'CFBundleIconFile').toBeDefined();
+      expect(icon?.toLowerCase()).not.toBe('electron.icns');
+      const file = path.join(layout.resourcesDir, icon as string);
+      expect(existsSync(file)).toBe(true);
+      const sha = (p: string): string => createHash('sha256').update(readFileSync(p)).digest('hex');
+      expect(sha(file)).toBe(sha(path.join(REPO_ROOT, 'resources', 'icon.icns')));
+    } else if (layout.platform === 'win32') {
+      // A PNG-compressed image of resources/icon.ico must appear verbatim in the exe's icon resources.
+      const ico = readFileSync(path.join(REPO_ROOT, 'resources', 'icon.ico'));
+      const exe = readFileSync(layout.fuseBinary);
+      const count = ico.readUInt16LE(4);
+      let embedded = 0;
+      for (let i = 0; i < count; i += 1) {
+        const size = ico.readUInt32LE(6 + i * 16 + 8);
+        const offset = ico.readUInt32LE(6 + i * 16 + 12);
+        const image = ico.subarray(offset, offset + size);
+        if (image.subarray(1, 4).toString('latin1') === 'PNG' && exe.includes(image)) embedded += 1;
+      }
+      expect(embedded, 'icon.ico PNG images embedded in NecroAmp.exe').toBeGreaterThan(0);
+    } else {
+      // The unpacked Linux directory carries no icon file; the icon ships in the DEB and AppImage and is checked by
+      // scripts/verify-installers.mjs.
+      test.info().annotations.push({
+        type: 'note',
+        description: 'Linux icon is checked in the DEB and AppImage',
+      });
+    }
+  });
+});
 test.describe('packaged executable: production switch guard (shipped build, PK-1)', () => {
-  test.skip(process.platform !== 'win32', 'packaged smoke is validated on Windows x64 only');
-
   for (const sw of ['--remote-debugging-port=0', '--inspect=0', '--no-sandbox']) {
     test(`the shipped binary refuses ${sw}: non-zero exit, no window, no DevTools endpoint`, async () => {
       const profile = mkdtempSync(path.join(tmpdir(), 'necroamp-guard-'));
@@ -133,16 +200,18 @@ test.describe('packaged executable: production switch guard (shipped build, PK-1
   }
 
   test('the shipped app.asar does not carry the harness flag', () => {
-    const resources = path.join(path.dirname(packagedExecutable()), 'resources');
-    const asar = readFileSync(path.join(resources, 'app.asar')).toString('latin1');
+    const asar = readFileSync(resolvePackagedLayout(packagedExecutable()).asarPath).toString(
+      'latin1',
+    );
     // The main bundle names the field, so look for the field set to true (package.json form).
     expect(/"necroampTestHarness"\s*:\s*true/.test(asar)).toBe(false);
+    const pkg = readAsarFile(resolvePackagedLayout(packagedExecutable()).asarPath, 'package.json');
+    expect(pkg).not.toBeNull();
+    expect(JSON.parse((pkg as Buffer).toString('utf8'))).not.toHaveProperty('necroampTestHarness');
   });
 });
 
-test.describe('packaged executable: runtime (Windows x64 only; renderer-observable, CDP attach)', () => {
-  test.skip(process.platform !== 'win32', 'packaged smoke is validated on Windows x64 only');
-
+test.describe('packaged executable: runtime (harness build; renderer-observable, CDP attach)', () => {
   test('starts with one app://renderer window, the product title and no console errors', async ({
     page,
     packaged,
