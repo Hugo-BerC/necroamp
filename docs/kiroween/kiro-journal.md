@@ -357,3 +357,20 @@ Fresh on Windows x64 (Node 24.22.3, pnpm 10.34.9): typecheck, lint, format:check
 - Core gate: APPROVED (previously a stale CHANGES_REQUESTED). Security check: PASS with Low and Info test findings. D-003 reproduced and fixed. D-005 was a test race. D-002, D-006, D-008 fixed with visual evidence. All gates passed: 2199 unit and integration tests, 123 e2e tests, audit clean.
 ### Limits of this entry
 - Layout rectangle and fit validation is still not implemented, accepted for built-in skins only. Windows only. The security reviewer ran no tests. Visual findings are agent inspection, not human review. H-SKIN-1 to H-SKIN-4 remain not confirmed, and no human has accepted anything.
+
+## 20. NecroGit run (branch `feature/necrogit`)
+### What was done
+- Optional GitHub workspace: guarded main-process service, device-flow auth, repository explorer, source and Markdown viewer, Actions monitor, three-skin styling. Architecture: `docs/architecture/necrogit.md`.
+### Kiro features used
+- **Spec (native):** `.kiro/specs/necrogit/` with requirements, design and tasks.
+- **Workflow:** `wf_aa60e74ca502f9c2`. Steps: architecture (necro-architect), contracts-service (github-engineer), main-ipc (desktop-engineer), workspace-ui (frontend-engineer), skin-art (art-director), tests (qa-engineer), security-loop fix (wf-coder), security-review (security-reviewer), delivery-docs (release-engineer, scope-limited).
+- **Custom agents and steering:** the agents above ran under their own permission rules, with the four steering files and project skills available.
+- **Boundaries respected:** qa-engineer was blocked by its own `fs_write` and commit deny rules and stood down instead of bypassing them. security-reviewer was APPROVED to write only under `docs/security`, so the orchestrator wrote the gate file. The orchestrator performed all commits.
+### What each changed
+- `9232ba5` spec and ADRs 0011 to 0014, `9e342a6` contracts and service, `2953027` IPC, credentials and preload, `19d208a` workspace UI, `ea11931` skin notes, `07ad185` contrast tokens, `cc02839` and `f65d959` test fixes, `53df4cc` property tests, `dec4d6c` e2e and screenshots, `52da360` auth setup and QA report, `a640586` security review.
+### Not demonstrated in this milestone
+- **MCP:** neither `.kiro/settings/mcp.json` nor `C:\Users\hberm\.kiro\settings\mcp.json` exists, so no MCP server is configured. No MCP server was used.
+- **Kiro Powers, Cloud Sessions:** not used.
+- **Hooks:** `.kiro/hooks/` holds `ipc-security-check.json` and `post-task-quality.json`. They were not observed to fire during this milestone.
+### Limits of this entry
+- All evidence is mocked. No GitHub App is registered, so real sign-in is unvalidated. ADRs 0011 to 0014 are Proposed. No human has accepted anything. Windows only.

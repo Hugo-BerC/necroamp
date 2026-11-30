@@ -1,0 +1,62 @@
+/* Mini player strip. Tokens only: skins style it through data-part="mini-player". */
+.strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--na-space-3);
+  padding: var(--na-space-2) var(--na-space-3);
+  border-top: var(--na-border-width) solid var(--na-color-border-subtle);
+  background: var(--na-color-surface);
+  color: var(--na-color-text);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--na-space-2);
+}
+
+.button {
+  min-width: var(--na-control-size);
+  min-height: 28px;
+  padding: 0 var(--na-space-3);
+  border: var(--na-border-width) solid var(--na-color-border-control);
+  border-radius: var(--na-radius-2);
+  background: var(--na-color-surface-raised);
+  color: var(--na-color-text);
+  font: inherit;
+  font-size: var(--na-font-size-2);
+  cursor: pointer;
+}
+
+.button[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--na-color-text-muted);
+  cursor: not-allowed;
+}
+
+.title {
+  flex: 1 1 8rem;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--na-font-family-display);
+  font-size: var(--na-font-size-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  margin: 0;
+  color: var(--na-color-text-muted);
+  font-size: var(--na-font-size-1);
+}
+
+.progress {
+  flex: 1 1 8rem;
+  min-width: 6rem;
+  height: 8px;
+  accent-color: var(--na-color-accent);
+}

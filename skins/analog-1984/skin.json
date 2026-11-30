@@ -53,7 +53,7 @@
       "borderControl": "#7C756A",
       "text": "#EDE6D6",
       "textMuted": "#B4AC9A",
-      "textDisabled": "#6E675B",
+      "textDisabled": "#999180",
       "accent": "#FFB02E",
       "onAccent": "#1A1208",
       "focus": "#7FD8FF",

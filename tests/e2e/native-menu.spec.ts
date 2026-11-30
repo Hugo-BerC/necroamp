@@ -78,7 +78,15 @@ test.describe('native application menu', () => {
       };
     });
     expect(result.bad).toMatchObject({ ok: false, error: { code: 'INVALID_PAYLOAD' } });
-    expect(result.keys).toEqual(['app', 'library', 'menu', 'playlist', 'skins', 'window']);
+    expect(result.keys).toEqual([
+      'app',
+      'github',
+      'library',
+      'menu',
+      'playlist',
+      'skins',
+      'window',
+    ]);
     expect(result.menuKeys).toEqual(['onCommand', 'reportPlaylistState']);
     expect(result.hasIpcRenderer).toBe(false);
   });

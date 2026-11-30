@@ -5,7 +5,9 @@ import type { MediaRegistry } from '../library/media-registry';
 import type { MetadataReader } from '../library/metadata';
 import type { PlaylistPersistence } from '../library/playlist-persistence';
 import { createTrackFactory } from '../library/track-info';
+import type { ExternalTarget, GithubService } from '../github/github-service';
 import { registerAppHandlers } from './app-handlers';
+import { registerGithubHandlers } from './github-handlers';
 import { registerLibraryHandlers, type LibraryHandlerDeps } from './library-handlers';
 import { registerFolderHandlers, type FolderHandlerDeps } from './folder-handlers';
 import { registerMenuHandlers } from './menu-handlers';
@@ -43,6 +45,11 @@ export interface InstallIpcDeps {
   readonly playlistPersistence?: PlaylistPersistence;
   /** When present, the skins:* channels are registered. */
   readonly skins?: SkinsHandlerDeps['skins'];
+  /** When present, the github:* channels are registered (optional NecroGit feature). */
+  readonly github?: {
+    readonly service: GithubService;
+    readonly openLink: (target: ExternalTarget) => Promise<boolean>;
+  };
   /** When present, the window:* channels are registered. */
   readonly getWindowControls?: WindowHandlerDeps['getControls'];
 }
@@ -111,6 +118,17 @@ export function installIpcHandlers(deps: InstallIpcDeps): () => void {
       registerWindowHandlers({
         ipcMain,
         getControls: deps.getWindowControls,
+        isTrustedSender: senderCheck,
+        log,
+      }),
+    );
+  }
+  if (deps.github !== undefined) {
+    disposers.push(
+      registerGithubHandlers({
+        ipcMain,
+        github: deps.github.service,
+        openLink: deps.github.openLink,
         isTrustedSender: senderCheck,
         log,
       }),

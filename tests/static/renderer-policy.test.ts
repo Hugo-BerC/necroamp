@@ -45,7 +45,12 @@ describe('renderer source policy', () => {
     const scope = audioOnly
       ? sources.filter((f) => !name(f).startsWith('src/renderer/audio/'))
       : sources;
-    const offenders = scope.filter((f) => pattern.test(stripComments(read(f)))).map(name);
+    // NecroGit: openExternal is an IPC method name inside the typed GitHub bridge adapter only.
+    const exempt = (f: string): boolean =>
+      _label === 'openExternal' && name(f) === 'src/renderer/app/bridge/github-client.ts';
+    const offenders = scope
+      .filter((f) => !exempt(f) && pattern.test(stripComments(read(f))))
+      .map(name);
     expect(offenders).toEqual([]);
   });
 

@@ -78,3 +78,30 @@
   );
   pointer-events: none;
 }
+
+/* NecroGit mode (ADR 0014): the player grid stays mounted and is only taken out of layout, so
+   the audio graph, stores and timers are untouched. display:none also removes it from the tab order
+   and the accessibility tree. */
+.shell[data-workspace='necrogit'] > main {
+  display: none;
+}
+
+.statusToggle {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 0 var(--na-space-3);
+  border: var(--na-border-width) solid var(--na-color-border-control);
+  border-radius: var(--na-radius-2);
+  background: var(--na-color-surface-raised);
+  color: var(--na-color-text);
+  font: inherit;
+  font-size: var(--na-font-size-1);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.statusToggle[aria-pressed='true'] {
+  border-color: var(--na-color-accent);
+  background: var(--na-color-accent);
+  color: var(--na-color-on-accent);
+}

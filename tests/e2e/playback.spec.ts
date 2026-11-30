@@ -321,7 +321,7 @@ test.describe('media:// boundaries in the real renderer', () => {
       };
     });
     expect(shape).toEqual({
-      top: ['app', 'library', 'menu', 'playlist', 'skins', 'window'],
+      top: ['app', 'github', 'library', 'menu', 'playlist', 'skins', 'window'],
       libraryKeys: ['openFiles', 'openFolder', 'resolveTrack'],
       playlistKeys: ['load', 'save'],
       menuKeys: ['onCommand', 'reportPlaylistState'],

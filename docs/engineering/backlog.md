@@ -163,3 +163,22 @@ No QA defect (D-002, D-003, D-005, D-006, D-008) is unresolved. The core gate is
 - Analog 1984 seek track is short at 880x600. Info.
 - Re-measure the documented Analog contrast ratios (about 7.4:1 text, about 6.0:1 icons) with a tool. Owner: art-director.
 - Human acceptance gates H-SKIN-1 and H-SKIN-2 are partially confirmed (see table); H-SKIN-3 and H-SKIN-4 remain not confirmed.
+
+## NecroGit follow-ups
+Source: `docs/security/necrogit-security-review.md` (APPROVED, no Critical, High or Medium finding), `docs/testing/necrogit-qa-report.md`, `docs/architecture/necrogit.md`.
+| ID | Severity | Owner | Area | Finding | Status |
+|---|---|---|---|---|---|
+| NG-01 | Low | github-engineer | `transport/destinations.ts` | The allow-list admits any GET under `/repos/` and the whole `/user` subtree. Narrow it to the exact shapes built in `endpoints.ts`. | Open. Defense in depth, main builds every URL today. |
+| NG-02 | Low | desktop-engineer | `github-service.ts` `resolveExternal`, `external-link.ts` | Any `github.com` URL from a README opens without a confirm. Confirm when the path is outside the open repository and show the full URL. | Open. |
+| NG-03 | Low | desktop-engineer | `index.ts`, `github/config.ts` | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Read it only when `!app.isPackaged`. | Open. |
+| NG-04 | Low | github-engineer, desktop-engineer | token size limits | Device-flow schema accepts 2048 characters, token store 512. Use one shared maximum. | Open. Latent, current GitHub tokens are shorter. |
+| NG-05 | Low | frontend-engineer | `highlight.ts`, `markdown.ts` | Shiki and `marked` run on the renderer thread. A crafted file can stall the UI briefly. | Open, accept or lower the Markdown bound. |
+| NG-06 to NG-08 | Info | orchestrator, desktop-engineer, frontend-engineer | residual risk, dialog queueing, bidi controls | See the security review. | Open, optional. |
+| NGB-1 | Medium | necro-architect, frontend-engineer | skin schema | The skin schema cannot carry NecroGit tokens, and the workspace ignores skin surfaces, frames and icons (`docs/design/necrogit-skins.md`). The workspace uses base tokens only. | Open. Needs a schema extension and a renderer change. |
+| NGB-2 | Medium | human | ADRs 0011 to 0014 | All four are still Proposed and await human confirmation (open decisions 2, 13, 16). | Open. |
+| NGB-3 | Medium | human | real authentication | No GitHub App is registered. Device flow, token persistence and private repository access are validated only with mocks. Follow `docs/engineering/github-auth-setup.md`. | Open. Live and human validation not done. |
+| NGB-4 | Low | qa-engineer | e2e | `lifecycle.spec.ts` crash-policy probe failed once under full-suite load ("Render frame was disposed"). The probe now treats that error as not ready and polls again. | Fixed in this milestone. |
+| NGB-5 | Low | qa-engineer | unit tests | `highlight.test.ts` and `shell-a11y.test.tsx` failed once under full-suite load and are timing-sensitive. | Open, not changed. |
+| NGB-6 | Info | human | notifications | Optional audio notifications for Actions events were not implemented. | Open. |
+| NGB-7 | Info | release-engineer | dependency licenses | Licenses and advisories of new transitive packages (`@shikijs/*`, `oniguruma-to-es`, `hast-util-to-html`, `@octokit/*`) were not checked. Re-run `pnpm audit` before release. | Open. |
+| NGB-8 | Low | qa-engineer | e2e | qualizer-audio.spec.ts (analyser level) failed once in one full run and passed alone and in the next full run. Load-sensitive, not changed. | Open. |

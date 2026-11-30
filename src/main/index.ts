@@ -4,8 +4,20 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { parseFile } from 'music-metadata';
 import { IPC_EVENT_CHANNELS } from '@shared/ipc';
-import { BrowserWindow, Menu, app, dialog, ipcMain, protocol, session } from 'electron';
+import {
+  BrowserWindow,
+  Menu,
+  app,
+  dialog,
+  ipcMain,
+  protocol,
+  safeStorage,
+  session,
+} from 'electron';
 import { APP_NAME, PRELOAD_PATH_SEGMENTS, RENDERER_ROOT_SEGMENTS } from './constants';
+import { createSafeStorageTokenStore } from './credentials/github-token-store';
+import { CLIENT_ID_ENV, resolveClientId } from './github/config';
+import { createGithubService } from './github/github-service';
 import { installIpcHandlers } from './ipc/install-ipc';
 import {
   attachRendererCrashHandler,
@@ -36,6 +48,9 @@ import { installDevCspHook } from './security/dev-csp';
 import { resolveTrustedOrigins } from './security/trusted-origins';
 import { FRAMELESS_CHROME_PROFILE } from './window/chrome-profile';
 import { createMainWindow } from './window/create-main-window';
+import { createExternalLinkOpener } from './window/external-link';
+import { openInSystemBrowser } from './window/system-browser';
+import { GITHUB_NET_PARTITION, createSessionFetch } from './window/github-net-session';
 import {
   applyWindowConstraints,
   attachWindowStatePush,
@@ -214,6 +229,57 @@ if (acquireSingleInstance(app, () => focusOrCreateWindow(mainWindow, openMainWin
     if (target.kind === 'development') {
       installDevCspHook(session.defaultSession.webRequest, target.devOrigin);
     }
+    // NecroGit (optional). Traffic uses a dedicated in-memory session, never the default session
+    // that hosts app:// and media:// (ADR 0013 option C, backlog AE-04). No web content is ever
+    // loaded into it. The token lives in main only: safeStorage ciphertext on disk when a real
+    // OS secret store exists, otherwise memory for this run (ADR 0001, fail closed).
+    const netSession = session.fromPartition(GITHUB_NET_PARTITION);
+    installPermissionHandlers(netSession);
+    const github = createGithubService({
+      fetch: createSessionFetch(netSession),
+      clientId: resolveClientId({ [CLIENT_ID_ENV]: process.env[CLIENT_ID_ENV] }),
+      tokenStore: createSafeStorageTokenStore({
+        safeStorage,
+        fs: {
+          readFile: (p) => fs.readFile(p),
+          writeFile: (p, data) => fs.writeFile(p, data, { mode: 0o600 }),
+          rename: (from, to) => fs.rename(from, to),
+          rm: (p) => fs.rm(p, { force: true }),
+        },
+        filePath: path.join(app.getPath('userData'), 'github-credential.bin'),
+        platform: process.platform,
+        log,
+      }),
+    });
+    const openLink = createExternalLinkOpener({
+      openSystemBrowser: openInSystemBrowser,
+      confirmHost: async (host) => {
+        const options: Electron.MessageBoxOptions = {
+          type: 'question',
+          buttons: ['Open in browser', 'Cancel'],
+          defaultId: 1,
+          cancelId: 1,
+          noLink: true,
+          message: 'Open this link in your browser?',
+          detail: `The link leads to ${host}, which is not part of GitHub.`,
+        };
+        const result =
+          mainWindow === null
+            ? await dialog.showMessageBox(options)
+            : await dialog.showMessageBox(mainWindow, options);
+        return result.response === 0;
+      },
+      log,
+    });
+    disposers.push(
+      github.onStateChanged((state) => {
+        const window = mainWindow;
+        if (window === null || window.isDestroyed()) return;
+        window.webContents.send(IPC_EVENT_CHANNELS.githubStateChanged, state);
+      }),
+      () => github.dispose(),
+    );
+    void github.restore();
     disposers.push(
       installIpcHandlers({
         ipcMain,
@@ -238,6 +304,7 @@ if (acquireSingleInstance(app, () => focusOrCreateWindow(mainWindow, openMainWin
         },
         setClearPlaylistEnabled: (enabled) => appMenu?.setClearPlaylistEnabled(enabled),
         skins: service,
+        github: { service: github, openLink },
         getWindowControls: () => windowControls,
         registry: mediaRegistry,
         metadata: createMetadataReader({ parseFile, log }),

@@ -478,6 +478,7 @@ describe('preload surface for the menu', () => {
     const { api } = wire();
     expect(Object.keys(api).sort()).toEqual([
       'app',
+      'github',
       'library',
       'menu',
       'playlist',
