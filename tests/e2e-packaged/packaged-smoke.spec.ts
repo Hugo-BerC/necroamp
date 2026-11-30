@@ -7,6 +7,7 @@ import type { Page } from '@playwright/test';
 import {
   removeAudioFiles,
   waitForSkin,
+  type SkinId,
   writeAudioFiles,
   type AudioFiles,
 } from '../e2e/fixtures/skin-helpers';
@@ -53,6 +54,29 @@ async function litColors(page: Page): Promise<number> {
   });
 }
 
+const IS_MAC = process.platform === 'darwin';
+/**
+ * Switches the skin the way the platform offers it. Windows and Linux use the in-app View menu. macOS has no in-app menu
+ * bar (the native application menu replaces it, and a native menu cannot be driven from the renderer), so the same
+ * `skins:set-active` IPC action the native menu item runs is invoked through the preload bridge.
+ */
+async function switchSkin(page: Page, id: SkinId, name: string): Promise<void> {
+  if (IS_MAC) {
+    await page.evaluate(
+      (skinId) =>
+        (
+          window.necroamp as unknown as {
+            skins: { setActive(request: { skinId: string }): Promise<unknown> };
+          }
+        ).skins.setActive({ skinId }),
+      id,
+    );
+  } else {
+    await page.getByRole('menuitem', { name: 'View', exact: true }).click();
+    await page.getByRole('menuitemradio', { name, exact: true }).click();
+  }
+  await waitForSkin(page, id);
+}
 test.describe('packaged executable: static package contents', () => {
   test('fuses read from the binary match the production policy', () => {
     const buf = readFileSync(resolvePackagedLayout(packagedExecutable()).fuseBinary);
@@ -279,14 +303,23 @@ test.describe('packaged executable: runtime (harness build; renderer-observable,
       ['analog-1984', 'Analog 1984'],
       ['foundation', 'Foundation'],
     ] as const) {
-      await page.getByRole('menuitem', { name: 'View', exact: true }).click();
-      await page.getByRole('menuitemradio', { name, exact: true }).click();
-      await waitForSkin(page, id);
+      await switchSkin(page, id, name);
     }
   });
 
-  test('in-app menu bar offers File and View with the skin choices', async ({ page }) => {
+  test('menus: in-app File and View menus on Windows and Linux, native menu only on macOS', async ({
+    page,
+  }) => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    if (IS_MAC) {
+      // The native application menu is not reachable from the renderer; its content is covered by app-menu.test.ts.
+      await expect(page.locator('[data-part="title-bar"]')).toHaveAttribute(
+        'data-platform',
+        'darwin',
+      );
+      await expect(page.locator('[data-part="menubar"]')).toHaveCount(0);
+      return;
+    }
     await expect(page.getByRole('menuitem', { name: 'File', exact: true })).toBeVisible();
     await page.getByRole('menuitem', { name: 'View', exact: true }).click();
     for (const name of ['Foundation', 'Morgul Revenant', 'Analog 1984']) {

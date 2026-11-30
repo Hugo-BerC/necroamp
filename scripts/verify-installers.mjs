@@ -46,7 +46,11 @@ function staticSuite(exe) {
   const r = spawnSync(cmd, rest, {
     cwd: root,
     encoding: 'utf8',
-    env: { ...process.env, NECROAMP_PACKAGED_EXE: exe },
+    env: {
+      ...process.env,
+      NECROAMP_PACKAGED_EXE: exe,
+      NECROAMP_PW_OUTPUT_DIR: path.join(tmpdir(), 'necroamp-installer-pw'),
+    },
   });
   return { ok: r.status === 0, output: `${r.stdout}\n${r.stderr}` };
 }

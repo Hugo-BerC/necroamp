@@ -11,6 +11,7 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 15_000 },
   reporter: [['list']],
-  outputDir: 'test-results-packaged',
+  // verify-installers.mjs points this elsewhere so its runs do not wipe the traces of the main smoke run.
+  outputDir: process.env['NECROAMP_PW_OUTPUT_DIR'] ?? 'test-results-packaged',
   use: { trace: 'retain-on-failure' },
 });
