@@ -110,19 +110,19 @@ jobs:
             arch: arm64
             exe: dist/mac-arm64/NecroAmp.app/Contents/MacOS/NecroAmp
             harness_exe: dist-harness/mac-arm64/NecroAmp.app/Contents/MacOS/NecroAmp
-            smoke_required: false
+            smoke_required: true
           - id: mac-x64
             os: macos-15-intel
             arch: x64
             exe: dist/mac/NecroAmp.app/Contents/MacOS/NecroAmp
             harness_exe: dist-harness/mac/NecroAmp.app/Contents/MacOS/NecroAmp
-            smoke_required: false
+            smoke_required: true
           - id: linux-x64
             os: ubuntu-24.04
             arch: x64
             exe: dist/linux-unpacked/necroamp
             harness_exe: dist-harness/linux-unpacked/necroamp
-            smoke_required: false
+            smoke_required: true
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     defaults:
