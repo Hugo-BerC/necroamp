@@ -17,8 +17,17 @@ CI: generate an API key in the Kiro portal (docs: "Generate an API key") and sto
 | Item | Status |
 |---|---|
 | Script and workflow written | Done (configuration only) |
-| `kiro-cli whoami` on the development host | "Not logged in" (exit 1) |
-| Authenticated review run | **Not executed.** Blocked on human login or API key. |
+| `kiro-cli whoami` before login | "Not logged in" (exit 1) |
+| `kiro-cli whoami` after human login | "Logged in with Builder ID" |
+| Earlier attempt by release-engineer step (`--trust-tools=fs_read`, no script) | Exit 1, no findings. Not counted as success. |
+| `node scripts/kiro-review.mjs packaging` (2026-11-30, local Windows) | **Succeeded:** exit 0, final stream record `runFinished` status `success`. Output ~300 KB JSONL in `.agents/kiro-review/` (not committed). |
 | Workflow run on GitHub | **Not executed.** Needs `KIRO_API_KEY` secret. |
 
-No credit was consumed. Run `node scripts/kiro-review.mjs security` after `kiro-cli login` to produce the first real evidence, then record it here.
+Observed behavior of the successful run: the agent tried shell commands three times and each was denied (`[denied] tool permission approval is not supported in non-interactive mode`), which confirms the read-only trust list holds. Without shell it could not open the built `app.asar`, so it reviewed `package.json`, `electron.vite.config.ts` and the file listing only.
+
+Findings it reported (advisory, triaged by the orchestrator):
+1. `wasm-media-encoders` is excluded only implicitly (the `files` allow-list re-includes only `zod`); verify against the real asar.
+2. `tests/`, `docs/`, `.agents/`, `.kiro/` and `__fixtures__` are excluded by omission; explicit negative patterns would pin the intent.
+3. The `zod` re-include pattern was flagged for review.
+
+These were fed into the packaging validation report; the packaged asar inspection is the authoritative check.
