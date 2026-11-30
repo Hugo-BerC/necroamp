@@ -128,7 +128,14 @@ test.afterAll(() => {
   removeAudioFiles(files);
 });
 test.afterEach(async () => {
-  if (mock !== null) await new Promise<void>((resolve) => mock?.server.close(() => resolve()));
+  // The app is still running here and Chromium can hold a keep-alive or in-flight socket to the
+  // mock, which close() would wait for until the hook times out. Drop the sockets first.
+  if (mock !== null) {
+    const { server } = mock;
+    const closed = new Promise<void>((resolve) => server.close(() => resolve()));
+    server.closeAllConnections();
+    await closed;
+  }
   mock = null;
 });
 
