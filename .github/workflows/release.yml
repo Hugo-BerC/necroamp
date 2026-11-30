@@ -155,9 +155,18 @@ jobs:
         run: pnpm exec install-electron
 
       # "package" runs electron-vite build, then electron-builder with --publish never (package-script policy).
-      # --<arch> limits the macOS job to one architecture. No signing secrets exist in this workflow.
+      # On macOS an explicit dmg:<arch> target is needed: a bare --<arch> flag is overridden by the arch list in
+      # the mac target config, so each job would build (and differently ad-hoc sign) both DMGs.
+      # No signing secrets exist in this workflow.
       - name: Build and package (${{ matrix.arch }}, publish never)
-        run: pnpm package --${{ matrix.arch }}
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            pnpm package --mac "dmg:$ARCH"
+          else
+            pnpm package "--$ARCH"
+          fi
 
       - name: Allow user namespaces for the Chromium sandbox (Linux runner)
         if: ${{ runner.os == 'Linux' }}
