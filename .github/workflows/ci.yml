@@ -31,7 +31,13 @@ jobs:
           persist-credentials: false
 
       - name: Enable pnpm (version from packageManager)
-        run: corepack enable
+        shell: bash
+        run: |
+          # Shims go in their own directory: the Windows runner's preinstalled Node dir would otherwise
+          # hold them, and they would run pnpm with that older Node instead of the one setup-node installs.
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
 
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
@@ -96,7 +102,13 @@ jobs:
           persist-credentials: false
 
       - name: Enable pnpm (version from packageManager)
-        run: corepack enable
+        shell: bash
+        run: |
+          # Shims go in their own directory: the Windows runner's preinstalled Node dir would otherwise
+          # hold them, and they would run pnpm with that older Node instead of the one setup-node installs.
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
 
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
@@ -134,7 +146,13 @@ jobs:
           persist-credentials: false
 
       - name: Enable pnpm (version from packageManager)
-        run: corepack enable
+        shell: bash
+        run: |
+          # Shims go in their own directory: the Windows runner's preinstalled Node dir would otherwise
+          # hold them, and they would run pnpm with that older Node instead of the one setup-node installs.
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
 
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
@@ -161,11 +179,12 @@ jobs:
           import { readFileSync } from 'node:fs';
           const report = JSON.parse(readFileSync('test-results/vitest.json', 'utf8'));
           const watched = ['app-protocol.integration', 'media-access.integration', 'native-menu.integration'];
+          // Windows-junction tests are not applicable on macOS and always skip there.
           const skipped = [];
           for (const suite of report.testResults)
             if (watched.some((w) => suite.name.includes(w)))
               for (const t of suite.assertionResults)
-                if (t.status === 'pending' || t.status === 'skipped') skipped.push(t.fullName);
+                if ((t.status === 'pending' || t.status === 'skipped') && !/Windows junction/.test(t.title)) skipped.push(t.fullName);
           console.log('Skipped symlink-related tests: ' + skipped.length);
           skipped.forEach((s) => console.log('- ' + s));
           if (skipped.length > 0) process.exit(1);

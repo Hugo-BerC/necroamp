@@ -124,7 +124,13 @@ jobs:
           persist-credentials: false
 
       - name: Enable pnpm (version from packageManager)
-        run: corepack enable
+        shell: bash
+        run: |
+          # Shims go in their own directory: the Windows runner's preinstalled Node dir would otherwise
+          # hold them, and they would run pnpm with that older Node instead of the one setup-node installs.
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
 
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
@@ -218,7 +224,13 @@ jobs:
           persist-credentials: false
 
       - name: Enable pnpm (version from packageManager)
-        run: corepack enable
+        shell: bash
+        run: |
+          # Shims go in their own directory: the Windows runner's preinstalled Node dir would otherwise
+          # hold them, and they would run pnpm with that older Node instead of the one setup-node installs.
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
 
       - name: Set up Node.js
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0

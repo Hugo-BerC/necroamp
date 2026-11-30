@@ -397,6 +397,17 @@ test.describe('navigation, new windows and permissions', () => {
   test('denies media and geolocation permission requests', async ({ page }) => {
     const result = await page.evaluate(async () => {
       let media = 'resolved';
+      // A runner without audio hardware (Linux CI) rejects with NotFoundError before the permission
+      // handler is consulted, so the device count decides which rejection is expected.
+      const inputs = (await navigator.mediaDevices.enumerateDevices()).filter(
+        (d) => d.kind === 'audioinput',
+      ).length;
+      let mic = 'unsupported';
+      try {
+        mic = (await navigator.permissions.query({ name: 'microphone' as PermissionName })).state;
+      } catch {
+        mic = 'unsupported';
+      }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         stream.getTracks().forEach((t) => t.stop());
@@ -409,9 +420,10 @@ test.describe('navigation, new windows and permissions', () => {
           (err) => resolve(err.code),
         ),
       );
-      return { media, geo };
+      return { media, geo, inputs, mic };
     });
-    expect(result.media).toBe('NotAllowedError');
+    expect(result.mic).not.toBe('granted');
+    expect(result.media).toBe(result.inputs > 0 ? 'NotAllowedError' : 'NotFoundError');
     expect(result.geo).toBe(1);
   });
 
