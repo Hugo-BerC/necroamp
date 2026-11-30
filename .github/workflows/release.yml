@@ -17,6 +17,10 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'resources/**'
+      - 'scripts/**'
+      - 'tests/e2e-packaged/**'
+      - 'LICENSE'
+      - 'THIRD_PARTY_NOTICES.md'
       - 'skins/**'
       - 'src/main/**'
   workflow_dispatch:
@@ -335,37 +339,85 @@ jobs:
           pnpm list --prod --depth Infinity --json > bundle/dependency-inventory.json
           pnpm licenses list --prod --json > bundle/dependency-licenses.json
 
-      - name: Write release metadata and notes
+      # CycloneDX 1.6 SBOM of the production dependencies plus the Electron runtime. The serial number derives from the
+      # source commit (the pull request head SHA on pull_request events) and the timestamp from SOURCE_DATE_EPOCH, so the
+      # same commit always yields the same file. The generator validates the document against the CycloneDX schema.
+      - name: Generate SBOM (CycloneDX 1.6 JSON)
+        env:
+          SBOM_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          SOURCE_DATE_EPOCH: ${{ needs.prepare.outputs.source_date_epoch }}
+        run: node scripts/generate-sbom.mjs bundle/sbom.cdx.json
+      - name: Write release metadata, checksums and notes
         env:
           COMMIT: ${{ github.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
           EVENT_NAME: ${{ github.event_name }}
           REPO: ${{ github.repository }}
+          SOURCE_DATE_EPOCH: ${{ needs.prepare.outputs.source_date_epoch }}
         run: |
           set -euo pipefail
           cp "docs/release/RELEASE_NOTES-$VERSION.md" bundle/RELEASE_NOTES.md
-          node --input-type=module -e "
-          import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-          const e = process.env;
-          const sums = Object.fromEntries(readFileSync('bundle/SHA256SUMS.txt', 'utf8').trim().split('\n').map((l) => { const [h, ...n] = l.split(/\s+/); return [n.join(' ').replace(/^\*/, ''), h]; }));
-          const smoke = Object.fromEntries(readdirSync('bundle').filter((f) => f.startsWith('smoke-')).map((f) => { const kv = Object.fromEntries(readFileSync('bundle/' + f, 'utf8').trim().split('\n').map((l) => l.split('='))); return [kv.platform, { smoke: kv.smoke_outcome, installers: kv.installers_outcome }]; }));
-          const signing = { 'win-x64': 'unsigned', 'mac-arm64': 'ad-hoc signed, not notarized', 'mac-x64': 'ad-hoc signed, not notarized', 'linux-x64': 'unsigned' };
-          const files = Object.keys(sums).map((name) => ({ name, bytes: statSync('bundle/' + name).size, sha256: sums[name] }));
-          const meta = { name: 'NecroAmp', version: e.VERSION, tag: e.TAG, prerelease: e.VERSION.includes('-'), commit: e.COMMIT, repository: e.REPO, workflowRun: e.RUN_ID, runAttempt: e.RUN_ATTEMPT, trigger: e.EVENT_NAME, signingState: signing, packagedSmokeTest: smoke, published: false, files };
-          writeFileSync('bundle/release-metadata.json', JSON.stringify(meta, null, 2) + '\n');
-          "
+          PNPM_VERSION="$(pnpm --version)" node scripts/write-release-metadata.mjs bundle
           cat bundle/release-metadata.json
+      # Fails the job unless the bundle holds the six installers and the SBOM, SHA256SUMS.txt and release-metadata.json
+      # agree with the real files, and the metadata and the SBOM name the exact source commit.
+      - name: Verify bundle (checksums, metadata, SBOM)
+        env:
+          EXPECTED_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          (cd bundle && sha256sum -c SHA256SUMS.txt)
+          node scripts/verify-release-bundle.mjs bundle
           {
             echo "### Release bundle for $TAG"
-            echo "Bundle is built and verified. **Not published.** Follow docs/release/release-process.md to publish."
+            echo "Source commit: \`$EXPECTED_COMMIT\`. Bundle is built and verified. **Not published.** Follow docs/release/release-process.md to publish."
             echo '```'; cat bundle/SHA256SUMS.txt; echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload release bundle
+          } >> "$GITHUB_STEP_SUMMARY"      - name: Upload release bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-bundle-${{ needs.prepare.outputs.version }}
           path: bundle/*
           retention-days: 30
           if-no-files-found: error
+  # Measurement only (ADR 0016 follow-up): builds the linux-x64 unpacked app twice from this commit and compares SHA-256 of
+  # out/, app.asar and every unpacked file. It is not part of "validate" and cannot fail the run (continue-on-error). The
+  # result is uploaded as a JSON report and quoted in docs/release/release-process.md; it says nothing about installers.
+  reproducibility:
+    name: Measure reproducibility (linux-x64 unpacked, twice)
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    continue-on-error: true
+    env:
+      SOURCE_DATE_EPOCH: ${{ needs.prepare.outputs.source_date_epoch }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Enable pnpm (version from packageManager)
+        run: |
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Download Electron binary
+        run: pnpm exec install-electron
+      - name: Build twice and compare
+        run: node scripts/check-reproducibility.mjs --report reproducibility-report.json
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reproducibility-report
+          path: reproducibility-report.json
+          retention-days: 30
+          if-no-files-found: warn
