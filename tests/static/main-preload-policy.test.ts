@@ -33,7 +33,17 @@ describe('main/preload/shared source policy', () => {
     const importsNet = /from\s+['"](node:)?(net|http|https|undici|electron-updater)['"]/;
     for (const file of [...mainFiles, ...preloadFiles, ...sharedFiles]) {
       const code = stripComments(read(file));
-      expect(forbidden.test(code), path.basename(file)).toBe(false);
+      // NecroGit (ADR 0013): the only main-process network egress is the GitHub transport.
+      const isTransport =
+        /src[\\/]main[\\/]github[\\/](transport[\\/]|.*net-session)/.test(file) ||
+        file.includes('github-net-session');
+      const withoutFetch = isTransport ? code.replace(/\bfetch\s*\(/g, '') : code;
+      // R6.5: system-browser.ts is the single allow-listed shell.openExternal call site.
+      // NecroGit: in the preload bridge files it is the name of a typed IPC method, not a shell call.
+      const scanned = /(system-browser|bridge-types|create-necroamp-api)\.ts$/.test(file)
+        ? withoutFetch.replace(/\bopenExternal\b/g, '')
+        : withoutFetch;
+      expect(forbidden.test(scanned), path.basename(file)).toBe(false);
       expect(importsNet.test(code), path.basename(file)).toBe(false);
     }
   });

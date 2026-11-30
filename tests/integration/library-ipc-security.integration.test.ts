@@ -206,6 +206,7 @@ describe('preload API surface', () => {
     // Block B adds library.resolveTrack and playlist.load/save. Nothing else may appear.
     expect(Object.keys(api).sort()).toEqual([
       'app',
+      'github',
       'library',
       'menu',
       'playlist',
