@@ -4,11 +4,11 @@ Applies to `1.0.0-beta.1` and later. The version comes from `package.json` (`1.0
 - The workflow `.github/workflows/release.yml` builds, verifies and bundles. It never publishes. It has only `contents: read`, uses no secrets, and creates no tag, no GitHub Release and no pull request.
 - Publication (tag, GitHub Release) is human-only and needs explicit human authorization.
 - Every third-party Action is pinned by full commit SHA. Packaging runs `electron-builder --publish never` through `pnpm package`.
-- The workflow runs only on a pushed `v*` tag or on `workflow_dispatch` (repository write access required). It does not run on `pull_request` or `schedule`.
+- The workflow runs on a pushed `v*` tag, on `workflow_dispatch` (repository write access required), and on `pull_request` when the change touches `.github/workflows/release.yml`, `package.json`, `pnpm-lock.yaml`, `resources/**`, `skins/**` or `src/main/**`. A pull request run is a rehearsal: it builds the merge ref with the `package.json` version and only uploads artifacts and checksums. It never runs on `pull_request_target` or `schedule`, uses no secrets and has `contents: read` only.
 ## What the workflow does
 | Job | Runner | Result |
 |---|---|---|
-| `prepare` | ubuntu-24.04 | Reads `package.json` version. On a tag run: tag must equal `v<version>` and the tagged commit must be reachable from `main`. On a dispatch run: input `expected_version` must equal the version. `docs/release/RELEASE_NOTES-<version>.md` must exist |
+| `prepare` | ubuntu-24.04 | Reads `package.json` version. On a tag run: tag must equal `v<version>` and the tagged commit must be reachable from `main`. On a dispatch run (pull request runs skip the tag and ancestry checks and use the `package.json` version): input `expected_version` must equal the version. `docs/release/RELEASE_NOTES-<version>.md` must exist |
 | `build` (matrix) | windows-2025, macos-15 (arm64), macos-15-intel (x64), ubuntu-24.04 | Frozen install, `pnpm package --<arch>`, packaged smoke test, per-platform `SHA256SUMS-<id>.txt`, artifact `installers-<id>` |
 | `validate` | ubuntu-24.04 | Exactly one file per expected installer, every checksum verifies, no file lacks a checksum, required smoke tests passed. Writes `SHA256SUMS.txt`, `release-metadata.json`, `RELEASE_NOTES.md`, `dependency-inventory.json`, `dependency-licenses.json`. Uploads artifact `release-bundle-<version>` (30 days) |
 Expected installers:

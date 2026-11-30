@@ -18,3 +18,10 @@ Failed run inspected: 46420178725 (head a416ff2). Final green run: 46440402895 (
 - Added test:e2e:packaged script and tsconfig.tests.json include. PK-3 resolved; PK-1 and PK-2 left open (need a security decision, product frozen).
 - app.asar (333 entries) has no wasm-media-encoders, tests, fixtures, docs, .agents, .kiro, __fixtures__. No extra negative patterns added.
 - Rebuilt with pnpm package; pnpm test:e2e:packaged: 11 passed, 0 failed.
+
+## Release dry-run and CI check (2026-11-30T16:22:28)
+- release.yml supports workflow_dispatch (input expected_version, must equal package.json version 1.0.0-beta.1). It is non-publishing: contents:read only, no tag, no release.
+- `gh workflow run release.yml --ref feature/ci-cd-packaging -f expected_version=1.0.0-beta.1` failed: HTTP 404, workflow release.yml not found on the default branch. GitHub only dispatches workflows that exist on the default branch. Merging is not authorized, so NO release run was triggered. No artifacts downloaded, no SHA-256 comparison possible.
+- CI run 46443210074 (head 5e3e1264cafe364be4b4454ef8c8d11662b146a4): Dependency audit, Quality (Linux), Windows, Linux = success. macos-15 job 141934609230 failed twice (attempt 1 and rerun attempt 2): "The job was not acquired by Runner of type hosted even after multiple attempts" (macOS arm64 capacity). No step executed; not a code defect, no fix applicable.
+- Artifacts path .agents/tasks/ci-cd-packaging/artifacts is covered by /.agents/ in .gitignore (git check-ignore confirmed); nothing downloaded or staged.
+- Signing status: not observed (no build run). Workflow metadata declares win-x64 unsigned, mac ad-hoc not notarized, linux unsigned.

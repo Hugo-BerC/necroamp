@@ -5,10 +5,20 @@ name: Release build
 # Triggers:
 #   - push of a tag named v* (a maintainer pushes the tag by hand)
 #   - workflow_dispatch (requires repository write access; rehearsal build of the selected ref)
-# Never triggered by pull_request, pull_request_target or schedule. No secrets are used by any job.
+#   - pull_request limited by a paths filter (rehearsal: builds the merge ref with the package.json version and only
+#     uploads artifacts and checksums; the tag and main-ancestry checks apply to tag pushes only)
+# Never triggered by pull_request_target or schedule. No secrets are used by any job.
 on:
   push:
     tags: ['v*']
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'resources/**'
+      - 'skins/**'
+      - 'src/main/**'
   workflow_dispatch:
     inputs:
       expected_version:
@@ -65,7 +75,7 @@ jobs:
             if ! git merge-base --is-ancestor HEAD origin/main; then
               echo "::error::tagged commit is not reachable from main; refusing to build a release from an unmerged commit"; exit 1
             fi
-          else
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             if [ "$EXPECTED_VERSION" != "$version" ]; then
               echo "::error::expected_version '$EXPECTED_VERSION' does not match package.json version '$version'"; exit 1
             fi
