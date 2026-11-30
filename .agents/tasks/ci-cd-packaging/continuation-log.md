@@ -53,3 +53,14 @@ Packaged smoke: win-x64 success (required), linux-x64 success, mac-arm64 and mac
 - MCP: none configured (no workspace or user mcp.json); kiro-cli mcp list shows no servers. Powers: none installed. Neither used.
 - Details: docs/kiroween/kiro-journal.md (2026-11-30 entry).
 
+
+## DOCS (P0)
+- Staged governance docs: nothing was staged and the working tree was clean at start (only .worktrees/ untracked), HEAD 912c686 already contained them. Nothing to commit for that item.
+- Rebuilt: pnpm.cmd package exit 0. NECROAMP_CAPTURE_SCREENSHOTS=1 pnpm.cmd test:e2e:packaged: 11 passed. Screenshots refreshed in docs/screenshots (only analog-1984 differed, by 1 byte).
+- Commits pushed (plain push): 80b3191 chore (scripts/generate-third-party-notices.mjs, THIRD_PARTY_NOTICES.md with 71 prod packages, .prettierignore entry), 8496011 docs (README, docs/assets.md, docs/release/{install,known-limitations,packaging-validation-report,ci-execution-evidence,release-readiness-report}.md, screenshot).
+- CI facts used: CI run 46457758578 and Release run 46457758609 (268e079). Runs on head 912c686 (CI 46464221815, Release 46464221776) were unfinished when checked: recorded as pending.
+- Local Windows rebuild hashes differ from CI hashes; documented, no reproducibility claim.
+- Not done / noted: pnpm format:check warns on pnpm-workspace.yaml locally (pre-existing, not touched). Release notes reference SECURITY.md which does not exist (not touched). All human acceptance checks remain unconfirmed.
+
+## FINAL GATE (first iteration)
+- Ran typecheck, lint, format:check, test:coverage, build, test:e2e, audit. Only real failure: format:check on pnpm-workspace.yaml (fixed). Audit: 2 moderate dev-only minimatch advisories, CI gate (high) passes. Details: docs/release/final-gate-validation.md.
