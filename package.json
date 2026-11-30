@@ -17,6 +17,7 @@
     "node": ">=24.15.0 <25"
   },
   "scripts": {
+    "generate:icons": "electron scripts/generate-icons.mjs",
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "typecheck": "tsc -b",

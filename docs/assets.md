@@ -93,6 +93,17 @@ Details: `docs/assets/analog-1984.md`
 | `skins/analog-1984/assets/icons/previous.svg` | NecroAmp contributors | Original SVG | MIT | `previous` icon |
 | `skins/analog-1984/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | `next` icon |
 
+## Application icons (`resources/`)
+
+Author: NecroAmp contributors (SVG written by an AI coding agent in Kiro under the project owner's direction). License: MIT. No third-party art. Provenance of AI-authored artwork is still open decision 14.
+
+| Path | Source | Status |
+|---|---|---|
+| `resources/icons/icon.svg` | Original SVG: spectral green gothic arch, play triangle and three equalizer bars on a dark rounded square | Created |
+| `resources/icon.png` | Rasterized from `resources/icons/icon.svg` by the generator | Pending: needs a command run |
+| `resources/icon.ico` | Generated from the same SVG, sizes 16, 24, 32, 48, 64, 128, 256 | Pending: needs a command run |
+| `resources/icon.icns` | Generated from the same SVG | Pending: needs a command run |
+
 ## NecroGit runtime dependencies
 Added to `package.json` since `b70dc9d`. Versions and licenses read from `node_modules/<name>/package.json`. All are exact pins. Transitive licenses were not audited (see `docs/security/necrogit-security-review.md`).
 | Package | Version | License | Use |
