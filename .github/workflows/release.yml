@@ -206,7 +206,8 @@ jobs:
             xvfb-run --auto-servernum node scripts/verify-installers.mjs
           else
             node scripts/verify-installers.mjs
-          fi      - name: Collect installers and checksums
+          fi
+      - name: Collect installers and checksums
         if: ${{ !cancelled() }}
         env:
           SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
