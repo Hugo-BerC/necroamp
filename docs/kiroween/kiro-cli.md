@@ -5,7 +5,7 @@ Source: https://kiro.dev/docs/cli/headless/ (fetched during this milestone, Kiro
 ## What exists
 
 - `scripts/kiro-review.mjs [release|security|packaging]` runs `kiro-cli chat --v3 --no-interactive` with only `read_file,grep_search` trusted, a wall-clock limit (`KIRO_REVIEW_TIMEOUT_MS`, default 10 minutes) and writes JSON Lines output to `.agents/kiro-review/`. It cannot write files or run shell commands.
-- `.github/workflows/kiro-review.yml` is `workflow_dispatch` only, read-only `contents` permission, restricted to `main` and `feature/ci-cd-packaging`. It never triggers on pull requests, so `KIRO_API_KEY` is not reachable from untrusted PR content. Ordinary CI does not depend on it.
+- `.github/workflows/kiro-review.yml` is `workflow_dispatch` only, read-only `contents` permission, restricted to `main` and bound to the `kiro-review` GitHub Environment (required reviewers; `KIRO_API_KEY` is an environment secret, never a repository secret). The CLI installer is downloaded unpinned from `cli.kiro.dev`, which is why the secret is limited to that environment. It never triggers on pull requests, so `KIRO_API_KEY` is not reachable from untrusted PR content. Ordinary CI does not depend on it.
 
 ## Authentication (human setup)
 

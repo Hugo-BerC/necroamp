@@ -21,6 +21,7 @@ These builds are not signed with a purchased certificate. Your operating system 
 - **Linux:** no signature check is applied. For the AppImage run `chmod +x` on it first. Install the DEB with `sudo apt install ./<file>.deb`.
 ## Known limitations
 - Only Windows x64 has a validated packaged build (automated smoke test of the packaged executable). The macOS and Linux builds are produced on native runners but were not validated by hand, and decoding of some formats (for example Ogg Opus) may differ by platform.
+- No installer, DMG, AppImage or DEB has been launched by hand. Automated checks of fuses and package contents ran on the Windows build only; they failed on macOS because the tests assume the Windows layout.
 - Installer and uninstaller behavior is not covered by automated tests.
 - Audible playback quality, skin appearance and NecroGit have not had human acceptance yet.
 - NecroGit sign-in: no GitHub App is registered by the project in this beta, and device-flow sign-in has been tested against mocks only. On Linux without a system keyring, a GitHub token cannot be stored (storage fails closed instead of writing plain text).
@@ -28,6 +29,6 @@ These builds are not signed with a purchased certificate. Your operating system 
 - No gapless playback promise. No audio notifications.
 - Third-party skin installation and Winamp `.wsz` import are not supported.
 ## Security notes
-Renderer sandbox, context isolation and a strict Content Security Policy are enabled. Electron fuses are set for production, the app loads only from a verified ASAR, and DevTools is disabled in packaged builds. See `SECURITY.md` and `docs/release/signing-assessment.md`.
+Renderer sandbox, context isolation and a strict Content Security Policy are enabled. Electron fuses are set for production and DevTools is disabled in packaged builds. The ASAR integrity fuse is enabled, and Electron supports integrity validation on Windows and macOS only, for `app.asar` only (not Linux, not the skins in `resources/`). No test yet tampers with `app.asar`. Fuses and package contents were verified automatically on Windows x64 only. The macOS and Linux builds are unverified for these controls. See `SECURITY.md` and `docs/release/signing-assessment.md`.
 ## License
 MIT. Bundled artwork is original or licensed, recorded in each skin's `LICENSE-ASSETS.md`.

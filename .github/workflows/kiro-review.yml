@@ -20,7 +20,10 @@ concurrency:
 
 jobs:
   review:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feature/ci-cd-packaging'
+    if: github.ref == 'refs/heads/main'
+    # KIRO_API_KEY must be an environment secret of 'kiro-review' (required reviewers, main only),
+    # never a repository secret, so branches cannot reach it.
+    environment: kiro-review
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

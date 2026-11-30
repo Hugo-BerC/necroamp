@@ -64,3 +64,10 @@ Packaged smoke: win-x64 success (required), linux-x64 success, mac-arm64 and mac
 
 ## FINAL GATE (first iteration)
 - Ran typecheck, lint, format:check, test:coverage, build, test:e2e, audit. Only real failure: format:check on pnpm-workspace.yaml (fixed). Audit: 2 moderate dev-only minimatch advisories, CI gate (high) passes. Details: docs/release/final-gate-validation.md.
+
+## Fix round: release readiness review (RR-1 to RR-4)
+Commands run: `pnpm.cmd format:check` (see commit). Docs and workflow edits only, no product code.
+- RR-1: release notes and SECURITY.md state macOS and Linux fuses and package contents are unverified. Adapting the macOS static tests is not done (no macOS host); stays in backlog.
+- RR-2: README and release notes reworded: ASAR integrity on Windows and macOS only, app.asar only, no tamper test yet.
+- RR-3: added SECURITY.md. A human must enable private vulnerability reporting in repository settings.
+- RR-4: kiro-review.yml now runs on main only and is bound to the kiro-review Environment. A human must create that Environment with required reviewers and move KIRO_API_KEY into it. The CLI installer remains unpinned.

@@ -42,7 +42,7 @@ Status: beta (`1.0.0-beta.1`, pre-release, not published). Human acceptance of a
   - **Analog 1984:** vintage Hi-Fi, with brushed aluminum, wood cheeks, a VU meter and hardware keys.
   - **Foundation:** embedded fallback skin.
 - **NecroGit (optional, opt-in).** Read-only GitHub repository and directory browsing, README and source viewing with syntax highlighting, and GitHub Actions run monitoring. Everything stays off until you sign in, and the rest of the app never needs it. No GitHub App is registered by the project in this beta, and sign-in was tested against mocks only: see [docs/engineering/github-auth-setup.md](docs/engineering/github-auth-setup.md). Not implemented: audio notifications.
-- **Security.** Sandboxed renderer, context isolation, typed and validated IPC, strict Content Security Policy, Electron fuses and ASAR integrity in packaged builds.
+- **Security.** Sandboxed renderer, context isolation, typed and validated IPC, strict Content Security Policy, Electron fuses in packaged builds, with ASAR integrity validation enabled on Windows and macOS only (not Linux). Only Windows x64 builds have automated packaged checks.
 
 Bundled assets and licenses: [docs/assets.md](docs/assets.md). Third-party licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
