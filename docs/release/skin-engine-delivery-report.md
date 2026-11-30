@@ -2,7 +2,7 @@
 
 Branch `feature/skin-engine`, baseline `main` at `648826f`. Gates were run on this host (Windows, PowerShell, `pnpm.cmd`) against the head of the branch before this report was added (`879eb7b`).
 
-**Human acceptance: PENDING.** No human has accepted this milestone. Nothing in this report is a human acceptance (kiroween.md rules 11 and 12). The PR is not merged.
+**Human acceptance: PARTIAL.** PR #8 was merged by the maintainer; only two human observations are recorded (see Post-merge human observations). All other human checks are pending. Nothing in this report is a human acceptance (kiroween.md rules 11 and 12). The PR is not merged.
 
 ## Pull request
 
@@ -160,3 +160,10 @@ No clipping, overflow or overlap in any image. Morgul Revenant and Analog 1984 r
 - Morgul Revenant row action icons on non-current rows are faint (Low, not a regression). Analog seek track is short at 880x600 (usable).
 - The visual differentiation report was written from a subset of captures; the inspection report covers all nine.
 - Human acceptance gates H-SKIN-1 to H-SKIN-4 are not confirmed.
+## Post-merge human observations
+PR #8 was squash-merged by the maintainer as e9b1c3f (explicit human authorization). The maintainer reported two observations, recorded verbatim in substance and nothing more:
+- Morgul Revenant renders correctly.
+- Music playback continues uninterrupted when switching skins.
+
+These partially address H-SKIN-1 and H-SKIN-2. Both stay open: Foundation, Analog 1984, the screenshots, state continuity beyond playback, ADR review (H-SKIN-3) and keyboard/focus checks (H-SKIN-4) are not human-confirmed. The maintainer accepted the documented MVP limitations. Third-party skin loading stays disabled. Outstanding findings stay in the backlog.
+
