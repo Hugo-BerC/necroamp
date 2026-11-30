@@ -5,6 +5,21 @@ describe('IPC_CHANNELS', () => {
   it('defines only the known channels', () => {
     expect(IPC_CHANNELS).toEqual({
       appGetInfo: 'app:get-info',
+      githubAuthCancel: 'github:auth-cancel',
+      githubAuthStart: 'github:auth-start',
+      githubCancel: 'github:cancel',
+      githubGetFile: 'github:get-file',
+      githubGetReadme: 'github:get-readme',
+      githubGetRepo: 'github:get-repo',
+      githubGetState: 'github:get-state',
+      githubListBranches: 'github:list-branches',
+      githubListDir: 'github:list-dir',
+      githubListMyRepos: 'github:list-my-repos',
+      githubListRuns: 'github:list-runs',
+      githubListWorkflows: 'github:list-workflows',
+      githubOpenExternal: 'github:open-external',
+      githubSearchRepos: 'github:search-repos',
+      githubSignOut: 'github:sign-out',
       libraryOpenFiles: 'library:open-files',
       libraryOpenFolder: 'library:open-folder',
       libraryResolveTrack: 'library:resolve-track',
@@ -23,6 +38,7 @@ describe('IPC_CHANNELS', () => {
 
   it('keeps push channels out of the invokable set', () => {
     expect(IPC_EVENT_CHANNELS).toEqual({
+      githubStateChanged: 'github:state-changed',
       menuCommand: 'menu:command',
       skinsChanged: 'skins:changed',
       windowStateChanged: 'window:state-changed',
