@@ -137,6 +137,43 @@ test.describe('packaged executable: static package contents', () => {
   });
 });
 
+test.describe('packaged executable: license notices', () => {
+  test('ships the project LICENSE, THIRD_PARTY_NOTICES.md, skin license records and the Electron notices', () => {
+    const layout = resolvePackagedLayout(packagedExecutable());
+    const resources = layout.resourcesDir;
+    // The project license and the generated third-party notices travel inside every app (extraResources).
+    const license = readFileSync(path.join(resources, 'LICENSE'), 'utf8');
+    expect(license).toContain('MIT License');
+    expect(license).toBe(readFileSync(path.join(REPO_ROOT, 'LICENSE'), 'utf8'));
+    const notices = readFileSync(path.join(resources, 'THIRD_PARTY_NOTICES.md'), 'utf8');
+    expect(notices).toBe(readFileSync(path.join(REPO_ROOT, 'THIRD_PARTY_NOTICES.md'), 'utf8'));
+    expect(notices).toContain('# Third-party notices');
+    expect(notices).toContain('LICENSES.chromium.html');
+    // Every bundled skin carries its asset license record next to its manifest (product principle 6).
+    for (const id of ['morgul-revenant', 'analog-1984']) {
+      expect(existsSync(path.join(layout.skinsDir, id, 'LICENSE-ASSETS.md')), id).toBe(true);
+    }
+    expect(existsSync(path.join(layout.skinsDir, 'morgul-revenant', 'PROVENANCE.md'))).toBe(true);
+    // Electron redistributes Chromium: its license (renamed LICENSE.electron.txt by electron-builder) and LICENSES.chromium.html stay next to the executable on
+    // Windows and Linux. On macOS the .app bundle does not carry them at the top level; they are reported, not required.
+    if (layout.platform === 'darwin') {
+      const found = ['LICENSE', 'LICENSE.electron.txt', 'LICENSES.chromium.html'].filter((n) =>
+        existsSync(path.join(path.dirname(layout.resourcesDir), n)),
+      );
+      test.info().annotations.push({
+        type: 'note',
+        description: `Electron notice files directly in Contents/: ${found.join(', ') || 'none'}`,
+      });
+    } else {
+      for (const name of ['LICENSE.electron.txt', 'LICENSES.chromium.html']) {
+        expect(existsSync(path.join(layout.appRoot, name)), `${name} next to the executable`).toBe(
+          true,
+        );
+      }
+    }
+  });
+});
+
 test.describe('packaged executable: ASAR integrity metadata and icons', () => {
   test('the embedded ASAR integrity value equals the SHA-256 of the real app.asar header (macOS, Windows)', () => {
     const layout = resolvePackagedLayout(packagedExecutable());

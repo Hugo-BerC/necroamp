@@ -68,8 +68,12 @@ describe('packaging security config', () => {
     }
   });
 
-  it('copies the built-in skins outside the archive, where the skin roots expect them', () => {
-    expect(build.extraResources).toEqual([{ from: 'skins', to: 'skins', filter: ['**/*'] }]);
+  it('copies the built-in skins and the license notices outside the archive', () => {
+    expect(build.extraResources).toEqual([
+      { from: 'skins', to: 'skins', filter: ['**/*'] },
+      { from: 'LICENSE', to: 'LICENSE' },
+      { from: 'THIRD_PARTY_NOTICES.md', to: 'THIRD_PARTY_NOTICES.md' },
+    ]);
   });
 
   it('declares the signing state honestly: macOS ad-hoc, no notarization', () => {

@@ -52,7 +52,7 @@ out.push('');
 out.push(
   'Scope: production dependencies of `package.json` and their transitive production dependencies (' +
     entries.length +
-    ' packages). Development and test tools (for example `axe-core`, MPL-2.0) are not shipped in the installers and are not listed. Electron and Chromium are redistributed in the installers with their own notices: Electron is MIT, and the Chromium and bundled-library licenses ship with the application as `LICENSES.chromium.html` next to the executable.',
+    ' packages). Development and test tools (for example `axe-core`, MPL-2.0) are not shipped in the installers and are not listed. Electron and Chromium are redistributed in the installers with their own notices: Electron is MIT (its license ships as `LICENSE.electron.txt`), and the Chromium and bundled-library licenses ship with the application as `LICENSES.chromium.html`, both next to the executable on Windows and Linux builds.',
 );
 out.push('');
 out.push('## Summary');
