@@ -1,0 +1,217 @@
+name: CI
+
+# Pull requests and pushes to main. Read-only token, no secrets, no pull_request_target.
+# Expensive checks run once on Linux (quality). Only platform-dependent checks (build, symlink
+# tests, Electron end-to-end) run on the Windows, macOS and Linux matrix. See tech.md "CI/CD".
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CI: 'true'
+
+jobs:
+  quality:
+    name: Quality (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Enable pnpm (version from packageManager)
+        run: corepack enable
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Unit, integration and property tests with coverage thresholds
+        run: pnpm test:coverage --reporter=default --reporter=json --outputFile=test-results/vitest.json
+
+      - name: Report skipped tests
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          node --input-type=module -e "
+          import { readFileSync, appendFileSync, existsSync } from 'node:fs';
+          const file = 'test-results/vitest.json';
+          if (!existsSync(file)) process.exit(0);
+          const report = JSON.parse(readFileSync(file, 'utf8'));
+          const skipped = [];
+          for (const suite of report.testResults)
+            for (const t of suite.assertionResults)
+              if (t.status === 'pending' || t.status === 'skipped')
+                skipped.push(suite.name.replace(process.cwd(), '') + ' :: ' + t.fullName);
+          const lines = ['### Skipped tests on ' + process.platform + ': ' + skipped.length, ...skipped.map((s) => '- ' + s)];
+          console.log(lines.join('\n'));
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          "
+
+      - name: Upload coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-linux
+          path: coverage/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Production build
+        run: pnpm build
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Enable pnpm (version from packageManager)
+        run: corepack enable
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install (frozen lockfile, no lifecycle scripts)
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # Fails on high or critical advisories in any dependency. Runtime-only view is reported too.
+      - name: Audit all dependencies
+        run: pnpm audit --audit-level high
+
+      - name: Audit production dependencies (any severity, informational)
+        continue-on-error: true
+        run: pnpm audit --prod
+
+  platform:
+    name: Build, platform tests and e2e (${{ matrix.os }})
+    needs: quality
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Enable pnpm (version from packageManager)
+        run: corepack enable
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Download Electron binary
+        run: pnpm exec install-electron
+
+      # Linux already ran the full suite in the quality job. Windows and macOS run it here to
+      # exercise platform-specific code and the symlink tests (skipped without symlink privilege).
+      - name: Unit, integration and property tests
+        if: ${{ runner.os != 'Linux' }}
+        run: pnpm test --reporter=default --reporter=json --outputFile=test-results/vitest.json
+
+      - name: Symlink tests must run on macOS
+        if: ${{ runner.os == 'macOS' && !cancelled() }}
+        run: |
+          node --input-type=module -e "
+          import { readFileSync } from 'node:fs';
+          const report = JSON.parse(readFileSync('test-results/vitest.json', 'utf8'));
+          const watched = ['app-protocol.integration', 'media-access.integration', 'native-menu.integration'];
+          const skipped = [];
+          for (const suite of report.testResults)
+            if (watched.some((w) => suite.name.includes(w)))
+              for (const t of suite.assertionResults)
+                if (t.status === 'pending' || t.status === 'skipped') skipped.push(t.fullName);
+          console.log('Skipped symlink-related tests: ' + skipped.length);
+          skipped.forEach((s) => console.log('- ' + s));
+          if (skipped.length > 0) process.exit(1);
+          "
+
+      - name: Report skipped tests (Windows and macOS)
+        if: ${{ runner.os != 'Linux' && !cancelled() }}
+        run: |
+          node --input-type=module -e "
+          import { readFileSync, appendFileSync, existsSync } from 'node:fs';
+          const file = 'test-results/vitest.json';
+          if (!existsSync(file)) process.exit(0);
+          const report = JSON.parse(readFileSync(file, 'utf8'));
+          const skipped = [];
+          for (const suite of report.testResults)
+            for (const t of suite.assertionResults)
+              if (t.status === 'pending' || t.status === 'skipped')
+                skipped.push(suite.name.replace(process.cwd(), '') + ' :: ' + t.fullName);
+          const lines = ['### Skipped tests on ' + process.platform + ': ' + skipped.length, ...skipped.map((s) => '- ' + s)];
+          console.log(lines.join('\n'));
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          "
+
+      - name: Production build
+        run: pnpm build
+
+      # Ubuntu 24.04 restricts unprivileged user namespaces, which Chromium's sandbox needs.
+      # This relaxes the CI runner only. The application sandbox settings are not changed.
+      - name: Allow user namespaces for the Chromium sandbox (Linux runner)
+        if: ${{ runner.os == 'Linux' }}
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Electron end-to-end tests (Linux, virtual display)
+        if: ${{ runner.os == 'Linux' }}
+        run: xvfb-run --auto-servernum pnpm test:e2e
+
+      - name: Electron end-to-end tests
+        if: ${{ runner.os != 'Linux' }}
+        run: pnpm test:e2e
+
+      # Traces and failure screenshots only. Uploaded on failure, kept 7 days.
+      - name: Upload e2e failure artifacts
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-failures-${{ runner.os }}
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore
