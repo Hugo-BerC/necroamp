@@ -148,8 +148,8 @@ Sources: `docs/security/skin-engine-review.md`, `docs/security/skin-engine-reche
 
 | ID | Gate | Status |
 |---|---|---|
-| H-SKIN-1 | Human visual review of Foundation, Morgul Revenant and Analog 1984 in the running app, including the screenshots in `docs/screenshots/skin-engine/` | Not confirmed. Automated capture and agent inspection only. |
-| H-SKIN-2 | Human check of switching skins during playback (audio continuity, no glitch) | Not confirmed. |
+| H-SKIN-1 | Human visual review of Foundation, Morgul Revenant and Analog 1984 in the running app, including the screenshots in `docs/screenshots/skin-engine/` | Partially confirmed. Human observation: Morgul Revenant renders correctly in the running app. Foundation, Analog 1984 and the screenshots are not human-confirmed. Open. |
+| H-SKIN-2 | Human check of switching skins during playback (audio continuity, no glitch) | Partially confirmed. Human observation: music playback continued uninterrupted when switching skins. Position, volume, EQ and playlist continuity and absence of glitches were not separately reported. Open. |
 | H-SKIN-3 | Human review of ADRs 0007 to 0010 and the provisional decisions above | Not confirmed. |
 | H-SKIN-4 | Human check of keyboard operation and focus visibility in each skin | Not confirmed. |
 
@@ -162,4 +162,4 @@ No QA defect (D-002, D-003, D-005, D-006, D-008) is unresolved. The core gate is
 - Morgul Revenant non-current row action icons are faint. Low. Owner: art-director, frontend-engineer.
 - Analog 1984 seek track is short at 880x600. Info.
 - Re-measure the documented Analog contrast ratios (about 7.4:1 text, about 6.0:1 icons) with a tool. Owner: art-director.
-- Human acceptance gates H-SKIN-1 to H-SKIN-4 remain not confirmed.
+- Human acceptance gates H-SKIN-1 and H-SKIN-2 are partially confirmed (see table); H-SKIN-3 and H-SKIN-4 remain not confirmed.
