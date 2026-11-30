@@ -45,6 +45,12 @@ Canonical source for `.kiro/specs/skin-engine/tasks.md`. Legend: `[ ]` not done,
 - [ ] F.5 Docs: skin manifest reference and authoring guide (art-director, `docs/design/skin-authoring-guide.md`), backlog update, journal entry, validation report, delivery report.
 - [ ] F.6 Commit and push on `feature/skin-engine`, open or update the PR, leave it open.
 
+## Deferred: blocks any third-party skin root, archive or import (R4a)
+- [ ] G.1 (frontend-engineer, architect review) Move `validateSkinSemantics` and the renderer reference check into `@shared/skins` (SK-08); remove the stale "not exported yet" comments in `skin-semantics.ts` and `skin-check.ts`.
+- [ ] G.2 (frontend-engineer) Implement `LAYOUT_AREA_NOT_RECT` and `LAYOUT_DOES_NOT_FIT` per contract section 6 item 5. Tests: one per code, property test against a brute-force oracle, fit test per bundled skin.
+- [ ] G.3 (desktop-engineer, security-reviewer) Verify always-reachable window controls under a hostile `titleBar.buttonStyle`; close SK-02, SK-03, SK-04, SK-06, SK-07.
+- [ ] G.4 (frontend-engineer) Add the contrast pairs the contract lists but the code omits; decide whether icon and hover contrast become validated (architect decision).
+
 ## Human gates (human only)
 - [ ] H.1 Human review of ADR 0007 to 0010 and open decisions 6, 7, 8, 14, 16.
 - [ ] H.2 Human visual acceptance of Foundation, Morgul Revenant and Analog 1984.

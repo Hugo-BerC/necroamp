@@ -39,7 +39,7 @@ Dependency direction is unchanged (`structure.md`): main, preload and renderer i
 | Topic | Decision | ADR |
 |---|---|---|
 | Format | Strict JSON manifest, closed variant enums, named control styles, token map, asset keys; no CSS or code | 0007 |
-| Layout | Named CSS grid regions, up to 4 width breakpoints, fit check at minimum size, decorative layers | 0007 |
+| Layout | Named CSS grid regions, up to 4 width breakpoints, decorative layers. Grid shape and mandatory regions are validated; rectangle and fit checks are designed but not implemented (section 5a) | 0007 |
 | Foundation | Embedded manifest constant, permanent fallback, no I/O | 0007 |
 | Packaging | Directory only, bundled root only | 0007 |
 | Assets | `media://skin/<uuid>`, token-gated, re-validated at serve | 0008 |
@@ -72,7 +72,17 @@ CSS: CSS Modules per primitive and slot, reading only `--na-*` variables and `da
 
 ## 5. Resizing and density
 
-Foundation becomes a compact player: title bar, then a top band (artwork, track info, transport, seek, volume), a middle band (playlist on the left, visualization and EQ on the right), and a status strip. Only the playlist body scrolls. Each skin's base variant must fit its `minSize` by the fit rule; wider variants add columns. Heights adapt through `fr` and `minmax` rows. QA checks overlap and scrollbars at three sizes per skin.
+Foundation becomes a compact player: title bar, then a top band (artwork, track info, transport, seek, volume), a middle band (playlist on the left, visualization and EQ on the right), and a status strip. Only the playlist body scrolls. Each skin's base variant is intended to fit its `minSize`; wider variants add columns. Heights adapt through `fr` and `minmax` rows. Today the intent is verified only by QA sampling (overlap, off-screen and scrollbar checks at 1100x700, 900x600 and 800x600 per skin, plus human screenshot review), not by validation. See 5a.
+
+### 5a. Validation actually enforced, and what is not (amended)
+
+| Area | Enforced in code | Not enforced |
+|---|---|---|
+| Layout | Grid shape (areas match track counts), mandatory regions in every variant, frame per placed region, one base variant, distinct `minWidth`. Schema bounds on `window.minSize` (560 to 1000 by 360 to 700), clamped in main | Contiguous rectangle per region (`LAYOUT_AREA_NOT_RECT`); fit of fixed tracks, gap and padding against `minSize` (`LAYOUT_DOES_NOT_FIT`); reachability of title bar window controls under a hostile `titleBar.buttonStyle` |
+| Contrast | 11 token pairs: text 4.5 on `appBg`, `surface`, `surfaceRaised`, `surfaceInset`, `rowAlt`; `textMuted` 4.5 on `surface`; `onRowSelected` on `rowSelected`, `displayText` on `displayBg`, `onAccent` on `accent` (4.5); `focus` 3 on `appBg`, `surface`. Missing or non-`#rrggbb` colors fail | Icons, hover and mixed states, other pairs listed in the contract, text over artwork |
+| Where | `validateSkinSemantics` in `src/main/skins/skin-semantics.ts` (scanner). Contrast function in `@shared/skins`. Renderer `findSkinProblems` re-checks references and grid shape only | The shared single validator (SK-08) |
+
+Why this is acceptable now: the only enabled skin root is the built-in one (ADR 0008), so every skin is authored in this repository and reviewed. A layout that does not fit is a usability fault inside the renderer; skins remain data and cannot cross a confinement, IPC or CSP boundary. It stops being acceptable the moment a third-party root, archive or import is enabled. Closing criteria are in R4a. This acceptance is a security-reviewer verdict (`docs/security/skin-engine-recheck.md`), not a human acceptance.
 
 ## 6. Security analysis (delta)
 
@@ -82,7 +92,7 @@ Foundation becomes a compact player: title bar, then a top band (artwork, track 
 | Path traversal or escape | Path regex, per-segment `lstat`, `realpath` containment, re-check at serve |
 | Resource exhaustion | Manifest, per-asset, total, count, dimension and SVG complexity limits |
 | Exfiltration or tracking | No URL fields; CSS URLs only `media://skin/<uuid>`; CSP `connect-src 'none'`; SVG external references rejected |
-| Unreadable or hidden focus | Contrast floors; no focus state in the schema; focus ring from tokens with minimum width 2 |
+| Unreadable or hidden focus | Contrast floors for 11 token pairs (5a); no focus state in the schema; focus ring from tokens with minimum width 2. Layout fit and unreachable controls are not validated (R4a) |
 | Untrusted content in the default session (AE-04) | Skins never load as documents; `Sec-Fetch-Dest` guard; navigation guards unchanged |
 | IPC abuse | Fixed channels, no arguments for window actions, `{ skinId }` only, sender validation, strict schemas both ways |
 

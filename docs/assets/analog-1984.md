@@ -62,7 +62,8 @@ Written against ADR 0010 and `src/main/skins/svg-safety.ts`: only allow-listed e
 | `textMuted` on `appBg`                                   | 8.3               | 4.5       |
 | `displayText` #FFB02E on `displayBg` #0F0A04             | 10.8              | 4.5       |
 | `onAccent` #1A1208 on `accent` #FFB02E                   | 10.1              | 4.5       |
-| `onRowSelected` #1A1208 on `rowSelected` #FFB02E         | 10.1              | 4.5       |
+| `onRowSelected` #FFC85A on `rowSelected` #4A3510         | 7.4               | 4.5       |
+| `accent` #FFB02E (row icons) on `rowSelected` #4A3510    | 6.0               | 3.0       |
 | `text` on `rowAlt` #231F1B                               | 13.2              | 4.5       |
 | `focus` #7FD8FF on `appBg` / `surface` / `surfaceRaised` | 11.7 / 11.0 / 9.3 | 3.0       |
 | `accent` on `surface`                                    | 9.6               | 3.0       |
