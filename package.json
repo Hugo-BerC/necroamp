@@ -116,6 +116,7 @@
       "notarize": false
     },
     "linux": {
+      "artifactName": "${productName}-${version}-linux-x64.${ext}",
       "target": [
         {
           "target": "AppImage",
