@@ -12,6 +12,17 @@ export const BUILT_IN_CLIENT_ID = '';
 
 const CLIENT_ID_PATTERN = /^[A-Za-z0-9._-]{8,64}$/;
 
+/**
+ * Environment visible to `resolveClientId` (NG-03, ADR 0017). A packaged build ignores
+ * `NECROAMP_GITHUB_CLIENT_ID` so a launching process cannot point sign-in at another app.
+ */
+export function clientIdEnv(
+  env: Readonly<Record<string, string | undefined>>,
+  isPackaged: boolean,
+): Readonly<Record<string, string | undefined>> {
+  return isPackaged ? {} : { [CLIENT_ID_ENV]: env[CLIENT_ID_ENV] };
+}
+
 /** Returns a well-formed client ID or `null` (sign-in unavailable, browsing unaffected). */
 export function resolveClientId(
   env: Readonly<Record<string, string | undefined>>,
