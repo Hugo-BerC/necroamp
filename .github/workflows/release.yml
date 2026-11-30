@@ -168,6 +168,11 @@ jobs:
             pnpm package "--$ARCH"
           fi
 
+      # Harness build (ADR 0017): same code, fuses and asar settings plus necroampTestHarness in the asar package.json.
+      # Only the runtime smoke tests use it (they run on Windows x64 today). It is never collected or uploaded.
+      - name: Build test harness (Windows x64 only, never published)
+        if: ${{ runner.os == 'Windows' }}
+        run: pnpm package:harness
       - name: Allow user namespaces for the Chromium sandbox (Linux runner)
         if: ${{ runner.os == 'Linux' }}
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
