@@ -42,6 +42,22 @@ export interface BridgeHost {
 
 type GetInfo = () => Promise<unknown>;
 
+/**
+ * Returns one named group of the bridge (for example `github`) as an untrusted record. This keeps
+ * every read of `window.necroamp` in this module (R4.9). Callers parse every reply.
+ */
+export function readBridgeGroup(
+  host: BridgeHost,
+  name: string,
+): Readonly<Record<string, unknown>> | undefined {
+  const bridge = host.necroamp;
+  if (!isRecord(bridge)) {
+    return undefined;
+  }
+  const group = bridge[name];
+  return isRecord(group) ? group : undefined;
+}
+
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null;
 }

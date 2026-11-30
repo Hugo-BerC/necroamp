@@ -1,11 +1,12 @@
-import { useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { useStore } from 'zustand';
 import type { SkinSummary } from '@shared/ipc';
 import type { RegionId } from '@shared/skins';
 import { EqualizerRegion } from '@renderer/features/equalizer';
-import { GithubRegion } from '@renderer/features/github';
+import { GITHUB_OPEN_ID, GithubRegion, NecrogitWorkspace } from '@renderer/features/github';
 import {
   ArtworkRegion,
+  MiniPlayer,
   PlayerMessage,
   SeekRegion,
   TrackInfoRegion,
@@ -30,6 +31,11 @@ import { PlayerStoreProvider } from '@renderer/stores/player-store-context';
 import type { PlaylistStore } from '@renderer/stores/playlist-store';
 import { PlaylistStoreProvider } from '@renderer/stores/playlist-store-context';
 import { INERT_PLAYLIST_STORE } from '@renderer/stores/inert-stores';
+import { createNecrogitStore, type NecrogitStore } from '@renderer/stores/necrogit-store';
+import { NecrogitStoreProvider } from '@renderer/stores/necrogit-store-context';
+import { createWorkspaceStore, type WorkspaceStore } from '@renderer/stores/workspace-store';
+import { WorkspaceStoreProvider } from '@renderer/stores/workspace-store-context';
+import { createGithubClient } from './bridge/github-client';
 import { WindowChrome } from './chrome/window-chrome';
 import type { MenuDef } from './chrome/window-menubar';
 import { useWindowState } from './chrome/use-window-state';
@@ -57,17 +63,30 @@ export interface AppShellProps {
   readonly playlistStore?: PlaylistStore;
   readonly eqStore?: EqStore;
   readonly audioProcessing?: AudioProcessing;
+  /** NecroGit state. Created once in main.tsx. Omit for a store with an unavailable bridge (tests). */
+  readonly necrogitStore?: NecrogitStore;
+  /** Which view fills the shell. Omit to create one (tests). */
+  readonly workspaceStore?: WorkspaceStore;
 }
+
+/**
+ * Shell-level launcher. No bundled skin layout places the github region, but every layout places
+ * the status region, so this button is always reachable (ADR 0014 item 1, as built).
+ */
+const NECROGIT_TOGGLE_ID = 'necrogit-toggle';
 
 /** Shell status: bridge state, player messages and skin notices. */
 function StatusRegion({
   appInfoStore,
   skinStore,
+  workspaceStore,
 }: {
   readonly appInfoStore: AppInfoStore;
   readonly skinStore: SkinStore;
+  readonly workspaceStore: WorkspaceStore;
 }) {
   const { status, data, failure } = useAppInfo(appInfoStore);
+  const mode = useStore(workspaceStore, (s) => s.mode);
   const notice = useStore(skinStore, (s) => s.notice);
   const bridgeText =
     status === 'failed' && failure !== undefined
@@ -77,6 +96,20 @@ function StatusRegion({
   return (
     <RegionFrame id="status" titleId="status-heading" heading={STRINGS.regions.status}>
       <div className={styles.status} data-slot="status">
+        <button
+          id={NECROGIT_TOGGLE_ID}
+          type="button"
+          className={styles.statusToggle}
+          data-part="necrogit-toggle"
+          aria-pressed={mode === 'necrogit'}
+          aria-keyshortcuts="Control+Shift+G Meta+Shift+G"
+          title={STRINGS.necrogit.shortcut}
+          onClick={() => {
+            workspaceStore.getState().toggle();
+          }}
+        >
+          {STRINGS.necrogit.name}
+        </button>
         <span className={styles.statusItem} data-part="bridge-status">
           <StatusText tone={tone}>{bridgeText}</StatusText>
         </span>
@@ -121,6 +154,8 @@ export function buildMenus(options: {
   readonly onSelectSkin: (id: string) => void;
   readonly onOpenPicker: () => void;
   readonly collapsed: boolean;
+  /** Adds View > NecroGit workspace. Omitted in tests without the workspace. */
+  readonly onToggleNecrogit?: () => void;
 }): readonly MenuDef[] {
   const file: MenuDef = {
     id: 'file',
@@ -170,6 +205,16 @@ export function buildMenus(options: {
         label: STRINGS.menu.skins,
         onSelect: options.onOpenPicker,
       },
+      ...(options.onToggleNecrogit === undefined
+        ? []
+        : [
+            {
+              kind: 'item' as const,
+              id: 'toggle-necrogit',
+              label: STRINGS.menu.necrogit,
+              onSelect: options.onToggleNecrogit,
+            },
+          ]),
     ],
   };
   if (!options.collapsed) {
@@ -195,9 +240,16 @@ interface SkinnedShellProps {
   readonly skinStore: SkinStore;
   readonly windowPort: WindowPort | null;
   readonly playlistStore?: PlaylistStore;
+  readonly workspaceStore: WorkspaceStore;
 }
 
-function SkinnedShell({ appInfoStore, skinStore, windowPort, playlistStore }: SkinnedShellProps) {
+function SkinnedShell({
+  appInfoStore,
+  skinStore,
+  windowPort,
+  playlistStore,
+  workspaceStore,
+}: SkinnedShellProps) {
   const skin = useSkin();
   const windowState = useWindowState(windowPort);
   const skins = useStore(skinStore, (s) => s.skins);
@@ -208,6 +260,32 @@ function SkinnedShell({ appInfoStore, skinStore, windowPort, playlistStore }: Sk
   const frameRef = useRef<HTMLDivElement>(null);
   const frame = useSurface(frameRef, skin, skin.manifest.window.frame);
   const hasTracks = useStore(playlistStore ?? INERT_PLAYLIST_STORE, (s) => s.items.length > 0);
+  const mode = useStore(workspaceStore, (s) => s.mode);
+  const previousMode = useRef(mode);
+
+  // Ctrl+Shift+G (Cmd+Shift+G on macOS) toggles the workspace. Playback is never touched.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key.toLowerCase() === 'g') {
+        event.preventDefault();
+        workspaceStore.getState().toggle();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [workspaceStore]);
+
+  // Focus returns to the launcher button when the workspace closes.
+  useEffect(() => {
+    if (previousMode.current === 'necrogit' && mode === 'player') {
+      (
+        document.getElementById(GITHUB_OPEN_ID) ?? document.getElementById(NECROGIT_TOGGLE_ID)
+      )?.focus();
+    }
+    previousMode.current = mode;
+  }, [mode]);
   const menus = buildMenus({
     hasTracks,
     skins,
@@ -228,6 +306,9 @@ function SkinnedShell({ appInfoStore, skinStore, windowPort, playlistStore }: Sk
     onOpenPicker: () => {
       skinStore.getState().openPicker();
     },
+    onToggleNecrogit: () => {
+      workspaceStore.getState().toggle();
+    },
   });
   return (
     <div
@@ -247,6 +328,7 @@ function SkinnedShell({ appInfoStore, skinStore, windowPort, playlistStore }: Sk
         ref={ref}
         className={`${styles.shell} ${surface.key === null ? '' : SURFACE_CLASS}`}
         data-part="shell"
+        data-workspace={mode}
         data-framed={surface.framed ? 'true' : undefined}
       >
         <DecorLayers skin={skin} target="app" />
@@ -262,7 +344,11 @@ function SkinnedShell({ appInfoStore, skinStore, windowPort, playlistStore }: Sk
                 }
               >
                 {Region === null ? (
-                  <StatusRegion appInfoStore={appInfoStore} skinStore={skinStore} />
+                  <StatusRegion
+                    appInfoStore={appInfoStore}
+                    skinStore={skinStore}
+                    workspaceStore={workspaceStore}
+                  />
                 ) : (
                   <Region />
                 )}
@@ -270,6 +356,12 @@ function SkinnedShell({ appInfoStore, skinStore, windowPort, playlistStore }: Sk
             );
           }}
         />
+        {mode === 'necrogit' ? (
+          <>
+            <NecrogitWorkspace />
+            <MiniPlayer />
+          </>
+        ) : null}
         {skin.manifest.window.resizeGrip ? (
           <span className={styles.grip} aria-hidden="true" data-part="resize-grip" />
         ) : null}
@@ -298,11 +390,17 @@ export function AppShell({
   playlistStore,
   eqStore,
   audioProcessing,
+  necrogitStore: providedNecrogitStore,
+  workspaceStore: providedWorkspaceStore,
 }: AppShellProps) {
   const [fallbackSkinStore] = useState(() =>
     createSkinStore(createSkinPort({}), { foundationOnly: true }),
   );
+  const [fallbackWorkspaceStore] = useState(() => createWorkspaceStore());
+  const [fallbackNecrogitStore] = useState(() => createNecrogitStore(createGithubClient({})));
   const skinStore = providedSkinStore ?? fallbackSkinStore;
+  const workspaceStore = providedWorkspaceStore ?? fallbackWorkspaceStore;
+  const necrogitStore = providedNecrogitStore ?? fallbackNecrogitStore;
   let tree: ReactNode = (
     <SkinProvider store={skinStore}>
       <SkinnedShell
@@ -310,8 +408,15 @@ export function AppShell({
         skinStore={skinStore}
         windowPort={windowPort ?? null}
         playlistStore={playlistStore}
+        workspaceStore={workspaceStore}
       />
     </SkinProvider>
+  );
+  // NecroGit and workspace state sit above the skin provider, so a skin change keeps both.
+  tree = (
+    <WorkspaceStoreProvider store={workspaceStore}>
+      <NecrogitStoreProvider store={necrogitStore}>{tree}</NecrogitStoreProvider>
+    </WorkspaceStoreProvider>
   );
   if (eqStore !== undefined) {
     tree = <EqStoreProvider store={eqStore}>{tree}</EqStoreProvider>;

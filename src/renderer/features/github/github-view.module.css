@@ -14,3 +14,20 @@
   color: var(--na-color-text);
   font-weight: 600;
 }
+
+.open {
+  min-height: var(--na-control-size);
+  padding: 0 var(--na-space-4);
+  border: var(--na-border-width) solid var(--na-color-border-control);
+  border-radius: var(--na-radius-2);
+  background: var(--na-color-surface-raised);
+  color: var(--na-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.open[aria-pressed='true'] {
+  border-color: var(--na-color-accent);
+  background: var(--na-color-accent);
+  color: var(--na-color-on-accent);
+}
