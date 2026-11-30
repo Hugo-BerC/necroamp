@@ -490,8 +490,16 @@ test.describe('accessibility scan per skin', () => {
       await button(page, 'Add files').click();
       await expect(page.locator('[data-part="playlist-count"]')).toHaveText('3 tracks');
       if (id !== 'foundation') await switchSkinViaMenu(page, id as SkinId);
-      // Axe samples computed colors; let running CSS transitions settle so it never reads a blend.
-      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+      // Axe samples computed colors; let the skin-switch CSS transitions settle so it never reads a
+      // blend. Looping animations never finish and a cancelled one rejects, so neither is awaited.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => undefined)),
+        ),
+      );
       const results = await new AxeBuilder({ page })
         .setLegacyMode(true)
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
