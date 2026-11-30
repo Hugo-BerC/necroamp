@@ -1,7 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { MAX_HIGHLIGHT_CHARS, MAX_HIGHLIGHT_LINES, highlightCode } from './highlight';
 
 describe('highlightCode', () => {
+  // The tokenizer has a 500 ms time limit. Warm the grammar and regex engine first so a loaded CI
+  // machine does not turn the first (cold) call into an unstyled result.
+  beforeAll(async () => {
+    await highlightCode('const warm = 1;\\n', 'typescript');
+  }, 60_000);
   it('colors tokens of a known language as data, never as HTML', async () => {
     const lines = await highlightCode('const answer = "42"; // note\n', 'typescript');
     expect(lines).toHaveLength(1);

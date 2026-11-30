@@ -154,13 +154,14 @@ test.describe('sandboxed preload and live web preferences', () => {
           Object.isFrozen(bridge['playlist']) &&
           Object.isFrozen(bridge['menu']) &&
           Object.isFrozen(bridge['skins']) &&
-          Object.isFrozen(bridge['window']),
+          Object.isFrozen(bridge['window']) &&
+          Object.isFrozen(bridge['github']),
         getInfoType: typeof app['getInfo'],
         rawIpc: Object.keys(window).filter((k) => /ipc|invoke|send/i.test(k)),
       };
     });
     expect(shape).toEqual({
-      keys: ['app', 'library', 'playlist', 'menu', 'skins', 'window'],
+      keys: ['app', 'library', 'playlist', 'menu', 'skins', 'window', 'github'],
       appKeys: ['getInfo'],
       frozen: true,
       getInfoType: 'function',
