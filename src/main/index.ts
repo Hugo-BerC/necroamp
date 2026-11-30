@@ -111,6 +111,7 @@ function openMainWindow(): void {
     // Frameless chrome (ADR 0009). The trusted renderer title bar draws the decoration.
     profile: FRAMELESS_CHROME_PROFILE,
     platform: process.platform,
+    packaged: app.isPackaged,
     ...(activeSkin === undefined ? {} : { constraints: constraintsFromSkinWindow(activeSkin) }),
   });
   mainWindow = window;

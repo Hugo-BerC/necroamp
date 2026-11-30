@@ -10,3 +10,4 @@ onlyBuiltDependencies:
 
 ignoredBuiltDependencies:
   - fsevents
+  - electron-winstaller

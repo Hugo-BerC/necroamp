@@ -40,6 +40,21 @@ describe('createMainWindow', () => {
     expect(created[0]?.options.webPreferences).toEqual(buildWebPreferences(PRELOAD));
   });
 
+  it('passes the packaged flag through so packaged windows have DevTools disabled', () => {
+    const { FakeWindow, created } = fakeWindowClass();
+    createMainWindow({
+      BrowserWindow: FakeWindow,
+      preloadPath: PRELOAD,
+      target: PRODUCTION,
+      log: silentLog(),
+      packaged: true,
+    });
+    expect(created[0]?.options.webPreferences).toEqual(
+      buildWebPreferences(PRELOAD, { packaged: true }),
+    );
+    expect(created[0]?.options.webPreferences?.devTools).toBe(false);
+  });
+
   it('uses the same web preferences for production and development targets', () => {
     const dev: LoadTarget = {
       kind: 'development',
