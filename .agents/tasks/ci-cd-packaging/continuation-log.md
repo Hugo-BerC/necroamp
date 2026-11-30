@@ -46,3 +46,10 @@ Artifacts downloaded to .agents/tasks/ci-cd-packaging/artifacts/run-46457758609 
 | NecroAmp-Setup-1.0.0-beta.1-win-x64.exe | 122552027 | d89ceca6fab1ba1ea0118432a8da639d1cb0cd500f703ef10e202d8de0f9fd03 |
 Signing: Windows exes Get-AuthenticodeSignature = NotSigned (observed). macOS = ad-hoc, not notarized per workflow metadata/config identity "-" (not verified with codesign; no macOS host). Linux unsigned.
 Packaged smoke: win-x64 success (required), linux-x64 success, mac-arm64 and mac-x64 failure (non-required): static package-contents tests (fuses offset -1; app.asar/skins layout check) assume the win/linux resources layout. Open follow-up, not fixed (out of scope, product frozen).
+
+
+## HOOKS (P1) and MCP/Powers (P2)
+- Hooks: schema valid (v1). Enabled only post-task-quality-typecheck (PostTaskExec, 300 s timeout); lint, test and ipc-security-check set enabled:false. Manual run of the action: pnpm.cmd run --if-present typecheck, exit 0, 1 s. PostTaskExec was not fired by Kiro (configured, trigger not fired).
+- MCP: none configured (no workspace or user mcp.json); kiro-cli mcp list shows no servers. Powers: none installed. Neither used.
+- Details: docs/kiroween/kiro-journal.md (2026-11-30 entry).
+

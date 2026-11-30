@@ -428,3 +428,31 @@ Ruled out, with evidence:
 | `kiro-cli mcp list` | Attempted, succeeded | Lists the `kiro_default`, `kiro_help` and `kiro_planner` agents, each with no MCP servers. |
 | Installed Powers | Not installed | `~/.kiro/powers` holds only `registries/`. `kiro-cli powers list` is not a valid subcommand in 3.7.1. |
 | Use of MCP or Powers in this task | Not used | Nothing was configured and no part of the task needed one. A GitHub MCP server would only duplicate `gh`, which is already authenticated. |
+
+## 2026-11-30: CI/CD and packaging milestone (PR #12, feature/ci-cd-packaging)
+
+### What was done
+- **Workflows:** a CI workflow on Windows, macOS and Linux, a non-publishing release workflow (`prepare`, `build` matrix, `validate`) and a read-only `kiro-review.yml`. Details: `docs/release/release-process.md`.
+- **Packaging:** electron-builder 26.18.0, inline `build` block. NSIS and portable (win x64), DMG (arm64, x64), AppImage and DEB (linux x64). Skins as `extraResources`. Fuses and ASAR integrity on.
+- **Packaged smoke suite:** `tests/e2e-packaged/` drives the real executable over CDP. 11 passed, 0 failed on Windows x64 (`docs/testing/packaged-smoke-report.md`).
+- **Governance:** spec `.kiro/specs/ci-cd-packaging`, ADR 0015 (packaging), ADR 0016 (release and updates), backlog section "CI/CD and packaging". All ADRs are Proposed.
+
+### Kiro features used
+| Feature | Use |
+|---|---|
+| Custom agents | release-engineer, qa-engineer, necro-architect and security-reviewer split the work by write scope. |
+| Steering | `tech.md` CI/CD rules and kiroween rules 10, 11, 13 constrained the workflows (SHA pins, no publish, no merge). |
+| Specs | `ci-cd-packaging` (requirements, design, tasks). |
+| Skills | `cross-platform-packaging`. |
+| Kiro CLI headless | `scripts/kiro-review.mjs packaging` ran locally: exit 0, the read-only trust list held (3 shell attempts denied). Findings were advisory and checked against the real asar (`docs/kiroween/kiro-cli.md`). The GitHub workflow run is pending (needs `KIRO_API_KEY`). |
+| Hooks, MCP, Powers | See the hooks entry above. No MCP server or Power was used. |
+
+### CI evidence
+- Remediation: failed run 46420178725 (head a416ff2), green run 46440402895 (head e6c5990). Fixes: corepack shims put pnpm on Node 22 on Windows; macOS tmpdir realpath; macOS symlink gate; Linux microphone test; lint globals for `scripts/*.mjs`; macOS native View > Skin menu in e2e; rate-limit test teardown.
+- Release rehearsal through a `pull_request` trigger (dispatch returned HTTP 404 because the workflow was not on the default branch): run 46457758609 green on head 268e079, 6 jobs, `published=false`. CI run 46457758578 green on the same head. Earlier failures (linux artifact naming, duplicate mac DMGs, checksum-line format, one transient Electron download error) were fixed in 57905bf, 048354c, 268e079.
+- Rehearsal artifacts: local SHA-256 of all 6 installers matched `SHA256SUMS.txt`. Windows exes are `NotSigned` (observed). macOS ad-hoc and Linux unsigned come from config and workflow metadata, not from a host check.
+
+### Limits of this entry
+- **Not done:** merge, tag, GitHub Release, signing, notarization, auto-update. None is authorized.
+- **Not verified:** macOS and Linux packaged launch (macOS packaged smoke jobs failed on a layout assumption, PK-4), installer install and uninstall, AppImage sandbox, audibility, native menu of the packaged build.
+- **Acceptance:** human acceptance of audio, skins, NecroGit and the packaged builds is pending. ADRs 0007 to 0016 are Proposed with no human confirmation.

@@ -182,3 +182,36 @@ Source: `docs/security/necrogit-security-review.md` (APPROVED, no Critical, High
 | NGB-6 | Info | human | notifications | Optional audio notifications for Actions events were not implemented. | Open. |
 | NGB-7 | Info | release-engineer | dependency licenses | Licenses and advisories of new transitive packages (`@shikijs/*`, `oniguruma-to-es`, `hast-util-to-html`, `@octokit/*`) were not checked. Re-run `pnpm audit` before release. | Open. |
 | NGB-8 | Low | qa-engineer | e2e | qualizer-audio.spec.ts (analyser level) failed once in one full run and passed alone and in the next full run. Load-sensitive, not changed. | Open. |
+
+## CI/CD and packaging (PR #12, `feature/ci-cd-packaging`)
+Sources: `docs/release/*`, `docs/testing/packaged-smoke-report.md`, ADR 0015, ADR 0016, `.kiro/specs/ci-cd-packaging/`. Nothing here records human acceptance. No merge, tag or Release was done.
+
+### Closed in this milestone
+| ID | Item | Evidence |
+|---|---|---|
+| V-5 | CI added (matrix, SHA-pinned actions, `permissions`, frozen install) | CI run 46457758578 green on head 268e079. YAML lint (F2) still open. |
+| V-8 | `package` script with `--publish never` | `package.json`. |
+| SK-09 | Skins packaged as `extraResources` | Packaged smoke tests 2 and 6 (Windows x64). |
+| V-12, AUD-3 | Symlink tests on CI runners | macOS run 46440402895: 0 skipped symlink tests. Linux and Windows counts not recorded. |
+| PK-3 | `test:e2e:packaged` script | Resolved. |
+| F-7 / V-4 (partly) | Fuses and ASAR integrity configured and read from the binary | Windows x64 only (11 of 11). F12 opens no DevTools. |
+
+### Open
+| ID | Severity | Owner | Item | Status |
+|---|---|---|---|---|
+| PK-1 | Low | desktop-engineer, security-reviewer, human | Packaged build honors `--remote-debugging-port`; the packaged harness depends on it. | Open. Needs human decision before release. |
+| PK-2 | Info | desktop-engineer | Packaged build honors `--user-data-dir` (standard Chromium). | Open. Record with PK-1. |
+| PK-4 | Low | qa-engineer | macOS packaged static tests (fuses offset -1, asar/skins layout) assume the win/linux layout. mac-arm64 and mac-x64 packaged smoke jobs fail (non-required). | Open. |
+| PK-5 | Medium | qa-engineer, human | Installers unverified: NSIS install/uninstall, portable, macOS DMG launch, AppImage sandbox, DEB install. Only Windows x64 `win-unpacked` was run. | Open. |
+| F-3 | Low | desktop-engineer, security-reviewer | `app://` TOCTOU reassessment, mandatory before first public release. | Open. |
+| NG-03 | Low | desktop-engineer | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Product frozen. | Open. |
+| NGB-7 | Info | release-engineer | `pnpm audit` and license check before tagging. | Open. |
+| F2 | Low | release-engineer | YAML lint in CI. | Open. |
+| A9 | Low | release-engineer | macOS x64 built on a native `macos-15-intel` runner (run 46457758609); launch unverified. | Open. |
+| V-16 | Low | orchestrator | `docs/assets.md` for icons and skins; existence not verified. | Open. |
+| CI-1 | Info | release-engineer | macOS runner "not acquired" twice on run 46443210074; later runs fine. | Watch. |
+| CI-2 | Info | release-engineer | `kiro-review.yml` not run on GitHub (needs `KIRO_API_KEY`). | Open. |
+| CFG-1 | Low | orchestrator, human | Builder config is in `package.json` `build`; steering names `electron-builder.yml`. | Needs human decision. |
+| D10-12 | human | human | Open decisions 10 (auto-update omitted), 11 (Windows unsigned, macOS ad-hoc), 12 (AppImage + DEB) proposed in ADR 0015 and 0016. | Needs human decision. |
+| REL-1 | human | human | Merge PR #12, tag `v1.0.0-beta.1`, create the Release. | Not authorized. |
+| H-PKG-1 | human | human | Human acceptance of packaged builds, audio, skins and NecroGit (H-AUD-1, H-SKIN-1 to 4, NGB-2, NGB-3, T8.6). | Unconfirmed. Not marked passed. |
