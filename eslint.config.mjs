@@ -62,6 +62,7 @@ export default tseslint.config(
       'node_modules',
       'out',
       'dist',
+      'dist-harness',
       'coverage',
       'test-results',
       'playwright-report',

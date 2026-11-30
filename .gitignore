@@ -164,3 +164,6 @@ vite.config.ts.timestamp-*
 /playwright-report/
 
 test-results-packaged/
+
+# Harness build (PK-1, ADR 0017)
+/dist-harness/

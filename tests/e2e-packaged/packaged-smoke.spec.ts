@@ -1,4 +1,6 @@
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 import {
@@ -92,6 +94,49 @@ test.describe('packaged executable: static package contents', () => {
     for (const banned of ['wasm-media-encoders', 'axe-core', 'tests/fixtures', '.agents/']) {
       expect(asar.includes(banned), `app.asar must not contain ${banned}`).toBe(false);
     }
+  });
+});
+
+test.describe('packaged executable: production switch guard (shipped build, PK-1)', () => {
+  test.skip(process.platform !== 'win32', 'packaged smoke is validated on Windows x64 only');
+
+  for (const sw of ['--remote-debugging-port=0', '--inspect=0', '--no-sandbox']) {
+    test(`the shipped binary refuses ${sw}: non-zero exit, no window, no DevTools endpoint`, async () => {
+      const profile = mkdtempSync(path.join(tmpdir(), 'necroamp-guard-'));
+      try {
+        const child = spawn(packagedExecutable(), [`--user-data-dir=${profile}`, sw], {
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+        let output = '';
+        child.stdout.on('data', (d: Buffer) => (output += d.toString()));
+        child.stderr.on('data', (d: Buffer) => (output += d.toString()));
+        const code = await new Promise<number | null>((resolve) => {
+          const timer = setTimeout(() => {
+            child.kill();
+            resolve(null);
+          }, 20_000);
+          child.once('exit', (c) => {
+            clearTimeout(timer);
+            resolve(c);
+          });
+        });
+        expect(code, output).toBe(78);
+        expect(output).toContain('startup.forbidden_switches');
+        expect(output).not.toContain('DevTools listening');
+        expect(existsSync(path.join(profile, 'DevToolsActivePort'))).toBe(false);
+        // The window is created only after ready; the process left before registering anything.
+        expect(existsSync(path.join(profile, 'playlist.json'))).toBe(false);
+      } finally {
+        rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+      }
+    });
+  }
+
+  test('the shipped app.asar does not carry the harness flag', () => {
+    const resources = path.join(path.dirname(packagedExecutable()), 'resources');
+    const asar = readFileSync(path.join(resources, 'app.asar')).toString('latin1');
+    // The main bundle names the field, so look for the field set to true (package.json form).
+    expect(/"necroampTestHarness"\s*:\s*true/.test(asar)).toBe(false);
   });
 });
 

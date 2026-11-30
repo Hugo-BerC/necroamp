@@ -28,6 +28,17 @@ export function packagedExecutable(): string {
   return path.join(REPO_ROOT, 'dist', 'mac-arm64', 'NecroAmp.app', 'Contents', 'MacOS', 'NecroAmp');
 }
 
+/** Harness build (pnpm package:harness): same code, fuses and asar settings plus the necroampTestHarness flag. */
+export function harnessExecutable(): string {
+  const fromEnv = process.env['NECROAMP_HARNESS_EXE'];
+  if (fromEnv !== undefined && fromEnv !== '') return path.resolve(fromEnv);
+  const root = path.join(REPO_ROOT, 'dist-harness');
+  if (process.platform === 'win32') return path.join(root, 'win-unpacked', 'NecroAmp.exe');
+  if (process.platform === 'linux') return path.join(root, 'linux-unpacked', 'necroamp');
+  const dir = process.arch === 'arm64' ? 'mac-arm64' : 'mac';
+  return path.join(root, dir, 'NecroAmp.app', 'Contents', 'MacOS', 'NecroAmp');
+}
+
 export interface PackagedApp {
   readonly browser: Browser;
   readonly profile: string;
@@ -43,9 +54,9 @@ export interface PackagedApp {
  * tests, which needs a main-process handle the hardened binary does not offer.
  */
 export async function launchPackaged(seedPlaylist: readonly string[] = []): Promise<PackagedApp> {
-  const exe = packagedExecutable();
+  const exe = harnessExecutable();
   if (!existsSync(exe))
-    throw new Error(`Packaged executable not found: ${exe}. Run "pnpm package" first.`);
+    throw new Error(`Harness executable not found: ${exe}. Run "pnpm package:harness" first.`);
   const profile = path.normalize(mkdtempSync(path.join(tmpdir(), 'necroamp-pk-')));
   const userData = path.join(profile, 'user-data');
   mkdirSync(userData, { recursive: true });
