@@ -4,7 +4,7 @@ Branch `feature/skin-engine`, run on top of HEAD `09168d1`. Host: Windows, Power
 
 ## Verdict
 
-All three skins load, switch and play. No automated check fails. Visual inspection of the real screenshots found one Medium and two Low layout/contrast defects in Analog 1984 (D-002, D-006, D-008). Morgul Revenant and Foundation showed no clipping or overlap.
+All three skins load, switch and play. No automated check fails. Visual inspection of the real screenshots found layout/contrast defects in Analog 1984 (D-002, D-006, D-008). A later pass (see `skin-engine-screenshot-inspection.md`) opened all nine recaptured images including the 900-wide ones and found all three fixed. Morgul Revenant and Foundation show no clipping or overlap.
 
 ## Working tree note
 
@@ -52,22 +52,22 @@ Real captures of the production build, three synthetic tracks, first track playi
 | Morgul Revenant | `morgul-revenant-1100x700.png`, `morgul-revenant-900x640.png`, `morgul-revenant-880x640.png` |
 | Analog 1984 | `analog-1984-1100x700.png`, `analog-1984-900x600.png`, `analog-1984-880x600.png` |
 
-I opened `foundation-1100x700`, `foundation-800x600`, `morgul-revenant-1100x700`, `morgul-revenant-880x640`, `analog-1984-1100x700` and `analog-1984-880x600` and inspected them. The 900-wide images were not opened; they come from the same run and the layout audit passes for them, but they are not visually confirmed.
+I opened `foundation-1100x700`, `foundation-800x600`, `morgul-revenant-1100x700`, `morgul-revenant-880x640`, `analog-1984-1100x700` and `analog-1984-880x600` and inspected them. All nine images, including the 900-wide ones, were later opened and inspected: see `docs/testing/skin-engine-screenshot-inspection.md`.
 
 - **Foundation:** no clipping, overlap or page scroll. Row artwork thumbnails render. All ten bands, preamp, bypass and preset are readable. The compact layout at 800x600 keeps the playlist at three rows.
 - **Morgul Revenant:** coherent gothic layout (arched artwork, plaque, arch-pattern spectrum, hex transport, vertical green EQ). No clipping or overlap at 1100x700 and 880x640. Text is readable. Row action icons on non-current rows are dim, but legible.
-- **Analog 1984, 1100x700:** hi-fi rack with a dot-matrix display, VU meter, knobs and faders. All three rows visible. Defects D-006 and D-008 apply.
-- **Analog 1984, 880x600:** the playlist shows two rows and a scrollbar; the third row is hidden (D-002).
+- **Analog 1984, 1100x700:** hi-fi rack with a dot-matrix display, VU meter, knobs and faders. All three rows visible. D-006 and D-008 fixed in the recapture.
+- **Analog 1984, 880x600:** after the fix all three two-line rows are visible without a scrollbar (D-002 fixed).
 
 ## Defects
 
 | ID | Severity | Skin | Size | Screenshot | Expected | Actual | Owner | Reproduction |
 |---|---|---|---|---|---|---|---|---|
-| D-002 | Low (was Medium) | Analog 1984 | 900x600, 880x600 | `docs/screenshots/skin-engine/analog-1984-880x600.png` | The whole 3-track playlist is visible without internal scroll. | The playlist is cut off after two rows and shows a scrollbar. Row controls for the visible rows are inside the viewport, so the automated layout audit passes. | frontend-engineer (Analog layout variant in `skins/analog-1984/skin.json`) | Open three tracks in Analog 1984, resize to 880x600. |
-| D-006 | Low | Analog 1984 | all | `docs/screenshots/skin-engine/analog-1984-1100x700.png` | Move-up and move-down icons on the current (amber) row have at least 3:1 contrast. | The move-up icon is amber on amber and nearly invisible. The index digit and remove icon are readable. axe does not check SVG icons, so this was found by eye. | art-director / frontend-engineer | Play the first of three tracks in Analog 1984. |
-| D-008 | Low | Analog 1984 | 1100x700, 880x600 | `docs/screenshots/skin-engine/analog-1984-1100x700.png` | The "Show waveform" toggle does not cover the VU meter. | The toggle sits on the lower right of the VU meter face and overlaps the R scale and needle pivot. | frontend-engineer | Open Analog 1984 and look at the VU panel. |
-| D-003 | Low | all | n/a | n/a | `app://` is served as soon as main is ready, as at baseline `648826f`. | Reported earlier: `installAppProtocol` runs after the skin scan. A `net.fetch('app://renderer/index.html')` right after launch may fail with `net::ERR_UNKNOWN_URL_SCHEME`. Not re-verified in this run; the test only waits for the first window. | desktop-engineer | Call `net.fetch('app://renderer/index.html')` from `app.evaluate` before the first window loads. |
-| D-005 | Low (intermittent) | Foundation | default | n/a | Initial current row is -1 until playback starts. | Seen in 2 of 3 earlier full runs. It did not occur in this run (`playlist.spec.ts` passed). Still unconfirmed as fixed. | frontend-engineer | `tests/e2e/playlist.spec.ts` "progresses automatically to the next track" |
+| D-002 | FIXED (visual evidence) | Analog 1984 | 900x600, 880x600 | `docs/screenshots/skin-engine/analog-1984-880x600.png`, `analog-1984-900x600.png` | The whole 3-track playlist is visible without internal scroll. | Fixed. Three two-line rows are fully visible at 880x600 and 900x600 with no scrollbar (see `docs/testing/skin-engine-screenshot-inspection.md`). Fix: `skins/analog-1984/skin.json` and the `two-line` grid in `playlist-view.module.css`. | frontend-engineer | Evidence is the screenshot only. No automated "three rows visible" assertion exists. |
+| D-006 | FIXED (visual evidence) | Analog 1984 | all | `docs/screenshots/skin-engine/analog-1984-1100x700.png`, `analog-1984-900x600.png`, `analog-1984-880x600.png` | Move-up and move-down icons on the current row have at least 3:1 contrast. | Fixed. Icons on the amber current row are clearly visible in all three captures. Documented ratio 6.0:1 (`docs/assets/analog-1984.md`), not re-measured by QA. | art-director / frontend-engineer | Visual plus documented ratio. No automated icon contrast test. |
+| D-008 | FIXED (visual evidence) | Analog 1984 | 1100x700, 900x600, 880x600 | `docs/screenshots/skin-engine/analog-1984-1100x700.png`, `analog-1984-880x600.png` | The "Show waveform" toggle does not cover the VU meter. | Fixed. The toggle sits in normal flow below the dial and no longer covers scales or the needle pivot (judged by eye; at 880x600 it is close to the lower bezel). Change in `visualizer-view.module.css`. | frontend-engineer | Visual only. No bounding-box test. |
+| D-003 | FIXED (test) | all | n/a | n/a | `app://` is served as soon as main is ready. | Reproduced in 3 of 3 launches (`net::ERR_UNKNOWN_URL_SCHEME`). Fixed by running `installAppProtocol` before `service.initialize()` in `src/main/index.ts`. Test: `tests/e2e/app-protocol-ready.spec.ts`, "D-003: app://renderer/index.html is served as soon as main is ready" (failed before, passes after, 2 of 2 with the control). | desktop-engineer | n/a |
+| D-005 | CLOSED: test race, not a product defect | Foundation | default | n/a | Initial current row is -1 until playback starts. | Importing into an empty playlist selects the first available track without playing (`selectIfNothingLoaded`). The e2e recorder started before the import IPC resolved. Evidence: `src/renderer/stores/playlist-import-selection.integration.test.ts` (4 tests pass); `playlist.spec.ts` now waits for row count and `current === 0` and passes 15 of 15. | qa-engineer | n/a |
 
 Closed since the previous report, verified by passing tests: D-001 (Morgul now valid and selectable; `bundled-skins` test and the 10 former expected failures pass; `test.fail` markers removed), D-004 (row artwork renders and `playlist.spec.ts` passes), D-007 (debug files gone; `pnpm test` is green).
 
