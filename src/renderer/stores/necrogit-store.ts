@@ -27,7 +27,12 @@ import {
  */
 
 /** Error codes shown by the UI. The two extra codes come from the renderer adapter. */
-export type UiErrorCode = GithubErrorCode | 'UNAVAILABLE' | 'FAILED';
+/**
+ * Renderer-only codes: INVALID_REQUEST (main rejected the payload), INVALID_RESPONSE (the
+ * bridge answer failed validation) and FAILED (the bridge call itself threw).
+ */
+export type UiErrorCode =
+  GithubErrorCode | 'UNAVAILABLE' | 'INVALID_REQUEST' | 'INVALID_RESPONSE' | 'FAILED';
 
 export interface UiError {
   readonly code: UiErrorCode;
@@ -289,6 +294,18 @@ function hashText(text: string): string {
   return hash.toString(36);
 }
 
+const SCOPE_PATTERN = /^[A-Za-z0-9_.:-]{1,64}$/;
+
+/**
+ * Scope name for a request key. Keys embed repository paths (dir:src/main), whose /, spaces and
+ * other characters are outside the scope alphabet, so those keys are reduced to the allowed
+ * characters plus a hash of the full key to keep distinct paths in distinct scopes.
+ */
+export function scopeFor(key: string): string {
+  if (SCOPE_PATTERN.test(key)) return key;
+  return `:${hashText(key)}`;
+}
+
 const GITHUB_HOSTS: ReadonlySet<string> = new Set(['github.com', 'www.github.com']);
 
 /**
@@ -375,7 +392,7 @@ export function createNecrogitStore(
     const requestId = newId();
     inflight.set(key, requestId);
     const generationAtStart = generation;
-    const scope = key.length <= 64 ? key : `${key.slice(0, 48)}:${hashText(key)}`;
+    const scope = scopeFor(key);
     const result = await send({ requestId, scope });
     if (inflight.get(key) !== requestId) {
       return null;
