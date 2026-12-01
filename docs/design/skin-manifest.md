@@ -69,9 +69,10 @@ Limits (`SKIN_LIMITS`):
 |---|---|
 | Manifest size | 128 KiB |
 | Assets per skin | 96 |
-| Total asset bytes | 8 MiB |
+| Total asset bytes | 24 MiB |
 | SVG file | 256 KiB, at most 5000 elements, depth 32, 40 filter primitives |
-| Raster file (png, webp) | 1 MiB, at most 4096 px per side |
+| Raster file (png, webp) | 3 MiB, at most 4096 px per side |
+| Decoded pixels (png, webp) | sum of width x height at most 64 Mpx (256 MiB RGBA); over budget gives `TOTAL_TOO_LARGE` |
 | Font file (woff2) | 256 KiB |
 | Preview image | at most 640 px per side |
 | Surfaces | 16, each with at most 6 layers |
@@ -133,7 +134,7 @@ A record of named backgrounds. `app` must exist (`SURFACE_APP_MISSING`).
 ```
 
 - `layers[].size`: `cover`, `contain`, `tile` (needs `tile`, 8 to 1024 px), `auto`. `position`: nine anchors. `blend`: `normal`, `multiply`, `screen`, `overlay`, `soft-light`, `lighten`, `color-dodge`.
-- `frame` is a nine-slice border image. `shadow`: `none`, `inset`, `raised`, `glow`, `deep` (heavy inner shadow), `halo` (tight plus wide glow). Optional `glowColor` (hex) tints `glow` and `halo`; default is `tokens.color.glow`.
+- `frame` is a nine-slice border image: `asset`, `slice` (image px, 1 to 256), `width` (CSS px per side, 0 to 96), `fill`. Optional `repeat` (`stretch` default, `round`, `repeat`, `space`; emitted as `border-image-repeat`, use `round` or `repeat` so ribs, stitches and cables are not stretched) and `outset` (`{top,right,bottom,left}`, integers 0 to 32 CSS px, all four required; default 0). `slice` is in image pixels and `width` in CSS pixels, so 2x art uses a 2x slice. `shadow`: `none`, `inset`, `raised`, `glow`, `deep` (heavy inner shadow), `halo` (tight plus wide glow). Optional `glowColor` (hex) tints `glow` and `halo`; default is `tokens.color.glow`.
 
 ## `controls`
 
@@ -141,13 +142,15 @@ Named styles, referenced from `components` and `window`.
 
 | Group | Fields |
 |---|---|
-| `buttons` | `shape` (`circle`, `diamond`, `rect`, `rounded-rect`, `hexagon`, `arch`), `width`/`height` 20 to 96, `face`, `iconScale` 0.3 to 0.9, `states` (`normal` required; `hover`, `pressed`, `disabled`, `checked` optional) each with `face`, `brightness` 0.4 to 1.8, `offsetY` -3 to 3, `glow` 0 to 1 |
-| `sliders` | `orientation`, `thickness` 4 to 48, `trackAsset`, `fill` (`none`, `solid`, `segmented`), `fillColor` (color ref), `segments` 4 to 40, `thumb` (`shape`, `width`, `height` 8 to 64, `asset`), `ticks` |
+| `buttons` | `shape` (`circle`, `diamond`, `rect`, `rounded-rect`, `hexagon`, `arch`, `free` = no clipping, the transparent art is the shape; the full rectangle stays the hit area), `width`/`height` 20 to 96, `face`, `iconScale` 0.3 to 0.9, optional `playingFace` (asset key, shown while play/pause is in the playing state), `faceFit` (`stretch`, `contain`), `border` (default true; false removes the built-in bezel), `iconOffset` (`{x,y}`, integers -16 to 16 px), `states` (`normal` required; `hover`, `pressed`, `disabled`, `checked` optional) each with `face`, `brightness` 0.4 to 1.8, `offsetY` -3 to 3, `glow` 0 to 1 |
+| `sliders` | `orientation`, `thickness` 4 to 48, `trackAsset`, optional `trackFrame` (nine-slice object as `surfaces.*.frame`, replaces `trackAsset`), `trackBorder` (default true), `fillAsset` (raster fill used with `fill: solid`; not rescaled, clipped to the value), `fill` (`none`, `solid`, `segmented`), `fillColor` (color ref), `segments` 4 to 40, `thumb` (`shape`, `width`, `height` 8 to 64, `asset`, `fit` `stretch`/`contain`, `border` default true), `ticks` |
 | `knobs` | `size` 32 to 140, `capAsset` (required), `indicator` (`none`, `line`, `dot`), `indicatorColor`, `sweepStart` -180 to 0, `sweepEnd` 0 to 180, `ticks` |
 | `switches` | `kind` (`lever`, `latch`, `led-button`, `rocker`), `width`, `height`, `onAsset`, `offAsset`, `ledColor`, `label` (`above`, `below`, `inline`) |
 | `displays` | `kind` (`text`, `seven-segment`), `font` (`ui`, `mono`, `display`), `fontSize` 10 to 32, `color`, `background` (surface key), `glowRadius` 0 to 12, `letterSpacing` 0 to 0.3, `uppercase`, `scanlines` |
 
 Color references (`fillColor`, `indicatorColor`, `ledColor`, display `color`) are one of `accent`, `glow`, `text`, `textMuted`, `displayText`, `warning`, `danger`. They resolve to token colors, so they follow the contrast-checked palette.
+
+`playingFace`, `trackFrame.asset` and `fillAsset` must name declared assets. The range input always covers the whole slider box in both orientations, so art never shrinks the hit area. Buttons draw their own `:focus-visible` outline on the rectangular box. Slider thumb transitions are off under `prefers-reduced-motion`.
 
 There is no focus state in the schema. Keyboard focus is drawn by the trusted components from `tokens.color.focus` and `tokens.shape.focusRing*`.
 
@@ -169,7 +172,7 @@ There is no focus state in the schema. Keyboard focus is drawn by the trusted co
 - The mandatory regions `transport`, `seek`, `track-info`, `volume`, `playlist` must appear in every variant (`LAYOUT_MANDATORY_MISSING`).
 - Exactly one variant has `minWidth: 0` (`LAYOUT_NO_BASE_VARIANT`) and no two share a `minWidth`. The `areas` matrix must match the track counts (`LAYOUT_AREAS_SHAPE`). Every placed region needs an entry in `components.regions` (`REGION_FRAME_MISSING`).
 - The renderer picks the widest variant whose `minWidth` is at most the content width.
-- `decor` entries place an asset on `app` or a region: `anchor`, `offsetX`/`offsetY` (-400 to 400), `width`/`height`, `opacity`, `blend`, `layer` (`behind`, `above`), `motion` (`none`, `drift`, `pulse`, `flicker`, `sweep` slow horizontal travel, `breathe` opacity and scale). Motion is disabled by `prefers-reduced-motion`.
+- `decor` entries place an asset on `app` or a region: `anchor`, `offsetX`/`offsetY` (-400 to 400), `width`/`height` (px), optional `sizing` (`widthPercent` and `heightPercent`, integers 1 to 200, percent of the target region; `fit` `stretch`, `contain` or `cover`, where `contain` and `cover` keep the aspect ratio and centre the image), `opacity`, `blend`, `layer` (`behind`, `above`), `motion` (`none`, `drift`, `pulse`, `flicker`, `sweep` slow horizontal travel, `breathe` opacity and scale). Motion is disabled by `prefers-reduced-motion`. Decor layers are `aria-hidden`, not focusable and `pointer-events: none`, so they never intercept the mouse.
 
 **Not enforced.** Region rectangles (`LAYOUT_AREA_NOT_RECT`) and fit at `window.minSize` (`LAYOUT_DOES_NOT_FIT`) are in the issue code list but the current validator does not emit them (finding SK-01, accepted for the built-in root, see `docs/engineering/backlog.md`). The bundled skins are checked by hand and by the Playwright layout audit. Check every variant yourself, as described in the authoring guide.
 
@@ -230,3 +233,8 @@ The scanner returns one record per skin: `ok`, `invalid` or `incompatible`, with
 ## Bundled skins (skins v2)
 
 Four skins ship: Morgul Revenant 2.0, Analog 1984, Biomechanical Nightmare and Necrotic Laboratory. All are pure data: one manifest plus SVG assets, no engine change. They use the existing v2 additions (shadows `halo` and `deep`, thumb glow and press scale, `tokens.icon`, `displayWeight`, decor `sweep` and `breathe`), nine-slice frames, translucent surfaces and the strict asset limits. Known engine limits that the skins work around: no per-panel clip-path silhouettes, no navigation region, shell UI (title badge, status chip) is not skinnable, and nine-slice frame edges stretch. Asset licenses: `docs/assets.md`.
+
+## Raster artwork pack (24 MiB, 3 MiB per file)
+
+The limits above allow full raster skins. Contract for the Biomechanical Nightmare pack: `docs/design/biomechanical-artwork-contract.md`. Perf notes (decoded memory, switch timing still to measure in a GUI): `.agents/tasks/raster-engine/perf-notes.md`. Existing schemaVersion 1 manifests stay valid; every new field is optional.
+
