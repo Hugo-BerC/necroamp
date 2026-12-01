@@ -1,6 +1,6 @@
 # NecroGit: GitHub sign-in setup (maintainer)
 
-Sign-in is optional. Without it NecroGit browses public repositories anonymously and lists Actions runs for public repositories. This guide is for the human maintainer. No agent registered a GitHub App, account or credential, and none is needed to build or test NecroAmp.
+Sign-in is optional. Without it NecroGit browses public repositories anonymously and lists Actions runs for public repositories. The maintainer registered the dedicated NecroAmp GitHub App. Its public client ID is committed as `BUILT_IN_CLIENT_ID`. No agent registered an app, account or credential, and none is needed to build or test NecroAmp.
 
 Design basis: ADR 0012 (GitHub App, device flow, no client secret).
 
@@ -8,10 +8,10 @@ Design basis: ADR 0012 (GitHub App, device flow, no client secret).
 
 Only the public **client ID** of a GitHub App. The code accepts it from two places, in this order:
 
-1. The environment variable `NECROAMP_GITHUB_CLIENT_ID`, read in the Electron main process.
-2. `BUILT_IN_CLIENT_ID` in `src/main/github/config.ts` (empty by default).
+1. The environment variable `NECROAMP_GITHUB_CLIENT_ID`, read in the Electron main process. **Unpackaged (development) builds only.** Packaged builds ignore it (NG-03, ADR 0017).
+2. `BUILT_IN_CLIENT_ID` in `src/main/github/config.ts`: the NecroAmp GitHub App client ID `Iv23lion6tLtCujLgv1X` (public, safe to commit).
 
-A valid value matches `^[A-Za-z0-9._-]{8,64}$`. Anything else is ignored and sign-in shows "not set up in this build". A client ID is public. A client secret, private key or webhook secret is never read and must never be committed.
+A valid value matches `^[A-Za-z0-9._-]{8,64}$`. Anything else is ignored. If no valid value remains, sign-in shows "not set up in this build". A client ID is public. A client secret, private key or webhook secret is never read and must never be committed.
 
 ## Register the GitHub App (one time, on github.com)
 
@@ -33,7 +33,7 @@ $env:NECROAMP_GITHUB_CLIENT_ID = '<client id>'
 pnpm dev
 ```
 
-For release builds, set `BUILT_IN_CLIENT_ID` in `src/main/github/config.ts` in a normal commit (the value is public), or tell users to set the environment variable.
+Release builds use `BUILT_IN_CLIENT_ID`. To test with another GitHub App, set the variable in a development run only.
 
 ## What the user sees
 
@@ -49,6 +49,9 @@ Private repositories appear only where the GitHub App is installed. The user ins
 - The access token exists only in the main process. It is never sent to the renderer, written to logs or placed in an error message.
 - It is persisted only when `safeStorage` has a real OS secret store. On Linux without a keyring, or when encryption is unavailable, the token stays in memory for the session (fail closed, ADR 0001).
 - A 401 response clears the token and moves to "expired". Public browsing continues.
+- **Expiry and refresh.** GitHub App user access tokens expire by default (8 hours, `expires_in` 28800) and come with a refresh token (6 months). Refreshing a token calls `POST https://github.com/login/oauth/access_token` with `grant_type=refresh_token` and **requires the app's client secret**. NecroAmp has no client secret by design, so it does not refresh. It records `expiresAt` from `expires_in`, drops the refresh token without storing it, and at expiry (or on a 401) moves to "expired" and offers a new device flow. Public browsing is unaffected. A token without `expires_in` (app opted out of expiring tokens) is kept until a 401.
+- **Revocation.** Revoking a token by API (`DELETE /applications/{client_id}/token`) also needs the client secret, so Sign out is local only. If the user revokes the app in GitHub settings, the next call returns 401 and NecroAmp signs out cleanly.
+- **Private repositories.** A user access token reaches only what both the user and the app installation can access. A private repository without the installation answers 404 or 403, shown as "not found" or "forbidden". The session stays signed in.
 - **Sign out** removes the in-memory and stored token and clears authenticated cache entries. It does not revoke the authorization. Users can revoke it in GitHub **Settings > Applications**.
 
 ## Validation status
