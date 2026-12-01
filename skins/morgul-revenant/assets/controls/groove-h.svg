@@ -1,14 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 16" preserveAspectRatio="none">
   <defs>
     <linearGradient id="cut" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#020504"/>
-      <stop offset="0.6" stop-color="#070C09"/>
-      <stop offset="1" stop-color="#0D1510"/>
+      <stop offset="0" stop-color="#010302"/>
+      <stop offset="0.5" stop-color="#050A07"/>
+      <stop offset="1" stop-color="#0D1710"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7DFF3A"/>
+      <stop offset="0.12" stop-color="#2F8F1A"/>
+      <stop offset="0.88" stop-color="#2F8F1A"/>
+      <stop offset="1" stop-color="#7DFF3A"/>
     </linearGradient>
   </defs>
-  <rect width="256" height="16" fill="url(#cut)"/>
-  <rect width="256" height="2" fill="#354C3D"/>
-  <rect y="14" width="256" height="2" fill="#6A9250"/>
-  <rect width="3" height="16" fill="#6A9250"/>
-  <rect x="253" width="3" height="16" fill="#6A9250"/>
+  <path d="M0 8 L5 0 L251 0 L256 8 L251 16 L5 16 Z" fill="#162419" stroke="#020403" stroke-width="1"/>
+  <path d="M3 8 L7 2 L249 2 L253 8 L249 14 L7 14 Z" fill="url(#cut)" stroke="url(#rim)" stroke-width="1.2"/>
+  <path d="M10 8 L246 8" stroke="#39FF14" stroke-opacity="0.12" stroke-width="2"/>
+  <polygon points="0,8 4,6 4,10" fill="#7DFF3A"/>
+  <polygon points="256,8 252,6 252,10" fill="#7DFF3A"/>
 </svg>

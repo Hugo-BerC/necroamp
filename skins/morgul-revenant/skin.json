@@ -2,58 +2,216 @@
   "schemaVersion": 1,
   "id": "morgul-revenant",
   "name": "Morgul Revenant",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "NecroAmp contributors",
-  "description": "A haunted gothic fortress: blackened stone, weathered iron, lancet arches and spectral green light. Diamond runes, lit equalizer bands and a dark playlist.",
+  "description": "A haunted black-stone fortress: jagged spiked arches frame every panel, a ruined castle with a glowing gate and staircase, hooded wraith statues, rune banners and green braziers. Pointed-arch faders with crystal thumbs and a spiked gothic gateway pause button.",
   "license": "MIT",
   "preview": "preview",
   "assets": {
-    "stone-tile": { "path": "assets/textures/stone-tile.svg", "type": "svg" },
-    "iron-tile": { "path": "assets/textures/iron-tile.svg", "type": "svg" },
-    "void-tile": { "path": "assets/textures/void-tile.svg", "type": "svg" },
-    "vault": { "path": "assets/backgrounds/vault.svg", "type": "svg" },
-    "vis-bg": { "path": "assets/backgrounds/vis-bg.svg", "type": "svg" },
-    "titlebar-tile": { "path": "assets/backgrounds/titlebar-tile.svg", "type": "svg" },
-    "titlebar-shade": { "path": "assets/backgrounds/titlebar-shade.svg", "type": "svg" },
-    "art-placeholder": { "path": "assets/backgrounds/art-placeholder.svg", "type": "svg" },
-    "preview": { "path": "assets/preview.svg", "type": "svg" },
-    "frame-carved": { "path": "assets/frames/frame-carved.svg", "type": "svg" },
-    "frame-plaque": { "path": "assets/frames/frame-plaque.svg", "type": "svg" },
-    "frame-arch": { "path": "assets/frames/frame-arch.svg", "type": "svg" },
-    "frame-window": { "path": "assets/frames/frame-window.svg", "type": "svg" },
-    "face-diamond": { "path": "assets/controls/face-diamond.svg", "type": "svg" },
-    "face-diamond-lit": { "path": "assets/controls/face-diamond-lit.svg", "type": "svg" },
-    "face-play": { "path": "assets/controls/face-play.svg", "type": "svg" },
-    "face-play-lit": { "path": "assets/controls/face-play-lit.svg", "type": "svg" },
-    "face-hex": { "path": "assets/controls/face-hex.svg", "type": "svg" },
-    "face-hex-checked": { "path": "assets/controls/face-hex-checked.svg", "type": "svg" },
-    "face-slab": { "path": "assets/controls/face-slab.svg", "type": "svg" },
-    "face-lancet": { "path": "assets/controls/face-lancet.svg", "type": "svg" },
-    "groove-h": { "path": "assets/controls/groove-h.svg", "type": "svg" },
-    "groove-v": { "path": "assets/controls/groove-v.svg", "type": "svg" },
-    "thumb-diamond": { "path": "assets/controls/thumb-diamond.svg", "type": "svg" },
-    "thumb-bar": { "path": "assets/controls/thumb-bar.svg", "type": "svg" },
-    "switch-on": { "path": "assets/controls/switch-on.svg", "type": "svg" },
-    "switch-off": { "path": "assets/controls/switch-off.svg", "type": "svg" },
-    "mist-a": { "path": "assets/decor/mist-a.svg", "type": "svg" },
-    "mist-b": { "path": "assets/decor/mist-b.svg", "type": "svg" },
-    "ward-ring": { "path": "assets/decor/ward-ring.svg", "type": "svg" },
-    "icon-play": { "path": "assets/icons/play.svg", "type": "svg" },
-    "icon-pause": { "path": "assets/icons/pause.svg", "type": "svg" },
-    "icon-stop": { "path": "assets/icons/stop.svg", "type": "svg" },
-    "icon-previous": { "path": "assets/icons/previous.svg", "type": "svg" },
-    "icon-next": { "path": "assets/icons/next.svg", "type": "svg" },
-    "icon-shuffle": { "path": "assets/icons/shuffle.svg", "type": "svg" },
-    "icon-repeat": { "path": "assets/icons/repeat.svg", "type": "svg" },
-    "icon-repeat-one": { "path": "assets/icons/repeat-one.svg", "type": "svg" },
-    "icon-volume": { "path": "assets/icons/volume.svg", "type": "svg" },
-    "icon-mute": { "path": "assets/icons/mute.svg", "type": "svg" },
-    "icon-open": { "path": "assets/icons/open.svg", "type": "svg" },
-    "icon-clear": { "path": "assets/icons/clear.svg", "type": "svg" },
-    "icon-minimize": { "path": "assets/icons/minimize.svg", "type": "svg" },
-    "icon-maximize": { "path": "assets/icons/maximize.svg", "type": "svg" },
-    "icon-restore": { "path": "assets/icons/restore.svg", "type": "svg" },
-    "icon-close": { "path": "assets/icons/close.svg", "type": "svg" }
+    "stone-tile": {
+      "path": "assets/textures/stone-tile.svg",
+      "type": "svg"
+    },
+    "iron-tile": {
+      "path": "assets/textures/iron-tile.svg",
+      "type": "svg"
+    },
+    "void-tile": {
+      "path": "assets/textures/void-tile.svg",
+      "type": "svg"
+    },
+    "vault": {
+      "path": "assets/backgrounds/vault.svg",
+      "type": "svg"
+    },
+    "vis-bg": {
+      "path": "assets/backgrounds/vis-bg.svg",
+      "type": "svg"
+    },
+    "titlebar-tile": {
+      "path": "assets/backgrounds/titlebar-tile.svg",
+      "type": "svg"
+    },
+    "titlebar-shade": {
+      "path": "assets/backgrounds/titlebar-shade.svg",
+      "type": "svg"
+    },
+    "art-placeholder": {
+      "path": "assets/backgrounds/art-placeholder.svg",
+      "type": "svg"
+    },
+    "preview": {
+      "path": "assets/preview.svg",
+      "type": "svg"
+    },
+    "frame-carved": {
+      "path": "assets/frames/frame-carved.svg",
+      "type": "svg"
+    },
+    "frame-plaque": {
+      "path": "assets/frames/frame-plaque.svg",
+      "type": "svg"
+    },
+    "frame-arch": {
+      "path": "assets/frames/frame-arch.svg",
+      "type": "svg"
+    },
+    "frame-window": {
+      "path": "assets/frames/frame-window.svg",
+      "type": "svg"
+    },
+    "face-diamond": {
+      "path": "assets/controls/face-diamond.svg",
+      "type": "svg"
+    },
+    "face-diamond-lit": {
+      "path": "assets/controls/face-diamond-lit.svg",
+      "type": "svg"
+    },
+    "face-hex": {
+      "path": "assets/controls/face-hex.svg",
+      "type": "svg"
+    },
+    "face-hex-checked": {
+      "path": "assets/controls/face-hex-checked.svg",
+      "type": "svg"
+    },
+    "face-slab": {
+      "path": "assets/controls/face-slab.svg",
+      "type": "svg"
+    },
+    "face-lancet": {
+      "path": "assets/controls/face-lancet.svg",
+      "type": "svg"
+    },
+    "groove-h": {
+      "path": "assets/controls/groove-h.svg",
+      "type": "svg"
+    },
+    "groove-v": {
+      "path": "assets/controls/groove-v.svg",
+      "type": "svg"
+    },
+    "thumb-diamond": {
+      "path": "assets/controls/thumb-diamond.svg",
+      "type": "svg"
+    },
+    "thumb-bar": {
+      "path": "assets/controls/thumb-bar.svg",
+      "type": "svg"
+    },
+    "switch-on": {
+      "path": "assets/controls/switch-on.svg",
+      "type": "svg"
+    },
+    "switch-off": {
+      "path": "assets/controls/switch-off.svg",
+      "type": "svg"
+    },
+    "mist-a": {
+      "path": "assets/decor/mist-a.svg",
+      "type": "svg"
+    },
+    "mist-b": {
+      "path": "assets/decor/mist-b.svg",
+      "type": "svg"
+    },
+    "ward-ring": {
+      "path": "assets/decor/ward-ring.svg",
+      "type": "svg"
+    },
+    "icon-play": {
+      "path": "assets/icons/play.svg",
+      "type": "svg"
+    },
+    "icon-pause": {
+      "path": "assets/icons/pause.svg",
+      "type": "svg"
+    },
+    "icon-stop": {
+      "path": "assets/icons/stop.svg",
+      "type": "svg"
+    },
+    "icon-previous": {
+      "path": "assets/icons/previous.svg",
+      "type": "svg"
+    },
+    "icon-next": {
+      "path": "assets/icons/next.svg",
+      "type": "svg"
+    },
+    "icon-shuffle": {
+      "path": "assets/icons/shuffle.svg",
+      "type": "svg"
+    },
+    "icon-repeat": {
+      "path": "assets/icons/repeat.svg",
+      "type": "svg"
+    },
+    "icon-repeat-one": {
+      "path": "assets/icons/repeat-one.svg",
+      "type": "svg"
+    },
+    "icon-volume": {
+      "path": "assets/icons/volume.svg",
+      "type": "svg"
+    },
+    "icon-mute": {
+      "path": "assets/icons/mute.svg",
+      "type": "svg"
+    },
+    "icon-open": {
+      "path": "assets/icons/open.svg",
+      "type": "svg"
+    },
+    "icon-clear": {
+      "path": "assets/icons/clear.svg",
+      "type": "svg"
+    },
+    "icon-minimize": {
+      "path": "assets/icons/minimize.svg",
+      "type": "svg"
+    },
+    "icon-maximize": {
+      "path": "assets/icons/maximize.svg",
+      "type": "svg"
+    },
+    "icon-restore": {
+      "path": "assets/icons/restore.svg",
+      "type": "svg"
+    },
+    "icon-close": {
+      "path": "assets/icons/close.svg",
+      "type": "svg"
+    },
+    "stone-glass": {
+      "path": "assets/textures/stone-glass.svg",
+      "type": "svg"
+    },
+    "frame-spire": {
+      "path": "assets/frames/frame-spire.svg",
+      "type": "svg"
+    },
+    "face-gate": {
+      "path": "assets/controls/face-gate.svg",
+      "type": "svg"
+    },
+    "face-gate-lit": {
+      "path": "assets/controls/face-gate-lit.svg",
+      "type": "svg"
+    },
+    "arch-crown": {
+      "path": "assets/decor/arch-crown.svg",
+      "type": "svg"
+    },
+    "brazier-flame": {
+      "path": "assets/decor/brazier-flame.svg",
+      "type": "svg"
+    },
+    "rune-strip": {
+      "path": "assets/decor/rune-strip.svg",
+      "type": "svg"
+    }
   },
   "icons": {
     "play": "icon-play",
@@ -75,31 +233,38 @@
   },
   "tokens": {
     "color": {
-      "appBg": "#080D0A",
-      "surface": "#18251E",
-      "surfaceRaised": "#1F3027",
-      "surfaceInset": "#0D140F",
-      "borderSubtle": "#354C3D",
-      "borderControl": "#6A9250",
-      "text": "#DEE8D4",
-      "textMuted": "#A3B898",
-      "textDisabled": "#889A84",
-      "accent": "#78A45C",
-      "onAccent": "#080D0A",
-      "focus": "#FFE9A8",
+      "appBg": "#040806",
+      "surface": "#101813",
+      "surfaceRaised": "#18241D",
+      "surfaceInset": "#080D0A",
+      "borderSubtle": "#2C4A34",
+      "borderControl": "#3FAE22",
+      "text": "#E4FFD8",
+      "textMuted": "#A9D49C",
+      "textDisabled": "#8AAA84",
+      "accent": "#39FF14",
+      "onAccent": "#041006",
+      "focus": "#FFF2A8",
       "danger": "#E8806C",
       "warning": "#E3B75A",
-      "glow": "#B6E88A",
-      "displayBg": "#050A07",
-      "displayText": "#B6E88A",
-      "rowAlt": "#101A14",
-      "rowSelected": "#2F5A33",
-      "onRowSelected": "#F2F8EA"
+      "glow": "#7DFF3A",
+      "displayBg": "#030705",
+      "displayText": "#7DFF3A",
+      "rowAlt": "#0B130E",
+      "rowSelected": "#1F6A16",
+      "onRowSelected": "#F4FFEC"
     },
-    "space": { "s1": 2, "s2": 4, "s3": 6, "s4": 10, "s5": 14, "s6": 20 },
+    "space": {
+      "s1": 2,
+      "s2": 4,
+      "s3": 6,
+      "s4": 10,
+      "s5": 14,
+      "s6": 20
+    },
     "shape": {
       "radius1": 1,
-      "radius2": 3,
+      "radius2": 2,
       "borderWidth": 2,
       "focusRingWidth": 3,
       "focusRingOffset": 2,
@@ -110,27 +275,51 @@
       "size2": 13,
       "size3": 15,
       "size4": 20,
-      "ui": { "families": ["Segoe UI", "Helvetica Neue", "Arial"], "generic": "sans-serif" },
-      "mono": { "families": ["Cascadia Mono", "Consolas", "Menlo"], "generic": "monospace" },
+      "ui": {
+        "families": ["Segoe UI", "Helvetica Neue", "Arial"],
+        "generic": "sans-serif"
+      },
+      "mono": {
+        "families": ["Cascadia Mono", "Consolas", "Menlo"],
+        "generic": "monospace"
+      },
       "display": {
-        "families": ["Palatino Linotype", "Book Antiqua", "Palatino", "Georgia"],
+        "families": [
+          "Old English Text MT",
+          "Palatino Linotype",
+          "Book Antiqua",
+          "Palatino",
+          "Georgia"
+        ],
         "generic": "serif"
       },
-      "displayTransform": "small-caps",
-      "displayTracking": 0.06
+      "displayTransform": "none",
+      "displayTracking": 0.08,
+      "displayWeight": 800
     },
-    "motion": { "durationFast": 140, "durationSlow": 420 }
+    "motion": {
+      "durationFast": 140,
+      "durationSlow": 420
+    },
+    "icon": {
+      "glowRadius": 4,
+      "glowColor": "#39FF14",
+      "opacity": 1
+    }
   },
   "surfaces": {
     "app": {
-      "color": "#080D0A",
+      "color": "#040806",
       "layers": [
         {
           "asset": "stone-tile",
           "size": "tile",
-          "tile": { "width": 256, "height": 256 },
+          "tile": {
+            "width": 256,
+            "height": 256
+          },
           "position": "top-left",
-          "opacity": 0.4,
+          "opacity": 0.1,
           "blend": "soft-light"
         },
         {
@@ -144,32 +333,48 @@
       "shadow": "none"
     },
     "stone": {
-      "color": "#18251E",
       "layers": [
         {
-          "asset": "stone-tile",
+          "asset": "stone-glass",
           "size": "tile",
-          "tile": { "width": 256, "height": 256 },
+          "tile": {
+            "width": 256,
+            "height": 256
+          },
           "position": "top-left",
-          "opacity": 0.7,
+          "opacity": 1,
           "blend": "normal"
         }
       ],
       "frame": {
-        "asset": "frame-carved",
-        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
-        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "asset": "frame-spire",
+        "slice": {
+          "top": 24,
+          "right": 24,
+          "bottom": 24,
+          "left": 24
+        },
+        "width": {
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
+        },
         "fill": false
       },
-      "shadow": "inset"
+      "shadow": "halo",
+      "glowColor": "#39FF14"
     },
     "iron": {
-      "color": "#101813",
+      "color": "#0A100C",
       "layers": [
         {
           "asset": "iron-tile",
           "size": "tile",
-          "tile": { "width": 128, "height": 128 },
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
           "position": "top-left",
           "opacity": 1,
           "blend": "normal"
@@ -177,39 +382,65 @@
       ],
       "frame": {
         "asset": "frame-carved",
-        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
-        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "slice": {
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
+        },
+        "width": {
+          "top": 10,
+          "right": 10,
+          "bottom": 10,
+          "left": 10
+        },
         "fill": false
       },
-      "shadow": "raised"
+      "shadow": "deep"
     },
     "plaque": {
-      "color": "#121C16",
       "layers": [
         {
-          "asset": "stone-tile",
+          "asset": "stone-glass",
           "size": "tile",
-          "tile": { "width": 256, "height": 256 },
+          "tile": {
+            "width": 256,
+            "height": 256
+          },
           "position": "top-left",
-          "opacity": 0.55,
+          "opacity": 1,
           "blend": "normal"
         }
       ],
       "frame": {
         "asset": "frame-plaque",
-        "slice": { "top": 20, "right": 20, "bottom": 20, "left": 20 },
-        "width": { "top": 10, "right": 10, "bottom": 10, "left": 10 },
+        "slice": {
+          "top": 28,
+          "right": 28,
+          "bottom": 28,
+          "left": 28
+        },
+        "width": {
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
+        },
         "fill": false
       },
-      "shadow": "raised"
+      "shadow": "halo",
+      "glowColor": "#39FF14"
     },
     "vault": {
-      "color": "#0D140F",
+      "color": "#080D0A",
       "layers": [
         {
           "asset": "stone-tile",
           "size": "tile",
-          "tile": { "width": 256, "height": 256 },
+          "tile": {
+            "width": 256,
+            "height": 256
+          },
           "position": "top-left",
           "opacity": 0.4,
           "blend": "normal"
@@ -218,35 +449,58 @@
       "shadow": "inset"
     },
     "artframe": {
-      "color": "#050A07",
+      "color": "#030705",
       "layers": [],
       "frame": {
         "asset": "frame-arch",
-        "slice": { "top": 20, "right": 20, "bottom": 20, "left": 20 },
-        "width": { "top": 10, "right": 10, "bottom": 10, "left": 10 },
+        "slice": {
+          "top": 28,
+          "right": 28,
+          "bottom": 28,
+          "left": 28
+        },
+        "width": {
+          "top": 14,
+          "right": 14,
+          "bottom": 14,
+          "left": 14
+        },
         "fill": false
       },
-      "shadow": "glow"
+      "shadow": "halo",
+      "glowColor": "#39FF14"
     },
     "playlist": {
-      "color": "#0A110D",
       "layers": [
         {
-          "asset": "void-tile",
+          "asset": "stone-glass",
           "size": "tile",
-          "tile": { "width": 64, "height": 64 },
+          "tile": {
+            "width": 256,
+            "height": 256
+          },
           "position": "top-left",
-          "opacity": 0.5,
+          "opacity": 1,
           "blend": "normal"
         }
       ],
       "frame": {
-        "asset": "frame-carved",
-        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
-        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "asset": "frame-spire",
+        "slice": {
+          "top": 24,
+          "right": 24,
+          "bottom": 24,
+          "left": 24
+        },
+        "width": {
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
+        },
         "fill": false
       },
-      "shadow": "inset"
+      "shadow": "deep"
     },
     "vis": {
       "color": "#050A07",
@@ -261,11 +515,21 @@
       ],
       "frame": {
         "asset": "frame-carved",
-        "slice": { "top": 8, "right": 8, "bottom": 8, "left": 8 },
-        "width": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
+        "slice": {
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
+        },
+        "width": {
+          "top": 10,
+          "right": 10,
+          "bottom": 10,
+          "left": 10
+        },
         "fill": false
       },
-      "shadow": "inset"
+      "shadow": "deep"
     },
     "well": {
       "color": "#050A07",
@@ -273,7 +537,10 @@
         {
           "asset": "void-tile",
           "size": "tile",
-          "tile": { "width": 64, "height": 64 },
+          "tile": {
+            "width": 64,
+            "height": 64
+          },
           "position": "top-left",
           "opacity": 0.6,
           "blend": "normal"
@@ -294,7 +561,10 @@
         {
           "asset": "titlebar-tile",
           "size": "tile",
-          "tile": { "width": 128, "height": 36 },
+          "tile": {
+            "width": 128,
+            "height": 36
+          },
           "position": "top-left",
           "opacity": 1,
           "blend": "normal"
@@ -306,8 +576,18 @@
       "layers": [],
       "frame": {
         "asset": "frame-window",
-        "slice": { "top": 6, "right": 6, "bottom": 6, "left": 6 },
-        "width": { "top": 4, "right": 4, "bottom": 4, "left": 4 },
+        "slice": {
+          "top": 12,
+          "right": 12,
+          "bottom": 12,
+          "left": 12
+        },
+        "width": {
+          "top": 8,
+          "right": 8,
+          "bottom": 8,
+          "left": 8
+        },
         "fill": false
       },
       "shadow": "none"
@@ -318,7 +598,10 @@
         {
           "asset": "void-tile",
           "size": "tile",
-          "tile": { "width": 64, "height": 64 },
+          "tile": {
+            "width": 64,
+            "height": 64
+          },
           "position": "top-left",
           "opacity": 0.5,
           "blend": "normal"
@@ -336,25 +619,69 @@
         "face": "face-diamond",
         "iconScale": 0.46,
         "states": {
-          "normal": { "brightness": 1, "offsetY": 0, "glow": 0.1 },
-          "hover": { "face": "face-diamond-lit", "brightness": 1.15, "offsetY": 0, "glow": 0.7 },
-          "pressed": { "brightness": 0.75, "offsetY": 1, "glow": 0.2 },
-          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
-          "checked": { "face": "face-diamond-lit", "brightness": 1.1, "offsetY": 0, "glow": 0.8 }
+          "normal": {
+            "brightness": 1,
+            "offsetY": 0,
+            "glow": 0.1
+          },
+          "hover": {
+            "face": "face-diamond-lit",
+            "brightness": 1.15,
+            "offsetY": 0,
+            "glow": 0.7
+          },
+          "pressed": {
+            "brightness": 0.75,
+            "offsetY": 1,
+            "glow": 0.2
+          },
+          "disabled": {
+            "brightness": 0.5,
+            "offsetY": 0,
+            "glow": 0
+          },
+          "checked": {
+            "face": "face-diamond-lit",
+            "brightness": 1.1,
+            "offsetY": 0,
+            "glow": 0.8
+          }
         }
       },
       "rune-play": {
-        "shape": "diamond",
-        "width": 46,
-        "height": 46,
-        "face": "face-play",
-        "iconScale": 0.42,
+        "shape": "rect",
+        "width": 56,
+        "height": 61,
+        "face": "face-gate",
+        "iconScale": 0.36,
         "states": {
-          "normal": { "brightness": 1, "offsetY": 0, "glow": 0.25 },
-          "hover": { "face": "face-play-lit", "brightness": 1.15, "offsetY": 0, "glow": 0.9 },
-          "pressed": { "brightness": 0.75, "offsetY": 1, "glow": 0.3 },
-          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
-          "checked": { "face": "face-play-lit", "brightness": 1.1, "offsetY": 0, "glow": 1 }
+          "normal": {
+            "brightness": 1,
+            "offsetY": 0,
+            "glow": 0.35
+          },
+          "hover": {
+            "face": "face-gate-lit",
+            "brightness": 1.12,
+            "offsetY": 0,
+            "glow": 0.9
+          },
+          "pressed": {
+            "brightness": 0.8,
+            "offsetY": 1,
+            "glow": 0.4
+          },
+          "disabled": {
+            "brightness": 0.5,
+            "offsetY": 0,
+            "glow": 0
+          },
+          "checked": {
+            "face": "face-gate-lit",
+            "brightness": 1.1,
+            "offsetY": 0,
+            "glow": 1
+          }
         }
       },
       "rune-toggle": {
@@ -364,11 +691,32 @@
         "face": "face-hex",
         "iconScale": 0.48,
         "states": {
-          "normal": { "brightness": 0.95, "offsetY": 0, "glow": 0 },
-          "hover": { "brightness": 1.25, "offsetY": 0, "glow": 0.5 },
-          "pressed": { "brightness": 0.75, "offsetY": 1, "glow": 0.2 },
-          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
-          "checked": { "face": "face-hex-checked", "brightness": 1.1, "offsetY": 0, "glow": 0.85 }
+          "normal": {
+            "brightness": 0.95,
+            "offsetY": 0,
+            "glow": 0
+          },
+          "hover": {
+            "brightness": 1.25,
+            "offsetY": 0,
+            "glow": 0.5
+          },
+          "pressed": {
+            "brightness": 0.75,
+            "offsetY": 1,
+            "glow": 0.2
+          },
+          "disabled": {
+            "brightness": 0.5,
+            "offsetY": 0,
+            "glow": 0
+          },
+          "checked": {
+            "face": "face-hex-checked",
+            "brightness": 1.1,
+            "offsetY": 0,
+            "glow": 0.85
+          }
         }
       },
       "rune-sm": {
@@ -378,11 +726,33 @@
         "face": "face-diamond",
         "iconScale": 0.5,
         "states": {
-          "normal": { "brightness": 1, "offsetY": 0, "glow": 0.1 },
-          "hover": { "face": "face-diamond-lit", "brightness": 1.15, "offsetY": 0, "glow": 0.7 },
-          "pressed": { "brightness": 0.75, "offsetY": 1, "glow": 0.2 },
-          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
-          "checked": { "face": "face-diamond-lit", "brightness": 1.1, "offsetY": 0, "glow": 0.8 }
+          "normal": {
+            "brightness": 1,
+            "offsetY": 0,
+            "glow": 0.1
+          },
+          "hover": {
+            "face": "face-diamond-lit",
+            "brightness": 1.15,
+            "offsetY": 0,
+            "glow": 0.7
+          },
+          "pressed": {
+            "brightness": 0.75,
+            "offsetY": 1,
+            "glow": 0.2
+          },
+          "disabled": {
+            "brightness": 0.5,
+            "offsetY": 0,
+            "glow": 0
+          },
+          "checked": {
+            "face": "face-diamond-lit",
+            "brightness": 1.1,
+            "offsetY": 0,
+            "glow": 0.8
+          }
         }
       },
       "slab": {
@@ -392,11 +762,31 @@
         "face": "face-slab",
         "iconScale": 0.6,
         "states": {
-          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
-          "hover": { "brightness": 1.3, "offsetY": 0, "glow": 0.5 },
-          "pressed": { "brightness": 0.7, "offsetY": 2, "glow": 0 },
-          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 },
-          "checked": { "brightness": 1.2, "offsetY": 1, "glow": 0.6 }
+          "normal": {
+            "brightness": 1,
+            "offsetY": 0,
+            "glow": 0
+          },
+          "hover": {
+            "brightness": 1.3,
+            "offsetY": 0,
+            "glow": 0.5
+          },
+          "pressed": {
+            "brightness": 0.7,
+            "offsetY": 2,
+            "glow": 0
+          },
+          "disabled": {
+            "brightness": 0.5,
+            "offsetY": 0,
+            "glow": 0
+          },
+          "checked": {
+            "brightness": 1.2,
+            "offsetY": 1,
+            "glow": 0.6
+          }
         }
       },
       "lancet": {
@@ -406,50 +796,98 @@
         "face": "face-lancet",
         "iconScale": 0.52,
         "states": {
-          "normal": { "brightness": 1, "offsetY": 0, "glow": 0 },
-          "hover": { "brightness": 1.35, "offsetY": 0, "glow": 0.6 },
-          "pressed": { "brightness": 0.7, "offsetY": 1, "glow": 0.1 },
-          "disabled": { "brightness": 0.5, "offsetY": 0, "glow": 0 }
+          "normal": {
+            "brightness": 1,
+            "offsetY": 0,
+            "glow": 0
+          },
+          "hover": {
+            "brightness": 1.35,
+            "offsetY": 0,
+            "glow": 0.6
+          },
+          "pressed": {
+            "brightness": 0.7,
+            "offsetY": 1,
+            "glow": 0.1
+          },
+          "disabled": {
+            "brightness": 0.5,
+            "offsetY": 0,
+            "glow": 0
+          }
         }
       }
     },
     "sliders": {
       "seek": {
         "orientation": "horizontal",
-        "thickness": 10,
+        "thickness": 12,
         "trackAsset": "groove-h",
         "fill": "solid",
         "fillColor": "glow",
-        "thumb": { "shape": "diamond", "width": 20, "height": 20, "asset": "thumb-diamond" },
+        "thumb": {
+          "shape": "diamond",
+          "width": 22,
+          "height": 28,
+          "asset": "thumb-diamond",
+          "glow": 0.8,
+          "glowColor": "#39FF14",
+          "pressScale": 1.12
+        },
         "ticks": false
       },
       "volume": {
         "orientation": "horizontal",
-        "thickness": 10,
+        "thickness": 12,
         "trackAsset": "groove-h",
         "fill": "segmented",
         "segments": 16,
         "fillColor": "glow",
-        "thumb": { "shape": "diamond", "width": 16, "height": 16, "asset": "thumb-diamond" },
+        "thumb": {
+          "shape": "diamond",
+          "width": 18,
+          "height": 22,
+          "asset": "thumb-diamond",
+          "glow": 0.8,
+          "glowColor": "#39FF14",
+          "pressScale": 1.12
+        },
         "ticks": false
       },
       "eq-band": {
         "orientation": "vertical",
-        "thickness": 10,
+        "thickness": 14,
         "trackAsset": "groove-v",
         "fill": "segmented",
         "segments": 20,
         "fillColor": "glow",
-        "thumb": { "shape": "diamond", "width": 20, "height": 20, "asset": "thumb-diamond" },
+        "thumb": {
+          "shape": "diamond",
+          "width": 24,
+          "height": 30,
+          "asset": "thumb-diamond",
+          "glow": 0.8,
+          "glowColor": "#39FF14",
+          "pressScale": 1.12
+        },
         "ticks": false
       },
       "eq-preamp": {
         "orientation": "vertical",
-        "thickness": 10,
+        "thickness": 14,
         "trackAsset": "groove-v",
         "fill": "solid",
         "fillColor": "accent",
-        "thumb": { "shape": "rect", "width": 26, "height": 12, "asset": "thumb-bar" },
+        "thumb": {
+          "shape": "rect",
+          "width": 34,
+          "height": 16,
+          "asset": "thumb-bar",
+          "glow": 0.5,
+          "glowColor": "#39FF14",
+          "pressScale": 1.08
+        },
         "ticks": true
       }
     },
@@ -506,16 +944,44 @@
       {
         "minWidth": 0,
         "columns": [
-          { "kind": "px", "value": 288 },
-          { "kind": "minmax", "min": 224, "maxFr": 1 },
-          { "kind": "minmax", "min": 320, "maxFr": 1.2 }
+          {
+            "kind": "px",
+            "value": 288
+          },
+          {
+            "kind": "minmax",
+            "min": 224,
+            "maxFr": 1
+          },
+          {
+            "kind": "minmax",
+            "min": 320,
+            "maxFr": 1.2
+          }
         ],
         "rows": [
-          { "kind": "px", "value": 96 },
-          { "kind": "minmax", "min": 96, "maxFr": 0.9 },
-          { "kind": "px", "value": 68 },
-          { "kind": "minmax", "min": 250, "maxFr": 1.6 },
-          { "kind": "px", "value": 28 }
+          {
+            "kind": "px",
+            "value": 96
+          },
+          {
+            "kind": "minmax",
+            "min": 96,
+            "maxFr": 0.9
+          },
+          {
+            "kind": "px",
+            "value": 68
+          },
+          {
+            "kind": "minmax",
+            "min": 250,
+            "maxFr": 1.6
+          },
+          {
+            "kind": "px",
+            "value": 28
+          }
         ],
         "areas": [
           ["artwork", "track-info", "track-info"],
@@ -530,16 +996,44 @@
       {
         "minWidth": 1180,
         "columns": [
-          { "kind": "px", "value": 300 },
-          { "kind": "minmax", "min": 320, "maxFr": 1 },
-          { "kind": "minmax", "min": 440, "maxFr": 1.3 }
+          {
+            "kind": "px",
+            "value": 300
+          },
+          {
+            "kind": "minmax",
+            "min": 320,
+            "maxFr": 1
+          },
+          {
+            "kind": "minmax",
+            "min": 440,
+            "maxFr": 1.3
+          }
         ],
         "rows": [
-          { "kind": "px", "value": 112 },
-          { "kind": "minmax", "min": 120, "maxFr": 0.9 },
-          { "kind": "px", "value": 72 },
-          { "kind": "minmax", "min": 260, "maxFr": 1.6 },
-          { "kind": "px", "value": 28 }
+          {
+            "kind": "px",
+            "value": 112
+          },
+          {
+            "kind": "minmax",
+            "min": 120,
+            "maxFr": 0.9
+          },
+          {
+            "kind": "px",
+            "value": 72
+          },
+          {
+            "kind": "minmax",
+            "min": 260,
+            "maxFr": 1.6
+          },
+          {
+            "kind": "px",
+            "value": 28
+          }
         ],
         "areas": [
           ["artwork", "track-info", "track-info"],
@@ -554,19 +1048,6 @@
     ],
     "decor": [
       {
-        "asset": "mist-a",
-        "target": "app",
-        "anchor": "bottom",
-        "offsetX": 0,
-        "offsetY": 0,
-        "width": 1800,
-        "height": 320,
-        "opacity": 0.22,
-        "blend": "screen",
-        "layer": "above",
-        "motion": "drift"
-      },
-      {
         "asset": "mist-b",
         "target": "app",
         "anchor": "top",
@@ -574,10 +1055,49 @@
         "offsetY": 0,
         "width": 1800,
         "height": 240,
-        "opacity": 0.16,
+        "opacity": 0.2,
         "blend": "screen",
         "layer": "behind",
         "motion": "drift"
+      },
+      {
+        "asset": "brazier-flame",
+        "target": "app",
+        "anchor": "bottom-left",
+        "offsetX": -6,
+        "offsetY": -96,
+        "width": 84,
+        "height": 108,
+        "opacity": 0.85,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "flicker"
+      },
+      {
+        "asset": "brazier-flame",
+        "target": "app",
+        "anchor": "bottom-right",
+        "offsetX": -6,
+        "offsetY": -96,
+        "width": 84,
+        "height": 108,
+        "opacity": 0.85,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "flicker"
+      },
+      {
+        "asset": "mist-a",
+        "target": "app",
+        "anchor": "bottom",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 1800,
+        "height": 320,
+        "opacity": 0.24,
+        "blend": "screen",
+        "layer": "above",
+        "motion": "sweep"
       },
       {
         "asset": "ward-ring",
@@ -587,40 +1107,178 @@
         "offsetY": 0,
         "width": 188,
         "height": 188,
-        "opacity": 0.35,
+        "opacity": 0.4,
         "blend": "screen",
         "layer": "above",
         "motion": "pulse"
+      },
+      {
+        "asset": "arch-crown",
+        "target": "track-info",
+        "anchor": "top",
+        "offsetX": 0,
+        "offsetY": -17,
+        "width": 300,
+        "height": 41,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none"
+      },
+      {
+        "asset": "arch-crown",
+        "target": "playlist",
+        "anchor": "top",
+        "offsetX": 0,
+        "offsetY": -17,
+        "width": 300,
+        "height": 41,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none"
+      },
+      {
+        "asset": "arch-crown",
+        "target": "equalizer",
+        "anchor": "top",
+        "offsetX": 0,
+        "offsetY": -17,
+        "width": 300,
+        "height": 41,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none"
+      },
+      {
+        "asset": "rune-strip",
+        "target": "transport",
+        "anchor": "top",
+        "offsetX": 0,
+        "offsetY": 3,
+        "width": 280,
+        "height": 16,
+        "opacity": 0.7,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "breathe"
+      },
+      {
+        "asset": "rune-strip",
+        "target": "transport",
+        "anchor": "bottom",
+        "offsetX": 0,
+        "offsetY": -3,
+        "width": 280,
+        "height": 16,
+        "opacity": 0.7,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "breathe"
+      },
+      {
+        "asset": "rune-strip",
+        "target": "volume",
+        "anchor": "bottom",
+        "offsetX": 0,
+        "offsetY": -3,
+        "width": 240,
+        "height": 14,
+        "opacity": 0.6,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "breathe"
       }
     ]
   },
   "components": {
     "regions": {
-      "artwork": { "surface": "vault", "inset": 6, "heading": "visually-hidden" },
-      "track-info": { "surface": "plaque", "inset": 6, "heading": "visually-hidden" },
-      "visualization": { "surface": "vis", "inset": 4, "heading": "visually-hidden" },
-      "transport": { "surface": "iron", "inset": 2, "heading": "visually-hidden" },
-      "seek": { "surface": "iron", "inset": 5, "heading": "visually-hidden" },
-      "volume": { "surface": "iron", "inset": 6, "heading": "visually-hidden" },
-      "playlist": { "surface": "playlist", "inset": 4, "heading": "visible" },
-      "equalizer": { "surface": "stone", "inset": 4, "heading": "visible" },
-      "status": { "surface": "status", "inset": 4, "heading": "visually-hidden" }
+      "artwork": {
+        "surface": "vault",
+        "inset": 6,
+        "heading": "visually-hidden"
+      },
+      "track-info": {
+        "surface": "plaque",
+        "inset": 6,
+        "heading": "visually-hidden"
+      },
+      "visualization": {
+        "surface": "vis",
+        "inset": 4,
+        "heading": "visually-hidden"
+      },
+      "transport": {
+        "surface": "iron",
+        "inset": 2,
+        "heading": "visually-hidden"
+      },
+      "seek": {
+        "surface": "iron",
+        "inset": 5,
+        "heading": "visually-hidden"
+      },
+      "volume": {
+        "surface": "iron",
+        "inset": 6,
+        "heading": "visually-hidden"
+      },
+      "playlist": {
+        "surface": "playlist",
+        "inset": 4,
+        "heading": "visible"
+      },
+      "equalizer": {
+        "surface": "stone",
+        "inset": 4,
+        "heading": "visible"
+      },
+      "status": {
+        "surface": "status",
+        "inset": 4,
+        "heading": "visually-hidden"
+      }
     },
     "transport": {
       "arrangement": "cluster",
       "button": "rune",
       "playButton": "rune-play",
       "toggleButton": "rune-toggle",
-      "gap": 2
+      "gap": 4
     },
-    "seek": { "control": "seek", "time": "time-text", "timePlacement": "above" },
-    "volume": { "control": { "kind": "slider", "style": "volume" }, "muteButton": "rune-sm" },
-    "trackInfo": { "variant": "plaque", "display": "plaque-text", "showAlbum": true },
-    "artwork": { "variant": "arched", "frame": "artframe", "placeholder": "art-placeholder" },
+    "seek": {
+      "control": "seek",
+      "time": "time-text",
+      "timePlacement": "above"
+    },
+    "volume": {
+      "control": {
+        "kind": "slider",
+        "style": "volume"
+      },
+      "muteButton": "rune-sm"
+    },
+    "trackInfo": {
+      "variant": "plaque",
+      "display": "plaque-text",
+      "showAlbum": true
+    },
+    "artwork": {
+      "variant": "arched",
+      "frame": "artframe",
+      "placeholder": "art-placeholder"
+    },
     "equalizer": {
       "arrangement": "preamp-first",
-      "band": { "kind": "slider", "style": "eq-band" },
-      "preamp": { "kind": "slider", "style": "eq-preamp" },
+      "band": {
+        "kind": "slider",
+        "style": "eq-band"
+      },
+      "preamp": {
+        "kind": "slider",
+        "style": "eq-preamp"
+      },
       "bypass": "bypass",
       "presets": "select",
       "showGainScale": true,
@@ -630,12 +1288,18 @@
     "playlist": {
       "rowVariant": "compact",
       "rowHeight": 24,
-      "columns": { "index": true, "duration": true, "thumbnail": false },
+      "columns": {
+        "index": true,
+        "duration": true,
+        "thumbnail": false
+      },
       "header": true,
       "toolbarButton": "slab",
       "scrollbarWidth": 10
     },
-    "status": { "display": "status-text" }
+    "status": {
+      "display": "status-text"
+    }
   },
   "visualization": {
     "defaultMode": "spectrum",
@@ -648,13 +1312,30 @@
       "peakHold": true,
       "mirror": true,
       "stops": [
-        { "at": 0, "color": "#354C3D" },
-        { "at": 0.5, "color": "#6A9250" },
-        { "at": 0.85, "color": "#B6E88A" },
-        { "at": 1, "color": "#DEE8D4" }
+        {
+          "at": 0,
+          "color": "#1B5A12"
+        },
+        {
+          "at": 0.5,
+          "color": "#2FC018"
+        },
+        {
+          "at": 0.85,
+          "color": "#7DFF3A"
+        },
+        {
+          "at": 1,
+          "color": "#E4FFD8"
+        }
       ]
     },
-    "waveform": { "style": "line", "lineWidth": 2, "color": "glow", "glowRadius": 8 },
+    "waveform": {
+      "style": "line",
+      "lineWidth": 2,
+      "color": "glow",
+      "glowRadius": 8
+    },
     "surface": "vis",
     "grid": true,
     "scanlines": false,
@@ -662,8 +1343,14 @@
   },
   "window": {
     "decoration": "custom",
-    "minSize": { "width": 880, "height": 640 },
-    "preferredSize": { "width": 1180, "height": 760 },
+    "minSize": {
+      "width": 880,
+      "height": 640
+    },
+    "preferredSize": {
+      "width": 1180,
+      "height": 760
+    },
     "titleBar": {
       "height": 36,
       "surface": "titlebar",

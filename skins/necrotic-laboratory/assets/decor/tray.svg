@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="56" viewBox="0 0 150 56">
+<defs><radialGradient id="rv" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#d9a066"/><stop offset="0.45" stop-color="#8a4a22"/><stop offset="1" stop-color="#2c140a"/></radialGradient><linearGradient id="stl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2029"/><stop offset="0.35" stop-color="#8a7a86"/><stop offset="0.6" stop-color="#4b3d47"/><stop offset="1" stop-color="#1c141b"/></linearGradient>
+<linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7a86"/><stop offset="1" stop-color="#3b3037"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6e0f0"/><stop offset="1" stop-color="#7a6c88"/></linearGradient></defs>
+<ellipse cx="75" cy="53" rx="70" ry="3" fill="#000" opacity="0.55"/>
+<path d="M4 28 H146 L138 50 Q137 52 134 52 H16 Q13 52 12 50Z" fill="url(#tr)" stroke="#0b070c" stroke-width="1.8"/>
+<path d="M8 31 H142" stroke="#fff" stroke-opacity="0.35"/>
+<path d="M14 36 H136 L131 46 H19Z" fill="#150f15" stroke="#0b070c"/>
+<path d="M22 40 L58 30 L62 33 L26 43Z" fill="url(#bl)" stroke="#0b070c" stroke-width="1"/>
+<rect x="56" y="29" width="22" height="5" rx="2" transform="rotate(-8 56 29)" fill="#2b212a" stroke="#0b070c"/>
+<path d="M82 42 H112 M82 38 H118 L124 40 L118 42" fill="none" stroke="url(#bl)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M88 34 L100 22 L103 25 L91 37Z" fill="url(#bl)" stroke="#0b070c"/><path d="M96 24 L112 8" stroke="#8a7a86" stroke-width="2.4" stroke-linecap="round"/><path d="M112 8 L116 4" stroke="#e6e0f0" stroke-width="1.2"/>
+<rect x="104" y="30" width="26" height="6" rx="3" fill="#cfeedd" fill-opacity="0.35" stroke="#d9fff0" stroke-opacity="0.8"/><rect x="108" y="31.5" width="14" height="3" rx="1.5" fill="#b7ff1a"/><path d="M130 33 H140" stroke="#e6e0f0" stroke-width="1.2"/>
+<path d="M32 45 q3 -2 6 0 q-2 3 -6 0Z M70 46 q3 -2 6 0" fill="#8a1020"/>
+<path d="M40 12 L58 12 M44 8 V16 M52 8 V16" stroke="#8a7a86" stroke-width="1.6" fill="none"/>
+<path d="M14 20 Q14 8 26 8 H34" stroke="#8a7a86" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 20 V28" stroke="#8a7a86" stroke-width="3"/>
+<circle cx="10" cy="31" r="1.8" fill="url(#rv)" stroke="#120a0c" stroke-width="0.5"/><circle cx="9.46" cy="30.42" r="0.5" fill="#f0c9a0" fill-opacity="0.7"/><circle cx="140" cy="31" r="1.8" fill="url(#rv)" stroke="#120a0c" stroke-width="0.5"/><circle cx="139.46" cy="30.42" r="0.5" fill="#f0c9a0" fill-opacity="0.7"/>
+</svg>

@@ -1,18 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
-  <rect x="0.5" y="0.5" width="71" height="71" fill="none" stroke="#050A07" stroke-width="1"/>
-  <rect x="2" y="2" width="68" height="68" fill="none" stroke="#2A4033" stroke-width="3"/>
-  <rect x="5.5" y="5.5" width="61" height="61" fill="none" stroke="#6A9250" stroke-width="1.5"/>
-  <rect x="8.5" y="8.5" width="55" height="55" fill="none" stroke="#B6E88A" stroke-opacity="0.45" stroke-width="1"/>
-  <g fill="#0A110D" stroke="#6A9250" stroke-width="1.5">
-    <path d="M2 20V2H20C18 8 14 12 8 14C6 15 4 17 2 20Z"/>
-    <path d="M70 20V2H52C54 8 58 12 64 14C66 15 68 17 70 20Z"/>
-    <path d="M2 52V70H20C18 64 14 60 8 58C6 57 4 55 2 52Z"/>
-    <path d="M70 52V70H52C54 64 58 60 64 58C66 57 68 55 70 52Z"/>
-  </g>
-  <g fill="#B6E88A" fill-opacity="0.9">
-    <polygon points="9,4 14,9 9,14 4,9"/>
-    <polygon points="63,4 68,9 63,14 58,9"/>
-    <polygon points="9,58 14,63 9,68 4,63"/>
-    <polygon points="63,58 68,63 63,68 58,63"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020403"/>
+      <stop offset="0.35" stop-color="#26402F"/>
+      <stop offset="1" stop-color="#080D0A"/>
+    </linearGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#020403"/>
+      <stop offset="0.35" stop-color="#26402F"/>
+      <stop offset="1" stop-color="#080D0A"/>
+    </linearGradient>
+  </defs>
+  <rect x="28" y="0" width="24" height="16" fill="url(#h)"/>
+  <rect x="28" y="64" width="24" height="16" fill="url(#h)"/>
+  <rect x="0" y="28" width="16" height="24" fill="url(#v)"/>
+  <rect x="64" y="28" width="16" height="24" fill="url(#v)"/>
+  <path d="M28 13 L52 13 M28 67 L52 67 M13 28 L13 52 M67 28 L67 52" stroke="#7DFF3A" stroke-width="2"/>
+  <path d="M0 0 L28 0 L26 6 L16 8 L8 16 L6 26 L0 28 Z" fill="url(#h)" stroke="#020403" stroke-width="1.5"/>
+  <path d="M80 0 L52 0 L54 6 L64 8 L72 16 L74 26 L80 28 Z" fill="url(#h)" stroke="#020403" stroke-width="1.5"/>
+  <path d="M0 80 L0 52 L8 54 L14 62 L26 72 L28 80 Z" fill="url(#h)" stroke="#020403" stroke-width="1.5"/>
+  <path d="M80 80 L80 52 L72 54 L66 62 L54 72 L52 80 Z" fill="url(#h)" stroke="#020403" stroke-width="1.5"/>
+  <path d="M28 13 Q14 14 13 28" fill="none" stroke="#7DFF3A" stroke-width="2"/>
+  <path d="M52 13 Q66 14 67 28" fill="none" stroke="#7DFF3A" stroke-width="2"/>
+  <path d="M13 52 Q14 66 28 67" fill="none" stroke="#7DFF3A" stroke-width="2"/>
+  <path d="M67 52 Q66 66 52 67" fill="none" stroke="#7DFF3A" stroke-width="2"/>
+  <polygon points="2,2 16,2 2,16" fill="#39FF14" fill-opacity="0.9"/>
+  <polygon points="78,2 64,2 78,16" fill="#39FF14" fill-opacity="0.9"/>
+  <polygon points="2,78 16,78 2,64" fill="#39FF14" fill-opacity="0.9"/>
+  <polygon points="78,78 64,78 78,64" fill="#39FF14" fill-opacity="0.9"/>
+  <polygon points="20,20 30,22 22,30" fill="#0A100C" stroke="#7DFF3A" stroke-width="1"/>
+  <polygon points="60,20 50,22 58,30" fill="#0A100C" stroke="#7DFF3A" stroke-width="1"/>
 </svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="56" viewBox="0 0 112 56">
+<defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020505"/><stop offset="0.5" stop-color="#1B2527"/><stop offset="1" stop-color="#0A1111"/></linearGradient><radialGradient id="sb" cx="0.38" cy="0.3" r="0.8"><stop offset="0" stop-color="#8C9894"/><stop offset="0.4" stop-color="#4B5753"/><stop offset="1" stop-color="#121B1C"/></radialGradient></defs>
+<rect x="2" y="8" width="108" height="40" rx="20" fill="#020505"/>
+<rect x="5" y="11" width="102" height="34" rx="17" fill="url(#st)" stroke="#6F7C78" stroke-width="1.6"/>
+<path d="M30 28H82" stroke="#33403F" stroke-width="2.2" stroke-linecap="round" stroke-opacity="1"/>
+<path d="M38 22V34M50 22V34M62 22V34M74 22V34" stroke="#020505" stroke-width="1.6"/>
+<circle cx="28" cy="28" r="17" fill="#020505"/>
+<circle cx="28" cy="28" r="15.6" fill="#6F7C78"/>
+<circle cx="28" cy="28" r="12.6" fill="url(#sb)"/>
+<ellipse cx="24.6" cy="22.8" rx="4" ry="2.4" fill="#FFFFFF" fill-opacity="0.35" transform="rotate(-30 24.6 22.8)"/>
+</svg>

@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
   <defs>
-    <linearGradient id="slab" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#34513F"/>
-      <stop offset="0.07" stop-color="#26402F"/>
-      <stop offset="0.5" stop-color="#18271E"/>
-      <stop offset="0.93" stop-color="#101A15"/>
-      <stop offset="1" stop-color="#050A07"/>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A4130"/>
+      <stop offset="0.5" stop-color="#141F18"/>
+      <stop offset="1" stop-color="#060A08"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" fill="url(#slab)"/>
+  <rect width="48" height="48" fill="url(#g)"/>
+  <path d="M6 1 L42 1 L47 6 L47 42 L42 47 L6 47 L1 42 L1 6 Z" fill="none" stroke="#3FAE22" stroke-width="1.5"/>
+  <path d="M3 3 L45 3 M3 45 L45 45" stroke="#020403" stroke-width="2"/>
+  <polygon points="1,1 9,1 1,9" fill="#39FF14" fill-opacity="0.85"/>
+  <polygon points="47,47 39,47 47,39" fill="#39FF14" fill-opacity="0.85"/>
 </svg>

@@ -1,25 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0C1511"/>
-      <stop offset="1" stop-color="#16271D"/>
-    </linearGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#B6E88A" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#B6E88A" stop-opacity="0.04"/>
+    <radialGradient id="light" cx="0.5" cy="0.7" r="0.6">
+      <stop offset="0" stop-color="#E4FFD0"/>
+      <stop offset="0.35" stop-color="#7DFF3A"/>
+      <stop offset="1" stop-color="#06260A"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#030605"/>
+      <stop offset="1" stop-color="#0B2412"/>
     </linearGradient>
   </defs>
-  <rect width="256" height="256" fill="url(#night)"/>
-  <path d="M78 232V108C78 76 112 62 128 28C144 62 178 76 178 232Z" fill="url(#beam)" stroke="#6A9250" stroke-width="4"/>
-  <path d="M96 232V112C96 90 118 78 128 56C138 78 160 90 160 232Z" fill="#050A07" fill-opacity="0.7" stroke="#354C3D" stroke-width="3"/>
-  <path d="M128 90V150M108 120H148" stroke="#DEE8D4" stroke-opacity="0.6" stroke-width="3"/>
-  <path d="M0 232H256V256H0Z" fill="#050A07"/>
-  <path d="M0 232H256" stroke="#6A9250" stroke-opacity="0.6" stroke-width="2"/>
-  <g fill="#B6E88A" fill-opacity="0.6">
-    <circle cx="40" cy="60" r="2"/>
-    <circle cx="212" cy="84" r="1.6"/>
-    <circle cx="198" cy="44" r="1.2"/>
-    <circle cx="58" cy="132" r="1.4"/>
-  </g>
-  <path d="M0 208C50 196 90 214 140 204C190 194 220 210 256 200V232H0Z" fill="#9FB594" fill-opacity="0.1"/>
+  <rect width="160" height="200" fill="url(#bg)"/>
+  <path d="M30 200 L30 90 Q30 40 80 8 Q130 40 130 90 L130 200 Z" fill="#010302" stroke="#3FAE22" stroke-width="3"/>
+  <path d="M42 200 L42 94 Q42 54 80 26 Q118 54 118 94 L118 200 Z" fill="url(#light)"/>
+  <path d="M80 30 L80 200 M62 60 L56 200 M98 60 L104 200" stroke="#E4FFD0" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M60 200 L60 150 Q60 128 80 120 Q100 128 100 150 L100 200 Z" fill="#010302"/>
+  <path d="M72 124 L80 132 L88 124 L80 150 Z" fill="#050A07"/>
+  <path d="M0 200 L12 120 L24 140 L30 90 L30 200 Z M160 200 L148 120 L136 140 L130 90 L130 200 Z" fill="#050A07" stroke="#2C4A34" stroke-width="1.5"/>
+  <polygon points="80,0 74,16 86,16" fill="#7DFF3A"/>
+  <path d="M0 188 L160 188 L160 200 L0 200 Z" fill="#7DFF3A" fill-opacity="0.18"/>
 </svg>

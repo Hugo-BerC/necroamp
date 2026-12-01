@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="24" viewBox="0 0 48 24">
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="24" viewBox="0 0 52 24">
   <defs>
-    <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7D9A85"/>
-      <stop offset="0.5" stop-color="#3E5A48"/>
-      <stop offset="1" stop-color="#1E3026"/>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3C5A47"/>
+      <stop offset="0.5" stop-color="#1B2B22"/>
+      <stop offset="1" stop-color="#070C09"/>
     </linearGradient>
   </defs>
-  <polygon points="4,1 44,1 47,12 44,23 4,23 1,12" fill="url(#iron)" stroke="#DEE8D4" stroke-width="1.5"/>
-  <rect x="9" y="10" width="30" height="4" fill="#050A07"/>
-  <rect x="11" y="11" width="26" height="2" fill="#B6E88A"/>
+  <path d="M0 12 L10 1 L42 1 L52 12 L42 23 L10 23 Z" fill="url(#stone)" stroke="#020403" stroke-width="1.5"/>
+  <path d="M5 12 L12 4 L40 4 L47 12 L40 20 L12 20 Z" fill="none" stroke="#3FAE22" stroke-width="1"/>
+  <polygon points="26,5 33,12 26,19 19,12" fill="#39FF14" stroke="#020403" stroke-width="1"/>
+  <polygon points="26,8 29,12 26,16 23,12" fill="#E4FFD0"/>
+  <path d="M13 12 L17 12 M35 12 L39 12" stroke="#7DFF3A" stroke-width="1.5"/>
 </svg>

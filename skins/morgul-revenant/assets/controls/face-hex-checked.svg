@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="core" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0" stop-color="#2F5A3C"/>
-      <stop offset="1" stop-color="#10201A"/>
+    <radialGradient id="g" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#2FA81A"/>
+      <stop offset="0.7" stop-color="#0F3A12"/>
+      <stop offset="1" stop-color="#030806"/>
     </radialGradient>
   </defs>
-  <rect width="64" height="64" fill="url(#core)"/>
-  <polygon points="18,6 46,6 59,32 46,58 18,58 5,32" fill="none" stroke="#B6E88A" stroke-width="2.5"/>
-  <polygon points="21,12 43,12 53,32 43,52 21,52 11,32" fill="none" stroke="#B6E88A" stroke-opacity="0.6" stroke-width="1"/>
-  <path d="M22 3H42M22 61H42" stroke="#B6E88A" stroke-width="3"/>
-  <polygon points="9,28 13,32 9,36 5,32" fill="#B6E88A"/>
-  <polygon points="55,28 59,32 55,36 51,32" fill="#B6E88A"/>
+  <rect width="64" height="64" fill="url(#g)"/>
+  <polygon points="16,3 48,3 61,32 48,61 16,61 3,32" fill="none" stroke="#E4FFD0" stroke-width="2.5"/>
+  <polygon points="19,10 45,10 55,32 45,54 19,54 9,32" fill="none" stroke="#7DFF3A" stroke-width="1.5"/>
+  <path d="M3 32 L9 29 L9 35 Z M61 32 L55 29 L55 35 Z M32 3 L29 9 L35 9 Z M32 61 L29 55 L35 55 Z" fill="#E4FFD0"/>
 </svg>
