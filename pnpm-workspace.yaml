@@ -14,3 +14,5 @@ ignoredBuiltDependencies:
 # GHSA-g3hv-75wg-m249 (minimatch >=7.0.0 <11.0.1) reaches us only through electron-builder tooling (ADR 0017).
 overrides:
   'minimatch@>=7.0.0 <11.0.1': 11.0.9
+  # GHSA-ghv9-86vm-4v8m (cross-spawn <7.1.0, Windows batch-file argument escaping, published 2026-12-01) reaches us through eslint and electron-builder tooling only.
+  'cross-spawn@>=7.0.0 <7.1.0': 7.1.2
