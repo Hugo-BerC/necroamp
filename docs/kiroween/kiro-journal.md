@@ -456,3 +456,28 @@ Ruled out, with evidence:
 - **Not done:** merge, tag, GitHub Release, signing, notarization, auto-update. None is authorized.
 - **Not verified:** macOS and Linux packaged launch (macOS packaged smoke jobs failed on a layout assumption, PK-4), installer install and uninstall, AppImage sandbox, audibility, native menu of the packaged build.
 - **Acceptance:** human acceptance of audio, skins, NecroGit and the packaged builds is pending. ADRs 0007 to 0016 are Proposed with no human confirmation.
+
+## 2026-12-01: RC closure Kiro capability evidence (PR #12, feature/ci-cd-packaging)
+
+Scope: only capabilities without earlier execution evidence. Earlier entries are not repeated. Everything here is off the release critical path, and a blocked item does not fail the release.
+
+| Capability | Status | Evidence | Limit |
+|---|---|---|---|
+| Custom agents | succeeded (earlier) | Sections 4, 10 and the CI/CD milestone entry. `.kiro/agents/` used by release-engineer, qa-engineer, necro-architect, security-reviewer. | Not repeated. |
+| Agent skills | succeeded (earlier) | Section 11 activation smoke tests; `cross-platform-packaging` used in PR #12. | Not repeated. |
+| Steering | succeeded (earlier) | `.kiro/steering/` constrained the PR #12 workflows (SHA pins, no publish, no merge). | Not repeated. |
+| Specs | succeeded (earlier) | `.kiro/specs/ci-cd-packaging`. | Not repeated. |
+| Workflows | succeeded (earlier) | Three workflows recorded in sections 11, 12 and this release run. | Not repeated. |
+| Property-based testing | succeeded (earlier) | `*.property.test.ts` files run by `pnpm test` (fast-check). | Not repeated. |
+| Kiro CLI headless | succeeded (earlier) | `node scripts/kiro-review.mjs packaging`: exit 0 (2026-11-30). | The GitHub `kiro-review.yml` run has not happened (needs `KIRO_API_KEY`, a human step). |
+| MCP | **succeeded** | `.kiro/settings/mcp.json` adds one server, `repo-files` (`@modelcontextprotocol/server-filesystem@2.4.1`, pinned, official `modelcontextprotocol/servers` repository, npm license field "SEE LICENSE IN LICENSE", not read here), allowed directory `docs/release` only, no env vars or tokens. `kiro-cli mcp list` showed `repo-files npx`; `kiro-cli mcp status --name repo-files` exit 0. Then `kiro-cli chat --v3 --no-interactive --require-mcp-startup --trust-workspace --trust-tools=@repo-files/list_directory,@repo-files/read_text_file,@repo-files/read_file "<read-only prompt>"`: exit 0. The agent called `@repo-files/list_directory` and `@repo-files/read_text_file`, listed 16 files in `docs/release` and quoted claims in `known-limitations.md` that cite run 46457758609. | Task was a small read-only review. The server also exposes write tools; they were not in `--trust-tools`, so a write would have been denied in non-interactive mode. The server was fetched by `npx` on first use; npm publisher was not verified beyond the registry maintainer list (Model Context Protocol maintainers). A GitHub MCP server was not used: it needs a token and would duplicate `gh`. |
+| Powers | **blocked** (not installed) | `kiro-cli powers install <name or path>` exists in 3.7.1; `~/.kiro/powers/registries` is empty. The Kiro docs (https://kiro.dev/docs/powers/, fetched 2026-12-01) list curated Powers for Datadog, Dynatrace, Figma, Neon, Netlify, Postman, Supabase, Stripe, Strands SDK and AWS Aurora. None fits this repository, and each needs a third-party account or credentials. | No unvetted community Power was installed. No Power was used. |
+| Cloud sessions | **blocked** | `kiro-cli chat --v3 --no-interactive --cloud --repo Hugo-BerC/necroamp "<read-only review prompt>"`: exit 1 after about 5 s, no session created. Exact error: `Attaching a repository (--repo) requires a connected source provider. Connect one at https://app.kiro.dev/settings/general, then re-run.` `kiro-cli whoami`: logged in with Builder ID. | Needs a human to connect a source provider in the Kiro web settings. A cloud session without `--repo` would start with an empty sandbox and prove nothing about this repository, so it was not run. No workaround was attempted. |
+| Hooks | configured-only | `.kiro/hooks/` (one enabled hook, `post-task-quality-typecheck`); its command was run by hand on 2026-11-30 (exit 0). | Kiro did not fire the trigger from this session, so IDE trigger execution is unobserved. No new hook was added: no automation with a real use that avoids model calls on save was identified. |
+
+### Changes
+- Added `.kiro/settings/mcp.json` (no secrets, no environment variables).
+- `docs/kiroween/kiro-cli.md` records the pinned installer result and the cloud-session block.
+
+### Limits of this entry
+- No human acceptance is claimed. Cloud sessions and Powers remain open items for the maintainer.

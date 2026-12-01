@@ -43,3 +43,9 @@ To update:
 3. Change both values in the workflow in one reviewed commit and record the date.
 
 Honest limit: the script verifies the package SHA-256 from a manifest served from the same origin. No publisher signature is documented. The pin gives integrity in transit and detects silent script changes. It does not prove the publisher's identity. The workflow was not run on GitHub (no `KIRO_API_KEY` secret exists).
+
+## RC closure results (2026-12-01)
+
+- **Cloud session:** blocked. `kiro-cli chat --v3 --no-interactive --cloud --repo Hugo-BerC/necroamp "<read-only prompt>"` exited 1 with `Attaching a repository (--repo) requires a connected source provider. Connect one at https://app.kiro.dev/settings/general, then re-run.` A human must connect a source provider. No session id exists.
+- **Local MCP headless run:** succeeded with the pinned `@modelcontextprotocol/server-filesystem@2.4.1` configured in `.kiro/settings/mcp.json`, `--require-mcp-startup` and read-only `--trust-tools`. Details are in `kiro-journal.md`.
+- **Pinned installer:** the pin in `kiro-review.yml` (3.7.1 and the install script SHA-256 above) was not re-run on GitHub. The workflow still needs the `kiro-review` environment and `KIRO_API_KEY`, which are human setup. This step did not change the workflow.
