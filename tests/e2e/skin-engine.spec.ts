@@ -175,7 +175,8 @@ test.describe('runtime skin switching', () => {
   test('switches through every bundled skin with the in-app View menu', async ({ page }) => {
     // On macOS the helper uses the native menu, the only menu there.
     await waitForSkin(page, 'foundation');
-    for (const id of SKIN_IDS) {
+    // Start away from Foundation: re-selecting the active skin announces nothing.
+    for (const id of [...SKIN_IDS.slice(1), SKIN_IDS[0]]) {
       await switchSkinViaMenu(page, id);
       await expect(page.locator('[data-part="skin-announcer"]')).toHaveText(
         `Skin changed to ${SKIN_NAMES[id]}`,
@@ -211,7 +212,7 @@ test.describe('runtime skin switching', () => {
     const dialog = page.getByRole('dialog', { name: 'Skins' });
     await expect(dialog).toBeVisible();
     const cards = dialog.getByRole('radio');
-    await expect(cards).toHaveCount(3);
+    await expect(cards).toHaveCount(SKIN_IDS.length);
     for (const id of SKIN_IDS) {
       await expect(dialog.getByRole('radio', { name: new RegExp(SKIN_NAMES[id]) })).toBeVisible();
     }
