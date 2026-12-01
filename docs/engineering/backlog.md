@@ -83,7 +83,7 @@ Source: `docs/architecture/review-desktop-foundation-final-dispositions.md`. Ope
 | V-15 | qa-engineer | Audio decode tests (MP3, WAV, FLAC, OGG) and property tests (equalizer, skin manifest, playlist, metadata, time formatting). | Mandatory when each feature lands. |
 | V-16 | orchestrator, security-reviewer | Create `docs/assets.md` and list the screenshot. | Before any bundled asset is added. |
 | V-2 | human | Confirm the tooling ownership assignment (`shared-ownership-policy.md` section 5). | Next human review. |
-| T8.6 | human | No human confirmation of the Desktop Foundation final approval exists. Decide whether to give one. | Before relying on Desktop Foundation as accepted. |
+| T8.6 | human | No human confirmation of the Desktop Foundation final approval exists. Decide whether to give one. The human authorizing the GitHub App in the device flow run is not this approval. | Before relying on Desktop Foundation as accepted. Unconfirmed. |
 | A-1, A-3, A-4 | necro-architect | Documentation drift items from the architecture gate (ADR 0005 F-5 addendum; steering open decisions 1, 8, 9 still marked open). | Next steering or ADR edit. |
 | A1 | human | Manual agent-skill activation test (carried from Phase 03). | Open. |
 ## Audio Engine (PR #7): accepted limitations and follow-ups
@@ -170,13 +170,13 @@ Source: `docs/security/necrogit-security-review.md` (APPROVED, no Critical, High
 |---|---|---|---|---|---|
 | NG-01 | Low | github-engineer | `transport/destinations.ts` | The allow-list admits any GET under `/repos/` and the whole `/user` subtree. Narrow it to the exact shapes built in `endpoints.ts`. | Open. Defense in depth, main builds every URL today. |
 | NG-02 | Low | desktop-engineer | `github-service.ts` `resolveExternal`, `external-link.ts` | Any `github.com` URL from a README opens without a confirm. Confirm when the path is outside the open repository and show the full URL. | Open. |
-| NG-03 | Low | desktop-engineer | `index.ts`, `github/config.ts` | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Read it only when `!app.isPackaged`. | Fixed in code: `clientIdEnv(env, isPackaged)` in `github/config.ts`, unit tested; packaged builds ignore the variable. ADR 0017 (Proposed, human acceptance pending). |
+| NG-03 | Low | desktop-engineer | `index.ts`, `github/config.ts` | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Read it only when `!app.isPackaged`. | Fixed in code: `clientIdEnv(env, isPackaged)` in `github/config.ts`, unit tested; packaged builds ignore the variable. `BUILT_IN_CLIENT_ID` is now the public NecroAmp GitHub App ID, and a packaged build (harness) used it in the live run with the variable ignored by design. ADR 0017 (Proposed, human acceptance pending). |
 | NG-04 | Low | github-engineer, desktop-engineer | token size limits | Device-flow schema accepts 2048 characters, token store 512. Use one shared maximum. | Open. Latent, current GitHub tokens are shorter. |
 | NG-05 | Low | frontend-engineer | `highlight.ts`, `markdown.ts` | Shiki and `marked` run on the renderer thread. A crafted file can stall the UI briefly. | Open, accept or lower the Markdown bound. |
 | NG-06 to NG-08 | Info | orchestrator, desktop-engineer, frontend-engineer | residual risk, dialog queueing, bidi controls | See the security review. | Open, optional. |
 | NGB-1 | Medium | necro-architect, frontend-engineer | skin schema | The skin schema cannot carry NecroGit tokens, and the workspace ignores skin surfaces, frames and icons (`docs/design/necrogit-skins.md`). The workspace uses base tokens only. | Open. Needs a schema extension and a renderer change. |
-| NGB-2 | Medium | human | ADRs 0011 to 0014 | All four are still Proposed and await human confirmation (open decisions 2, 13, 16). | Open. |
-| NGB-3 | Medium | human | real authentication | No GitHub App is registered. Device flow, token persistence and private repository access are validated only with mocks. Follow `docs/engineering/github-auth-setup.md`. | Open. Live and human validation not done. |
+| NGB-2 | Medium | human | ADRs 0011 to 0014 | All four are still Proposed and await human confirmation (open decisions 2, 13, 16). The live run used the device flow of ADR 0012 but is not human acceptance of the ADR. | Open. Unconfirmed. |
+| NGB-3 | Medium | human | real authentication | The NecroAmp GitHub App is registered (client ID `Iv23lion6tLtCujLgv1X`, built in). A real device flow, authenticated browsing, Actions retrieval, encrypted storage, restart persistence and sign-out were observed on Windows in a dev build and a packaged test-harness build, with the human authorizing the app (`docs/testing/github-app-device-flow-validation.md`). Not observed live: private repository boundary, revocation on GitHub, token expiry and refresh, sign-in on the normal packaged build, macOS and Linux. Review: `docs/security/github-app-auth-review.md` (APPROVED, GA-01 to GA-03 Low). | Partly validated. The five gaps stay open and the human has not accepted this item. |
 | NGB-4 | Low | qa-engineer | e2e | `lifecycle.spec.ts` crash-policy probe failed once under full-suite load ("Render frame was disposed"). The probe now treats that error as not ready and polls again. | Fixed in this milestone. |
 | NGB-5 | Low | qa-engineer | unit tests | `highlight.test.ts` and `shell-a11y.test.tsx` failed once under full-suite load and are timing-sensitive. | Open, not changed. |
 | NGB-6 | Info | human | notifications | Optional audio notifications for Actions events were not implemented. | Open. |
@@ -236,3 +236,11 @@ Sources: `docs/release/*`, `docs/testing/packaged-smoke-report.md`, ADR 0015, AD
 | SBOM | Done | `sbom.cdx.json` CycloneDX 1.6, 72 components. No hashes, no Chromium or Node components. |
 | REL-1, H-PKG-1, ADR acceptance, GitHub App, branch protection, signing | Human, unchanged | Not authorized or unconfirmed. |
 | TEST-1 | Open (Low) | One renderer test (keyboard navigation in the app shell) failed once in `test:coverage` locally and passed on rerun; cause not captured. |
+
+### GitHub App authentication follow-ups (review GA-01 to GA-03)
+
+| ID | Severity | Owner | Item | Status |
+|---|---|---|---|---|
+| GA-01 | Low | desktop-engineer | A 401 for a token captured before an await can expire a newer session (sign-out then sign-in during an in-flight request). Track an auth generation. | Open. Forced re-login only. |
+| GA-02 | Low | maintainer | Confirm token expiration is enabled on the GitHub App. Sign-out does not revoke at GitHub. | Open. Documented in README and known limitations. |
+| GA-03 | Low | qa-engineer, maintainer | Run or accept the five live gaps listed under NGB-3. | Open. Not claimed as verified. |

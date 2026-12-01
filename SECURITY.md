@@ -18,7 +18,7 @@ NecroAmp is a local desktop application. The project operates no server, no tele
 - CI checks the packaged build on Windows x64, macOS arm64, macOS x64 and Linux x64: fuses read from the binary, package contents, license notices, icons, ASAR integrity metadata, the switch guard and installer contents. The ASAR tamper tests (header and file content) run on Windows and macOS. Nobody has installed or run the installers by hand.
 - ASAR integrity validation is supported by Electron on Windows and macOS only, and covers `app.asar` only.
 - Packaged builds reject debugging and sandbox-disabling switches such as `--remote-debugging-port`, `--inspect` and `--no-sandbox` (exit code 78). Test-only harness builds, never distributed, are the exception. `--user-data-dir` stays allowed: it moves only the invoking user's own data (ADR 0017, Proposed). `NECROAMP_GITHUB_CLIENT_ID` is ignored by packaged builds. A process running as the same user can still read that user's files, which is outside this threat model.
-- A packaged macOS update is ad-hoc signed with a new identity, so the Keychain may ask again or fail to decrypt a stored GitHub token. The app then asks you to sign in again (sign-in is unavailable in this beta anyway).
+- A packaged macOS update is ad-hoc signed with a new identity, so the Keychain may ask again or fail to decrypt a stored GitHub token. The app then asks you to sign in again.
 - No auto-update exists. Download new versions manually.
 
 See `docs/release/signing-assessment.md` and `docs/release/known-limitations.md`.

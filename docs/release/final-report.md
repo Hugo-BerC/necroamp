@@ -65,7 +65,7 @@ Unsigned and ad-hoc builds are acceptable for this beta under the task statement
 | RR-5 unsigned builds | Accepted for this beta, documented | `signing-assessment.md` |
 | PK-1 | `evaluateSwitchPolicy` rejects debug, certificate-bypass and sandbox-disabling switches in packaged builds with exit 78. Review finding SEC-RC-01 (Chromium also accepts `-name` and `/name`) is fixed: all three prefixes are normalized, and unit, property and shipped-binary tests cover each form. The forbidden list grew from 15 to 28 names. Harness builds (never distributed) read the allow flag from the integrity-checked asar | `switch-policy.ts` |
 | PK-2 | `--user-data-dir` stays allowed (invoking user's own data) | ADR 0017 |
-| NG-03 | Packaged builds ignore `NECROAMP_GITHUB_CLIENT_ID` (`clientIdEnv`). `BUILT_IN_CLIENT_ID` is empty, so sign-in is unavailable in this beta | `github/config.ts` |
+| NG-03 | Packaged builds ignore `NECROAMP_GITHUB_CLIENT_ID` (`clientIdEnv`). `BUILT_IN_CLIENT_ID` is the public NecroAmp GitHub App client ID (`Iv23lion6tLtCujLgv1X`) | `github/config.ts` |
 | F-3 | Accepted permanently for packaged builds (renderer served from inside `app.asar`); `media://` keeps a same-user residual | ADR 0017 |
 | minimatch GHSA-g3hv-75wg-m249, cross-spawn GHSA-ghv9-86vm-4v8m | Both dev-tooling-only. pnpm overrides to 11.0.9 and 7.1.2; build, harness build and packaged tests pass; audit clean | `pnpm-workspace.yaml` |
 | Credential storage | Reviewed, no change: ciphertext only through `safeStorage`, session-only on Linux without a keyring, no token in logs | `github-token-store.ts` |
@@ -103,16 +103,35 @@ Details and limits are in `docs/kiroween/kiro-journal.md`, section 2026-12-01 an
 Full list in `docs/release/known-limitations.md`.
 - No installer was installed or used by a human on any platform. Audio decoding was verified by hand only on Windows.
 - Unsigned (Windows, Linux) and ad-hoc signed, not notarized (macOS): SmartScreen and Gatekeeper warn.
-- NecroGit sign-in is unavailable in packaged builds until a GitHub App is registered; the device flow was tested against mocks.
+- NecroGit sign-in works against the real NecroAmp GitHub App on Windows (dev and packaged test-harness builds). Private repositories, revocation, token expiry and refresh, sign-in on the normal packaged build, macOS and Linux were not observed live (see the authentication validation section).
 - `release.yml` has not run on `main` or a tag. `workflow_dispatch` works only once it is on the default branch. The tag-build path (no pnpm cache) is untested.
 - Chromium may open a socket before main-process code runs; the measured Windows result is in ADR 0017 (one 1.8 s exit, no endpoint seen, a weak probe).
 - No auto-update (out of scope). Installers are not reproducible.
 - Local `pnpm package` can fail with EBUSY on this machine; CI is unaffected.
+## GitHub App authentication validation (added after the section above)
+Source: `docs/testing/github-app-device-flow-validation.md` (run on 2026-12-01 against real github.com; it covers commit `e359168`) and the independent review `docs/security/github-app-auth-review.md` (APPROVED; GA-01 and GA-02 and GA-03 Low, GA-04 Info). The App uses the Device Authorization Flow with read-only permissions. No client secret, private key or personal access token was created or used. No token, device code or secret is stored in any repository file; the screenshots mask the user code and the login.
+Production source touched in this closure: `ca2ba3d` set `BUILT_IN_CLIENT_ID` in `src/main/github/config.ts` and widened the stored-token bound (production auth source). The environment-variable override stays disabled when `app.isPackaged`. The later commits in this step change only documentation and the formatting of `tests/manual/github-device-flow.mjs`.
+| Check | Dev build | Packaged (test harness build) | Who observed |
+|---|---|---|---|
+| Device flow shows code and `https://github.com/login/device` | pass | pass | automation |
+| Authorizing the app on github.com, signed-in state | pass | pass | human entered the code and authorized; automation read the state |
+| Authenticated public repo browsing, "My repositories", Actions run retrieval (`Hugo-BerC/necroamp`) | pass | pass | automation |
+| Token stored as ciphertext (129-byte non-JSON file), restart persistence, logout clears it | pass | pass | automation (the ciphertext check does not prove DPAPI was used) |
+| No credential in DOM, web storage, renderer console or main stdout and stderr | 0 hits | 0 hits | automation (regex scan; Chromium logs and heap not scanned) |
+| Private repository access boundary | not tested | not tested | nobody; the human did not name a private repo |
+| Revocation on GitHub while signed in | not tested | not tested | nobody; the human did not reply |
+| Token expiry and refresh against real GitHub | not tested | not tested | nobody (needs about 8 hours; refresh needs a client secret, so the app signs in again) |
+| Sign-in on the normal packaged build | n/a | not tested | nobody; it rejects the debug switch the driver needs, by design |
+| macOS and Linux packaged auth | not run | not run | nobody |
+Human-verified in this run: only the two authorizations at `https://github.com/login/device`. Everything else above is automated or scripted observation. The mocked tests and the e2e suite never count as proof of real authentication. Human acceptance of the ADRs, NGB-2, NGB-3, T8.6, H-AUD-1, H-SKIN-1 to 4 and H-PKG-1 stays unconfirmed.
+## Closure gates on the GitHub App branch
+Local gates on `a8003fe` (Windows): typecheck, lint, test:coverage (191 files passed, 1 skipped; 2622 tests passed, 9 skipped; 93.51% statements, 88.07% branches, 90.54% functions, 94.62% lines), build, test:e2e (131 passed), package:harness, test:e2e:packaged (23 passed with `NECROAMP_PACKAGED_EXE` set to the fresh build) and `pnpm audit` all passed. `format:check` failed on `tests/manual/github-device-flow.mjs` and was fixed in `eed5c85`. `pnpm package` failed with EBUSY on `dist/win-unpacked` (local lock), so the NSIS installer step was verified only by the CI job; the fallback build into a temp directory passed. A first packaged run failed 3 tests because `NECROAMP_PACKAGED_EXE` pointed at a stale build; set it explicitly for every packaged run.
+CI and Release results for the pushed head, and the new artifact checksums, follow in the next section.
 ## Human acceptance requirements
 All of these are unconfirmed. This report does not give them.
 - ADRs 0007 to 0017 are Proposed. A human must accept or change them (0017 covers PK-1, PK-2, F-3, NG-03 and the Kiro CLI pin).
 - Audio quality, skin appearance, NecroGit and installer checks by hand: H-AUD-1, H-SKIN-1 to 4, NGB-2, NGB-3, T8.6, H-PKG-1.
-- Register a GitHub App and set `BUILT_IN_CLIENT_ID` (otherwise sign-in stays unavailable).
+- Close the five live authentication gaps (below), confirm token expiration is enabled on the GitHub App (GA-02), and accept or change ADRs 0011 to 0014.
 - Branch protection: make the CI and Release build jobs required checks.
 - Windows signing certificate and macOS Developer ID decision (open decision 11); Linux targets (open decision 12).
 - Create the `kiro-review` Environment with required reviewers, enable private vulnerability reporting, connect a Kiro source provider for the cloud-session demo.

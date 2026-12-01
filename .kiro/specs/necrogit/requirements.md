@@ -8,7 +8,7 @@ Verification tags: U unit, P property, I integration, E Playwright, S static or 
 
 - A1. github.com only (open decision 13 part 1). Enterprise Server is out of scope.
 - A2. Only the endpoints in design section 5 are used. Their parameters are ASSUMED from memory and verified by github-engineer in T0 against official docs.
-- A3. No client ID exists today. Anonymous mode is the default and the tested path.
+- A3. Anonymous mode is the default. The built-in client ID is the public NecroAmp GitHub App ID (`Iv23lion6tLtCujLgv1X`); a real device-flow run is recorded in `docs/testing/github-app-device-flow-validation.md`. The `unavailable` state remains for builds with no valid client ID.
 - A4. Mocked auth tests never count as proof of real GitHub authentication.
 
 ## R1 Service and boundaries (P0)

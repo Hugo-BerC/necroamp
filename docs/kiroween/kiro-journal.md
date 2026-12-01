@@ -494,3 +494,15 @@ What the review changed: the switch guard now normalizes three prefixes and bloc
 What validation found that the review could not: a critical cross-spawn advisory published on the day of the run made `pnpm audit` exit 1 and would have failed the CI "Dependency audit" job. A pnpm override to 7.1.2 fixed it (`7630ae0`). The earlier commit message `d4b2479` wrongly says audit exited 0; the correction is in the `7630ae0` message.
 Results: CI run 46601175265 and Release build run 46601174965 succeeded on `7630ae0` with no rerun. The downloaded bundle matched `SHA256SUMS.txt` and `release-metadata.json` for every file.
 Limits: no second independent review of the SEC-RC-01 fix, no hand test of any installer, no human acceptance. MCP, Powers, cloud sessions and hooks status are in the previous entry and did not change.
+
+## 2026-12-01: GitHub App production integration (PR #12, feature/ci-cd-packaging)
+Scope: set the built-in client ID of the NecroAmp GitHub App, validate the real Device Authorization Flow, review it independently, run gates and update the documents. Details: `docs/testing/github-app-device-flow-validation.md`, `docs/security/github-app-auth-review.md`, `docs/release/final-report.md`.
+| Kiro feature | Use in this step | Result |
+|---|---|---|
+| Workflow | Sequenced coder, QA, security review and documentation steps | Completed up to the CI observation |
+| Custom agent (security-reviewer, read-only) | Reviewed the auth code and the validation report | APPROVED with GA-01 to GA-03 Low and GA-04 Info |
+| Steering and skills | `electron-security`, `github-integration` guidance and the kiroween rules (no secret, no merge, no tag) | Followed |
+What was real: a human entered the user code and authorized the app twice (dev build, packaged test-harness build). Automation then checked browsing, Actions, encrypted storage, restart and logout, and found no credential in the renderer or logs.
+What was not observed: private repositories, revocation on GitHub, token expiry and refresh, sign-in on the normal packaged build, macOS and Linux. No success was fabricated for these.
+Gate findings fixed: Prettier failure on the manual driver. Local `pnpm package` EBUSY and a stale `NECROAMP_PACKAGED_EXE` were environment issues, not code defects.
+Limits: no human acceptance of any ADR or of NGB-2, NGB-3, T8.6. Auth source changed in `ca2ba3d`.

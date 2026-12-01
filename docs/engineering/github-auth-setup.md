@@ -56,4 +56,4 @@ Private repositories appear only where the GitHub App is installed. The user ins
 
 ## Validation status
 
-Automated tests use a mocked device flow and an in-memory credential store. A **real** sign-in has not been performed. After registering the app, run the checklist in `docs/testing/necrogit-qa-report.md` ("Human validation checklist").
+Automated tests use a mocked device flow and an in-memory credential store. A **real** sign-in on github.com was performed on Windows (dev build and packaged test-harness build) with a human authorizing the app. Results, limits and open gaps are in `docs/testing/github-app-device-flow-validation.md`. Not yet observed live: private repositories, revocation, token expiry and refresh, the normal packaged build, macOS and Linux. The independent review is `docs/security/github-app-auth-review.md`.
