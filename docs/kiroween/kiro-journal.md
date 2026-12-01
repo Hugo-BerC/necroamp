@@ -481,3 +481,16 @@ Scope: only capabilities without earlier execution evidence. Earlier entries are
 
 ### Limits of this entry
 - No human acceptance is claimed. Cloud sessions and Powers remain open items for the maintainer.
+
+## 2026-12-01: RC closure final validation (PR #12, feature/ci-cd-packaging)
+Scope: FEAT-005. Fix the independent security review, run all gates, obtain green remote runs, verify artifacts and write the report. Details and run ids: `docs/release/final-report.md`.
+| Kiro feature | Use in this step | Result |
+|---|---|---|
+| Custom agent (security-reviewer, read-only) | Reviewed the RC diff independently of the implementers and wrote `security-review.md` | Conditional pass, one Medium (SEC-RC-01: Chromium accepts `-name` and `/name`), ten Low or Info |
+| Workflow | Orchestrated FEAT-001 to FEAT-005 in order, with the review step before the fixes | Completed |
+| Agent skills, steering | `electron-security`, `testing-strategy` and `cross-platform-packaging` guidance, and the kiroween rules (no merge, tag, release, secrets) | Followed; nothing published |
+| Property-based testing | `switch-policy.property.test.ts` now covers the `--`, `-` and `/` prefixes | Passing |
+What the review changed: the switch guard now normalizes three prefixes and blocks 13 more switches, a second tamper test flips a file content byte, `packageManager` carries the pnpm sha512, tag builds skip the pnpm cache.
+What validation found that the review could not: a critical cross-spawn advisory published on the day of the run made `pnpm audit` exit 1 and would have failed the CI "Dependency audit" job. A pnpm override to 7.1.2 fixed it (`7630ae0`). The earlier commit message `d4b2479` wrongly says audit exited 0; the correction is in the `7630ae0` message.
+Results: CI run 46601175265 and Release build run 46601174965 succeeded on `7630ae0` with no rerun. The downloaded bundle matched `SHA256SUMS.txt` and `release-metadata.json` for every file.
+Limits: no second independent review of the SEC-RC-01 fix, no hand test of any installer, no human acceptance. MCP, Powers, cloud sessions and hooks status are in the previous entry and did not change.

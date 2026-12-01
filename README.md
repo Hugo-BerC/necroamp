@@ -42,19 +42,19 @@ Status: beta (`1.0.0-beta.1`, pre-release, not published). Human acceptance of a
   - **Analog 1984:** vintage Hi-Fi, with brushed aluminum, wood cheeks, a VU meter and hardware keys.
   - **Foundation:** embedded fallback skin.
 - **NecroGit (optional, opt-in).** Read-only GitHub repository and directory browsing, README and source viewing with syntax highlighting, and GitHub Actions run monitoring. Everything stays off until you sign in, and the rest of the app never needs it. No GitHub App is registered by the project in this beta, and sign-in was tested against mocks only: see [docs/engineering/github-auth-setup.md](docs/engineering/github-auth-setup.md). Not implemented: audio notifications.
-- **Security.** Sandboxed renderer, context isolation, typed and validated IPC, strict Content Security Policy, Electron fuses in packaged builds, with ASAR integrity validation enabled on Windows and macOS only (not Linux). Only Windows x64 builds have automated packaged checks.
+- **Security.** Sandboxed renderer, context isolation, typed and validated IPC, strict Content Security Policy, Electron fuses in packaged builds, with ASAR integrity validation enabled on Windows and macOS only (not Linux). Packaged builds are checked in CI on Windows x64, macOS arm64, macOS x64 and Linux x64 (fuses, package contents, ASAR integrity metadata, icons, switch guard; ASAR tamper test on Windows and macOS). Packaged builds refuse debugging switches such as `--remote-debugging-port` (exit 78). See [SECURITY.md](SECURITY.md).
 
 Bundled assets and licenses: [docs/assets.md](docs/assets.md). Third-party licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Platforms: supported versus tested
 
-| Platform            | Installer built in CI              | Tested                                                                                                             |
-| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Windows x64         | NSIS installer and portable `.exe` | Unit, integration and Electron e2e tests in CI. Automated smoke test of the packaged executable (11 tests passing) |
-| macOS arm64 and x64 | DMG (ad-hoc signed, not notarized) | Unit, integration and e2e tests in CI. Packaged smoke test failing in CI (test layout issue). Not run by hand      |
-| Linux x64           | AppImage and DEB                   | Unit, integration and e2e tests in CI. Packaged smoke test passing in CI. Not run by hand                          |
+| Platform            | Installer built in CI              | Tested                                                                                                                                        |
+| ------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows x64         | NSIS installer and portable `.exe` | Unit, integration and Electron e2e tests in CI. Packaged smoke test and installer checks (CI run 46601174965, success). Not installed by hand |
+| macOS arm64 and x64 | DMG (ad-hoc signed, not notarized) | Unit, integration and e2e tests in CI. Packaged smoke test and DMG checks pass in CI (run 46601174965). Not run by hand                       |
+| Linux x64           | AppImage and DEB                   | Unit, integration and e2e tests in CI. Packaged smoke test and AppImage/DEB checks pass in CI (run 46601174965). Not run by hand              |
 
-"Supported" means the code targets the platform and CI builds it. Only Windows x64 has packaged-executable evidence. Details: [known limitations](docs/release/known-limitations.md), [packaging validation report](docs/release/packaging-validation-report.md), [CI evidence](docs/release/ci-execution-evidence.md).
+"Supported" means the code targets the platform and CI builds it. All four platform builds have automated packaged-executable evidence in CI; no installer has been installed or listened to by a human, and audio decoding is verified on Windows only. Details: [known limitations](docs/release/known-limitations.md), [packaging validation report](docs/release/packaging-validation-report.md), [CI evidence](docs/release/ci-execution-evidence.md).
 
 ## Install
 
@@ -62,7 +62,7 @@ Per-platform steps, including the operating system warnings for unsigned builds 
 
 ### Releases and downloads
 
-No GitHub Release has been published, so there is no download link yet. Installers exist only as CI workflow artifacts of pull request #12 and expire after 30 days. A release needs explicit maintainer approval. When one exists, it will list SHA-256 checksums for every file. See the [release process](docs/release/release-process.md) and the [release readiness report](docs/release/release-readiness-report.md).
+No GitHub Release has been published, so there is no download link yet. Installers exist only as CI workflow artifacts of pull request #12 and expire after 30 days. The application never checks for updates. A release needs explicit maintainer approval. When one exists, it will list SHA-256 checksums for every file. See the [release process](docs/release/release-process.md) and the [release readiness report](docs/release/release-readiness-report.md).
 
 ## Build from source
 
@@ -122,7 +122,7 @@ Project-specific Kiro configuration is maintained in the
 
 ## Development Status
 
-Branch `feature/ci-cd-packaging` (PR #12, open): CI on Windows, macOS and Linux, packaging with Electron Builder, a non-publishing release workflow and the release documentation. Open findings: [docs/engineering/backlog.md](docs/engineering/backlog.md).
+Branch `feature/ci-cd-packaging` (PR #12, open): CI on Windows, macOS and Linux, packaging with Electron Builder, a non-publishing release workflow and the release documentation. Release candidate closure: [docs/release/final-report.md](docs/release/final-report.md) (gates, run ids, checksums, SBOM, human steps). Open findings: [docs/engineering/backlog.md](docs/engineering/backlog.md).
 
 ## License
 

@@ -215,3 +215,24 @@ Sources: `docs/release/*`, `docs/testing/packaged-smoke-report.md`, ADR 0015, AD
 | D10-12 | human | human | Open decisions 10 (auto-update omitted), 11 (Windows unsigned, macOS ad-hoc), 12 (AppImage + DEB) proposed in ADR 0015 and 0016. | Needs human decision. |
 | REL-1 | human | human | Merge PR #12, tag `v1.0.0-beta.1`, create the Release. | Not authorized. |
 | H-PKG-1 | human | human | Human acceptance of packaged builds, audio, skins and NecroGit (H-AUD-1, H-SKIN-1 to 4, NGB-2, NGB-3, T8.6). | Unconfirmed. Not marked passed. |
+
+### RC closure (PR #12, validated head 7630ae0; evidence in `docs/release/final-report.md`)
+| ID | Status | Evidence |
+|---|---|---|
+| RR-1 fuses and contents on macOS and Linux | Closed | Release build run 46601174965: packaged smoke success on all four platforms (`smoke_required=true`). |
+| RR-2 ASAR tamper test | Closed (Windows, macOS); Linux not applicable | Header and file content tamper tests with controls; local Windows 22 passed, macOS in run 46601174965. Electron does not enforce ASAR integrity on Linux. |
+| RR-3 Kiro CLI install | Closed for version and script hash; payload hash open (SEC-RC-08) | `kiro-review.yml` pins 3.7.1 and the script SHA-256. The workflow has never run (no secret, human). |
+| RR-4 | Closed in code, human acceptance pending | PK-1, PK-2, NG-03, ADR 0017 (Proposed). |
+| RR-5 unsigned builds | Accepted for the beta, human decision 11 open | `signing-assessment.md`. |
+| PK-1, NG-03 | Fixed. SEC-RC-01 (single-dash and slash forms) fixed in `d4b2479` | Unit, property and shipped-binary tests. |
+| PK-2, F-3 | Accepted by design, ADR 0017 Proposed, human acceptance pending | ADR 0017. |
+| minimatch, cross-spawn advisories | Fixed by pnpm overrides (dev tooling only) | `pnpm audit` and `audit --prod` clean at 7630ae0; CI Dependency audit success. |
+| PK-4, PK-5 | Closed as stated above | Run 46601174965. NSIS, DMG, AppImage and DEB were verified in CI only, not by hand. |
+| SEC-RC-02 | Open (Low) | Proxy switches and an allowlist not added; would change behavior behind proxies. |
+| SEC-RC-03 | Open (Low) | Top-level code runs after `app.exit(78)`; 10 ms port polling not done. |
+| SEC-RC-05 | Open (Low) | macOS Electron and Chromium notice file location not asserted. |
+| SEC-RC-08 | Open (Low) | Kiro CLI package hash not recorded. |
+| SEC-RC-09 | Open (Info, human) | Artifact attestations need a human decision on `id-token` and `attestations: write`. |
+| SBOM | Done | `sbom.cdx.json` CycloneDX 1.6, 72 components. No hashes, no Chromium or Node components. |
+| REL-1, H-PKG-1, ADR acceptance, GitHub App, branch protection, signing | Human, unchanged | Not authorized or unconfirmed. |
+| TEST-1 | Open (Low) | One renderer test (keyboard navigation in the app shell) failed once in `test:coverage` locally and passed on rerun; cause not captured. |

@@ -15,3 +15,18 @@ Date: 2026-11-30. Branch feature/ci-cd-packaging, Windows, PowerShell, pnpm.cmd.
 | pnpm.cmd audit --prod | pass | no known vulnerabilities |
 
 Notes: the moderate minimatch advisories are dev-only (packaging toolchain) and below the CI threshold (high). They were not suppressed or overridden. The e2e run regenerated screenshots under docs/; those were reverted and not committed.
+
+## RC closure run (2026-12-01)
+Branch feature/ci-cd-packaging, Windows, PowerShell, pnpm.cmd. Code identical to head 7630ae0. Full table and CI run ids: `docs/release/final-report.md`.
+| Command | Result |
+|---|---|
+| pnpm.cmd install --frozen-lockfile | exit 0 |
+| pnpm.cmd typecheck, lint, format:check | exit 0 each (format fixed once for pnpm-workspace.yaml) |
+| pnpm.cmd test:coverage | first run exit 1 (one renderer test failed, cause not captured); rerun exit 0: 2615 passed, 9 skipped |
+| pnpm.cmd build | exit 0 |
+| pnpm.cmd test:e2e | exit 0: 125 passed, 6 skipped |
+| pnpm.cmd package | exit 1: EBUSY on dist/win-unpacked app.asar (file held by another process on this machine). Equivalent `electron-builder --dir --win` into a temp directory exit 0 |
+| pnpm.cmd package:harness | exit 0 |
+| pnpm.cmd test:e2e:packaged | exit 0: 22 passed, 1 skipped |
+| pnpm.cmd audit | exit 1 at d4b2479 (critical cross-spawn advisory, new that day); exit 0 at 7630ae0 after override |
+| pnpm.cmd audit --prod | exit 0 |
