@@ -5,10 +5,11 @@
 export const CLIENT_ID_ENV = 'NECROAMP_GITHUB_CLIENT_ID';
 
 /**
- * Committed build-time client ID. Empty by default: the maintainer fills it after registering the
- * GitHub App (design section 9). Never put a secret here.
+ * Public client ID of the dedicated NecroAmp GitHub App (Device Authorization Flow, read-only
+ * permissions). A client ID is public by design. Never put a client secret, private key or token
+ * here: none is used (ADR 0012, ADR 0017).
  */
-export const BUILT_IN_CLIENT_ID = '';
+export const BUILT_IN_CLIENT_ID = 'Iv23lion6tLtCujLgv1X';
 
 const CLIENT_ID_PATTERN = /^[A-Za-z0-9._-]{8,64}$/;
 

@@ -118,6 +118,14 @@ describe('createSafeStorageTokenStore storage', () => {
     expect(files.has(`${FILE}.tmp`)).toBe(false);
   });
 
+  it('round-trips a long token up to the sign-in bound and rejects longer ones', async () => {
+    const { store } = setup();
+    const long = { ...CREDENTIAL, token: 'ghu_'.padEnd(2048, 'x') };
+    await store.write(long);
+    expect(await store.read()).toEqual(long);
+    await store.write({ ...CREDENTIAL, token: 'ghu_'.padEnd(2049, 'x') });
+    expect(await store.read()).toBeNull();
+  });
   it('refuses to write and writes nothing when storage is not secure', async () => {
     const { store, files } = setup({ platform: 'linux', backend: 'basic_text' });
     await expect(store.write(CREDENTIAL)).rejects.toThrow();
