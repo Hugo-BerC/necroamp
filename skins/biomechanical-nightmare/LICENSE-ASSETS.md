@@ -13,12 +13,12 @@ All files under `assets/` and `skin.json` are original works created for NecroAm
 
 Every file has the author, source and license above. Per-file list with sizes: `docs/assets.md`, section "Biomechanical Nightmare".
 
-| Group | Files |
-| --- | --- |
-| `assets/backgrounds/` | bg-app, bg-visualizer, bg-titlebar, bg-artwork-placeholder (WebP) |
-| `assets/textures/` | mat-organic-bone, mat-ribbed-machinery, mat-dark-membrane (WebP) |
-| `assets/frames/` | frame-window, frame-playlist, frame-equalizer, frame-visualizer, frame-artwork, frame-transport (WebP) |
-| `assets/controls/` | play-core-*, transport-*, toggle-*, switch-*, thumb-*, track-*, fill-* (WebP) |
-| `assets/decor/` | decor-skeletal-top, decor-skeletal-bottom, decor-organic-tubes, decor-mechanical-tendons, decor-exoskeleton, overlay-luminous-bloom, overlay-luminous-streak, overlay-artwork-membrane (WebP) |
-| `assets/icons/` | 16 glyph SVGs |
-| `assets/preview.webp` | skin picker preview |
+| Group                 | Files                                                                                                                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assets/backgrounds/` | bg-app, bg-visualizer, bg-titlebar, bg-artwork-placeholder (WebP)                                                                                                                             |
+| `assets/textures/`    | mat-organic-bone, mat-ribbed-machinery, mat-dark-membrane (WebP)                                                                                                                              |
+| `assets/frames/`      | frame-window, frame-playlist, frame-equalizer, frame-visualizer, frame-artwork, frame-transport (WebP)                                                                                        |
+| `assets/controls/`    | play-core-_, transport-_, toggle-_, switch-_, thumb-_, track-_, fill-* (WebP)                                                                                                                 |
+| `assets/decor/`       | decor-skeletal-top, decor-skeletal-bottom, decor-organic-tubes, decor-mechanical-tendons, decor-exoskeleton, overlay-luminous-bloom, overlay-luminous-streak, overlay-artwork-membrane (WebP) |
+| `assets/icons/`       | 16 glyph SVGs                                                                                                                                                                                 |
+| `assets/preview.webp` | skin picker preview                                                                                                                                                                           |

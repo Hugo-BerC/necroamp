@@ -34,7 +34,16 @@ function mix(a, b, t) {
   const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const x = p(a);
   const y = p(b);
-  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
+  return (
+    '#' +
+    x
+      .map((v, i) =>
+        Math.round(v + (y[i] - v) * t)
+          .toString(16)
+          .padStart(2, '0'),
+      )
+      .join('')
+  );
 }
 
 function pipes(w, h, seed, n, opacity) {
@@ -49,7 +58,14 @@ function pipes(w, h, seed, n, opacity) {
     const d = horiz
       ? `M-40 ${f(a)} C${f(c1)} ${f(a + (r() - 0.5) * 240)} ${f(w - c1)} ${f(b)} ${w + 40} ${f(b)}`
       : `M${f(a)} -40 C${f(a + (r() - 0.5) * 240)} ${f(c1)} ${f(b)} ${f(h - c1)} ${f(b)} ${h + 40}`;
-    o += tube(d, th, { dark: '#020606', mid: '#123330', hi: '#3f7a6e', spec: '#8fd0bd', rings: r() < 0.5 ? 14 : 0, ringColor: '#010404' });
+    o += tube(d, th, {
+      dark: '#020606',
+      mid: '#123330',
+      hi: '#3f7a6e',
+      spec: '#8fd0bd',
+      rings: r() < 0.5 ? 14 : 0,
+      ringColor: '#010404',
+    });
   }
   return o + '</g>';
 }
@@ -65,10 +81,30 @@ ${pipes(W, H, 101, 40, 0.95)}
 <rect y="${H - 260}" width="${W}" height="260" fill="url(#floor)"/>
 <rect width="${W}" height="${H}" fill="url(#vig)"/>
 <rect width="${W}" height="${H}" filter="url(#gr)" opacity="0.5"/>`;
-  const defs = GRADS.join('') + blurF('b30', 40) + GRAIN('gr', 5, 1) +
-    rad('lightA', [[0, '#d9fbe9', 0.9], [0.3, '#5fcfa0', 0.55], [0.7, '#14503f', 0.3], [1, '#14503f', 0]]) +
-    lin('floor', [[0, '#020606', 0], [1, '#020606', 0.8]]) +
-    rad('vig', [[0.45, '#000', 0], [1, '#000', 0.82]], 0.5, 0.5, 0.75);
+  const defs =
+    GRADS.join('') +
+    blurF('b30', 40) +
+    GRAIN('gr', 5, 1) +
+    rad('lightA', [
+      [0, '#d9fbe9', 0.9],
+      [0.3, '#5fcfa0', 0.55],
+      [0.7, '#14503f', 0.3],
+      [1, '#14503f', 0],
+    ]) +
+    lin('floor', [
+      [0, '#020606', 0],
+      [1, '#020606', 0.8],
+    ]) +
+    rad(
+      'vig',
+      [
+        [0.45, '#000', 0],
+        [1, '#000', 0.82],
+      ],
+      0.5,
+      0.5,
+      0.75,
+    );
   return svg(W, H, body, defs);
 }
 
@@ -82,9 +118,25 @@ ${pipes(W, H, 202, 8, 0.4)}
 <ellipse cx="600" cy="372" rx="110" ry="34" fill="#effff8" opacity="0.7" filter="url(#b20)"/>
 <rect width="${W}" height="${H}" fill="url(#vig)"/>
 <rect width="${W}" height="${H}" filter="url(#gr)" opacity="0.45"/>`;
-  const defs = GRADS.join('') + blurF('b20', 18) + GRAIN('gr', 6, 1) +
-    rad('lightA', [[0, '#d9fbe9', 0.85], [0.35, '#5fcfa0', 0.5], [1, '#14503f', 0]]) +
-    rad('vig', [[0.5, '#000', 0], [1, '#000', 0.7]], 0.5, 0.5, 0.75);
+  const defs =
+    GRADS.join('') +
+    blurF('b20', 18) +
+    GRAIN('gr', 6, 1) +
+    rad('lightA', [
+      [0, '#d9fbe9', 0.85],
+      [0.35, '#5fcfa0', 0.5],
+      [1, '#14503f', 0],
+    ]) +
+    rad(
+      'vig',
+      [
+        [0.5, '#000', 0],
+        [1, '#000', 0.7],
+      ],
+      0.5,
+      0.5,
+      0.75,
+    );
   return svg(W, H, body, defs);
 }
 
@@ -93,7 +145,12 @@ export function bgTitlebar() {
   const H = 76;
   let b = `<rect width="${W}" height="${H}" fill="url(#gm)"/>`;
   const r = rng(77);
-  b += tube(`M-20 38 H${W + 20}`, 24, { dark: '#020606', mid: '#16201f', hi: '#4d605b', spec: '#a9bdb6' });
+  b += tube(`M-20 38 H${W + 20}`, 24, {
+    dark: '#020606',
+    mid: '#16201f',
+    hi: '#4d605b',
+    spec: '#a9bdb6',
+  });
   for (let x = 38; x < W; x += 76) {
     const hh = 52 + r() * 8;
     b += `<rect x="${x - 15}" y="${38 - hh / 2}" width="30" height="${f(hh)}" rx="11" fill="url(#bn)" stroke="#050909" stroke-width="2" opacity="0.82"/>`;
@@ -106,7 +163,25 @@ export function bgTitlebar() {
   b += `<rect width="${W}" height="${H}" fill="url(#shadeL)"/>`;
   b += `<rect y="${H - 5}" width="${W}" height="5" fill="#000" opacity="0.5"/><rect y="${H - 2}" width="${W}" height="2" fill="${C.deep}"/>`;
   b += `<rect width="${W}" height="${H}" filter="url(#gr)" opacity="0.4"/>`;
-  return svg(W, H, b, GRADS.join('') + GRAIN('gr', 8, 1) + lin('shadeL', [[0, '#000', 0.82], [0.35, '#000', 0.5], [1, '#000', 0.15]], 0, 0, 1, 0));
+  return svg(
+    W,
+    H,
+    b,
+    GRADS.join('') +
+      GRAIN('gr', 8, 1) +
+      lin(
+        'shadeL',
+        [
+          [0, '#000', 0.82],
+          [0.35, '#000', 0.5],
+          [1, '#000', 0.15],
+        ],
+        0,
+        0,
+        1,
+        0,
+      ),
+  );
 }
 
 export function bgArtworkPlaceholder() {
@@ -122,7 +197,27 @@ export function bgArtworkPlaceholder() {
     b += `<path d="M256 260 Q${f(256 + Math.cos(a) * l * 0.5 + 20)} ${f(260 + Math.sin(a) * l * 0.5 - 20)} ${f(256 + Math.cos(a) * l)} ${f(260 + Math.sin(a) * l)}" fill="none" stroke="${C.green}" stroke-width="1.3" opacity="0.22"/>`;
   }
   b += `<rect width="512" height="512" fill="url(#vg)"/><rect width="512" height="512" filter="url(#gr)" opacity="0.5"/>`;
-  return svg(512, 512, b, rad('bgp', [[0, '#0f2d28'], [1, '#020808']]) + blurF('b3', 5) + GRAIN('gr', 9, 1) + rad('vg', [[0.4, '#000', 0], [1, '#000', 0.75]], 0.5, 0.5, 0.7));
+  return svg(
+    512,
+    512,
+    b,
+    rad('bgp', [
+      [0, '#0f2d28'],
+      [1, '#020808'],
+    ]) +
+      blurF('b3', 5) +
+      GRAIN('gr', 9, 1) +
+      rad(
+        'vg',
+        [
+          [0.4, '#000', 0],
+          [1, '#000', 0.75],
+        ],
+        0.5,
+        0.5,
+        0.7,
+      ),
+  );
 }
 
 // Seamless materials, 512x512.
@@ -147,10 +242,35 @@ export function matRibbed() {
   }
   for (const x of [0, 128, 256, 384]) {
     b += `<rect x="${x + 56}" width="16" height="512" fill="url(#cond)" opacity="0.8"/>`;
-    for (let y = 16; y < 512; y += 64) b += `<circle cx="${x + 64}" cy="${y}" r="3.2" fill="#9db0a9" stroke="#030606" stroke-width="1"/>`;
+    for (let y = 16; y < 512; y += 64)
+      b += `<circle cx="${x + 64}" cy="${y}" r="3.2" fill="#9db0a9" stroke="#030606" stroke-width="1"/>`;
   }
   b += `<rect width="512" height="512" filter="url(#gr)" opacity="0.55"/>`;
-  return svg(512, 512, b, lin('rib', [[0, '#050a0a'], [0.18, '#26393a'], [0.38, '#5a706b'], [0.55, '#2a3b3b'], [1, '#080e0e']]) + lin('cond', [[0, '#020505'], [0.4, '#6e837e'], [1, '#020505']], 0, 0, 1, 0) + GRAIN('gr', 12, 1));
+  return svg(
+    512,
+    512,
+    b,
+    lin('rib', [
+      [0, '#050a0a'],
+      [0.18, '#26393a'],
+      [0.38, '#5a706b'],
+      [0.55, '#2a3b3b'],
+      [1, '#080e0e'],
+    ]) +
+      lin(
+        'cond',
+        [
+          [0, '#020505'],
+          [0.4, '#6e837e'],
+          [1, '#020505'],
+        ],
+        0,
+        0,
+        1,
+        0,
+      ) +
+      GRAIN('gr', 12, 1),
+  );
 }
 
 export function matMembrane() {
@@ -177,7 +297,10 @@ export function decorTop() {
   const H = 108;
   let h = '';
   // antennae sweeping out along the top edge
-  h += tube('M292 40 C336 30 372 42 408 20 C428 8 446 14 464 4', 9, { mid: '#27373a', hi: '#8fa59e' });
+  h += tube('M292 40 C336 30 372 42 408 20 C428 8 446 14 464 4', 9, {
+    mid: '#27373a',
+    hi: '#8fa59e',
+  });
   h += tube('M300 72 C346 84 384 70 424 92', 6, { mid: '#27373a', hi: '#8fa59e' });
   h += `<circle cx="464" cy="4" r="4.5" fill="${C.green}" opacity="0.9"/>`;
   h += `<path d="M262 80 L252 104 L274 88Z" fill="url(#bnv)" stroke="#050909" stroke-width="1.4"/>`;
@@ -190,9 +313,17 @@ export function decorTop() {
   h += `<ellipse cx="262" cy="32" rx="14" ry="3" fill="#fff" opacity="0.5" transform="rotate(-12 262 32)"/>`;
   const glow = `<ellipse cx="269" cy="55" rx="24" ry="14" fill="url(#ember)" opacity="0.55"/><ellipse cx="${W - 269}" cy="55" rx="24" ry="14" fill="url(#ember)" opacity="0.55"/>`;
   let spine = '';
-  for (let y = -4; y < 34; y += 12) spine += `<rect x="224" y="${y}" width="24" height="10" rx="4" fill="url(#bn)" stroke="#050909" stroke-width="1.4"/>`;
-  const body = glow + `<g filter="url(#fx)">${half(h)}${spine}<path d="M236 26 V108" stroke="#0a1010" stroke-width="1.6" opacity="0.6"/></g>`;
-  return svg(W, H, body, GRADS.join('') + fx('fx', { blur: 1.5, scale: 3.6, grain: 0.18, seed: 51, freq: 0.8 }));
+  for (let y = -4; y < 34; y += 12)
+    spine += `<rect x="224" y="${y}" width="24" height="10" rx="4" fill="url(#bn)" stroke="#050909" stroke-width="1.4"/>`;
+  const body =
+    glow +
+    `<g filter="url(#fx)">${half(h)}${spine}<path d="M236 26 V108" stroke="#0a1010" stroke-width="1.6" opacity="0.6"/></g>`;
+  return svg(
+    W,
+    H,
+    body,
+    GRADS.join('') + fx('fx', { blur: 1.5, scale: 3.6, grain: 0.18, seed: 51, freq: 0.8 }),
+  );
 }
 
 export function decorBottom() {
@@ -211,20 +342,35 @@ export function decorBottom() {
 <circle cx="176" cy="36" r="13" fill="url(#ball)" stroke="#050909" stroke-width="1.8"/>
 <circle cx="176" cy="36" r="8" fill="url(#well)"/><circle cx="176" cy="36" r="5.2" fill="url(#lit)"/>
 <ellipse cx="173.5" cy="33.5" rx="2" ry="1.2" fill="#fff"/></g>`;
-  return svg(W, H, body, GRADS.join('') + fx('fx', { blur: 1.3, scale: 3.2, grain: 0.18, seed: 53, freq: 0.8 }));
+  return svg(
+    W,
+    H,
+    body,
+    GRADS.join('') + fx('fx', { blur: 1.3, scale: 3.2, grain: 0.18, seed: 53, freq: 0.8 }),
+  );
 }
 
 export function decorTubes() {
   const W = 800;
   const H = 200;
   let b = '';
-  const paths = ['M-10 196 C120 190 200 120 330 110 C460 100 520 150 640 120 C700 106 760 60 810 40', 'M-10 176 C100 170 180 100 300 90 C440 80 500 124 620 98 C690 84 730 40 810 20', 'M-10 154 C90 150 160 80 280 70 C420 60 480 100 600 76 C660 64 710 24 810 4'];
+  const paths = [
+    'M-10 196 C120 190 200 120 330 110 C460 100 520 150 640 120 C700 106 760 60 810 40',
+    'M-10 176 C100 170 180 100 300 90 C440 80 500 124 620 98 C690 84 730 40 810 20',
+    'M-10 154 C90 150 160 80 280 70 C420 60 480 100 600 76 C660 64 710 24 810 4',
+  ];
   paths.forEach((d, i) => {
     b += tube(d, 20 - i * 3, { mid: '#1d2b2c', hi: '#7f948d', rings: 16 });
   });
-  for (const x of [200, 520]) b += `<rect x="${x}" y="40" width="26" height="150" rx="9" fill="url(#bn)" stroke="#050909" stroke-width="2" transform="rotate(14 ${x} 100)"/>`;
+  for (const x of [200, 520])
+    b += `<rect x="${x}" y="40" width="26" height="150" rx="9" fill="url(#bn)" stroke="#050909" stroke-width="2" transform="rotate(14 ${x} 100)"/>`;
   b += `<circle cx="80" cy="170" r="6" fill="${C.green}" opacity="0.8"/><circle cx="410" cy="106" r="5" fill="${C.green}" opacity="0.7"/>`;
-  return svg(W, H, `<g filter="url(#fx)">${b}</g>`, GRADS.join('') + fx('fx', { blur: 1.8, scale: 4, grain: 0.18, seed: 55, freq: 0.7 }));
+  return svg(
+    W,
+    H,
+    `<g filter="url(#fx)">${b}</g>`,
+    GRADS.join('') + fx('fx', { blur: 1.8, scale: 4, grain: 0.18, seed: 55, freq: 0.7 }),
+  );
 }
 
 export function decorTendons() {
@@ -238,8 +384,14 @@ export function decorTendons() {
     b += `<path d="M-10 ${f(y0)} C${f(160 + r() * 80)} ${f(y0 + (r() - 0.5) * 90)} ${f(360 + r() * 80)} ${f(y1 + (r() - 0.5) * 90)} 650 ${f(y1)}" fill="none" stroke="#0a1010" stroke-width="${f(3 + r() * 3)}"/>`;
     b += `<path d="M-10 ${f(y0 - 1)} C${f(160 + r() * 80)} ${f(y0 + (r() - 0.5) * 90 - 1)} ${f(360 + r() * 80)} ${f(y1 + (r() - 0.5) * 90 - 1)} 650 ${f(y1 - 1)}" fill="none" stroke="#7f948d" stroke-width="1.2" opacity="0.7"/>`;
   }
-  for (const x of [120, 320, 520]) b += `<rect x="${x}" y="30" width="14" height="100" rx="6" fill="url(#bn)" stroke="#050909" stroke-width="1.6"/>`;
-  return svg(W, H, `<g filter="url(#fx)">${b}</g>`, GRADS.join('') + fx('fx', { blur: 1.4, scale: 3, grain: 0.16, seed: 57, freq: 0.8 }));
+  for (const x of [120, 320, 520])
+    b += `<rect x="${x}" y="30" width="14" height="100" rx="6" fill="url(#bn)" stroke="#050909" stroke-width="1.6"/>`;
+  return svg(
+    W,
+    H,
+    `<g filter="url(#fx)">${b}</g>`,
+    GRADS.join('') + fx('fx', { blur: 1.4, scale: 3, grain: 0.16, seed: 57, freq: 0.8 }),
+  );
 }
 
 export function decorExoskeleton() {
@@ -253,15 +405,45 @@ export function decorExoskeleton() {
     b += `<path d="M640 ${f(y)} C${f(x0 + 160)} ${f(y - 20)} ${f(x0)} ${f(y + 10)} ${f(x0 - 30)} ${f(y + 90 - i * 6)} L${f(x0 + 20)} ${f(y + 96 - i * 6)} C${f(x0 + 40)} ${f(y + 36)} ${f(x0 + 200)} ${f(y + 24)} 640 ${f(y + 26)}Z" fill="url(#bnv)" stroke="#050909" stroke-width="2.2" opacity="${f(1 - t * 0.25)}"/>`;
     b += `<circle cx="${f(x0 - 12)}" cy="${f(y + 88 - i * 6)}" r="4" fill="${C.green}" opacity="0.6"/>`;
   }
-  return svg(W, H, `<g filter="url(#fx)">${b}</g>`, GRADS.join('') + fx('fx', { blur: 1.8, scale: 4, grain: 0.18, seed: 59, freq: 0.7 }));
+  return svg(
+    W,
+    H,
+    `<g filter="url(#fx)">${b}</g>`,
+    GRADS.join('') + fx('fx', { blur: 1.8, scale: 4, grain: 0.18, seed: 59, freq: 0.7 }),
+  );
 }
 
 export function overlayBloom() {
-  return svg(2000, 400, `<ellipse cx="1000" cy="400" rx="1000" ry="400" fill="url(#bl)"/><ellipse cx="1000" cy="400" rx="380" ry="150" fill="url(#bl2)"/>`, rad('bl', [[0, '#c9f8e0', 0.85], [0.4, '#4fbf8f', 0.4], [1, '#4fbf8f', 0]]) + rad('bl2', [[0, '#ffffff', 0.9], [1, '#c9f8e0', 0]]));
+  return svg(
+    2000,
+    400,
+    `<ellipse cx="1000" cy="400" rx="1000" ry="400" fill="url(#bl)"/><ellipse cx="1000" cy="400" rx="380" ry="150" fill="url(#bl2)"/>`,
+    rad('bl', [
+      [0, '#c9f8e0', 0.85],
+      [0.4, '#4fbf8f', 0.4],
+      [1, '#4fbf8f', 0],
+    ]) +
+      rad('bl2', [
+        [0, '#ffffff', 0.9],
+        [1, '#c9f8e0', 0],
+      ]),
+  );
 }
 
 export function overlayStreak() {
-  return svg(2000, 200, `<ellipse cx="1000" cy="100" rx="1000" ry="46" fill="url(#st)"/><ellipse cx="1000" cy="100" rx="760" ry="7" fill="url(#st2)"/>`, rad('st', [[0, '#bff5dc', 0.7], [1, '#4fbf8f', 0]]) + rad('st2', [[0, '#fff', 0.95], [1, '#fff', 0]]));
+  return svg(
+    2000,
+    200,
+    `<ellipse cx="1000" cy="100" rx="1000" ry="46" fill="url(#st)"/><ellipse cx="1000" cy="100" rx="760" ry="7" fill="url(#st2)"/>`,
+    rad('st', [
+      [0, '#bff5dc', 0.7],
+      [1, '#4fbf8f', 0],
+    ]) +
+      rad('st2', [
+        [0, '#fff', 0.95],
+        [1, '#fff', 0],
+      ]),
+  );
 }
 
 export function overlayMembrane() {
@@ -269,13 +451,33 @@ export function overlayMembrane() {
 <ellipse cx="170" cy="130" rx="150" ry="52" fill="url(#sh)" transform="rotate(-28 170 130)"/>
 <ellipse cx="360" cy="400" rx="90" ry="24" fill="#fff" opacity="0.18" transform="rotate(-28 360 400)" filter="url(#b2)"/>
 <path d="M40 300 Q120 360 250 440" fill="none" stroke="#dffbee" stroke-width="3" opacity="0.4" filter="url(#b2)"/>`;
-  return svg(512, 512, b, blurF('b', 18) + blurF('b2', 4) + rad('sh', [[0, '#fff', 0.55], [1, '#fff', 0]]));
+  return svg(
+    512,
+    512,
+    b,
+    blurF('b', 18) +
+      blurF('b2', 4) +
+      rad('sh', [
+        [0, '#fff', 0.55],
+        [1, '#fff', 0],
+      ]),
+  );
 }
 
 export const SCENES = {
-  'bg-app': bgApp, 'bg-visualizer': bgVisualizer, 'bg-titlebar': bgTitlebar, 'bg-artwork-placeholder': bgArtworkPlaceholder,
-  'mat-organic-bone': matBone, 'mat-ribbed-machinery': matRibbed, 'mat-dark-membrane': matMembrane,
-  'decor-skeletal-top': decorTop, 'decor-skeletal-bottom': decorBottom, 'decor-organic-tubes': decorTubes,
-  'decor-mechanical-tendons': decorTendons, 'decor-exoskeleton': decorExoskeleton,
-  'overlay-luminous-bloom': overlayBloom, 'overlay-luminous-streak': overlayStreak, 'overlay-artwork-membrane': overlayMembrane,
+  'bg-app': bgApp,
+  'bg-visualizer': bgVisualizer,
+  'bg-titlebar': bgTitlebar,
+  'bg-artwork-placeholder': bgArtworkPlaceholder,
+  'mat-organic-bone': matBone,
+  'mat-ribbed-machinery': matRibbed,
+  'mat-dark-membrane': matMembrane,
+  'decor-skeletal-top': decorTop,
+  'decor-skeletal-bottom': decorBottom,
+  'decor-organic-tubes': decorTubes,
+  'decor-mechanical-tendons': decorTendons,
+  'decor-exoskeleton': decorExoskeleton,
+  'overlay-luminous-bloom': overlayBloom,
+  'overlay-luminous-streak': overlayStreak,
+  'overlay-artwork-membrane': overlayMembrane,
 };

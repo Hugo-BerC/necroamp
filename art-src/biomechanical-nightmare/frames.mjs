@@ -15,7 +15,7 @@ function band(S, n, kind, o) {
   if (kind === 'vertebra') {
     const th = S * 0.46;
     b += `<rect x="0" y="${f(cy - th / 2)}" width="256" height="${f(th)}" fill="url(#tb)"/>`;
-    for (const [k, x] of xs) {
+    for (const [, x] of xs) {
       // tendons crossing to the next vertebra
       const nx = x + u;
       b += `<path d="M${f(x)} ${f(cy - th * 0.28)} Q${f(x + u / 2)} ${f(cy - th * 0.62)} ${f(nx)} ${f(cy - th * 0.28)}" fill="none" stroke="#0a1010" stroke-width="2.6"/>`;
@@ -29,7 +29,8 @@ function band(S, n, kind, o) {
       b += `<path d="M${f(x - w * 0.22)} ${f(S * 0.13)} L${f(x)} 2 L${f(x + w * 0.22)} ${f(S * 0.13)}Z" fill="#c4d0cb" stroke="#0a1010" stroke-width="1"/>`;
       b += `<ellipse cx="${f(x)}" cy="${f(S * 0.5)}" rx="${f(w * 0.16)}" ry="${f(S * 0.2)}" fill="#050909"/>`;
       b += `<ellipse cx="${f(x - w * 0.18)}" cy="${f(S * 0.26)}" rx="${f(w * 0.1)}" ry="${f(S * 0.07)}" fill="#fff" opacity="0.55"/>`;
-      if (o.led && k % 2 === 0) b += `<circle cx="${f(x)}" cy="${f(S * 0.5)}" r="2.1" fill="${C.green}" opacity="0.85"/>`;
+      if (o.led && k % 2 === 0)
+        b += `<circle cx="${f(x)}" cy="${f(S * 0.5)}" r="2.1" fill="${C.green}" opacity="0.85"/>`;
     }
   } else if (kind === 'rib') {
     // slanted ribs over a spine rod, equalizer cage
@@ -41,7 +42,8 @@ function band(S, n, kind, o) {
         b += `<path d="M${f(xc - 2)} 3 L${f(xc + 1)} 3 L${f(xc + 4)} ${f(S * 0.6)}" fill="none" stroke="#fff" stroke-width="1" opacity="0.5"/>`;
       }
       b += `<path d="M${f(x - u * 0.5)} ${f(S * 0.78)} Q${f(x)} ${f(S * 0.62)} ${f(x + u * 0.5)} ${f(S * 0.78)}" fill="none" stroke="#0a1010" stroke-width="2"/>`;
-      if (o.led && k % 2 === 0) b += `<circle cx="${f(x)}" cy="${f(S * 0.78)}" r="1.9" fill="${C.green}" opacity="0.8"/>`;
+      if (o.led && k % 2 === 0)
+        b += `<circle cx="${f(x)}" cy="${f(S * 0.78)}" r="1.9" fill="${C.green}" opacity="0.8"/>`;
     }
   } else if (kind === 'hose') {
     const th = S * 0.7;
@@ -53,7 +55,8 @@ function band(S, n, kind, o) {
     }
     for (const [k, x] of xs) {
       b += `<rect x="${f(x - 2.5)}" y="${f(cy - th / 2 - 1.5)}" width="5" height="${f(th + 3)}" rx="2" fill="url(#bn)" stroke="#0a1010" stroke-width="1"/>`;
-      if (o.led && k % 2 === 0) b += `<circle cx="${f(x)}" cy="${f(cy)}" r="1.5" fill="${C.green}" opacity="0.8"/>`;
+      if (o.led && k % 2 === 0)
+        b += `<circle cx="${f(x)}" cy="${f(cy)}" r="1.5" fill="${C.green}" opacity="0.8"/>`;
     }
   } else if (kind === 'socket') {
     b += `<rect x="0" y="0" width="256" height="${f(S)}" fill="url(#bnv)" opacity="0.8"/>`;
@@ -62,7 +65,8 @@ function band(S, n, kind, o) {
       b += `<path d="M${f(x - u * 0.32)} ${f(S)} L${f(x)} ${f(S * 0.46)} L${f(x + u * 0.32)} ${f(S)}Z" fill="url(#bn)" stroke="#0a1010" stroke-width="1.3"/>`;
       b += `<ellipse cx="${f(x)}" cy="${f(S * 0.3)}" rx="${f(u * 0.2)}" ry="${f(S * 0.1)}" fill="#030606"/>`;
       b += `<ellipse cx="${f(x - u * 0.06)}" cy="${f(S * 0.27)}" rx="${f(u * 0.06)}" ry="${f(S * 0.03)}" fill="#fff" opacity="0.5"/>`;
-      if (o.led && k % 2 === 0) b += `<circle cx="${f(x)}" cy="${f(S * 0.3)}" r="1.6" fill="${C.green}" opacity="0.7"/>`;
+      if (o.led && k % 2 === 0)
+        b += `<circle cx="${f(x)}" cy="${f(S * 0.3)}" r="1.6" fill="${C.green}" opacity="0.7"/>`;
     }
   }
   // inner lip: dark depth plus a thin dim sea-green seam
@@ -95,11 +99,19 @@ export function frameSvg({ S, n, kind, cornerStyle = 'knuckle', led = true, seed
   const trap = `M0 0 H256 L${256 - S} ${S} H${S}Z`;
   const bandMarkup = band(S, n, kind, { led });
   const sides = [0, 90, 180, 270]
-    .map((r, i) => `<clipPath id="c${i}"><path d="${trap}" transform="rotate(${r} 128 128)"/></clipPath><g clip-path="url(#c${i})"><g transform="rotate(${r} 128 128)">${bandMarkup}</g></g>`)
+    .map(
+      (r, i) =>
+        `<clipPath id="c${i}"><path d="${trap}" transform="rotate(${r} 128 128)"/></clipPath><g clip-path="url(#c${i})"><g transform="rotate(${r} 128 128)">${bandMarkup}</g></g>`,
+    )
     .join('');
   const cm = corner(S, cornerStyle);
   const corners = `<g>${cm}</g><g transform="translate(256 0) scale(-1 1)">${cm}</g><g transform="translate(0 256) scale(1 -1)">${cm}</g><g transform="translate(256 256) scale(-1 -1)">${cm}</g>`;
-  return svg(256, 256, `<g filter="url(#fx)">${sides}${corners}</g>`, GRADS.join('') + fx('fx', { blur: 1.4, scale: 3.4, grain: 0.2, seed, freq: 0.7 }));
+  return svg(
+    256,
+    256,
+    `<g filter="url(#fx)">${sides}${corners}</g>`,
+    GRADS.join('') + fx('fx', { blur: 1.4, scale: 3.4, grain: 0.2, seed, freq: 0.7 }),
+  );
 }
 
 export const FRAMES = {

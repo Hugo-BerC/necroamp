@@ -29,15 +29,18 @@ function toggle(state) {
   const on = state === 'checked';
   const dim = state === 'disabled';
   let b = '';
-  if (on || state === 'hover') b += `<rect x="2" y="2" width="60" height="60" rx="20" fill="url(#ember)" opacity="${on ? 1 : 0.6}"/>`;
+  if (on || state === 'hover')
+    b += `<rect x="2" y="2" width="60" height="60" rx="20" fill="url(#ember)" opacity="${on ? 1 : 0.6}"/>`;
   b += `<g filter="url(#fx)" opacity="${dim ? 0.45 : 1}">`;
   b += `<rect x="5" y="5" width="54" height="54" rx="15" fill="url(#bnv)" stroke="#050909" stroke-width="2"/>`;
   b += `<path d="M9 16 Q9 9 16 9 H48" fill="none" stroke="#fff" stroke-width="1.6" opacity="0.5"/>`;
   b += `<rect x="13" y="13" width="38" height="38" rx="10" fill="#060c0c" stroke="${on ? C.glow : '#1c4a3e'}" stroke-width="${on ? 2.4 : 1.5}"/>`;
   b += `<rect x="15" y="15" width="34" height="34" rx="9" fill="${on ? '#0f3a2e' : state === 'pressed' ? '#030606' : '#0a1414'}"/>`;
-  if (on) b += `<rect x="15" y="15" width="34" height="34" rx="9" fill="url(#ember)" opacity="0.7"/>`;
+  if (on)
+    b += `<rect x="15" y="15" width="34" height="34" rx="9" fill="url(#ember)" opacity="0.7"/>`;
   b += `<circle cx="9" cy="9" r="2" fill="#0a1010"/><circle cx="55" cy="55" r="2" fill="#0a1010"/><circle cx="55" cy="9" r="2" fill="#0a1010"/><circle cx="9" cy="55" r="2" fill="#0a1010"/>`;
-  if (state === 'pressed') b += `<rect x="5" y="5" width="54" height="54" rx="15" fill="#000" opacity="0.3"/>`;
+  if (state === 'pressed')
+    b += `<rect x="5" y="5" width="54" height="54" rx="15" fill="#000" opacity="0.3"/>`;
   b += `</g>`;
   return svg(64, 64, b, GRADS.join('') + FX(23));
 }
@@ -49,7 +52,8 @@ function eye(state) {
   const pressed = state === 'pressed';
   const dy = pressed ? 2.5 : 0;
   let b = '';
-  if (open) b += `<circle cx="56" cy="56" r="55" fill="url(#ember)" opacity="${state === 'playing' ? 1 : 0.75}"/>`;
+  if (open)
+    b += `<circle cx="56" cy="56" r="55" fill="url(#ember)" opacity="${state === 'playing' ? 1 : 0.75}"/>`;
   b += `<g filter="url(#fx)" opacity="${dim ? 0.45 : 1}">`;
   // outer fleshy bone ring with 14 spurs
   for (let i = 0; i < 14; i++) {
@@ -85,7 +89,9 @@ function eye(state) {
 
 // Latch switch 96x48
 function sw(on) {
-  let b = on ? `<rect x="2" y="2" width="92" height="44" rx="22" fill="url(#ember)" opacity="0.8"/>` : '';
+  let b = on
+    ? `<rect x="2" y="2" width="92" height="44" rx="22" fill="url(#ember)" opacity="0.8"/>`
+    : '';
   b += `<g filter="url(#fx)">`;
   b += `<rect x="6" y="8" width="84" height="32" rx="16" fill="url(#bnv)" stroke="#050909" stroke-width="2"/>`;
   b += `<rect x="11" y="13" width="74" height="22" rx="11" fill="${on ? '#0e3b2f' : '#050a0a'}" stroke="${on ? C.glow : '#1c4a3e'}" stroke-width="1.6"/>`;
@@ -101,10 +107,11 @@ function sw(on) {
 function bulb(seed, collar) {
   let b = `<circle cx="24" cy="24" r="22" fill="url(#ember)" opacity="0.7"/><g filter="url(#fx)">`;
   b += `<circle cx="24" cy="24" r="16" fill="url(#ball)" stroke="#050909" stroke-width="1.8"/>`;
-  if (collar) for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    b += `<path d="M${f(24 + Math.cos(a - 0.2) * 15)} ${f(24 + Math.sin(a - 0.2) * 15)} L${f(24 + Math.cos(a) * 19.5)} ${f(24 + Math.sin(a) * 19.5)} L${f(24 + Math.cos(a + 0.2) * 15)} ${f(24 + Math.sin(a + 0.2) * 15)}Z" fill="#a8b8b2" stroke="#0a1010" stroke-width="0.9"/>`;
-  }
+  if (collar)
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      b += `<path d="M${f(24 + Math.cos(a - 0.2) * 15)} ${f(24 + Math.sin(a - 0.2) * 15)} L${f(24 + Math.cos(a) * 19.5)} ${f(24 + Math.sin(a) * 19.5)} L${f(24 + Math.cos(a + 0.2) * 15)} ${f(24 + Math.sin(a + 0.2) * 15)}Z" fill="#a8b8b2" stroke="#0a1010" stroke-width="0.9"/>`;
+    }
   b += `<circle cx="24" cy="24" r="10" fill="url(#lit)" stroke="#06100d" stroke-width="1.4"/>`;
   b += `<ellipse cx="20" cy="19" rx="4.4" ry="2.2" fill="#fff" opacity="0.85" transform="rotate(-30 20 19)"/>`;
   b += `</g>`;
@@ -148,7 +155,27 @@ function trackV() {
     b += `<circle cx="12" cy="${y + 12}" r="4.4" fill="#050a0a" stroke="#1c4a3e" stroke-width="1"/>`;
   }
   b += `</g>`;
-  return svg(24, H, b, GRADS.join('') + lin('rod', [[0, '#050909'], [0.2, '#8a9a94'], [0.34, '#dfe9e4'], [0.5, '#2a3a38'], [1, '#050909']], 0, 0, 1, 0) + fx('fx', { blur: 0.9, scale: 2.4, grain: 0.14, seed: 33, freq: 1 }));
+  return svg(
+    24,
+    H,
+    b,
+    GRADS.join('') +
+      lin(
+        'rod',
+        [
+          [0, '#050909'],
+          [0.2, '#8a9a94'],
+          [0.34, '#dfe9e4'],
+          [0.5, '#2a3a38'],
+          [1, '#050909'],
+        ],
+        0,
+        0,
+        1,
+        0,
+      ) +
+      fx('fx', { blur: 0.9, scale: 2.4, grain: 0.14, seed: 33, freq: 1 }),
+  );
 }
 function trackH() {
   const W = 800;
@@ -165,30 +192,74 @@ function trackH() {
     b += `<circle cx="${x + 14}" cy="14" r="2" fill="${C.green}" opacity="0.6"/>`;
   }
   b += `</g>`;
-  return svg(W, 28, b, GRADS.join('') + lin('rod', [[0, '#050909'], [0.2, '#8a9a94'], [0.34, '#dfe9e4'], [0.5, '#2a3a38'], [1, '#050909']]) + fx('fx', { blur: 0.9, scale: 2.4, grain: 0.14, seed: 35, freq: 1 }));
+  return svg(
+    W,
+    28,
+    b,
+    GRADS.join('') +
+      lin('rod', [
+        [0, '#050909'],
+        [0.2, '#8a9a94'],
+        [0.34, '#dfe9e4'],
+        [0.5, '#2a3a38'],
+        [1, '#050909'],
+      ]) +
+      fx('fx', { blur: 0.9, scale: 2.4, grain: 0.14, seed: 35, freq: 1 }),
+  );
 }
 function fillV() {
   const H = 600;
   let b = `<rect x="6" y="0" width="12" height="${H}" fill="${C.green}" opacity="0.22" filter="url(#bl)"/>`;
   b += `<rect x="8" y="0" width="8" height="${H}" fill="url(#fv)"/>`;
-  for (let y = 12; y < H; y += 24) b += `<rect x="8" y="${y}" width="8" height="2" fill="${C.pale}" opacity="0.5"/>`;
+  for (let y = 12; y < H; y += 24)
+    b += `<rect x="8" y="${y}" width="8" height="2" fill="${C.pale}" opacity="0.5"/>`;
   b += `<rect x="11" y="0" width="2" height="${H}" fill="#fff" opacity="0.55"/>`;
-  return svg(24, H, b, blurF('bl', 3) + lin('fv', [[0, '#8ff0c4'], [0.5, '#3fae80'], [1, '#2f9d78']], 0, 0, 1, 0));
+  return svg(
+    24,
+    H,
+    b,
+    blurF('bl', 3) +
+      lin(
+        'fv',
+        [
+          [0, '#8ff0c4'],
+          [0.5, '#3fae80'],
+          [1, '#2f9d78'],
+        ],
+        0,
+        0,
+        1,
+        0,
+      ),
+  );
 }
 function fillH() {
   const W = 800;
   let b = `<rect x="0" y="7" width="${W}" height="14" fill="${C.green}" opacity="0.25" filter="url(#bl)"/>`;
   b += `<rect x="0" y="8" width="${W}" height="12" fill="url(#fh)"/>`;
-  for (let x = 14; x < W; x += 28) b += `<rect x="${x}" y="8" width="2" height="12" fill="${C.pale}" opacity="0.45"/>`;
+  for (let x = 14; x < W; x += 28)
+    b += `<rect x="${x}" y="8" width="2" height="12" fill="${C.pale}" opacity="0.45"/>`;
   b += `<rect x="0" y="13" width="${W}" height="2" fill="#fff" opacity="0.55"/>`;
-  return svg(W, 28, b, blurF('bl', 3) + lin('fh', [[0, '#8ff0c4'], [0.5, '#3fae80'], [1, '#2f9d78']]));
+  return svg(
+    W,
+    28,
+    b,
+    blurF('bl', 3) +
+      lin('fh', [
+        [0, '#8ff0c4'],
+        [0.5, '#3fae80'],
+        [1, '#2f9d78'],
+      ]),
+  );
 }
 
 export function renderControls() {
   const o = {};
   for (const s of ['normal', 'hover', 'pressed', 'disabled']) o[`transport-${s}`] = socket(s);
-  for (const s of ['normal', 'hover', 'pressed', 'checked', 'disabled']) o[`toggle-${s}`] = toggle(s);
-  for (const s of ['normal', 'hover', 'pressed', 'playing', 'disabled']) o[`play-core-${s}`] = eye(s);
+  for (const s of ['normal', 'hover', 'pressed', 'checked', 'disabled'])
+    o[`toggle-${s}`] = toggle(s);
+  for (const s of ['normal', 'hover', 'pressed', 'playing', 'disabled'])
+    o[`play-core-${s}`] = eye(s);
   o['switch-off'] = sw(false);
   o['switch-on'] = sw(true);
   o['thumb-eq-fader'] = bulb(41, false);
