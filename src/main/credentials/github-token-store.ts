@@ -48,7 +48,9 @@ const WEAK_BACKENDS: ReadonlySet<string> = new Set(['basic_text', 'unknown']);
 const MAX_BLOB_BYTES = 16 * 1024;
 
 const credentialSchema = z.strictObject({
-  token: z.string().min(1).max(512),
+  // Same bound as the device-flow response and the auth service (2048): a longer token must not
+  // be accepted at sign-in and then silently dropped at the next launch.
+  token: z.string().min(1).max(2048),
   login: z
     .string()
     .min(1)

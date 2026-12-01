@@ -11,9 +11,20 @@ export const MIN_WINDOW_HEIGHT = 600;
  * weaken it. Every field is a literal except the absolute preload path, which main builds from a
  * constant (design section 3.1). Never disable `contextIsolation`, `sandbox`, `nodeIntegration`
  * or `webSecurity`.
+ *
+ * `packaged` can only remove capability: a packaged build also sets `devTools: false` (production
+ * DevTools policy, backlog F-7/V-4). It never relaxes any other field.
  */
-export function buildWebPreferences(preloadPath: string): WebPreferences {
+export interface WebPreferencesOptions {
+  readonly packaged?: boolean;
+}
+
+export function buildWebPreferences(
+  preloadPath: string,
+  options: WebPreferencesOptions = {},
+): WebPreferences {
   return {
+    ...(options.packaged === true ? { devTools: false } : {}),
     contextIsolation: true,
     nodeIntegration: false,
     sandbox: true,

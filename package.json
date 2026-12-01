@@ -1,15 +1,23 @@
 {
   "name": "necroamp",
-  "version": "0.0.0",
+  "productName": "NecroAmp",
+  "version": "1.0.0-beta.1",
   "private": true,
   "description": "Open-source, cross-platform desktop music player for developers. Code. Listen. Repeat.",
   "license": "MIT",
+  "author": "NecroAmp contributors",
+  "homepage": "https://github.com/Hugo-BerC/necroamp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hugo-BerC/necroamp.git"
+  },
   "main": "./out/main/index.js",
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@10.34.9+sha512.f49b5a8ea0fdedb44bb3c0c1d6575092a53c2950d95b7ad15df11f17974877a2de3a01c07e934e9b28ce716e51c09a94962c7306d09be2e1e4b18a8c8762fd32",
   "engines": {
     "node": ">=24.15.0 <25"
   },
   "scripts": {
+    "generate:icons": "electron scripts/generate-icons.mjs",
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "typecheck": "tsc -b",
@@ -18,7 +26,124 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:packaged": "playwright test -c playwright.packaged.config.ts",
+    "package": "electron-vite build && electron-builder --publish never",
+    "package:harness": "electron-vite build && electron-builder --dir --publish never -c.directories.output=dist-harness -c.extraMetadata.necroampTestHarness=true"
+  },
+  "build": {
+    "appId": "io.github.hugo-berc.necroamp",
+    "productName": "NecroAmp",
+    "copyright": "Copyright (c) NecroAmp contributors. MIT License.",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "files": [
+      "out/**/*",
+      "package.json",
+      "!**/*.map",
+      "!node_modules/**/*",
+      "node_modules/zod/**/*",
+      "!node_modules/zod/src/**/*",
+      "!node_modules/**/*.d.{ts,cts,mts}"
+    ],
+    "extraResources": [
+      {
+        "from": "skins",
+        "to": "skins",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "publish": null,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false,
+      "grantFileProtocolExtraPrivileges": false,
+      "resetAdHocDarwinSignature": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NecroAmp",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "${productName}-Setup-${version}-win-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-win-${arch}-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.music",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "notarize": false
+    },
+    "linux": {
+      "artifactName": "${productName}-${version}-linux-x64.${ext}",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Audio",
+      "synopsis": "Skinnable desktop music player for developers",
+      "maintainer": "NecroAmp contributors <https://github.com/Hugo-BerC/necroamp>"
+    }
   },
   "dependencies": {
     "@octokit/request": "10.0.19",
@@ -32,6 +157,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@cyclonedx/cyclonedx-library": "10.5.1",
     "@eslint/js": "9.39.5",
     "@playwright/test": "1.65.1",
     "@testing-library/dom": "10.4.2",
@@ -43,7 +169,11 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "5.2.0",
     "@vitest/coverage-v8": "5.1.2",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "ajv-formats-draft2019": "1.6.1",
     "electron": "45.5.0",
+    "electron-builder": "26.18.0",
     "electron-vite": "6.0.0",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.1.8",
@@ -53,6 +183,7 @@
     "fast-check": "4.11.0",
     "globals": "17.14.0",
     "jsdom": "31.0.1",
+    "packageurl-js": "2.0.1",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",

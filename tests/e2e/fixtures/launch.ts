@@ -76,10 +76,13 @@ export async function shutdownApp(launched: LaunchedApp): Promise<void> {
 
 export async function firstWindow(app: ElectronApplication): Promise<Page> {
   const page = await app.firstWindow();
+  appOfPage.set(page, app);
   await page.waitForLoadState('domcontentloaded');
   return page;
 }
 
+/** The app each page belongs to, so helpers that need the main process can take only the page. */
+export const appOfPage = new WeakMap<Page, ElectronApplication>();
 interface Fixtures {
   launched: LaunchedApp;
   app: ElectronApplication;

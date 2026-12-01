@@ -1,4 +1,4 @@
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Readable } from 'node:stream';
@@ -16,7 +16,7 @@ import {
 } from 'electron';
 import { APP_NAME, PRELOAD_PATH_SEGMENTS, RENDERER_ROOT_SEGMENTS } from './constants';
 import { createSafeStorageTokenStore } from './credentials/github-token-store';
-import { CLIENT_ID_ENV, resolveClientId } from './github/config';
+import { CLIENT_ID_ENV, clientIdEnv, resolveClientId } from './github/config';
 import { createGithubService } from './github/github-service';
 import { installIpcHandlers } from './ipc/install-ipc';
 import {
@@ -28,6 +28,8 @@ import {
   shouldCreateWindowOnActivate,
   shouldQuitOnAllWindowsClosed,
 } from './lifecycle/platform-policy';
+import { readHarnessFlag } from './lifecycle/build-flags';
+import { evaluateSwitchPolicy } from './lifecycle/switch-policy';
 import { acquireSingleInstance, focusOrCreateWindow } from './lifecycle/single-instance';
 import { E2E_USER_DATA_ENV, resolveUserDataOverride } from './lifecycle/user-data-override';
 import { createArtworkStore } from './library/artwork';
@@ -72,6 +74,18 @@ const isDevRun = !app.isPackaged;
 // 1. Application name. It also fixes the user-data directory.
 app.setName(APP_NAME);
 
+// 1b. Production switch guard (PK-1, ADR 0017). Runs before every other startup side effect. A packaged
+// build without the harness flag exits when a debugging or sandbox-disabling switch is present.
+const switchPolicy = evaluateSwitchPolicy({
+  argv: process.argv.slice(1),
+  isPackaged: app.isPackaged,
+  allowDebugSwitches: readHarnessFlag(readFileSync, app.getAppPath(), path),
+});
+const switchRejected = switchPolicy.status === 'rejected';
+if (switchPolicy.status === 'rejected') {
+  log.warn('startup.forbidden_switches', { reason: switchPolicy.switches.join(',') });
+  app.exit(78);
+}
 // 2. Test-only user-data override. Inert in a packaged build.
 const override = resolveUserDataOverride(process.env[E2E_USER_DATA_ENV], app.isPackaged, path, {
   isDirectory: (candidate) => statSync(candidate).isDirectory(),
@@ -111,6 +125,7 @@ function openMainWindow(): void {
     // Frameless chrome (ADR 0009). The trusted renderer title bar draws the decoration.
     profile: FRAMELESS_CHROME_PROFILE,
     platform: process.platform,
+    packaged: app.isPackaged,
     ...(activeSkin === undefined ? {} : { constraints: constraintsFromSkinWindow(activeSkin) }),
   });
   mainWindow = window;
@@ -144,7 +159,10 @@ function openMainWindow(): void {
 }
 
 // 3. Single instance. A second process quits before any other work (D11).
-if (acquireSingleInstance(app, () => focusOrCreateWindow(mainWindow, openMainWindow))) {
+if (
+  !switchRejected &&
+  acquireSingleInstance(app, () => focusOrCreateWindow(mainWindow, openMainWindow))
+) {
   // 4. Privileged scheme registration. Must run before `ready`.
   registerPrivilegedSchemes(protocol);
 
@@ -237,7 +255,9 @@ if (acquireSingleInstance(app, () => focusOrCreateWindow(mainWindow, openMainWin
     installPermissionHandlers(netSession);
     const github = createGithubService({
       fetch: createSessionFetch(netSession),
-      clientId: resolveClientId({ [CLIENT_ID_ENV]: process.env[CLIENT_ID_ENV] }),
+      clientId: resolveClientId(
+        clientIdEnv({ [CLIENT_ID_ENV]: process.env[CLIENT_ID_ENV] }, app.isPackaged),
+      ),
       tokenStore: createSafeStorageTokenStore({
         safeStorage,
         fs: {

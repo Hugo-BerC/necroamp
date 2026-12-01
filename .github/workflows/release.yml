@@ -1,0 +1,427 @@
+name: Release build
+
+# Builds, validates and bundles release candidates. It NEVER publishes: no GitHub Release is created, no tag
+# is created, and no job has write permission. Publication is a documented human step (docs/release/release-process.md).
+# Triggers:
+#   - push of a tag named v* (a maintainer pushes the tag by hand)
+#   - workflow_dispatch (requires repository write access; rehearsal build of the selected ref)
+#   - pull_request limited by a paths filter (rehearsal: builds the merge ref with the package.json version and only
+#     uploads artifacts and checksums; the tag and main-ancestry checks apply to tag pushes only)
+# Never triggered by pull_request_target or schedule. No secrets are used by any job.
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - '.github/workflows/release.yml'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'resources/**'
+      - 'scripts/**'
+      - 'tests/e2e-packaged/**'
+      - 'LICENSE'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'skins/**'
+      - 'src/main/**'
+  workflow_dispatch:
+    inputs:
+      expected_version:
+        description: 'Version this run must build. It must equal package.json "version" (for example 1.0.0-beta.1).'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CI: 'true'
+
+jobs:
+  prepare:
+    name: Resolve and check version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      source_date_epoch: ${{ steps.meta.outputs.source_date_epoch }}
+    steps:
+      - name: Check out (full history for the main-ancestry check)
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check version against package.json, tag and release notes
+        id: meta
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          EXPECTED_VERSION: ${{ inputs.expected_version }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$'; then
+            echo "::error::package.json version '$version' is not a valid semver string"; exit 1
+          fi
+          if [ "$EVENT_NAME" = "push" ]; then
+            [ "$REF_TYPE" = "tag" ] || { echo "::error::push trigger must be a tag"; exit 1; }
+            if [ "$REF_NAME" != "v$version" ]; then
+              echo "::error::tag '$REF_NAME' does not match package.json version 'v$version'"; exit 1
+            fi
+            git fetch --no-tags origin main:refs/remotes/origin/main
+            if ! git merge-base --is-ancestor HEAD origin/main; then
+              echo "::error::tagged commit is not reachable from main; refusing to build a release from an unmerged commit"; exit 1
+            fi
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$EXPECTED_VERSION" != "$version" ]; then
+              echo "::error::expected_version '$EXPECTED_VERSION' does not match package.json version '$version'"; exit 1
+            fi
+          fi
+          notes="docs/release/RELEASE_NOTES-$version.md"
+          [ -f "$notes" ] || { echo "::error::missing $notes"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "source_date_epoch=$(git log -1 --format=%ct)" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Release build for v$version"
+            echo "- Commit: \`$(git rev-parse HEAD)\`"
+            echo "- Trigger: $EVENT_NAME ($REF_TYPE $REF_NAME)"
+            echo "- Nothing is published by this workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  build:
+    name: Build ${{ matrix.id }}
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: win-x64
+            os: windows-2025
+            arch: x64
+            exe: dist/win-unpacked/NecroAmp.exe
+            harness_exe: dist-harness/win-unpacked/NecroAmp.exe
+            smoke_required: true
+          - id: mac-arm64
+            os: macos-15
+            arch: arm64
+            exe: dist/mac-arm64/NecroAmp.app/Contents/MacOS/NecroAmp
+            harness_exe: dist-harness/mac-arm64/NecroAmp.app/Contents/MacOS/NecroAmp
+            smoke_required: true
+          - id: mac-x64
+            os: macos-15-intel
+            arch: x64
+            exe: dist/mac/NecroAmp.app/Contents/MacOS/NecroAmp
+            harness_exe: dist-harness/mac/NecroAmp.app/Contents/MacOS/NecroAmp
+            smoke_required: true
+          - id: linux-x64
+            os: ubuntu-24.04
+            arch: x64
+            exe: dist/linux-unpacked/necroamp
+            harness_exe: dist-harness/linux-unpacked/necroamp
+            smoke_required: true
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_DATE_EPOCH: ${{ needs.prepare.outputs.source_date_epoch }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Enable pnpm (version from packageManager)
+        shell: bash
+        run: |
+          # Shims go in their own directory: the Windows runner's preinstalled Node dir would otherwise
+          # hold them, and they would run pnpm with that older Node instead of the one setup-node installs.
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          # No package cache for tag builds: a cache written by a pull request run must not feed a release (SEC-RC-07).
+          cache: ${{ github.ref_type != 'tag' && 'pnpm' || '' }}
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Download Electron binary
+        run: pnpm exec install-electron
+
+      # "package" runs electron-vite build, then electron-builder with --publish never (package-script policy).
+      # On macOS an explicit dmg:<arch> target is needed: a bare --<arch> flag is overridden by the arch list in
+      # the mac target config, so each job would build (and differently ad-hoc sign) both DMGs.
+      # No signing secrets exist in this workflow.
+      - name: Build and package (${{ matrix.arch }}, publish never)
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            pnpm package --mac "dmg:$ARCH"
+          else
+            pnpm package "--$ARCH"
+          fi
+
+      # Harness build (ADR 0017): same code, fuses and asar settings plus necroampTestHarness in the asar package.json.
+      # The runtime smoke tests use it because the shipped build rejects the debug switches they need. It is built for the
+      # runner architecture only, is never collected or uploaded, and never enters release-out.
+      - name: Build test harness (${{ matrix.arch }}, never published)
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: pnpm package:harness "--$ARCH"
+      - name: Allow user namespaces for the Chromium sandbox (Linux runner)
+        if: ${{ runner.os == 'Linux' }}
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      # Packaged-executable smoke test: static checks, switch guard and tamper test on the shipped build, runtime tests on
+      # the harness build. smoke_required false records a failure in smoke-<id>.txt without blocking artifact upload.
+      - name: Packaged smoke test
+        id: smoke
+        continue-on-error: ${{ !matrix.smoke_required }}
+        env:
+          NECROAMP_PACKAGED_EXE: ${{ github.workspace }}/${{ matrix.exe }}
+          NECROAMP_HARNESS_EXE: ${{ github.workspace }}/${{ matrix.harness_exe }}
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run --auto-servernum pnpm exec playwright test -c playwright.packaged.config.ts
+          else
+            pnpm exec playwright test -c playwright.packaged.config.ts
+          fi
+      # Installs or unpacks the real installers (NSIS, portable, DMG, AppImage, DEB), runs the static suite against the
+      # installed layout and checks that the installed app starts and stays alive (PK-5).
+      - name: Installer verification
+        id: installers
+        continue-on-error: ${{ !matrix.smoke_required }}
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            xvfb-run --auto-servernum node scripts/verify-installers.mjs
+          else
+            node scripts/verify-installers.mjs
+          fi
+      - name: Collect installers and checksums
+        if: ${{ !cancelled() }}
+        env:
+          SMOKE_OUTCOME: ${{ steps.smoke.outcome }}
+          INSTALLERS_OUTCOME: ${{ steps.installers.outcome }}
+          SMOKE_REQUIRED: ${{ matrix.smoke_required }}
+          MATRIX_ID: ${{ matrix.id }}
+        run: |
+          set -euo pipefail
+          out="release-out"
+          mkdir -p "$out"
+          shopt -s nullglob
+          for f in dist/*.exe dist/*.dmg dist/*.AppImage dist/*.deb; do cp "$f" "$out/"; done
+          ls -l "$out"
+          [ -n "$(ls -A "$out")" ] || { echo "::error::no installers were produced"; exit 1; }
+          cd "$out"
+          if command -v sha256sum >/dev/null 2>&1; then sum() { sha256sum "$@"; }; else sum() { shasum -a 256 "$@"; }; fi
+          sum * > "SHA256SUMS-$MATRIX_ID.txt"
+          printf 'platform=%s\nsmoke_outcome=%s\ninstallers_outcome=%s\nsmoke_required=%s\n' "$MATRIX_ID" "$SMOKE_OUTCOME" "$INSTALLERS_OUTCOME" "$SMOKE_REQUIRED" > "smoke-$MATRIX_ID.txt"
+          {
+            echo "### $MATRIX_ID"
+            echo "- Packaged smoke test: **$SMOKE_OUTCOME**, installer verification: **$INSTALLERS_OUTCOME** (required: $SMOKE_REQUIRED)"
+            echo '```'; cat "SHA256SUMS-$MATRIX_ID.txt"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload installers
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installers-${{ matrix.id }}
+          path: release-out/*
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload smoke failure traces
+        if: ${{ failure() || steps.smoke.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: smoke-failures-${{ matrix.id }}
+          path: test-results-packaged/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  validate:
+    name: Validate and bundle
+    needs: [prepare, build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Enable pnpm (version from packageManager)
+        shell: bash
+        run: |
+          # Shims go in their own directory: the Windows runner's preinstalled Node dir would otherwise
+          # hold them, and they would run pnpm with that older Node instead of the one setup-node installs.
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          # No package cache for tag builds: a cache written by a pull request run must not feed a release (SEC-RC-07).
+          cache: ${{ github.ref_type != 'tag' && 'pnpm' || '' }}
+
+      - name: Download platform artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: installers-*
+          path: incoming
+          merge-multiple: true
+
+      - name: Check expected artifacts, checksums and smoke status
+        run: |
+          set -euo pipefail
+          mkdir -p bundle
+          cd incoming
+          ls -l
+          expect_one() {
+            local count
+            count="$(find . -maxdepth 1 -type f -name "$1" | wc -l)"
+            if [ "$count" -ne 1 ]; then echo "::error::expected exactly one file matching '$1', found $count"; exit 1; fi
+          }
+          expect_one "NecroAmp-Setup-$VERSION-win-x64.exe"
+          expect_one "NecroAmp-$VERSION-win-x64-portable.exe"
+          expect_one "NecroAmp-$VERSION-mac-arm64.dmg"
+          expect_one "NecroAmp-$VERSION-mac-x64.dmg"
+          expect_one "NecroAmp-$VERSION-linux-x64.AppImage"
+          expect_one "*$VERSION*.deb"
+          # Each platform checksum file must verify the files it covers.
+          for sums in SHA256SUMS-*.txt; do
+            echo "Verifying $sums"
+            sha256sum -c "$sums"
+          done
+          # No file may be left out of the combined checksum list.
+          for f in *.exe *.dmg *.AppImage *.deb; do
+            # sha256sum on the Windows runner writes "hash *name" (binary marker); accept both forms.
+            awk -v f="$f" '{ n = $2; sub(/^\*/, "", n); if (n == f) found = 1 } END { exit !found }' SHA256SUMS-*.txt \
+              || { echo "::error::$f is not covered by any checksum file"; exit 1; }
+          done
+          cat SHA256SUMS-*.txt | LC_ALL=C sort -k2 > ../bundle/SHA256SUMS.txt
+          cp -- *.exe *.dmg *.AppImage *.deb ../bundle/
+          cp smoke-*.txt ../bundle/
+          cd ../bundle
+          sha256sum -c SHA256SUMS.txt
+          # Smoke results: a required platform that did not pass fails the run.
+          if grep -q 'smoke_required=true' smoke-*.txt; then
+            for f in smoke-*.txt; do
+              if grep -q 'smoke_required=true' "$f" && ! { grep -q 'smoke_outcome=success' "$f" && grep -q 'installers_outcome=success' "$f"; }; then
+                echo "::error::required packaged smoke test or installer verification did not pass in $f"; exit 1
+              fi
+            done
+          fi
+
+      - name: Dependency inventory (production dependencies)
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm list --prod --depth Infinity --json > bundle/dependency-inventory.json
+          pnpm licenses list --prod --json > bundle/dependency-licenses.json
+
+      # CycloneDX 1.6 SBOM of the production dependencies plus the Electron runtime. The serial number derives from the
+      # source commit (the pull request head SHA on pull_request events) and the timestamp from SOURCE_DATE_EPOCH, so the
+      # same commit always yields the same file. The generator validates the document against the CycloneDX schema.
+      - name: Generate SBOM (CycloneDX 1.6 JSON)
+        env:
+          SBOM_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          SOURCE_DATE_EPOCH: ${{ needs.prepare.outputs.source_date_epoch }}
+        run: node scripts/generate-sbom.mjs bundle/sbom.cdx.json
+      - name: Write release metadata, checksums and notes
+        env:
+          COMMIT: ${{ github.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          SOURCE_DATE_EPOCH: ${{ needs.prepare.outputs.source_date_epoch }}
+        run: |
+          set -euo pipefail
+          cp "docs/release/RELEASE_NOTES-$VERSION.md" bundle/RELEASE_NOTES.md
+          PNPM_VERSION="$(pnpm --version)" node scripts/write-release-metadata.mjs bundle
+          cat bundle/release-metadata.json
+      # Fails the job unless the bundle holds the six installers and the SBOM, SHA256SUMS.txt and release-metadata.json
+      # agree with the real files, and the metadata and the SBOM name the exact source commit.
+      - name: Verify bundle (checksums, metadata, SBOM)
+        env:
+          EXPECTED_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          (cd bundle && sha256sum -c SHA256SUMS.txt)
+          node scripts/verify-release-bundle.mjs bundle
+          {
+            echo "### Release bundle for $TAG"
+            echo "Source commit: \`$EXPECTED_COMMIT\`. Bundle is built and verified. **Not published.** Follow docs/release/release-process.md to publish."
+            echo '```'; cat bundle/SHA256SUMS.txt; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload release bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-bundle-${{ needs.prepare.outputs.version }}
+          path: bundle/*
+          retention-days: 30
+          if-no-files-found: error
+  # Measurement only (ADR 0016 follow-up): builds the linux-x64 unpacked app twice from this commit and compares SHA-256 of
+  # out/, app.asar and every unpacked file. It is not part of "validate" and cannot fail the run (continue-on-error). The
+  # result is uploaded as a JSON report and quoted in docs/release/release-process.md; it says nothing about installers.
+  reproducibility:
+    name: Measure reproducibility (linux-x64 unpacked, twice)
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    continue-on-error: true
+    env:
+      SOURCE_DATE_EPOCH: ${{ needs.prepare.outputs.source_date_epoch }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Enable pnpm (version from packageManager)
+        run: |
+          mkdir -p "$RUNNER_TEMP/corepack-bin"
+          corepack enable --install-directory "$RUNNER_TEMP/corepack-bin"
+          echo "$RUNNER_TEMP/corepack-bin" >> "$GITHUB_PATH"
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+          # No package cache for tag builds: a cache written by a pull request run must not feed a release (SEC-RC-07).
+          cache: ${{ github.ref_type != 'tag' && 'pnpm' || '' }}
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Download Electron binary
+        run: pnpm exec install-electron
+      - name: Build twice and compare
+        run: node scripts/check-reproducibility.mjs --report reproducibility-report.json
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reproducibility-report
+          path: reproducibility-report.json
+          retention-days: 30
+          if-no-files-found: warn

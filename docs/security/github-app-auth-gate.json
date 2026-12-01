@@ -1,0 +1,38 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    {
+      "id": "GA-01",
+      "severity": "LOW",
+      "location": "src/main/github/github-service.ts:215,274",
+      "summary": "A 401 for a token captured before an await can expire a newer session (sign-out then sign-in during an in-flight request). Forced re-login only.",
+      "fix": "Track an auth generation with the token and call markExpired only if it matches; add a test.",
+      "owner": "desktop-engineer"
+    },
+    {
+      "id": "GA-02",
+      "severity": "LOW",
+      "location": "src/main/github/auth/device-flow.ts:93-99; auth-service.ts signOut",
+      "summary": "Sign-out does not revoke at GitHub. If the App has token expiration disabled, a copied token stays valid until revoked.",
+      "fix": "Confirm token expiration is enabled on the App; document in UI, README and SECURITY.md that sign-out does not revoke and where to revoke.",
+      "owner": "maintainer, release-engineer"
+    },
+    {
+      "id": "GA-03",
+      "severity": "LOW",
+      "location": "docs/testing/github-app-device-flow-validation.md (Gaps to close before release)",
+      "summary": "Private repo boundary, revocation, real expiry, normal packaged build sign-in, macOS and Linux were not observed live. Runtime evidence uses the harness build.",
+      "fix": "Run the five manual checks or record them as accepted residual risk; do not claim them verified.",
+      "owner": "qa-engineer, maintainer"
+    },
+    {
+      "id": "GA-04",
+      "severity": "INFO",
+      "location": "src/main/github/auth/auth-service.ts restore()",
+      "summary": "Restored token is trusted until first use. Consistent with ADR 0012.",
+      "fix": "None.",
+      "owner": "none"
+    }
+  ],
+  "reviewDoc": "c:/Users/hberm/Desktop/necroamp/docs/security/github-app-auth-review.md"
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>NecroAmp icon</title>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#14261c"/>
+      <stop offset="1" stop-color="#050807"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#5dff9a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#5dff9a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="48" y="48" width="928" height="928" rx="176" fill="url(#bg)"/>
+  <rect x="48" y="48" width="928" height="928" rx="176" fill="none" stroke="#2f4a3a" stroke-width="24"/>
+  <circle cx="512" cy="512" r="400" fill="url(#glow)"/>
+  <!-- gothic arch frame -->
+  <path d="M232 832 V470 C232 300 372 192 512 192 C652 192 792 300 792 470 V832" fill="none" stroke="#5dff9a" stroke-width="56" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- play triangle -->
+  <path d="M424 400 L644 512 L424 624 Z" fill="#5dff9a" stroke="#5dff9a" stroke-width="40" stroke-linejoin="round"/>
+  <!-- equalizer bars -->
+  <rect x="332" y="716" width="68" height="116" rx="12" fill="#5dff9a"/>
+  <rect x="478" y="680" width="68" height="152" rx="12" fill="#5dff9a"/>
+  <rect x="624" y="740" width="68" height="92" rx="12" fill="#5dff9a"/>
+</svg>

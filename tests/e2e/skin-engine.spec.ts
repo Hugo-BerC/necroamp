@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { launchApp, makeUserData, shutdownApp, test, expect } from './fixtures/launch';
+import { firstWindow, launchApp, makeUserData, shutdownApp, test, expect } from './fixtures/launch';
 import {
   SKIN_IDS,
   SKIN_NAMES,
@@ -139,6 +139,10 @@ test.describe('File menu and playback', () => {
     app,
     page,
   }) => {
+    test.skip(
+      process.platform === 'darwin',
+      'macOS has no in-app menu bar (ADR 0009); the native menu is covered by the native View > Skin test',
+    );
     await waitForSkin(page, 'foundation');
     await loadAndPlay(app, page);
     await page.getByRole('menuitem', { name: 'File', exact: true }).click();
@@ -163,6 +167,7 @@ test.describe('runtime skin switching', () => {
   });
 
   test('switches through every bundled skin with the in-app View menu', async ({ page }) => {
+    // On macOS the helper uses the native menu, the only menu there.
     await waitForSkin(page, 'foundation');
     for (const id of ['analog-1984', 'foundation', 'morgul-revenant'] as const) {
       await switchSkinViaMenu(page, id);
@@ -188,6 +193,10 @@ test.describe('runtime skin switching', () => {
   test('switches with the Skins picker dialog and lists every skin with identity', async ({
     page,
   }) => {
+    test.skip(
+      process.platform === 'darwin',
+      'macOS has no in-app menu bar (ADR 0009); the native menu is covered by the native View > Skin test',
+    );
     await waitForSkin(page, 'foundation');
     await page.getByRole('menuitem', { name: 'View', exact: true }).click();
     await page.getByRole('menuitem', { name: 'Skins…' }).click();
@@ -252,7 +261,7 @@ test.describe('preference persistence and fallback', () => {
     const userData = makeUserData();
     const first = await launchApp(userData);
     try {
-      const page = await first.app.firstWindow();
+      const page = await firstWindow(first.app);
       await waitForSkin(page, 'foundation');
       await switchSkinViaMenu(page, 'analog-1984');
       await expect.poll(() => existsSync(prefFile(userData))).toBe(true);
@@ -424,6 +433,10 @@ test.describe('keyboard navigation and focus indicators', () => {
   }
 
   test('the in-app menu bar follows the WAI-ARIA menubar keys', async ({ page }) => {
+    test.skip(
+      process.platform === 'darwin',
+      'macOS has no in-app menu bar (ADR 0009); the native menu is covered by the native View > Skin test',
+    );
     await waitForSkin(page, 'foundation');
     await page.getByRole('menuitem', { name: 'File', exact: true }).focus();
     await page.keyboard.press('ArrowRight');
@@ -477,6 +490,16 @@ test.describe('accessibility scan per skin', () => {
       await button(page, 'Add files').click();
       await expect(page.locator('[data-part="playlist-count"]')).toHaveText('3 tracks');
       if (id !== 'foundation') await switchSkinViaMenu(page, id as SkinId);
+      // Axe samples computed colors; let the skin-switch CSS transitions settle so it never reads a
+      // blend. Looping animations never finish and a cancelled one rejects, so neither is awaited.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => undefined)),
+        ),
+      );
       const results = await new AxeBuilder({ page })
         .setLegacyMode(true)
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
@@ -487,6 +510,7 @@ test.describe('accessibility scan per skin', () => {
           id: v.id,
           impact: v.impact,
           nodes: v.nodes.map((n) => n.target.join(' ')).slice(0, 6),
+          detail: v.nodes.flatMap((n) => n.any.map((a) => a.message)).slice(0, 6),
         }));
       test.info().annotations.push({
         type: 'axe',

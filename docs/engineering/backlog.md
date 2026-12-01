@@ -73,7 +73,7 @@ F-1 and F-2 are corrected in code with regression tests (accepted by the human).
 Source: `docs/architecture/review-desktop-foundation-final-dispositions.md`. Open items from the final quality review (V-IDs) and the architecture gate (A-IDs, `docs/architecture/desktop-foundation-architecture-gate.md`).
 | ID | Owner | Item | Trigger |
 |---|---|---|---|
-| V-4 | release-engineer, security-reviewer | Fuses, ASAR integrity, `electron-builder.yml`, F-3 reassessment. | Before first packaging or public release. |
+| V-4 | release-engineer, security-reviewer | Fuses, ASAR integrity, `electron-builder.yml`, F-3 reassessment. | Before first packaging or public release. F-3 reassessed: accepted permanently for packaged builds (ADR 0017, Proposed). Fuse and ASAR evidence for all platforms: FEAT-002. |
 | V-5 | release-engineer | Add CI (matrix, SHA-pinned actions, least-privilege `permissions:`, `--frozen-lockfile`, YAML lint). Verify macOS and Linux install, build, unit and E2E. | Next phase. |
 | V-6 | desktop-engineer | Navigation guards: allow only the entry URL, not any same-origin URL. | When routing or the Skin Engine adds origins. |
 | V-8 | desktop-engineer, release-engineer | Add `package` script with `--publish never`. | When `electron-builder.yml` exists. |
@@ -83,7 +83,7 @@ Source: `docs/architecture/review-desktop-foundation-final-dispositions.md`. Ope
 | V-15 | qa-engineer | Audio decode tests (MP3, WAV, FLAC, OGG) and property tests (equalizer, skin manifest, playlist, metadata, time formatting). | Mandatory when each feature lands. |
 | V-16 | orchestrator, security-reviewer | Create `docs/assets.md` and list the screenshot. | Before any bundled asset is added. |
 | V-2 | human | Confirm the tooling ownership assignment (`shared-ownership-policy.md` section 5). | Next human review. |
-| T8.6 | human | No human confirmation of the Desktop Foundation final approval exists. Decide whether to give one. | Before relying on Desktop Foundation as accepted. |
+| T8.6 | human | No human confirmation of the Desktop Foundation final approval exists. Decide whether to give one. The human authorizing the GitHub App in the device flow run is not this approval. | Before relying on Desktop Foundation as accepted. Unconfirmed. |
 | A-1, A-3, A-4 | necro-architect | Documentation drift items from the architecture gate (ADR 0005 F-5 addendum; steering open decisions 1, 8, 9 still marked open). | Next steering or ADR edit. |
 | A1 | human | Manual agent-skill activation test (carried from Phase 03). | Open. |
 ## Audio Engine (PR #7): accepted limitations and follow-ups
@@ -170,15 +170,77 @@ Source: `docs/security/necrogit-security-review.md` (APPROVED, no Critical, High
 |---|---|---|---|---|---|
 | NG-01 | Low | github-engineer | `transport/destinations.ts` | The allow-list admits any GET under `/repos/` and the whole `/user` subtree. Narrow it to the exact shapes built in `endpoints.ts`. | Open. Defense in depth, main builds every URL today. |
 | NG-02 | Low | desktop-engineer | `github-service.ts` `resolveExternal`, `external-link.ts` | Any `github.com` URL from a README opens without a confirm. Confirm when the path is outside the open repository and show the full URL. | Open. |
-| NG-03 | Low | desktop-engineer | `index.ts`, `github/config.ts` | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Read it only when `!app.isPackaged`. | Open. |
+| NG-03 | Low | desktop-engineer | `index.ts`, `github/config.ts` | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Read it only when `!app.isPackaged`. | Fixed in code: `clientIdEnv(env, isPackaged)` in `github/config.ts`, unit tested; packaged builds ignore the variable. `BUILT_IN_CLIENT_ID` is now the public NecroAmp GitHub App ID, and a packaged build (harness) used it in the live run with the variable ignored by design. ADR 0017 (Proposed, human acceptance pending). |
 | NG-04 | Low | github-engineer, desktop-engineer | token size limits | Device-flow schema accepts 2048 characters, token store 512. Use one shared maximum. | Open. Latent, current GitHub tokens are shorter. |
 | NG-05 | Low | frontend-engineer | `highlight.ts`, `markdown.ts` | Shiki and `marked` run on the renderer thread. A crafted file can stall the UI briefly. | Open, accept or lower the Markdown bound. |
 | NG-06 to NG-08 | Info | orchestrator, desktop-engineer, frontend-engineer | residual risk, dialog queueing, bidi controls | See the security review. | Open, optional. |
 | NGB-1 | Medium | necro-architect, frontend-engineer | skin schema | The skin schema cannot carry NecroGit tokens, and the workspace ignores skin surfaces, frames and icons (`docs/design/necrogit-skins.md`). The workspace uses base tokens only. | Open. Needs a schema extension and a renderer change. |
-| NGB-2 | Medium | human | ADRs 0011 to 0014 | All four are still Proposed and await human confirmation (open decisions 2, 13, 16). | Open. |
-| NGB-3 | Medium | human | real authentication | No GitHub App is registered. Device flow, token persistence and private repository access are validated only with mocks. Follow `docs/engineering/github-auth-setup.md`. | Open. Live and human validation not done. |
+| NGB-2 | Medium | human | ADRs 0011 to 0014 | All four are still Proposed and await human confirmation (open decisions 2, 13, 16). The live run used the device flow of ADR 0012 but is not human acceptance of the ADR. | Open. Unconfirmed. |
+| NGB-3 | Medium | human | real authentication | The NecroAmp GitHub App is registered (client ID `Iv23lion6tLtCujLgv1X`, built in). A real device flow, authenticated browsing, Actions retrieval, encrypted storage, restart persistence and sign-out were observed on Windows in a dev build and a packaged test-harness build, with the human authorizing the app (`docs/testing/github-app-device-flow-validation.md`). Not observed live: private repository boundary, revocation on GitHub, token expiry and refresh, sign-in on the normal packaged build, macOS and Linux. Review: `docs/security/github-app-auth-review.md` (APPROVED, GA-01 to GA-03 Low). | Partly validated. The five gaps stay open and the human has not accepted this item. |
 | NGB-4 | Low | qa-engineer | e2e | `lifecycle.spec.ts` crash-policy probe failed once under full-suite load ("Render frame was disposed"). The probe now treats that error as not ready and polls again. | Fixed in this milestone. |
 | NGB-5 | Low | qa-engineer | unit tests | `highlight.test.ts` and `shell-a11y.test.tsx` failed once under full-suite load and are timing-sensitive. | Open, not changed. |
 | NGB-6 | Info | human | notifications | Optional audio notifications for Actions events were not implemented. | Open. |
 | NGB-7 | Info | release-engineer | dependency licenses | Licenses and advisories of new transitive packages (`@shikijs/*`, `oniguruma-to-es`, `hast-util-to-html`, `@octokit/*`) were not checked. Re-run `pnpm audit` before release. | Open. |
 | NGB-8 | Low | qa-engineer | e2e | qualizer-audio.spec.ts (analyser level) failed once in one full run and passed alone and in the next full run. Load-sensitive, not changed. | Open. |
+
+## CI/CD and packaging (PR #12, `feature/ci-cd-packaging`)
+Sources: `docs/release/*`, `docs/testing/packaged-smoke-report.md`, ADR 0015, ADR 0016, `.kiro/specs/ci-cd-packaging/`. Nothing here records human acceptance. No merge, tag or Release was done.
+
+### Closed in this milestone
+| ID | Item | Evidence |
+|---|---|---|
+| V-5 | CI added (matrix, SHA-pinned actions, `permissions`, frozen install) | CI run 46457758578 green on head 268e079. YAML lint (F2) still open. |
+| V-8 | `package` script with `--publish never` | `package.json`. |
+| SK-09 | Skins packaged as `extraResources` | Packaged smoke tests 2 and 6 (Windows x64). |
+| V-12, AUD-3 | Symlink tests on CI runners | macOS run 46440402895: 0 skipped symlink tests. Linux and Windows counts not recorded. |
+| PK-3 | `test:e2e:packaged` script | Resolved. |
+| F-7 / V-4 (partly) | Fuses and ASAR integrity configured and read from the binary | Windows x64 only (11 of 11). F12 opens no DevTools. |
+
+### Open
+| ID | Severity | Owner | Item | Status |
+|---|---|---|---|---|
+| PK-1 | Low | desktop-engineer, security-reviewer, human | Packaged build honors `--remote-debugging-port`; the packaged harness depends on it. | Fixed in code: `evaluateSwitchPolicy` rejects debug and sandbox-disabling switches in packaged builds (exit 78) unless the asar `package.json` carries `necroampTestHarness` (harness build only). Tested on the shipped binary. Measured pre-exit behavior in ADR 0017 (Proposed, human acceptance pending). |
+| PK-2 | Info | desktop-engineer | Packaged build honors `--user-data-dir` (standard Chromium). | Accepted by design (ADR 0017, Proposed): moves only the invoking user's own data and is needed for test isolation. Human acceptance pending. |
+| PK-4 | Low | qa-engineer | macOS packaged static tests (fuses offset -1, asar/skins layout) assume the win/linux layout. mac-arm64 and mac-x64 packaged smoke jobs fail (non-required). | Resolved (FEAT-002): layout resolver `tests/e2e-packaged/layout.ts`; Release build run 46511597029 green on mac-arm64 and mac-x64 with the smoke gate required. Making the checks required status checks in branch protection is a repository setting only a human can change. |
+| PK-5 | Medium | qa-engineer, human | Installers unverified: NSIS install/uninstall, portable, macOS DMG launch, AppImage sandbox, DEB install. Only Windows x64 `win-unpacked` was run. | Mostly resolved (FEAT-002): `scripts/verify-installers.mjs` runs NSIS silent install and uninstall, portable, DMG, AppImage and DEB checks in Release build run 46511597029 (all green). Not automated: SmartScreen and Gatekeeper prompts, shortcuts, DEB install through a package manager. |
+| F-3 | Low | desktop-engineer, security-reviewer | `app://` TOCTOU reassessment, mandatory before first public release. | Reassessed: accepted permanently for packaged builds (renderer served from inside `app.asar`). `media://` keeps a same-user residual. ADR 0017 (Proposed, human acceptance pending). |
+| NG-03 | Low | desktop-engineer | Packaged builds honor `NECROAMP_GITHUB_CLIENT_ID`. Product frozen. | Fixed in code, see the NG-03 row above. |
+| NGB-7 | Info | release-engineer | `pnpm audit` and license check before tagging. | Open. |
+| F2 | Low | release-engineer | YAML lint in CI. | Open. |
+| A9 | Low | release-engineer | macOS x64 built on a native `macos-15-intel` runner (run 46457758609); launch unverified. | Open. |
+| V-16 | Low | orchestrator | `docs/assets.md` for icons and skins; existence not verified. | Open. |
+| CI-1 | Info | release-engineer | macOS runner "not acquired" twice on run 46443210074; later runs fine. | Watch. |
+| CI-2 | Info | release-engineer | `kiro-review.yml` not run on GitHub (needs `KIRO_API_KEY`). | Open. |
+| CFG-1 | Low | orchestrator, human | Builder config is in `package.json` `build`; steering names `electron-builder.yml`. | Needs human decision. |
+| D10-12 | human | human | Open decisions 10 (auto-update omitted), 11 (Windows unsigned, macOS ad-hoc), 12 (AppImage + DEB) proposed in ADR 0015 and 0016. | Needs human decision. |
+| REL-1 | human | human | Merge PR #12, tag `v1.0.0-beta.1`, create the Release. | Not authorized. |
+| H-PKG-1 | human | human | Human acceptance of packaged builds, audio, skins and NecroGit (H-AUD-1, H-SKIN-1 to 4, NGB-2, NGB-3, T8.6). | Unconfirmed. Not marked passed. |
+
+### RC closure (PR #12, validated head 7630ae0; evidence in `docs/release/final-report.md`)
+| ID | Status | Evidence |
+|---|---|---|
+| RR-1 fuses and contents on macOS and Linux | Closed | Release build run 46601174965: packaged smoke success on all four platforms (`smoke_required=true`). |
+| RR-2 ASAR tamper test | Closed (Windows, macOS); Linux not applicable | Header and file content tamper tests with controls; local Windows 22 passed, macOS in run 46601174965. Electron does not enforce ASAR integrity on Linux. |
+| RR-3 Kiro CLI install | Closed for version and script hash; payload hash open (SEC-RC-08) | `kiro-review.yml` pins 3.7.1 and the script SHA-256. The workflow has never run (no secret, human). |
+| RR-4 | Closed in code, human acceptance pending | PK-1, PK-2, NG-03, ADR 0017 (Proposed). |
+| RR-5 unsigned builds | Accepted for the beta, human decision 11 open | `signing-assessment.md`. |
+| PK-1, NG-03 | Fixed. SEC-RC-01 (single-dash and slash forms) fixed in `d4b2479` | Unit, property and shipped-binary tests. |
+| PK-2, F-3 | Accepted by design, ADR 0017 Proposed, human acceptance pending | ADR 0017. |
+| minimatch, cross-spawn advisories | Fixed by pnpm overrides (dev tooling only) | `pnpm audit` and `audit --prod` clean at 7630ae0; CI Dependency audit success. |
+| PK-4, PK-5 | Closed as stated above | Run 46601174965. NSIS, DMG, AppImage and DEB were verified in CI only, not by hand. |
+| SEC-RC-02 | Open (Low) | Proxy switches and an allowlist not added; would change behavior behind proxies. |
+| SEC-RC-03 | Open (Low) | Top-level code runs after `app.exit(78)`; 10 ms port polling not done. |
+| SEC-RC-05 | Open (Low) | macOS Electron and Chromium notice file location not asserted. |
+| SEC-RC-08 | Open (Low) | Kiro CLI package hash not recorded. |
+| SEC-RC-09 | Open (Info, human) | Artifact attestations need a human decision on `id-token` and `attestations: write`. |
+| SBOM | Done | `sbom.cdx.json` CycloneDX 1.6, 72 components. No hashes, no Chromium or Node components. |
+| REL-1, H-PKG-1, ADR acceptance, GitHub App, branch protection, signing | Human, unchanged | Not authorized or unconfirmed. |
+| TEST-1 | Open (Low) | One renderer test (keyboard navigation in the app shell) failed once in `test:coverage` locally and passed on rerun; cause not captured. |
+
+### GitHub App authentication follow-ups (review GA-01 to GA-03)
+
+| ID | Severity | Owner | Item | Status |
+|---|---|---|---|---|
+| GA-01 | Low | desktop-engineer | A 401 for a token captured before an await can expire a newer session (sign-out then sign-in during an in-flight request). Track an auth generation. | Open. Forced re-login only. |
+| GA-02 | Low | maintainer | Confirm token expiration is enabled on the GitHub App. Sign-out does not revoke at GitHub. | Open. Documented in README and known limitations. |
+| GA-03 | Low | qa-engineer, maintainer | Run or accept the five live gaps listed under NGB-3. | Open. Not claimed as verified. |

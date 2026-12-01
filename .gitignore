@@ -162,3 +162,11 @@ vite.config.ts.timestamp-*
 # Test output
 /test-results/
 /playwright-report/
+
+test-results-packaged/
+
+# Harness build (PK-1, ADR 0017)
+/dist-harness/
+
+# Reproducibility measurement scratch directory (scripts/check-reproducibility.mjs)
+/dist-repro/

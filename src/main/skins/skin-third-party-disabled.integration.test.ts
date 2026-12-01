@@ -102,7 +102,8 @@ function build(prefFile: string) {
 }
 
 beforeEach(async () => {
-  base = await fs.mkdtemp(path.join(os.tmpdir(), 'necroamp-tp-'));
+  // realpath: on macOS tmpdir() is under the /var -> /private/var symlink and the service reports real paths.
+  base = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'necroamp-tp-')));
   builtin = path.join(base, 'resources', 'skins');
   userData = path.join(base, 'userData');
   touched = [];

@@ -410,3 +410,100 @@ Ruled out, with evidence:
 
 - **Live smoke test:** run from the developer machine against public data. It is not part of CI.
 - **Acceptance:** human acceptance of the fix is pending.
+
+
+## 2026-11-30: Hooks review and MCP/Powers inventory (PR #12, feature/ci-cd-packaging)
+
+### Hooks
+- **Schema check:** both files in `.kiro/hooks/` match the documented v1 schema (`version`, `hooks[].name/trigger/matcher/action`), using Kiro's `PostTaskExec` and `PostFileSave` trigger names. No schema change was needed.
+- **Problem found:** every hook was enabled by default (`enabled` was absent). `ipc-security-check` would start a model call on each save under `src/shared/ipc` or `src/preload`. The three `post-task-quality` hooks included the full `vitest run`, with no timeout.
+- **Change:** exactly one hook is now enabled, `post-task-quality-typecheck`. Its trigger is `PostTaskExec`, so it fires when a spec task completes. It never fires on file saves and cannot trigger itself. Its action is the command `pnpm run --if-present typecheck` (`tsc -b`), with a 300 s timeout. `post-task-quality-lint`, `post-task-quality-test` and `ipc-security-check` are set to `enabled: false`. Their definitions stay in place for later use.
+- **Execution evidence (action only, not the trigger):** I ran the enabled hook's command by hand from the repository root with `pnpm.cmd run --if-present typecheck`. It printed `tsc -b`, exited 0 and took 1 s (started 2026-11-30T17:34:47+01:00, incremental build). That shows the hook's action works in this workspace. Kiro did **not** fire the hook. `PostTaskExec` fires only when a spec task finishes inside a Kiro session, and this session cannot produce that event. Status: **configured, trigger not fired; action verified manually.**
+
+### MCP and Powers
+| Item | Status | Detail |
+|---|---|---|
+| Workspace MCP (`.kiro/settings/mcp.json`) | Not configured | File does not exist. |
+| User MCP (`~/.kiro/settings/mcp.json`) | Not configured | File does not exist. |
+| `kiro-cli mcp list` | Attempted, succeeded | Lists the `kiro_default`, `kiro_help` and `kiro_planner` agents, each with no MCP servers. |
+| Installed Powers | Not installed | `~/.kiro/powers` holds only `registries/`. `kiro-cli powers list` is not a valid subcommand in 3.7.1. |
+| Use of MCP or Powers in this task | Not used | Nothing was configured and no part of the task needed one. A GitHub MCP server would only duplicate `gh`, which is already authenticated. |
+
+## 2026-11-30: CI/CD and packaging milestone (PR #12, feature/ci-cd-packaging)
+
+### What was done
+- **Workflows:** a CI workflow on Windows, macOS and Linux, a non-publishing release workflow (`prepare`, `build` matrix, `validate`) and a read-only `kiro-review.yml`. Details: `docs/release/release-process.md`.
+- **Packaging:** electron-builder 26.18.0, inline `build` block. NSIS and portable (win x64), DMG (arm64, x64), AppImage and DEB (linux x64). Skins as `extraResources`. Fuses and ASAR integrity on.
+- **Packaged smoke suite:** `tests/e2e-packaged/` drives the real executable over CDP. 11 passed, 0 failed on Windows x64 (`docs/testing/packaged-smoke-report.md`).
+- **Governance:** spec `.kiro/specs/ci-cd-packaging`, ADR 0015 (packaging), ADR 0016 (release and updates), backlog section "CI/CD and packaging". All ADRs are Proposed.
+
+### Kiro features used
+| Feature | Use |
+|---|---|
+| Custom agents | release-engineer, qa-engineer, necro-architect and security-reviewer split the work by write scope. |
+| Steering | `tech.md` CI/CD rules and kiroween rules 10, 11, 13 constrained the workflows (SHA pins, no publish, no merge). |
+| Specs | `ci-cd-packaging` (requirements, design, tasks). |
+| Skills | `cross-platform-packaging`. |
+| Kiro CLI headless | `scripts/kiro-review.mjs packaging` ran locally: exit 0, the read-only trust list held (3 shell attempts denied). Findings were advisory and checked against the real asar (`docs/kiroween/kiro-cli.md`). The GitHub workflow run is pending (needs `KIRO_API_KEY`). |
+| Hooks, MCP, Powers | See the hooks entry above. No MCP server or Power was used. |
+
+### CI evidence
+- Remediation: failed run 46420178725 (head a416ff2), green run 46440402895 (head e6c5990). Fixes: corepack shims put pnpm on Node 22 on Windows; macOS tmpdir realpath; macOS symlink gate; Linux microphone test; lint globals for `scripts/*.mjs`; macOS native View > Skin menu in e2e; rate-limit test teardown.
+- Release rehearsal through a `pull_request` trigger (dispatch returned HTTP 404 because the workflow was not on the default branch): run 46457758609 green on head 268e079, 6 jobs, `published=false`. CI run 46457758578 green on the same head. Earlier failures (linux artifact naming, duplicate mac DMGs, checksum-line format, one transient Electron download error) were fixed in 57905bf, 048354c, 268e079.
+- Rehearsal artifacts: local SHA-256 of all 6 installers matched `SHA256SUMS.txt`. Windows exes are `NotSigned` (observed). macOS ad-hoc and Linux unsigned come from config and workflow metadata, not from a host check.
+
+### Limits of this entry
+- **Not done:** merge, tag, GitHub Release, signing, notarization, auto-update. None is authorized.
+- **Not verified:** macOS and Linux packaged launch (macOS packaged smoke jobs failed on a layout assumption, PK-4), installer install and uninstall, AppImage sandbox, audibility, native menu of the packaged build.
+- **Acceptance:** human acceptance of audio, skins, NecroGit and the packaged builds is pending. ADRs 0007 to 0016 are Proposed with no human confirmation.
+
+## 2026-12-01: RC closure Kiro capability evidence (PR #12, feature/ci-cd-packaging)
+
+Scope: only capabilities without earlier execution evidence. Earlier entries are not repeated. Everything here is off the release critical path, and a blocked item does not fail the release.
+
+| Capability | Status | Evidence | Limit |
+|---|---|---|---|
+| Custom agents | succeeded (earlier) | Sections 4, 10 and the CI/CD milestone entry. `.kiro/agents/` used by release-engineer, qa-engineer, necro-architect, security-reviewer. | Not repeated. |
+| Agent skills | succeeded (earlier) | Section 11 activation smoke tests; `cross-platform-packaging` used in PR #12. | Not repeated. |
+| Steering | succeeded (earlier) | `.kiro/steering/` constrained the PR #12 workflows (SHA pins, no publish, no merge). | Not repeated. |
+| Specs | succeeded (earlier) | `.kiro/specs/ci-cd-packaging`. | Not repeated. |
+| Workflows | succeeded (earlier) | Three workflows recorded in sections 11, 12 and this release run. | Not repeated. |
+| Property-based testing | succeeded (earlier) | `*.property.test.ts` files run by `pnpm test` (fast-check). | Not repeated. |
+| Kiro CLI headless | succeeded (earlier) | `node scripts/kiro-review.mjs packaging`: exit 0 (2026-11-30). | The GitHub `kiro-review.yml` run has not happened (needs `KIRO_API_KEY`, a human step). |
+| MCP | **succeeded** | `.kiro/settings/mcp.json` adds one server, `repo-files` (`@modelcontextprotocol/server-filesystem@2.4.1`, pinned, official `modelcontextprotocol/servers` repository, npm license field "SEE LICENSE IN LICENSE", not read here), allowed directory `docs/release` only, no env vars or tokens. `kiro-cli mcp list` showed `repo-files npx`; `kiro-cli mcp status --name repo-files` exit 0. Then `kiro-cli chat --v3 --no-interactive --require-mcp-startup --trust-workspace --trust-tools=@repo-files/list_directory,@repo-files/read_text_file,@repo-files/read_file "<read-only prompt>"`: exit 0. The agent called `@repo-files/list_directory` and `@repo-files/read_text_file`, listed 16 files in `docs/release` and quoted claims in `known-limitations.md` that cite run 46457758609. | Task was a small read-only review. The server also exposes write tools; they were not in `--trust-tools`, so a write would have been denied in non-interactive mode. The server was fetched by `npx` on first use; npm publisher was not verified beyond the registry maintainer list (Model Context Protocol maintainers). A GitHub MCP server was not used: it needs a token and would duplicate `gh`. |
+| Powers | **blocked** (not installed) | `kiro-cli powers install <name or path>` exists in 3.7.1; `~/.kiro/powers/registries` is empty. The Kiro docs (https://kiro.dev/docs/powers/, fetched 2026-12-01) list curated Powers for Datadog, Dynatrace, Figma, Neon, Netlify, Postman, Supabase, Stripe, Strands SDK and AWS Aurora. None fits this repository, and each needs a third-party account or credentials. | No unvetted community Power was installed. No Power was used. |
+| Cloud sessions | **blocked** | `kiro-cli chat --v3 --no-interactive --cloud --repo Hugo-BerC/necroamp "<read-only review prompt>"`: exit 1 after about 5 s, no session created. Exact error: `Attaching a repository (--repo) requires a connected source provider. Connect one at https://app.kiro.dev/settings/general, then re-run.` `kiro-cli whoami`: logged in with Builder ID. | Needs a human to connect a source provider in the Kiro web settings. A cloud session without `--repo` would start with an empty sandbox and prove nothing about this repository, so it was not run. No workaround was attempted. |
+| Hooks | configured-only | `.kiro/hooks/` (one enabled hook, `post-task-quality-typecheck`); its command was run by hand on 2026-11-30 (exit 0). | Kiro did not fire the trigger from this session, so IDE trigger execution is unobserved. No new hook was added: no automation with a real use that avoids model calls on save was identified. |
+
+### Changes
+- Added `.kiro/settings/mcp.json` (no secrets, no environment variables).
+- `docs/kiroween/kiro-cli.md` records the pinned installer result and the cloud-session block.
+
+### Limits of this entry
+- No human acceptance is claimed. Cloud sessions and Powers remain open items for the maintainer.
+
+## 2026-12-01: RC closure final validation (PR #12, feature/ci-cd-packaging)
+Scope: FEAT-005. Fix the independent security review, run all gates, obtain green remote runs, verify artifacts and write the report. Details and run ids: `docs/release/final-report.md`.
+| Kiro feature | Use in this step | Result |
+|---|---|---|
+| Custom agent (security-reviewer, read-only) | Reviewed the RC diff independently of the implementers and wrote `security-review.md` | Conditional pass, one Medium (SEC-RC-01: Chromium accepts `-name` and `/name`), ten Low or Info |
+| Workflow | Orchestrated FEAT-001 to FEAT-005 in order, with the review step before the fixes | Completed |
+| Agent skills, steering | `electron-security`, `testing-strategy` and `cross-platform-packaging` guidance, and the kiroween rules (no merge, tag, release, secrets) | Followed; nothing published |
+| Property-based testing | `switch-policy.property.test.ts` now covers the `--`, `-` and `/` prefixes | Passing |
+What the review changed: the switch guard now normalizes three prefixes and blocks 13 more switches, a second tamper test flips a file content byte, `packageManager` carries the pnpm sha512, tag builds skip the pnpm cache.
+What validation found that the review could not: a critical cross-spawn advisory published on the day of the run made `pnpm audit` exit 1 and would have failed the CI "Dependency audit" job. A pnpm override to 7.1.2 fixed it (`7630ae0`). The earlier commit message `d4b2479` wrongly says audit exited 0; the correction is in the `7630ae0` message.
+Results: CI run 46601175265 and Release build run 46601174965 succeeded on `7630ae0` with no rerun. The downloaded bundle matched `SHA256SUMS.txt` and `release-metadata.json` for every file.
+Limits: no second independent review of the SEC-RC-01 fix, no hand test of any installer, no human acceptance. MCP, Powers, cloud sessions and hooks status are in the previous entry and did not change.
+
+## 2026-12-01: GitHub App production integration (PR #12, feature/ci-cd-packaging)
+Scope: set the built-in client ID of the NecroAmp GitHub App, validate the real Device Authorization Flow, review it independently, run gates and update the documents. Details: `docs/testing/github-app-device-flow-validation.md`, `docs/security/github-app-auth-review.md`, `docs/release/final-report.md`.
+| Kiro feature | Use in this step | Result |
+|---|---|---|
+| Workflow | Sequenced coder, QA, security review and documentation steps | Completed up to the CI observation |
+| Custom agent (security-reviewer, read-only) | Reviewed the auth code and the validation report | APPROVED with GA-01 to GA-03 Low and GA-04 Info |
+| Steering and skills | `electron-security`, `github-integration` guidance and the kiroween rules (no secret, no merge, no tag) | Followed |
+What was real: a human entered the user code and authorized the app twice (dev build, packaged test-harness build). Automation then checked browsing, Actions, encrypted storage, restart and logout, and found no credential in the renderer or logs.
+What was not observed: private repositories, revocation on GitHub, token expiry and refresh, sign-in on the normal packaged build, macOS and Linux. No success was fabricated for these.
+Gate findings fixed: Prettier failure on the manual driver. Local `pnpm package` EBUSY and a stale `NECROAMP_PACKAGED_EXE` were environment issues, not code defects.
+Limits: no human acceptance of any ADR or of NGB-2, NGB-3, T8.6. Auth source changed in `ca2ba3d`.
+CI follow-up: the Release build failed on macOS three times after the client ID was set (harness did not exit after Browser.close, inferred Keychain prompt). Fixed in the test launch with `--use-mock-keychain` (`125ec4c`). CI run 46619670727 and Release build run 46619670594 succeeded on `125ec4c`; the downloaded bundle matched `SHA256SUMS.txt` for all 15 files.

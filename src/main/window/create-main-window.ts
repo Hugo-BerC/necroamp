@@ -30,6 +30,8 @@ export interface MainWindowDeps<W extends WindowLike> {
   /** Active skin size constraints. Defaults to Foundation. */
   readonly constraints?: WindowConstraints;
   readonly platform?: string;
+  /** `app.isPackaged`. A packaged build disables DevTools in the web preferences. */
+  readonly packaged?: boolean;
 }
 
 export function createMainWindow<W extends WindowLike>(deps: MainWindowDeps<W>): W {
@@ -38,7 +40,7 @@ export function createMainWindow<W extends WindowLike>(deps: MainWindowDeps<W>):
   const constraints = deps.constraints ?? FOUNDATION_CONSTRAINTS;
   const window = new BrowserWindow({
     ...buildWindowOptions(profile, constraints, deps.platform),
-    webPreferences: buildWebPreferences(preloadPath),
+    webPreferences: buildWebPreferences(preloadPath, { packaged: deps.packaged === true }),
   });
   window.once('ready-to-show', () => window.show());
   window.loadURL(target.url).catch(() => {

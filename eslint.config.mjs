@@ -62,6 +62,8 @@ export default tseslint.config(
       'node_modules',
       'out',
       'dist',
+      'dist-harness',
+      'dist-repro',
       'coverage',
       'test-results',
       'playwright-report',
@@ -191,6 +193,11 @@ export default tseslint.config(
       'no-restricted-syntax': 'off',
       ...restrictedImports([deepRelative]),
     },
+  },
+  {
+    // Repository scripts run under Node.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
   },
   prettier,
 );

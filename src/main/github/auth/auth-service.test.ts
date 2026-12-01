@@ -289,3 +289,110 @@ describe('token lifecycle (mocked)', () => {
     expect(gh.fake.calls.at(-1)?.init.headers.authorization).toBeUndefined();
   });
 });
+
+describe('GitHub App expiring user tokens and access boundaries (mocked)', () => {
+  const REFRESH = 'ghr_test-refresh-token-must-never-be-kept';
+  const expiring = {
+    access_token: FAKE_TOKEN,
+    token_type: 'bearer',
+    expires_in: 28_800,
+    refresh_token: REFRESH,
+    refresh_token_expires_in: 15_897_600,
+  };
+
+  it('keeps no refresh token and never sends a client secret', async () => {
+    const gh = mockedGithub([{ body: expiring }]);
+    const store = createMemoryTokenStore('secure');
+    const service = gh.make(store);
+    const states: string[] = [];
+    service.onStateChanged((state) => states.push(JSON.stringify(state)));
+    await service.authStart();
+    await settle();
+    expect(service.getState().auth.status).toBe('signedIn');
+    expect(store.stored()).toEqual({
+      token: FAKE_TOKEN,
+      login: 'necro-tester',
+      expiresAt: gh.clock.now + 28_800_000,
+    });
+    expect(JSON.stringify(store.stored())).not.toContain(REFRESH);
+    for (const state of states) expect(state).not.toContain(REFRESH);
+    const sent = JSON.stringify(gh.fake.calls.map((c) => [c.url, c.init.body, c.init.headers]));
+    expect(sent).not.toContain(REFRESH);
+    expect(sent).not.toMatch(/client_secret|refresh_token/);
+  });
+
+  it('ends an expired 8 hour session cleanly and allows a fresh device flow', async () => {
+    const gh = mockedGithub([{ body: expiring }, { body: { access_token: 'ghu_second-token' } }]);
+    const store = createMemoryTokenStore('secure');
+    const service = gh.make(store);
+    await service.authStart();
+    await settle();
+    gh.clock.now += 28_800_000;
+    const anonymous = await service.getRepo({ requestId: id(1), ...loc });
+    expect(anonymous.ok).toBe(true);
+    expect(gh.fake.calls.at(-1)?.init.headers.authorization).toBeUndefined();
+    expect(service.getState().auth).toEqual({ status: 'expired' });
+    await settle();
+    expect(store.stored()).toBeNull();
+    const refreshCalls = gh.fake.calls.filter((c) => (c.init.body ?? '').includes('refresh'));
+    expect(refreshCalls).toHaveLength(0);
+    await service.authStart();
+    await settle();
+    expect(service.getState().auth).toMatchObject({ status: 'signedIn', login: 'necro-tester' });
+    expect(store.stored()?.token).toBe('ghu_second-token');
+  });
+
+  it('treats a revoked token (401) on a non-repository call as signed out too', async () => {
+    const gh = mockedGithub([{ body: expiring }]);
+    const store = createMemoryTokenStore('secure');
+    const service = gh.make(store);
+    await service.authStart();
+    await settle();
+    gh.setUnauthorized();
+    expect(await service.listWorkflows({ requestId: id(1), ...loc })).toMatchObject({
+      ok: false,
+      error: { code: 'AUTH_EXPIRED' },
+    });
+    expect(service.getState().auth).toEqual({ status: 'expired' });
+    await settle();
+    expect(store.stored()).toBeNull();
+    expect(JSON.stringify(service.getState())).not.toContain(FAKE_TOKEN);
+  });
+
+  it('hides private repositories the app cannot reach and keeps the session', async () => {
+    const clock = { now: 1_000_000 };
+    const fake = createFakeFetch((url, init) => {
+      if (url.pathname === '/login/device/code') return { body: deviceCodeFixture };
+      if (url.pathname === '/login/oauth/access_token')
+        return { body: { access_token: FAKE_TOKEN } };
+      if (url.pathname === '/user') return { body: { login: 'necro-tester' } };
+      if (init.headers.authorization === undefined)
+        return { status: 404, body: { message: 'Not Found' } };
+      if (url.pathname.endsWith('/not-installed'))
+        return { status: 403, body: { message: 'Resource not accessible by integration' } };
+      return { status: 404, body: { message: 'Not Found' } };
+    });
+    const service = createGithubService({
+      fetch: fake.fetch,
+      clientId: FAKE_CLIENT_ID,
+      tokenStore: createMemoryTokenStore('secure'),
+      now: () => clock.now,
+      sleep: (ms) => {
+        clock.now += ms;
+        return Promise.resolve();
+      },
+    });
+    await service.authStart();
+    await settle();
+    const hidden = await service.getRepo({ requestId: id(1), owner: 'acme', repo: 'private-one' });
+    expect(hidden).toMatchObject({ ok: false, error: { code: 'NOT_FOUND' } });
+    const forbidden = await service.getRepo({
+      requestId: id(2),
+      owner: 'acme',
+      repo: 'not-installed',
+    });
+    expect(forbidden).toMatchObject({ ok: false, error: { code: 'FORBIDDEN' } });
+    expect(service.getState().auth).toMatchObject({ status: 'signedIn' });
+    expect(JSON.stringify([hidden, forbidden])).not.toContain('Resource not accessible');
+  });
+});

@@ -43,6 +43,13 @@ describe('buildWebPreferences', () => {
     }
   });
 
+  it('disables DevTools in a packaged build and changes nothing else', () => {
+    const { devTools, ...rest } = buildWebPreferences(PRELOAD, { packaged: true });
+    expect(devTools).toBe(false);
+    expect(rest).toEqual(buildWebPreferences(PRELOAD));
+    expect(buildWebPreferences(PRELOAD, { packaged: false })).not.toHaveProperty('devTools');
+  });
+
   it('only the preload path varies with the argument', () => {
     const { preload: a, ...restA } = buildWebPreferences('/a/index.js');
     const { preload: b, ...restB } = buildWebPreferences('/b/index.js');
