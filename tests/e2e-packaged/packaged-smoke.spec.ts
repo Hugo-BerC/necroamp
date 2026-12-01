@@ -443,7 +443,7 @@ test.describe('packaged executable: runtime (harness build; renderer-observable,
       packaged.exit,
       new Promise<'timeout'>((r) => setTimeout(() => r('timeout'), 5_000)),
     ]);
-    expect(code).toBe(0);
+    expect(code, `app logs: ${packaged.logs.join(' | ')}`).toBe(0);
     expect(Date.now() - t0).toBeLessThan(5_500);
   });
 });

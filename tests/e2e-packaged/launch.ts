@@ -98,7 +98,13 @@ export async function launchPackaged(seedPlaylist: readonly string[] = []): Prom
   ]) {
     delete env[key];
   }
-  const child = spawn(exe, [`--user-data-dir=${userData}`, '--remote-debugging-port=0'], {
+  // macOS: since the built-in GitHub App client ID is set, startup restore asks safeStorage for the
+  // Keychain. The shipped and harness builds are different ad-hoc signatures, so on a CI runner the
+  // shared "NecroAmp Safe Storage" item triggers an invisible Keychain access prompt that blocks
+  // shutdown. Chromium's mock keychain keeps the test away from the runner's login keychain.
+  const platformArgs = process.platform === 'darwin' ? ['--use-mock-keychain'] : [];
+  const args = [`--user-data-dir=${userData}`, '--remote-debugging-port=0', ...platformArgs];
+  const child = spawn(exe, args, {
     env,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
