@@ -56,6 +56,15 @@ All steps below are run by a maintainer. Agents do not run steps 1, 3 and 5.
 If a validation step fails, fix the cause on a branch, merge, and delete the unpublished tag (`git push --delete origin v1.0.0-beta.1`, then `git tag -d v1.0.0-beta.1`) before re-tagging. Never move a published tag.
 ## Reproducible build steps
 Goal: rebuild the same sources with the same toolchain and obtain functionally identical installers. Bit-for-bit identical output is not promised. NSIS, DMG and AppImage embed timestamps and compressor state, and macOS ad-hoc signatures are generated at build time. Compare installed contents and the ASAR file list instead of installer hashes.
+Measured result (`scripts/check-reproducibility.mjs`: `electron-vite build` plus `electron-builder --dir`, twice from one checkout, `SOURCE_DATE_EPOCH` set):
+
+| Where | `out/` files | Unpacked files | `app.asar` SHA-256 (both builds) | Differences |
+|---|---|---|---|---|
+| Windows x64, local (Node 24.22.3) | 54 | 152 (`win-unpacked`) | `47d80a22...387169f` | none |
+| Linux x64, CI run 46518809983, job `reproducibility` | 54 | 151 (`linux-unpacked`) | `47d80a22...387169f` | none |
+
+So the build output and the unpacked application directory were identical across two builds on each of those two platforms, and the `app.asar` hash is the same on Windows and Linux. Not measured, so not claimed: NSIS, portable, DMG, AppImage and DEB installer hashes, macOS builds, and builds on different machines or Node patch versions.
+
 Fixed inputs: Node from `.nvmrc` (24, `engines` `>=24.15.0 <25`), pnpm from `packageManager` (`10.34.9`), exact dependency pins plus `pnpm-lock.yaml`, Electron `45.5.0`, electron-builder `26.18.0`, and the configuration in the `build` block of `package.json`.
 Steps (build each installer on its native OS):
 ```
