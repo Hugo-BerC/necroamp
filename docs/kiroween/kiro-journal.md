@@ -506,3 +506,4 @@ What was real: a human entered the user code and authorized the app twice (dev b
 What was not observed: private repositories, revocation on GitHub, token expiry and refresh, sign-in on the normal packaged build, macOS and Linux. No success was fabricated for these.
 Gate findings fixed: Prettier failure on the manual driver. Local `pnpm package` EBUSY and a stale `NECROAMP_PACKAGED_EXE` were environment issues, not code defects.
 Limits: no human acceptance of any ADR or of NGB-2, NGB-3, T8.6. Auth source changed in `ca2ba3d`.
+CI follow-up: the Release build failed on macOS three times after the client ID was set (harness did not exit after Browser.close, inferred Keychain prompt). Fixed in the test launch with `--use-mock-keychain` (`125ec4c`). CI run 46619670727 and Release build run 46619670594 succeeded on `125ec4c`; the downloaded bundle matched `SHA256SUMS.txt` for all 15 files.
