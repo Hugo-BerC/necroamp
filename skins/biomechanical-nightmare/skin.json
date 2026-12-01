@@ -1002,11 +1002,68 @@
         "padding": 12
       },
       {
+        "minWidth": 1000,
+        "columns": [
+          {
+            "kind": "px",
+            "value": 330
+          },
+          {
+            "kind": "minmax",
+            "min": 160,
+            "maxFr": 1
+          },
+          {
+            "kind": "minmax",
+            "min": 320,
+            "maxFr": 1.1
+          }
+        ],
+        "rows": [
+          {
+            "kind": "px",
+            "value": 26
+          },
+          {
+            "kind": "px",
+            "value": 96
+          },
+          {
+            "kind": "minmax",
+            "min": 80,
+            "maxFr": 0.9
+          },
+          {
+            "kind": "minmax",
+            "min": 200,
+            "maxFr": 1.6
+          },
+          {
+            "kind": "px",
+            "value": 72
+          },
+          {
+            "kind": "px",
+            "value": 28
+          }
+        ],
+        "areas": [
+          [".", ".", "."],
+          ["artwork", "track-info", "equalizer"],
+          ["artwork", "visualization", "equalizer"],
+          ["playlist", "playlist", "equalizer"],
+          ["transport", "seek", "volume"],
+          ["status", "status", "status"]
+        ],
+        "gap": 8,
+        "padding": 12
+      },
+      {
         "minWidth": 1180,
         "columns": [
           {
             "kind": "px",
-            "value": 280
+            "value": 330
           },
           {
             "kind": "minmax",

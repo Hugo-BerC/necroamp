@@ -946,7 +946,7 @@
         "fillColor": "glow",
         "thumb": {
           "shape": "rect",
-          "width": 26,
+          "width": 22,
           "height": 17,
           "asset": "thumb-vertebra",
           "glow": 0.7,
@@ -1029,16 +1029,73 @@
         "columns": [
           {
             "kind": "px",
-            "value": 280
+            "value": 200
           },
           {
             "kind": "minmax",
-            "min": 224,
+            "min": 160,
             "maxFr": 1
           },
           {
             "kind": "minmax",
-            "min": 320,
+            "min": 400,
+            "maxFr": 1.2
+          }
+        ],
+        "rows": [
+          {
+            "kind": "px",
+            "value": 92
+          },
+          {
+            "kind": "minmax",
+            "min": 70,
+            "maxFr": 0.8
+          },
+          {
+            "kind": "px",
+            "value": 64
+          },
+          {
+            "kind": "minmax",
+            "min": 190,
+            "maxFr": 1.6
+          },
+          {
+            "kind": "px",
+            "value": 72
+          },
+          {
+            "kind": "px",
+            "value": 26
+          }
+        ],
+        "areas": [
+          ["artwork", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization"],
+          ["transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer"],
+          [".", ".", "."],
+          ["status", "status", "status"]
+        ],
+        "gap": 6,
+        "padding": 10
+      },
+      {
+        "minWidth": 1000,
+        "columns": [
+          {
+            "kind": "px",
+            "value": 400
+          },
+          {
+            "kind": "minmax",
+            "min": 150,
+            "maxFr": 1
+          },
+          {
+            "kind": "minmax",
+            "min": 250,
             "maxFr": 1.2
           }
         ],
@@ -1086,7 +1143,7 @@
         "columns": [
           {
             "kind": "px",
-            "value": 300
+            "value": 400
           },
           {
             "kind": "minmax",
