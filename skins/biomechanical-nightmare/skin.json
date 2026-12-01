@@ -1087,12 +1087,12 @@
           },
           {
             "kind": "minmax",
-            "min": 120,
+            "min": 96,
             "maxFr": 0.9
           },
           {
             "kind": "minmax",
-            "min": 260,
+            "min": 200,
             "maxFr": 1.6
           },
           {
