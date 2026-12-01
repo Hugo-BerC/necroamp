@@ -7,7 +7,7 @@ import {
   type SkinManifest,
 } from '@shared/skins';
 import type { Logger } from '../logging/logger';
-import type { SkinAssetType } from './asset-inspect';
+import { rasterDimensions, type SkinAssetType } from './asset-inspect';
 import {
   inspectAssetBytes,
   isInside,
@@ -121,6 +121,7 @@ async function scanOne(
 
   const assets = new Map<string, SkinAssetEntry>();
   let total = 0;
+  let pixels = 0;
   for (const key of Object.keys(manifest.assets).sort()) {
     const decl = manifest.assets[key];
     if (decl === undefined) continue;
@@ -140,8 +141,11 @@ async function scanOne(
     total += file.bytes.byteLength;
     const problem = inspectAssetBytes(decl.type, file.bytes, { preview: key === manifest.preview });
     if (problem !== null) codes.push(problem);
+    const dims = problem === null ? rasterDimensions(decl.type, file.bytes) : null;
+    if (dims !== null) pixels += dims.width * dims.height;
   }
-  if (total > SKIN_LIMITS.totalAssetBytes) codes.push('TOTAL_TOO_LARGE');
+  if (total > SKIN_LIMITS.totalAssetBytes || pixels > SKIN_LIMITS.decodedPixelBudget)
+    codes.push('TOTAL_TOO_LARGE');
   if (codes.length > 0) {
     return { ...fail('invalid', codes, manifest), assets };
   }

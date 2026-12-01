@@ -1,11 +1,13 @@
 export const SKIN_LIMITS = Object.freeze({
   manifestBytes: 128 * 1024,
   assetCount: 96,
-  totalAssetBytes: 8 * 1024 * 1024,
+  totalAssetBytes: 24 * 1024 * 1024,
   svgBytes: 256 * 1024,
-  rasterBytes: 1024 * 1024,
+  rasterBytes: 3 * 1024 * 1024,
   fontBytes: 256 * 1024,
   rasterMaxDimension: 4096,
+  /** Upper bound on the sum of width*height over all raster assets (64 Mpx = 256 MiB RGBA). */
+  decodedPixelBudget: 64 * 1024 * 1024,
   previewMaxDimension: 640,
   svgMaxElements: 5000,
   svgMaxDepth: 32,
