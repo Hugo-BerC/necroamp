@@ -21,7 +21,8 @@
   border-width: var(--na-s-frame-width);
   border-image-source: var(--na-s-frame-source);
   border-image-slice: var(--na-s-frame-slice);
-  border-image-repeat: stretch;
+  border-image-repeat: var(--na-s-frame-repeat, stretch);
+  border-image-outset: var(--na-s-frame-outset, 0);
   /* The nine-slice frame replaces the border, so the radius would only clip the art. */
   border-radius: 0;
 }

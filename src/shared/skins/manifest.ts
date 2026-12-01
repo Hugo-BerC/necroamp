@@ -127,8 +127,13 @@ const nineSlice = z.strictObject({
     bottom: px(1, 256),
     left: px(1, 256),
   }),
-  width: z.strictObject({ top: px(0, 48), right: px(0, 48), bottom: px(0, 48), left: px(0, 48) }),
+  /** CSS pixels. The slice above is in image pixels, so a 2x image uses a 2x slice. */
+  width: z.strictObject({ top: px(0, 96), right: px(0, 96), bottom: px(0, 96), left: px(0, 96) }),
   fill: z.boolean(),
+  repeat: z.enum(['stretch', 'round', 'repeat', 'space']).optional(),
+  outset: z
+    .strictObject({ top: px(0, 32), right: px(0, 32), bottom: px(0, 32), left: px(0, 32) })
+    .optional(),
 });
 const surface = z.strictObject({
   color: hexColorSchema.optional(),
@@ -251,6 +256,14 @@ const decor = z.strictObject({
   blend,
   layer: z.enum(['behind', 'above']),
   motion: z.enum(['none', 'drift', 'pulse', 'flicker', 'sweep', 'breathe']),
+  /** Optional responsive sizing; width and height stay the fixed-pixel fallback. */
+  sizing: z
+    .strictObject({
+      widthPercent: px(1, 200).optional(),
+      heightPercent: px(1, 200).optional(),
+      fit: z.enum(['stretch', 'contain', 'cover']).optional(),
+    })
+    .optional(),
 });
 const layout = z.strictObject({
   variants: z.array(layoutVariant).min(1).max(SKIN_LIMITS.layoutVariants),

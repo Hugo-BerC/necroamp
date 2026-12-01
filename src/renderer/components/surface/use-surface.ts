@@ -46,6 +46,8 @@ export function useSurface(
       vars['--na-s-frame-source'] = `var(${prefix}-frame-source)`;
       vars['--na-s-frame-slice'] = `var(${prefix}-frame-slice)`;
       vars['--na-s-frame-width'] = `var(${prefix}-frame-width)`;
+      vars['--na-s-frame-repeat'] = `var(${prefix}-frame-repeat)`;
+      vars['--na-s-frame-outset'] = `var(${prefix}-frame-outset)`;
     }
   }
   useCssVars(ref, vars);

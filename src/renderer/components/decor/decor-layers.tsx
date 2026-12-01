@@ -5,12 +5,21 @@ import styles from './decor-layers.module.css';
 
 type DecorDef = ResolvedSkin['manifest']['layout']['decor'][number];
 
+/** Width and height as percentage of the target region when declared, else fixed pixels. */
+export function decorSizeVars(decor: DecorDef): Record<string, string> {
+  const s = decor.sizing;
+  return {
+    '--na-decor-width': s?.widthPercent !== undefined ? `${s.widthPercent}%` : `${decor.width}px`,
+    '--na-decor-height':
+      s?.heightPercent !== undefined ? `${s.heightPercent}%` : `${decor.height}px`,
+  };
+}
+
 function DecorLayer({ decor, url }: { readonly decor: DecorDef; readonly url: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useCssVars(ref, {
     '--na-decor-image': `url("${url}")`,
-    '--na-decor-width': `${decor.width}px`,
-    '--na-decor-height': `${decor.height}px`,
+    ...decorSizeVars(decor),
     '--na-decor-x': `${decor.offsetX}px`,
     '--na-decor-y': `${decor.offsetY}px`,
     '--na-decor-opacity': String(decor.opacity),
@@ -25,6 +34,7 @@ function DecorLayer({ decor, url }: { readonly decor: DecorDef; readonly url: st
       data-anchor={decor.anchor}
       data-layer={decor.layer}
       data-motion={decor.motion}
+      data-fit={decor.sizing?.fit ?? 'stretch'}
     />
   );
 }

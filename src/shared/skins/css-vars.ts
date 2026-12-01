@@ -114,7 +114,9 @@ function surfaceVars(
       `${slice.top} ${slice.right} ${slice.bottom} ${slice.left}${frame.fill ? ' fill' : ''}`;
     out[`${prefix}-frame-width`] =
       `${width.top}px ${width.right}px ${width.bottom}px ${width.left}px`;
-    out[`${prefix}-frame-repeat`] = 'stretch';
+    out[`${prefix}-frame-repeat`] = frame.repeat ?? 'stretch';
+    const o = frame.outset;
+    out[`${prefix}-frame-outset`] = o ? `${o.top}px ${o.right}px ${o.bottom}px ${o.left}px` : '0';
   }
 }
 

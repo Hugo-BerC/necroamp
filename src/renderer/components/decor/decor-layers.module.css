@@ -133,3 +133,12 @@
     animation: none;
   }
 }
+
+.decor[data-fit='contain'] {
+  background-size: contain;
+  background-position: center;
+}
+.decor[data-fit='cover'] {
+  background-size: cover;
+  background-position: center;
+}
