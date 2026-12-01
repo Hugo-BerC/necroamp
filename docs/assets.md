@@ -96,60 +96,76 @@ Details: `docs/assets/analog-1984.md`
 | `skins/analog-1984/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | `next` icon |
 
 ## Biomechanical Nightmare (`skins/biomechanical-nightmare/`)
-Details: `skins/biomechanical-nightmare/LICENSE-ASSETS.md`
-| Path | Author | Source | License | Role |
-|---|---|---|---|---|
-| `skins/biomechanical-nightmare/assets/backgrounds/art-placeholder.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
-| `skins/biomechanical-nightmare/assets/backgrounds/titlebar-shade.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
-| `skins/biomechanical-nightmare/assets/backgrounds/titlebar-tile.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
-| `skins/biomechanical-nightmare/assets/backgrounds/tunnel.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
-| `skins/biomechanical-nightmare/assets/backgrounds/vis-bg.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
-| `skins/biomechanical-nightmare/assets/controls/face-eye-lit.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/face-eye.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/face-plate.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/face-socket-lit.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/face-socket.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/face-toggle-checked.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/face-toggle.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/groove-h.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/groove-v.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/switch-off.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/switch-on.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/thumb-bulb.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/thumb-gem.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/controls/thumb-vertebra.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
-| `skins/biomechanical-nightmare/assets/decor/bloom.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
-| `skins/biomechanical-nightmare/assets/decor/membrane.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
-| `skins/biomechanical-nightmare/assets/decor/orn-bottom.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
-| `skins/biomechanical-nightmare/assets/decor/orn-top.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
-| `skins/biomechanical-nightmare/assets/decor/streak.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
-| `skins/biomechanical-nightmare/assets/frames/frame-arch.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
-| `skins/biomechanical-nightmare/assets/frames/frame-bone.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
-| `skins/biomechanical-nightmare/assets/frames/frame-hose.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
-| `skins/biomechanical-nightmare/assets/frames/frame-tube.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
-| `skins/biomechanical-nightmare/assets/frames/frame-window.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
-| `skins/biomechanical-nightmare/assets/icons/clear.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/close.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/maximize.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/minimize.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/mute.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/open.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/pause.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/play.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/previous.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/repeat-one.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/repeat.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/restore.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/shuffle.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/stop.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/icons/volume.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
-| `skins/biomechanical-nightmare/assets/preview.svg` | NecroAmp contributors | Original SVG | MIT | preview asset |
-| `skins/biomechanical-nightmare/assets/textures/bone-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
-| `skins/biomechanical-nightmare/assets/textures/cable-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
-| `skins/biomechanical-nightmare/assets/textures/ribbed-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
-| `skins/biomechanical-nightmare/assets/textures/void-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
-| `skins/biomechanical-nightmare/skin.json` | NecroAmp contributors | Original manifest | MIT | manifest asset |
+
+Details: `skins/biomechanical-nightmare/LICENSE-ASSETS.md`. Sources: `art-src/biomechanical-nightmare/*.mjs` (procedural SVG), rendered by `scripts/build-biomech-art.mjs` using `sharp` 0.35.6 (Apache-2.0, devDependency only, not bundled).
+
+| Path | Author | Source | License | Size |
+| --- | --- | --- | --- | --- |
+| `skins/biomechanical-nightmare/assets/backgrounds/bg-app.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 211826 B |
+| `skins/biomechanical-nightmare/assets/backgrounds/bg-artwork-placeholder.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 5412 B |
+| `skins/biomechanical-nightmare/assets/backgrounds/bg-titlebar.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 15630 B |
+| `skins/biomechanical-nightmare/assets/backgrounds/bg-visualizer.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 23326 B |
+| `skins/biomechanical-nightmare/assets/controls/fill-eq-vertical.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 526 B |
+| `skins/biomechanical-nightmare/assets/controls/fill-seek.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 520 B |
+| `skins/biomechanical-nightmare/assets/controls/fill-volume.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 520 B |
+| `skins/biomechanical-nightmare/assets/controls/play-core-disabled.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 10392 B |
+| `skins/biomechanical-nightmare/assets/controls/play-core-hover.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 16546 B |
+| `skins/biomechanical-nightmare/assets/controls/play-core-normal.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 11930 B |
+| `skins/biomechanical-nightmare/assets/controls/play-core-playing.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 16880 B |
+| `skins/biomechanical-nightmare/assets/controls/play-core-pressed.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 11476 B |
+| `skins/biomechanical-nightmare/assets/controls/switch-off.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 3466 B |
+| `skins/biomechanical-nightmare/assets/controls/switch-on.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 5616 B |
+| `skins/biomechanical-nightmare/assets/controls/thumb-eq-fader.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 3576 B |
+| `skins/biomechanical-nightmare/assets/controls/thumb-preamp-vertebra.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 2894 B |
+| `skins/biomechanical-nightmare/assets/controls/thumb-seek.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 3266 B |
+| `skins/biomechanical-nightmare/assets/controls/thumb-volume.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 3276 B |
+| `skins/biomechanical-nightmare/assets/controls/toggle-checked.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 5226 B |
+| `skins/biomechanical-nightmare/assets/controls/toggle-disabled.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 3628 B |
+| `skins/biomechanical-nightmare/assets/controls/toggle-hover.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 4452 B |
+| `skins/biomechanical-nightmare/assets/controls/toggle-normal.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 3890 B |
+| `skins/biomechanical-nightmare/assets/controls/toggle-pressed.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 3516 B |
+| `skins/biomechanical-nightmare/assets/controls/track-eq-vertical.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 944 B |
+| `skins/biomechanical-nightmare/assets/controls/track-seek.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 1238 B |
+| `skins/biomechanical-nightmare/assets/controls/track-volume.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 1238 B |
+| `skins/biomechanical-nightmare/assets/controls/transport-disabled.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 4352 B |
+| `skins/biomechanical-nightmare/assets/controls/transport-hover.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 5522 B |
+| `skins/biomechanical-nightmare/assets/controls/transport-normal.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 4688 B |
+| `skins/biomechanical-nightmare/assets/controls/transport-pressed.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 4500 B |
+| `skins/biomechanical-nightmare/assets/decor/decor-exoskeleton.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 54800 B |
+| `skins/biomechanical-nightmare/assets/decor/decor-mechanical-tendons.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 86150 B |
+| `skins/biomechanical-nightmare/assets/decor/decor-organic-tubes.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 82008 B |
+| `skins/biomechanical-nightmare/assets/decor/decor-skeletal-bottom.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 14892 B |
+| `skins/biomechanical-nightmare/assets/decor/decor-skeletal-top.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 24876 B |
+| `skins/biomechanical-nightmare/assets/decor/overlay-artwork-membrane.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 66662 B |
+| `skins/biomechanical-nightmare/assets/decor/overlay-luminous-bloom.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 117480 B |
+| `skins/biomechanical-nightmare/assets/decor/overlay-luminous-streak.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 32816 B |
+| `skins/biomechanical-nightmare/assets/frames/frame-artwork.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 51958 B |
+| `skins/biomechanical-nightmare/assets/frames/frame-equalizer.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 47976 B |
+| `skins/biomechanical-nightmare/assets/frames/frame-playlist.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 44326 B |
+| `skins/biomechanical-nightmare/assets/frames/frame-transport.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 36542 B |
+| `skins/biomechanical-nightmare/assets/frames/frame-visualizer.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 43872 B |
+| `skins/biomechanical-nightmare/assets/frames/frame-window.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 50944 B |
+| `skins/biomechanical-nightmare/assets/icons/clear.svg` | NecroAmp contributors | Original SVG | MIT | 320 B |
+| `skins/biomechanical-nightmare/assets/icons/close.svg` | NecroAmp contributors | Original SVG | MIT | 277 B |
+| `skins/biomechanical-nightmare/assets/icons/maximize.svg` | NecroAmp contributors | Original SVG | MIT | 278 B |
+| `skins/biomechanical-nightmare/assets/icons/minimize.svg` | NecroAmp contributors | Original SVG | MIT | 230 B |
+| `skins/biomechanical-nightmare/assets/icons/mute.svg` | NecroAmp contributors | Original SVG | MIT | 334 B |
+| `skins/biomechanical-nightmare/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | 235 B |
+| `skins/biomechanical-nightmare/assets/icons/open.svg` | NecroAmp contributors | Original SVG | MIT | 337 B |
+| `skins/biomechanical-nightmare/assets/icons/pause.svg` | NecroAmp contributors | Original SVG | MIT | 300 B |
+| `skins/biomechanical-nightmare/assets/icons/play.svg` | NecroAmp contributors | Original SVG | MIT | 234 B |
+| `skins/biomechanical-nightmare/assets/icons/previous.svg` | NecroAmp contributors | Original SVG | MIT | 234 B |
+| `skins/biomechanical-nightmare/assets/icons/repeat-one.svg` | NecroAmp contributors | Original SVG | MIT | 420 B |
+| `skins/biomechanical-nightmare/assets/icons/repeat.svg` | NecroAmp contributors | Original SVG | MIT | 287 B |
+| `skins/biomechanical-nightmare/assets/icons/restore.svg` | NecroAmp contributors | Original SVG | MIT | 221 B |
+| `skins/biomechanical-nightmare/assets/icons/shuffle.svg` | NecroAmp contributors | Original SVG | MIT | 330 B |
+| `skins/biomechanical-nightmare/assets/icons/stop.svg` | NecroAmp contributors | Original SVG | MIT | 221 B |
+| `skins/biomechanical-nightmare/assets/icons/volume.svg` | NecroAmp contributors | Original SVG | MIT | 356 B |
+| `skins/biomechanical-nightmare/assets/preview.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 60264 B |
+| `skins/biomechanical-nightmare/assets/textures/mat-dark-membrane.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 14316 B |
+| `skins/biomechanical-nightmare/assets/textures/mat-organic-bone.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 29566 B |
+| `skins/biomechanical-nightmare/assets/textures/mat-ribbed-machinery.webp` | NecroAmp contributors | Original SVG source rendered to WebP by scripts/build-biomech-art.mjs (sharp) | MIT | 36306 B |
+
 ## Necrotic Laboratory (`skins/necrotic-laboratory/`)
 Details: `skins/necrotic-laboratory/LICENSE-ASSETS.md`
 | Path | Author | Source | License | Role |
