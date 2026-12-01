@@ -162,14 +162,20 @@ test.describe('runtime skin switching', () => {
         ? res.data.skins.map((s) => ({ id: s.id, status: s.status, codes: s.errorCodes }))
         : [];
     });
-    expect(list.map((s) => s.id).sort()).toEqual(['analog-1984', 'foundation', 'morgul-revenant']);
+    expect(list.map((s) => s.id).sort()).toEqual([
+      'analog-1984',
+      'biomechanical-nightmare',
+      'foundation',
+      'morgul-revenant',
+      'necrotic-laboratory',
+    ]);
     expect(list.filter((s) => s.status !== 'ok')).toEqual([]);
   });
 
   test('switches through every bundled skin with the in-app View menu', async ({ page }) => {
     // On macOS the helper uses the native menu, the only menu there.
     await waitForSkin(page, 'foundation');
-    for (const id of ['analog-1984', 'foundation', 'morgul-revenant'] as const) {
+    for (const id of SKIN_IDS) {
       await switchSkinViaMenu(page, id);
       await expect(page.locator('[data-part="skin-announcer"]')).toHaveText(
         `Skin changed to ${SKIN_NAMES[id]}`,
@@ -181,10 +187,12 @@ test.describe('runtime skin switching', () => {
   test('switches with the native View > Skin radio item', async ({ app, page }) => {
     await waitForSkin(page, 'foundation');
     expect(await switchSkinViaNativeMenu(app, page, 'analog-1984')).toBe(true);
-    const checked = await app.evaluate(({ Menu }) =>
-      ['foundation', 'morgul-revenant', 'analog-1984'].filter(
-        (id) => Menu.getApplicationMenu()?.getMenuItemById(`skin:${id}`)?.checked === true,
-      ),
+    const checked = await app.evaluate(
+      ({ Menu }, ids) =>
+        ids.filter(
+          (id) => Menu.getApplicationMenu()?.getMenuItemById(`skin:${id}`)?.checked === true,
+        ),
+      [...SKIN_IDS],
     );
     expect(checked).toEqual(['analog-1984']);
     expect(await switchSkinViaNativeMenu(app, page, 'morgul-revenant')).toBe(true);
@@ -230,7 +238,7 @@ test.describe('runtime skin switching', () => {
       .poll(async () => (await media(page)).currentTime, { timeout: 15_000 })
       .toBeGreaterThan(0.3);
     const before = await media(page);
-    for (const id of ['analog-1984', 'foundation', 'morgul-revenant'] as const) {
+    for (const id of SKIN_IDS) {
       await switchSkinViaMenu(page, id);
       const now = await media(page);
       expect(now.src).toBe(before.src);

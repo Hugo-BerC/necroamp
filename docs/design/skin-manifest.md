@@ -226,3 +226,7 @@ The title bar and its minimize, maximize and close buttons are drawn by a truste
 ## Validation outcome
 
 The scanner returns one record per skin: `ok`, `invalid` or `incompatible`, with at most 8 issue codes. Codes (`SKIN_ISSUE_CODES`): schema and version (`SCHEMA`, `SCHEMA_VERSION`, `JSON_PARSE`, `ID_MISMATCH`, `RESERVED_ID`), references and limits (`ASSET_*`, `STYLE_*`, `SURFACE_APP_MISSING`, `REGION_FRAME_MISSING`, `KNOB_SWEEP`, `NEEDLES_MISSING`, `EQ_BAND_NOT_VERTICAL`, `SEEK_NOT_HORIZONTAL`), layout (`LAYOUT_*`), `CONTRAST`, and file checks (`MANIFEST_TOO_LARGE`, `FILE_MISSING`, `FILE_TOO_LARGE`, `FILE_SYMLINK`, `FILE_ESCAPE`, `MAGIC_MISMATCH`, `IMAGE_TOO_LARGE`, `IMAGE_UNPARSEABLE`, `SVG_UNSAFE`, `TOTAL_TOO_LARGE`). Codes carry a JSON path, never a file path or exception text.
+
+## Bundled skins (skins v2)
+
+Four skins ship: Morgul Revenant 2.0, Analog 1984, Biomechanical Nightmare and Necrotic Laboratory. All are pure data: one manifest plus SVG assets, no engine change. They use the existing v2 additions (shadows `halo` and `deep`, thumb glow and press scale, `tokens.icon`, `displayWeight`, decor `sweep` and `breathe`), nine-slice frames, translucent surfaces and the strict asset limits. Known engine limits that the skins work around: no per-panel clip-path silhouettes, no navigation region, shell UI (title badge, status chip) is not skinnable, and nine-slice frame edges stretch. Asset licenses: `docs/assets.md`.

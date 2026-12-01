@@ -124,6 +124,8 @@ function checkContents(label, appRoot, resourcesDir) {
     'skins/morgul-revenant/LICENSE-ASSETS.md',
     'skins/morgul-revenant/PROVENANCE.md',
     'skins/analog-1984/LICENSE-ASSETS.md',
+    'skins/biomechanical-nightmare/LICENSE-ASSETS.md',
+    'skins/necrotic-laboratory/LICENSE-ASSETS.md',
   ];
   const missing = needed.filter((n) => !existsSync(path.join(resourcesDir, n)));
   record(
