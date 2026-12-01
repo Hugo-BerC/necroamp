@@ -79,6 +79,7 @@
   flex: 1 1 auto;
   align-items: stretch;
   justify-content: center;
+  width: 100%;
   min-height: 0;
 }
 
