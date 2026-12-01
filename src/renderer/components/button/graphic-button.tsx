@@ -21,6 +21,8 @@ export interface GraphicButtonProps {
   /** Unavailable controls stay focusable and use `aria-disabled`, not the `disabled` attribute. */
   readonly unavailable?: boolean;
   readonly describedBy?: string;
+  /** True while playback runs, so a skin can show a separate face on the play/pause button. */
+  readonly playing?: boolean;
   readonly part?: string;
 }
 
@@ -41,6 +43,10 @@ export function buttonVars(style: ButtonStyleDef, urls: AssetUrlMap): CssVarMap 
     '--na-btn-h': `${style.height}px`,
     '--na-btn-icon-scale': String(style.iconScale),
     '--na-btn-face': faceUrl(style.face, urls),
+    '--na-btn-face-playing': faceUrl(style.playingFace, urls),
+    '--na-btn-face-size': style.faceFit === 'contain' ? 'contain' : '100% 100%',
+    '--na-btn-icon-x': `${style.iconOffset?.x ?? 0}px`,
+    '--na-btn-icon-y': `${style.iconOffset?.y ?? 0}px`,
   };
   const normal = style.states.normal;
   for (const name of STATE_NAMES) {
@@ -69,6 +75,7 @@ export function GraphicButton({
   pressed,
   unavailable = false,
   describedBy,
+  playing = false,
   part = 'control',
 }: GraphicButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
@@ -85,6 +92,8 @@ export function GraphicButton({
       aria-describedby={describedBy}
       data-part={part}
       data-shape={style.shape}
+      data-border={style.border === false ? 'none' : undefined}
+      data-playing={playing ? 'true' : undefined}
       data-has-text={text === undefined ? undefined : 'true'}
       data-unavailable={unavailable ? 'true' : undefined}
       onClick={onActivate}

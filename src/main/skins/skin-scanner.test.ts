@@ -253,24 +253,50 @@ describe('scanSkinRoot: asset files', () => {
     expect((await scanOne('wide'))?.status).toBe('ok');
   });
 
-  it('rejects a raster file over 1 MiB', async () => {
+  it('accepts a raster of exactly 3 MiB and rejects one byte more', async () => {
     const dir = await writeSkin('fat');
-    await put(path.join(dir, 'assets', 'tex', 'panel.png'), png(10, 10, 1024 * 1024 + 1));
+    await put(path.join(dir, 'assets', 'tex', 'panel.png'), png(10, 10, 3 * 1024 * 1024));
+    expect((await scanOne('fat'))?.status).toBe('ok');
+    await put(path.join(dir, 'assets', 'tex', 'panel.png'), png(10, 10, 3 * 1024 * 1024 + 1));
     expect((await scanOne('fat'))?.errorCodes).toEqual(['FILE_TOO_LARGE']);
   });
-
-  it('rejects when the total asset size is over 8 MiB', async () => {
+  it('accepts a total of exactly 24 MiB and rejects one byte more', async () => {
     const dir = await writeSkin('total', (m) => {
-      for (let i = 0; i < 9; i += 1) {
+      for (let i = 0; i < 8; i += 1) {
         m.assets[`big${i}`] = { path: `assets/big${i}.png`, type: 'png' };
       }
     });
-    for (let i = 0; i < 9; i += 1) {
-      await put(path.join(dir, 'assets', `big${i}.png`), png(10, 10, 1000 * 1024));
+    const chunk = 3 * 1024 * 1024;
+    const background = SVG_OK.length;
+    const texture = 40;
+    for (let i = 0; i < 7; i += 1) {
+      await put(path.join(dir, 'assets', `big${i}.png`), png(10, 10, chunk));
     }
+    const last = chunk - background - texture;
+    await put(path.join(dir, 'assets', 'big7.png'), png(10, 10, last));
+    expect((await scanOne('total'))?.status).toBe('ok');
+    await put(path.join(dir, 'assets', 'big7.png'), png(10, 10, last + 1));
     expect((await scanOne('total'))?.errorCodes).toEqual(['TOTAL_TOO_LARGE']);
   });
-
+  it('rejects when decoded pixels exceed the budget even if bytes are small', async () => {
+    const dir = await writeSkin('pixels', (m) => {
+      delete m.preview;
+      for (let i = 0; i < 5; i += 1) {
+        m.assets[`px${i}`] = { path: `assets/px${i}.png`, type: 'png' };
+      }
+    });
+    for (let i = 0; i < 5; i += 1) {
+      await put(path.join(dir, 'assets', `px${i}.png`), png(4096, 4096));
+    }
+    expect((await scanOne('pixels'))?.errorCodes).toEqual(['TOTAL_TOO_LARGE']);
+  });
+  it('accepts a PNG that declares an alpha channel', async () => {
+    const dir = await writeSkin('alpha');
+    const bytes = png(64, 64);
+    bytes[25] = 6;
+    await put(path.join(dir, 'assets', 'tex', 'panel.png'), bytes);
+    expect((await scanOne('alpha'))?.status).toBe('ok');
+  });
   it.each([
     ['a script element', '<script>alert(1)</script>'],
     ['foreignObject', '<foreignObject><div/></foreignObject>'],

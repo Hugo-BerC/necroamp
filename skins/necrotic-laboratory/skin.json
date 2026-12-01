@@ -1038,8 +1038,13 @@
           },
           {
             "kind": "minmax",
-            "min": 400,
-            "maxFr": 1.2
+            "min": 200,
+            "maxFr": 0.6
+          },
+          {
+            "kind": "minmax",
+            "min": 194,
+            "maxFr": 0.6
           }
         ],
         "rows": [
@@ -1071,12 +1076,12 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          [".", ".", "."],
-          ["status", "status", "status"]
+          ["artwork", "track-info", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization", "visualization"],
+          ["transport", "transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer", "equalizer"],
+          [".", ".", ".", "."],
+          ["status", "status", "status", "status"]
         ],
         "gap": 6,
         "padding": 10

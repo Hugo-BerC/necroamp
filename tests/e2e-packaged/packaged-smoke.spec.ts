@@ -353,7 +353,13 @@ test.describe('packaged executable: runtime (harness build; renderer-observable,
       ).skins.list();
       return r.data.skins.map((s) => `${s.id}:${s.status}`).sort();
     });
-    expect(skins).toEqual(['analog-1984:ok', 'foundation:ok', 'morgul-revenant:ok']);
+    expect(skins).toEqual([
+      'analog-1984:ok',
+      'biomechanical-nightmare:ok',
+      'foundation:ok',
+      'morgul-revenant:ok',
+      'necrotic-laboratory:ok',
+    ]);
     for (const [id, name] of [
       ['morgul-revenant', 'Morgul Revenant'],
       ['analog-1984', 'Analog 1984'],

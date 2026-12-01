@@ -127,8 +127,13 @@ const nineSlice = z.strictObject({
     bottom: px(1, 256),
     left: px(1, 256),
   }),
-  width: z.strictObject({ top: px(0, 48), right: px(0, 48), bottom: px(0, 48), left: px(0, 48) }),
+  /** CSS pixels. The slice above is in image pixels, so a 2x image uses a 2x slice. */
+  width: z.strictObject({ top: px(0, 96), right: px(0, 96), bottom: px(0, 96), left: px(0, 96) }),
   fill: z.boolean(),
+  repeat: z.enum(['stretch', 'round', 'repeat', 'space']).optional(),
+  outset: z
+    .strictObject({ top: px(0, 32), right: px(0, 32), bottom: px(0, 32), left: px(0, 32) })
+    .optional(),
 });
 const surface = z.strictObject({
   color: hexColorSchema.optional(),
@@ -147,10 +152,18 @@ const buttonState = z.strictObject({
   glow: unit,
 });
 const buttonStyle = z.strictObject({
-  shape: z.enum(['circle', 'diamond', 'rect', 'rounded-rect', 'hexagon', 'arch']),
+  shape: z.enum(['circle', 'diamond', 'rect', 'rounded-rect', 'hexagon', 'arch', 'free']),
   width: px(20, 96),
   height: px(20, 96),
   face: assetKeySchema.optional(),
+  /** Face shown while the button reports the playing state (the pause face of play/pause). */
+  playingFace: assetKeySchema.optional(),
+  /** contain keeps the art aspect ratio instead of stretching it to the button box. */
+  faceFit: z.enum(['stretch', 'contain']).optional(),
+  /** Draw the built-in control border. Default true; false leaves only the raster art. */
+  border: z.boolean().optional(),
+  /** Shifts the functional icon, in CSS px. */
+  iconOffset: z.strictObject({ x: px(-16, 16), y: px(-16, 16) }).optional(),
   iconScale: z.number().min(0.3).max(0.9),
   states: z.strictObject({
     normal: buttonState,
@@ -165,6 +178,9 @@ const thumb = z.strictObject({
   width: px(8, 64),
   height: px(8, 64),
   asset: assetKeySchema.optional(),
+  fit: z.enum(['stretch', 'contain']).optional(),
+  /** Draw the built-in thumb border. Default true. */
+  border: z.boolean().optional(),
   glow: unit.optional(),
   glowColor: hexColorSchema.optional(),
   pressScale: z.number().min(0.8).max(1.2).optional(),
@@ -173,6 +189,12 @@ const sliderStyle = z.strictObject({
   orientation: z.enum(['horizontal', 'vertical']),
   thickness: px(4, 48),
   trackAsset: assetKeySchema.optional(),
+  /** Nine-slice track. Takes the place of `trackAsset` when present. */
+  trackFrame: nineSlice.optional(),
+  /** Raster art for the solid fill. It is revealed by clipping and never rescaled by the value. */
+  fillAsset: assetKeySchema.optional(),
+  /** Draw the built-in track border. Default true. */
+  trackBorder: z.boolean().optional(),
   fill: z.enum(['none', 'solid', 'segmented']),
   fillColor: colorRefSchema,
   segments: px(4, 40).optional(),
@@ -251,6 +273,14 @@ const decor = z.strictObject({
   blend,
   layer: z.enum(['behind', 'above']),
   motion: z.enum(['none', 'drift', 'pulse', 'flicker', 'sweep', 'breathe']),
+  /** Optional responsive sizing; width and height stay the fixed-pixel fallback. */
+  sizing: z
+    .strictObject({
+      widthPercent: px(1, 200).optional(),
+      heightPercent: px(1, 200).optional(),
+      fit: z.enum(['stretch', 'contain', 'cover']).optional(),
+    })
+    .optional(),
 });
 const layout = z.strictObject({
   variants: z.array(layoutVariant).min(1).max(SKIN_LIMITS.layoutVariants),

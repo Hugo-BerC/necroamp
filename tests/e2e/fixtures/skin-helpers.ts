@@ -174,11 +174,14 @@ export async function setWindowSize(
   height: number,
 ): Promise<{ readonly width: number; readonly height: number }> {
   return app.evaluate(
-    ({ BrowserWindow }, size) => {
+    async ({ BrowserWindow }, size) => {
       const win = BrowserWindow.getAllWindows()[0];
       if (win === undefined) throw new Error('no window');
       if (win.isMaximized()) win.unmaximize();
       win.setSize(size.w, size.h);
+      // An occluded test window may skip rendering frames, so ResizeObserver (which picks the
+      // layout variant) would not run. Capturing a frame forces one rendering update.
+      await win.webContents.capturePage();
       const [w, h] = win.getContentSize();
       return { width: w ?? 0, height: h ?? 0 };
     },

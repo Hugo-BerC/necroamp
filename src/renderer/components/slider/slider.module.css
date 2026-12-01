@@ -12,6 +12,8 @@
 
 .slider[data-orientation='vertical'] {
   width: max(var(--na-slider-thickness, 6px), var(--na-slider-thumb-w, 18px));
+  /* A narrow column shrinks the hit area instead of overlapping its neighbour; the thumb art may overhang. */
+  max-width: 100%;
   height: 100%;
   min-height: 40px;
 }
@@ -142,7 +144,7 @@
   background-image: var(--na-slider-thumb-art, none);
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 100% 100%;
+  background-size: var(--na-slider-thumb-size, 100% 100%);
   box-shadow: 0 1px 2px rgb(0 0 0 / 50%);
 }
 
@@ -172,6 +174,30 @@
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
+/* Raster fill: the art keeps its size and is revealed by the clipped fill box, never rescaled. */
+.slider[data-orientation='horizontal'] .fill[data-art='true'] {
+  background: var(--na-slider-fill-art) left center / auto 100% no-repeat;
+}
+.slider[data-orientation='vertical'] .fill[data-art='true'] {
+  background: var(--na-slider-fill-art) center bottom / 100% auto no-repeat;
+}
+/* Nine-slice track. The frame widths replace the plain border; the center stays transparent unless fill. */
+.slider[data-has-frame='true'] .track {
+  border-style: solid;
+  border-width: var(--na-slider-frame-width);
+  border-color: transparent;
+  border-image: var(--na-slider-frame-source) var(--na-slider-frame-slice) /
+    var(--na-slider-frame-width) / var(--na-slider-frame-outset) var(--na-slider-frame-repeat);
+  background-color: transparent;
+  background-image: none;
+  overflow: visible;
+}
+.slider[data-track-border='none'] .track {
+  border: 0;
+}
+.slider[data-thumb-border='none'] .thumb {
+  border: 0;
+}
 /* Skin thumb art replaces the plain thumb face. */
 .slider[data-has-thumb-art='true'] .thumb {
   border: 0;
@@ -238,4 +264,9 @@
   outline: var(--na-focus-ring-width) solid var(--na-color-focus);
   outline-offset: var(--na-focus-ring-offset);
   border-radius: var(--na-radius-1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb {
+    transition: none;
+  }
 }
