@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { tamperAsarHeader } from './asar';
+import { tamperAsarContent, tamperAsarHeader } from './asar';
 import { killTree, packagedExecutable } from './launch';
 import { resolvePackagedLayout } from './layout';
 
@@ -106,6 +106,31 @@ test.describe('packaged executable: ASAR integrity tamper test (shipped build)',
         `exit code ${String(code)} signal ${String(signal)}`,
       ).toBe(true);
       // The app aborted before it could register anything in the profile.
+      expect(existsSync(path.join(userData, 'playlist.json'))).toBe(false);
+    } finally {
+      await killTree(run.child, run.exit);
+    }
+  });
+
+  test('one changed byte inside out/main/index.js (header untouched) makes the app refuse to start', async () => {
+    test.skip(
+      process.platform === 'linux',
+      'Electron does not enforce ASAR integrity on Linux (official docs, asar-integrity: macOS and Windows only)',
+    );
+    const { exe, asar, userData } = prepare('tampered-content');
+    tamperAsarContent(asar, 'out/main/index.js');
+    const run = start(exe, userData);
+    try {
+      const result = await Promise.race([run.exit, wait(20_000)]);
+      expect(
+        result,
+        `content-tampered copy was still running after 20 s: ${run.output()}`,
+      ).not.toBe('alive');
+      const { code, signal } = result as { code: number | null; signal: NodeJS.Signals | null };
+      expect(
+        code !== 0 || signal !== null,
+        `exit code ${String(code)} signal ${String(signal)}`,
+      ).toBe(true);
       expect(existsSync(path.join(userData, 'playlist.json'))).toBe(false);
     } finally {
       await killTree(run.child, run.exit);

@@ -21,6 +21,17 @@ describe('evaluateSwitchPolicy', () => {
     expect(JSON.stringify(result)).not.toContain('secret-value');
   });
 
+  it('rejects the single-dash and slash prefix forms of every forbidden switch (SEC-RC-01)', () => {
+    for (const name of FORBIDDEN_PACKAGED_SWITCHES) {
+      const bare = name.slice(2);
+      for (const arg of [`-${bare}`, `/${bare}=0`, `-${bare.toUpperCase()}=x`]) {
+        expect(evaluateSwitchPolicy({ argv: [arg], ...packaged })).toEqual({
+          status: 'rejected',
+          switches: [name],
+        });
+      }
+    }
+  });
   it('ignores everything after a bare double dash', () => {
     expect(evaluateSwitchPolicy({ argv: ['--', '--inspect'], ...packaged }).status).toBe('allowed');
   });

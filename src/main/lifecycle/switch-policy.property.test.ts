@@ -14,8 +14,10 @@ describe('evaluateSwitchPolicy (properties)', () => {
         fc.option(fc.string(), { nil: undefined }),
         fc.array(fc.boolean(), { maxLength: 8 }),
         fc.array(fc.string().filter((s) => s !== '--')),
-        (name, value, flips, noise) => {
-          const arg = caseMix(name, flips) + (value === undefined ? '' : `=${value}`);
+        fc.constantFrom('--', '-', '/'),
+        (name, value, flips, noise, prefix) => {
+          const arg =
+            prefix + caseMix(name, flips).slice(2) + (value === undefined ? '' : `=${value}`);
           const result = evaluateSwitchPolicy({
             argv: [...noise.map((n) => `x${n}`), arg],
             isPackaged: true,

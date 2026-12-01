@@ -241,7 +241,13 @@ test.describe('packaged executable: ASAR integrity metadata and icons', () => {
   });
 });
 test.describe('packaged executable: production switch guard (shipped build, PK-1)', () => {
-  for (const sw of ['--remote-debugging-port=0', '--inspect=0', '--no-sandbox']) {
+  for (const sw of [
+    '--remote-debugging-port=0',
+    '-remote-debugging-port=0',
+    '/remote-debugging-port=0',
+    '--inspect=0',
+    '--no-sandbox',
+  ]) {
     test(`the shipped binary refuses ${sw}: non-zero exit, no window, no DevTools endpoint`, async () => {
       const profile = mkdtempSync(path.join(tmpdir(), 'necroamp-guard-'));
       try {

@@ -71,3 +71,25 @@ export function tamperAsarHeader(file: string): void {
     closeSync(fd);
   }
 }
+
+/**
+ * Replaces one space (0x20) inside the data of `inner` with a tab (0x09). The file stays valid JavaScript, so only the
+ * per-file integrity check can reject it. The header (and therefore its embedded hash) is untouched.
+ */
+export function tamperAsarContent(file: string, inner: string): void {
+  const header = readAsarHeader(file);
+  let node: AsarNode | undefined = header.files;
+  for (const part of inner.split('/')) node = node?.files?.[part];
+  if (node?.offset === undefined || node.size === undefined)
+    throw new Error(`${inner} is not packed in the asar`);
+  const start = header.dataOffset + Number(node.offset);
+  const data = readAt(file, start, node.size);
+  const index = data.indexOf(0x20, Math.min(256, node.size >> 1));
+  if (index < 0) throw new Error(`no space byte to alter in ${inner}`);
+  const fd = openSync(file, 'r+');
+  try {
+    writeSync(fd, Buffer.from([0x09]), 0, 1, start + index);
+  } finally {
+    closeSync(fd);
+  }
+}
