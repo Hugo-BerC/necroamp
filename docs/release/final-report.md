@@ -127,21 +127,23 @@ Human-verified in this run: only the two authorizations at `https://github.com/l
 ## Closure gates on the GitHub App branch
 Local gates on `a8003fe` (Windows): typecheck, lint, test:coverage (191 files passed, 1 skipped; 2622 tests passed, 9 skipped; 93.51% statements, 88.07% branches, 90.54% functions, 94.62% lines), build, test:e2e (131 passed), package:harness, test:e2e:packaged (23 passed with `NECROAMP_PACKAGED_EXE` set to the fresh build) and `pnpm audit` all passed. `format:check` failed on `tests/manual/github-device-flow.mjs` and was fixed in `eed5c85`. `pnpm package` failed with EBUSY on `dist/win-unpacked` (local lock), so the NSIS installer step was verified only by the CI job; the fallback build into a temp directory passed. A first packaged run failed 3 tests because `NECROAMP_PACKAGED_EXE` pointed at a stale build; set it explicitly for every packaged run.
 ## CI, Release build and artifacts for the GitHub App head
-- Validated head: `125ec4cab73be2a75d4f67f57db32b5365db4725`. Later docs-only commits that add this section also trigger `ci.yml` and `release.yml` on PR #12 (the pull request trigger runs here). Their installers are rebuilt with new hashes; the run ids and checksums for the final head are in the PR #12 conversation and the workflow step output, not in this file.
+- Validated heads: `125ec4cab73be2a75d4f67f57db32b5365db4725` (code) and `62ffa1097eaf02020e68807403fea68c88a5777e` (checksums listed below). Later docs-only commits that add this section also trigger `ci.yml` and `release.yml` on PR #12 (the pull request trigger runs here). Their installers are rebuilt with new hashes; the run ids and checksums for the final head are in the PR #12 conversation and the workflow step output, not in this file.
 - Release build runs 46610186245 (`e359168`), 46614214298 (`a8003fe`) and 46616338991 (`d5115e9`) failed on mac-arm64 and mac-x64 in one packaged test: after `Browser.close` the harness app did not exit within 5 s. The failure started when `BUILT_IN_CLIENT_ID` became non-empty, because startup restore then queries `safeStorage` and the shipped and harness builds (different ad-hoc signatures) share one Keychain item on the runner. Fix `125ec4c`: the macOS harness launch passes Chromium's `--use-mock-keychain`; the exit assertion is unchanged. This is an inference from the timing and the code path, not from app logs (the earlier test did not print them; it does now). A real macOS user whose Keychain item was created by another build can see a Keychain prompt (see `SECURITY.md`); macOS sign-in was not observed.
 - CI run 46619670727 on `125ec4c`: success (Dependency audit, Quality (Linux), windows-2025, ubuntu-24.04, macos-15). CI run 46616338966 on `d5115e9` had failed only because no macOS runner was acquired.
 - Release build run 46619670594 on `125ec4c` (trigger `pull_request`): success for all seven jobs, `published: false`.
-Bundle `release-bundle-1.0.0-beta.1` from run 46619670594, downloaded with `gh run download`. `Get-FileHash` matched `SHA256SUMS.txt` for all 15 listed files (0 mismatches). `release-metadata.json` records commit `125ec4c…`. `node scripts/verify-release-bundle.mjs` with `VERSION=1.0.0-beta.1` and `EXPECTED_COMMIT` set printed "release bundle verified" (SBOM 72 components). These hashes replace the table above for this head.
+Bundle `release-bundle-1.0.0-beta.1` from run 46619670594, downloaded with `gh run download`. `Get-FileHash` matched `SHA256SUMS.txt` for all 15 listed files (0 mismatches). `release-metadata.json` records commit `125ec4c…`. `node scripts/verify-release-bundle.mjs` with `VERSION=1.0.0-beta.1` and `EXPECTED_COMMIT` set printed "release bundle verified" (SBOM 72 components). Those hashes were replaced by the verified `62ffa10` table below.
+Superseded by the later head. Bundle from Release build run 46623653731 on head `62ffa1097eaf02020e68807403fea68c88a5777e` (CI https://github.com/Hugo-BerC/necroamp/actions/runs/46623653711, success; Release build https://github.com/Hugo-BerC/necroamp/actions/runs/46623653731, success, `published: false`). `Get-FileHash` matched `SHA256SUMS.txt` for all 15 files and `scripts/verify-release-bundle.mjs` passed (56 PASS, 0 FAIL, commit `62ffa10`). The table below lists the checksums for head `62ffa10` only. This commit moves the head again; the checksums for the true final head are in the PR #12 body.
+
 | File | Bytes | SHA-256 |
 |---|---|---|
-| NecroAmp-Setup-1.0.0-beta.1-win-x64.exe | 122558910 | 431fc8ad6d8569b946b71f0921fdd6add6627398b01eadc761d2f6d69795bc21 |
-| NecroAmp-1.0.0-beta.1-win-x64-portable.exe | 111467550 | a6424b125f1278a0f07fcd310f170b33b0f3c99c482febafe3eb6ec04b03b479 |
-| NecroAmp-1.0.0-beta.1-mac-arm64.dmg | 123020346 | 51a6cbd33d59e62ff6a533570cad3c61d31695d31484465315e7a8c011ac7559 |
-| NecroAmp-1.0.0-beta.1-mac-x64.dmg | 128958522 | 4b703cf809eb9860c68e21f8a9bad3fe75c930dfabca59d407836ddd1f705cfa |
-| NecroAmp-1.0.0-beta.1-linux-x64.AppImage | 127069017 | eb4267f82831711d2af21f0b8fafd6c1700ae881965239fd4fbf5ad1ef866d29 |
-| NecroAmp-1.0.0-beta.1-linux-x64.deb | 101734016 | 7609b31cc7665cb5eccb1613249ef2571d0016da2b4068257d344f6db7d11d95 |
-| sbom.cdx.json | 47975 | 4ec4ac3909d61c2f3a5689e29761547dd045d8fe7df4dd38d9f58dc17c4cd7a5 |
-| release-metadata.json | 3387 | 4c3da4cf61e5c749c58c198677d21e87b59f3747c3583d27e812f026a0b75b15 |
+| NecroAmp-Setup-1.0.0-beta.1-win-x64.exe | 122558910 | ddf6312098574287cd728ae5813a9bb219f3732f2fc7dfacf4264cbd6c49267c |
+| NecroAmp-1.0.0-beta.1-win-x64-portable.exe | 111467547 | 0968dc1d210b479595e2239ed1f7b922b5f839059f32e656d9b562a8d612fe92 |
+| NecroAmp-1.0.0-beta.1-mac-arm64.dmg | 123020535 | 64691bfba95c689263089899ccc0f5ba5455310f2555400f83af339fec2081e9 |
+| NecroAmp-1.0.0-beta.1-mac-x64.dmg | 128958377 | 99748faddf6fa7342f05fb8bb6db9ae174d150d83ae528b7f9193620ba9ce22e |
+| NecroAmp-1.0.0-beta.1-linux-x64.AppImage | 127069018 | d214c6fab8a761a3f6ab4df6dc9f801741cc1528856cc9324a6eac3506c657af |
+| NecroAmp-1.0.0-beta.1-linux-x64.deb | 101734156 | a10d94c4a8c3026dc56b5d812113c633c34e3d48f31f4879150c0ce66bfe5d8f |
+| sbom.cdx.json | 47975 | 836b7e358e1875d6cf5eac0c1cf876f05689218ef80d1fe82bf3a45533146ceb |
+| release-metadata.json | 3387 | 629aa2c879d50da4904e1f87d3b8290a33563ce2a55d09c65189ccf56bc4b1d5 |
 Artifacts expire after 30 days and the hashes are valid only for this run. Nothing was tagged or published.
 ## Human acceptance requirements
 All of these are unconfirmed. This report does not give them.
