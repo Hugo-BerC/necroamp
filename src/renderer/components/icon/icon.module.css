@@ -13,3 +13,9 @@
   background-repeat: no-repeat;
   background-size: contain;
 }
+/* Skin icon treatment from tokens.icon. Defaults leave icons unchanged. */
+.glyph,
+.skinIcon {
+  opacity: var(--na-icon-opacity, 1);
+  filter: drop-shadow(0 0 var(--na-icon-glow-radius, 0px) var(--na-icon-glow-color, transparent));
+}

@@ -98,8 +98,16 @@ const tokens = z.strictObject({
     display: fontStack,
     displayTransform: z.enum(['none', 'uppercase', 'small-caps']),
     displayTracking: z.number().min(0).max(0.4),
+    displayWeight: z.number().int().min(400).max(900).optional(),
   }),
   motion: z.strictObject({ durationFast: px(0, 400), durationSlow: px(0, 1200) }),
+  icon: z
+    .strictObject({
+      glowRadius: px(0, 12).optional(),
+      glowColor: hexColorSchema.optional(),
+      opacity: z.number().min(0.4).max(1).optional(),
+    })
+    .optional(),
 });
 
 // ---- surfaces
@@ -127,7 +135,8 @@ const surface = z.strictObject({
   layers: z.array(layer).max(SKIN_LIMITS.layersPerSurface),
   frame: nineSlice.optional(),
   radius: px(0, 32).optional(),
-  shadow: z.enum(['none', 'inset', 'raised', 'glow']),
+  shadow: z.enum(['none', 'inset', 'raised', 'glow', 'deep', 'halo']),
+  glowColor: hexColorSchema.optional(),
 });
 
 // ---- controls
@@ -156,6 +165,9 @@ const thumb = z.strictObject({
   width: px(8, 64),
   height: px(8, 64),
   asset: assetKeySchema.optional(),
+  glow: unit.optional(),
+  glowColor: hexColorSchema.optional(),
+  pressScale: z.number().min(0.8).max(1.2).optional(),
 });
 const sliderStyle = z.strictObject({
   orientation: z.enum(['horizontal', 'vertical']),
@@ -238,7 +250,7 @@ const decor = z.strictObject({
   opacity: unit,
   blend,
   layer: z.enum(['behind', 'above']),
-  motion: z.enum(['none', 'drift', 'pulse', 'flicker']),
+  motion: z.enum(['none', 'drift', 'pulse', 'flicker', 'sweep', 'breathe']),
 });
 const layout = z.strictObject({
   variants: z.array(layoutVariant).min(1).max(SKIN_LIMITS.layoutVariants),

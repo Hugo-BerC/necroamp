@@ -103,3 +103,48 @@ describe('manifest validation (property)', () => {
     );
   });
 });
+
+describe('optional v2 skin fields', () => {
+  it('accepts the optional glow, icon, weight and motion fields', () => {
+    const m = makeManifest();
+    const first = Object.keys(m.surfaces)[0] ?? 'app';
+    const withV2 = {
+      ...m,
+      tokens: {
+        ...m.tokens,
+        font: { ...m.tokens.font, displayWeight: 700 },
+        icon: { glowRadius: 4, glowColor: '#00ff88', opacity: 0.9 },
+      },
+      surfaces: {
+        ...m.surfaces,
+        [first]: { ...m.surfaces[first], shadow: 'halo', glowColor: '#00ff88' },
+      },
+    };
+    expect(skinManifestSchema.safeParse(withV2).success).toBe(true);
+  });
+
+  it('rejects out-of-range or non-hex v2 values', () => {
+    const m = makeManifest();
+    const bad = (icon: unknown) =>
+      skinManifestSchema.safeParse({ ...m, tokens: { ...m.tokens, icon } }).success;
+    expect(bad({ glowRadius: 99 })).toBe(false);
+    expect(bad({ glowColor: 'url(x)' })).toBe(false);
+    expect(bad({ opacity: 0 })).toBe(false);
+    expect(bad({ extra: 1 })).toBe(false);
+  });
+
+  it('property: arbitrary icon tokens never throw and never smuggle non-hex colors', () => {
+    const m = makeManifest();
+    fc.assert(
+      fc.property(fc.jsonValue(), (icon) => {
+        const r = skinManifestSchema.safeParse({ ...m, tokens: { ...m.tokens, icon } });
+        if (r.success) {
+          const color = r.data.tokens.icon?.glowColor;
+          expect(color === undefined || /^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(color)).toBe(
+            true,
+          );
+        }
+      }),
+    );
+  });
+});

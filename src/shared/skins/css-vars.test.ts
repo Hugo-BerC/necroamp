@@ -25,6 +25,26 @@ describe('skinToCssVariables', () => {
     expect(vars['--na-surface-app-repeat']).toBe('repeat');
   });
 
+  it('maps icon, weight and glow fields with safe defaults', () => {
+    const base = skinToCssVariables(makeManifest(), {});
+    expect(base['--na-icon-glow-radius']).toBe('0px');
+    expect(base['--na-icon-opacity']).toBe('1');
+    expect(base['--na-display-weight']).toBe('600');
+    const m = makeManifest();
+    m.tokens.font.displayWeight = 800;
+    m.tokens.icon = { glowRadius: 5, glowColor: '#00ff88', opacity: 0.8 };
+    const key = Object.keys(m.surfaces)[0] ?? 'app';
+    const surf = m.surfaces[key];
+    if (surf) {
+      surf.shadow = 'halo';
+      surf.glowColor = '#00ff88';
+    }
+    const vars = skinToCssVariables(m, {});
+    expect(vars['--na-icon-glow-radius']).toBe('5px');
+    expect(vars['--na-icon-glow-color']).toBe('#00ff88');
+    expect(vars['--na-display-weight']).toBe('800');
+    expect(vars[`--na-surface-${key}-shadow`]).toContain('#00ff88');
+  });
   it('omits assets whose URL is missing or not a skin URL', () => {
     const vars = skinToCssVariables(makeManifest(), {
       bg: 'https://evil.example/x.png',
