@@ -189,7 +189,7 @@ const sliderStyle = z.strictObject({
   orientation: z.enum(['horizontal', 'vertical']),
   thickness: px(4, 48),
   trackAsset: assetKeySchema.optional(),
-  /** Nine-slice track. Takes the place of 	rackAsset when present. */
+  /** Nine-slice track. Takes the place of `trackAsset` when present. */
   trackFrame: nineSlice.optional(),
   /** Raster art for the solid fill. It is revealed by clipping and never rescaled by the value. */
   fillAsset: assetKeySchema.optional(),
