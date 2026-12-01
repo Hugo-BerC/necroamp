@@ -7,12 +7,20 @@ import { makeWav } from '../../fixtures/audio/generate-audio';
 import { makeArtworkPng, makeTaggedMp3, makeTaggedWav } from '../../fixtures/audio/generate-tagged';
 
 // Skin Engine QA helpers. Files are synthetic and generated at run time. No network, no real dialog.
-export const SKIN_IDS = ['foundation', 'morgul-revenant', 'analog-1984'] as const;
+export const SKIN_IDS = [
+  'foundation',
+  'morgul-revenant',
+  'analog-1984',
+  'biomechanical-nightmare',
+  'necrotic-laboratory',
+] as const;
 export type SkinId = (typeof SKIN_IDS)[number];
 export const SKIN_NAMES: Readonly<Record<SkinId, string>> = {
   foundation: 'Foundation',
   'morgul-revenant': 'Morgul Revenant',
   'analog-1984': 'Analog 1984',
+  'biomechanical-nightmare': 'Biomechanical Nightmare',
+  'necrotic-laboratory': 'Necrotic Laboratory',
 };
 
 export interface AudioFiles {

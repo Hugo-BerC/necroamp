@@ -1,21 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 192" preserveAspectRatio="xMidYMid slice">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice">
   <defs>
-    <linearGradient id="glowfloor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#050A07"/>
-      <stop offset="0.7" stop-color="#08110C"/>
-      <stop offset="1" stop-color="#12261A"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020403"/>
+      <stop offset="1" stop-color="#0A2410"/>
     </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="1" r="0.6">
+      <stop offset="0" stop-color="#39FF14" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#39FF14" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="512" height="192" fill="url(#glowfloor)"/>
-  <g fill="none" stroke="#354C3D" stroke-opacity="0.45" stroke-width="2">
-    <path d="M0 192V150C0 125 24 110 32 96C40 110 64 125 64 150V192"/>
-    <path d="M64 192V150C64 125 88 110 96 96C104 110 128 125 128 150V192"/>
-    <path d="M128 192V150C128 125 152 110 160 96C168 110 192 125 192 150V192"/>
-    <path d="M192 192V150C192 125 216 110 224 96C232 110 256 125 256 150V192"/>
-    <path d="M256 192V150C256 125 280 110 288 96C296 110 320 125 320 150V192"/>
-    <path d="M320 192V150C320 125 344 110 352 96C360 110 384 125 384 150V192"/>
-    <path d="M384 192V150C384 125 408 110 416 96C424 110 448 125 448 150V192"/>
-    <path d="M448 192V150C448 125 472 110 480 96C488 110 512 125 512 150V192"/>
+  <rect width="800" height="200" fill="url(#sky)"/>
+  <rect width="800" height="200" fill="url(#glow)"/>
+  <g fill="#030705" stroke="#1F3A29" stroke-width="1.5">
+    <path d="M0 200 L0 70 L10 40 L20 70 L20 200 Z"/>
+    <path d="M120 200 L120 90 Q120 50 160 20 Q200 50 200 90 L200 200 Z"/>
+    <path d="M300 200 L300 100 Q300 66 330 44 Q360 66 360 100 L360 200 Z"/>
+    <path d="M440 200 L440 100 Q440 66 470 44 Q500 66 500 100 L500 200 Z"/>
+    <path d="M600 200 L600 90 Q600 50 640 20 Q680 50 680 90 L680 200 Z"/>
+    <path d="M780 200 L780 70 L790 40 L800 70 L800 200 Z"/>
   </g>
-  <path d="M0 191H512" stroke="#6A9250" stroke-opacity="0.4" stroke-width="2"/>
+  <g fill="#39FF14" fill-opacity="0.18" stroke="#39FF14" stroke-opacity="0.45" stroke-width="1">
+    <path d="M136 200 L136 96 Q136 66 160 46 Q184 66 184 96 L184 200 Z"/>
+    <path d="M616 200 L616 96 Q616 66 640 46 Q664 66 664 96 L664 200 Z"/>
+    <path d="M316 200 L316 104 Q316 80 330 66 Q344 80 344 104 L344 200 Z"/>
+    <path d="M456 200 L456 104 Q456 80 470 66 Q484 80 484 104 L484 200 Z"/>
+  </g>
+  <path d="M0 200 L0 180 L40 176 L120 184 L260 174 L400 186 L560 176 L700 184 L800 178 L800 200 Z" fill="#7DFF3A" fill-opacity="0.12"/>
+  <path d="M0 199 L800 199" stroke="#39FF14" stroke-opacity="0.6" stroke-width="2"/>
 </svg>

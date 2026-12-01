@@ -1,25 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
   <defs>
-    <filter id="brushed" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.01 0.7" numOctaves="2" seed="5" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.4  0 0 0 0 0.33  1.1 0 0 0 -0.4"/>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17231B"/>
+      <stop offset="1" stop-color="#080D0A"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0.5 -0.18"/>
     </filter>
-    <filter id="patina" filterUnits="userSpaceOnUse" x="0" y="0" width="128" height="128" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="31" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.5  0 0 0 0 0.35  0 3 0 0 -1.8"/>
-    </filter>
-    <radialGradient id="rivet" cx="0.38" cy="0.35" r="0.7">
-      <stop offset="0" stop-color="#5B7664"/>
-      <stop offset="0.55" stop-color="#26382D"/>
-      <stop offset="1" stop-color="#0A110D"/>
-    </radialGradient>
   </defs>
-  <rect width="128" height="128" fill="#111A15"/>
-  <rect width="128" height="128" fill="none" filter="url(#brushed)" opacity="0.28"/>
-  <rect width="128" height="128" fill="none" filter="url(#patina)" opacity="0.3"/>
-  <path d="M0 0.5H128M0.5 0V128" fill="none" stroke="#050A07" stroke-width="1.5"/>
-  <path d="M0 2H128M2 0V128" fill="none" stroke="#354C3D" stroke-width="1" stroke-opacity="0.5"/>
-  <circle cx="64" cy="64" r="5" fill="url(#rivet)" stroke="#050A07" stroke-width="1"/>
-  <circle cx="62.5" cy="62.5" r="1.4" fill="#B6E88A" fill-opacity="0.35"/>
-  <path d="M20 20L26 26M26 20L20 26M102 102L108 108M108 102L102 108" fill="none" stroke="#050A07" stroke-width="1" stroke-opacity="0.6"/>
+  <rect width="128" height="128" fill="url(#plate)"/>
+  <rect width="128" height="128" filter="url(#grain)" opacity="0.5"/>
+  <path d="M0 0 L128 0 M0 64 L128 64" stroke="#020403" stroke-width="3"/>
+  <path d="M0 3 L128 3 M0 67 L128 67" stroke="#3FAE22" stroke-opacity="0.4" stroke-width="1"/>
+  <path d="M64 0 L64 64 M0 64 L0 128 M128 64 L128 128" stroke="#020403" stroke-width="2"/>
+  <g fill="#0A100C" stroke="#3FAE22" stroke-opacity="0.7" stroke-width="1.2">
+    <polygon points="12,8 17,14 12,20 7,14"/>
+    <polygon points="116,8 121,14 116,20 111,14"/>
+    <polygon points="12,72 17,78 12,84 7,78"/>
+    <polygon points="116,72 121,78 116,84 111,78"/>
+  </g>
+  <g fill="#39FF14" fill-opacity="0.55">
+    <circle cx="12" cy="14" r="1.4"/>
+    <circle cx="116" cy="14" r="1.4"/>
+    <circle cx="12" cy="78" r="1.4"/>
+    <circle cx="116" cy="78" r="1.4"/>
+  </g>
+  <path d="M40 34 L52 24 L64 34 L76 24 L88 34 M40 98 L52 88 L64 98 L76 88 L88 98" fill="none" stroke="#39FF14" stroke-opacity="0.2" stroke-width="1.5"/>
 </svg>

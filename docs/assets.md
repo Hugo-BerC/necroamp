@@ -6,59 +6,61 @@ Author for all rows: NecroAmp contributors (SVG source written by an AI coding a
 
 Provenance of AI-authored artwork is open decision 14 in `structure.md`. No human decision on it is recorded here.
 
-## Morgul Revenant (`skins/morgul-revenant/`)
-
-Details: `docs/assets/morgul-revenant.md`
-
+## Morgul Revenant 2.0 (`skins/morgul-revenant/`)
+Details: `skins/morgul-revenant/LICENSE-ASSETS.md`
 | Path | Author | Source | License | Role |
 |---|---|---|---|---|
-| `skins/morgul-revenant/assets/textures/stone-tile.svg` | NecroAmp contributors | Original SVG | MIT | Masonry tile |
-| `skins/morgul-revenant/assets/textures/iron-tile.svg` | NecroAmp contributors | Original SVG | MIT | Iron plate tile |
-| `skins/morgul-revenant/assets/textures/void-tile.svg` | NecroAmp contributors | Original SVG | MIT | Dark grain tile |
-| `skins/morgul-revenant/assets/backgrounds/vault.svg` | NecroAmp contributors | Original SVG | MIT | App background |
-| `skins/morgul-revenant/assets/backgrounds/vis-bg.svg` | NecroAmp contributors | Original SVG | MIT | Visualization backdrop |
-| `skins/morgul-revenant/assets/backgrounds/titlebar-tile.svg` | NecroAmp contributors | Original SVG | MIT | Title bar pattern |
-| `skins/morgul-revenant/assets/backgrounds/titlebar-shade.svg` | NecroAmp contributors | Original SVG | MIT | Title text shade |
-| `skins/morgul-revenant/assets/backgrounds/art-placeholder.svg` | NecroAmp contributors | Original SVG | MIT | Artwork placeholder |
-| `skins/morgul-revenant/assets/preview.svg` | NecroAmp contributors | Original SVG | MIT | Picker preview |
-| `skins/morgul-revenant/assets/frames/frame-carved.svg` | NecroAmp contributors | Original SVG | MIT | Nine-slice border |
-| `skins/morgul-revenant/assets/frames/frame-plaque.svg` | NecroAmp contributors | Original SVG | MIT | Nine-slice border |
-| `skins/morgul-revenant/assets/frames/frame-arch.svg` | NecroAmp contributors | Original SVG | MIT | Nine-slice border |
-| `skins/morgul-revenant/assets/frames/frame-window.svg` | NecroAmp contributors | Original SVG | MIT | Window border |
-| `skins/morgul-revenant/assets/controls/face-diamond.svg` | NecroAmp contributors | Original SVG | MIT | Button face |
-| `skins/morgul-revenant/assets/controls/face-diamond-lit.svg` | NecroAmp contributors | Original SVG | MIT | Button face |
-| `skins/morgul-revenant/assets/controls/face-play.svg` | NecroAmp contributors | Original SVG | MIT | Button face |
-| `skins/morgul-revenant/assets/controls/face-play-lit.svg` | NecroAmp contributors | Original SVG | MIT | Button face |
-| `skins/morgul-revenant/assets/controls/face-hex.svg` | NecroAmp contributors | Original SVG | MIT | Button face |
-| `skins/morgul-revenant/assets/controls/face-hex-checked.svg` | NecroAmp contributors | Original SVG | MIT | Button face |
-| `skins/morgul-revenant/assets/controls/face-slab.svg` | NecroAmp contributors | Original SVG | MIT | Button face |
-| `skins/morgul-revenant/assets/controls/face-lancet.svg` | NecroAmp contributors | Original SVG | MIT | Button face |
-| `skins/morgul-revenant/assets/controls/groove-h.svg` | NecroAmp contributors | Original SVG | MIT | Slider track |
-| `skins/morgul-revenant/assets/controls/groove-v.svg` | NecroAmp contributors | Original SVG | MIT | Slider track |
-| `skins/morgul-revenant/assets/controls/thumb-diamond.svg` | NecroAmp contributors | Original SVG | MIT | Slider thumb |
-| `skins/morgul-revenant/assets/controls/thumb-bar.svg` | NecroAmp contributors | Original SVG | MIT | Slider thumb |
-| `skins/morgul-revenant/assets/controls/switch-on.svg` | NecroAmp contributors | Original SVG | MIT | Switch art |
-| `skins/morgul-revenant/assets/controls/switch-off.svg` | NecroAmp contributors | Original SVG | MIT | Switch art |
-| `skins/morgul-revenant/assets/decor/mist-a.svg` | NecroAmp contributors | Original SVG | MIT | Decor |
-| `skins/morgul-revenant/assets/decor/mist-b.svg` | NecroAmp contributors | Original SVG | MIT | Decor |
-| `skins/morgul-revenant/assets/decor/ward-ring.svg` | NecroAmp contributors | Original SVG | MIT | Decor |
-| `skins/morgul-revenant/assets/icons/play.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/pause.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/stop.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/previous.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/shuffle.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/repeat.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/repeat-one.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/volume.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/mute.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/open.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/clear.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/minimize.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/maximize.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/restore.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-| `skins/morgul-revenant/assets/icons/close.svg` | NecroAmp contributors | Original SVG | MIT | Icon |
-
+| `skins/morgul-revenant/assets/backgrounds/art-placeholder.svg` | NecroAmp contributors | Original SVG | MIT | Artwork placeholder: lit gate between ruined walls |
+| `skins/morgul-revenant/assets/backgrounds/titlebar-shade.svg` | NecroAmp contributors | Original SVG | MIT | Title bar center shade |
+| `skins/morgul-revenant/assets/backgrounds/titlebar-tile.svg` | NecroAmp contributors | Original SVG | MIT | Title bar spiked battlement tile |
+| `skins/morgul-revenant/assets/backgrounds/vault.svg` | NecroAmp contributors | Original SVG | MIT | Application scene: ruined fortress, glowing arched gate and staircase, wraith statues, rune banners, braziers, mist |
+| `skins/morgul-revenant/assets/backgrounds/vis-bg.svg` | NecroAmp contributors | Original SVG | MIT | Visualization backdrop: spectral arcade |
+| `skins/morgul-revenant/assets/controls/face-diamond-lit.svg` | NecroAmp contributors | Original SVG | MIT | Rune plate face, hover and checked |
+| `skins/morgul-revenant/assets/controls/face-diamond.svg` | NecroAmp contributors | Original SVG | MIT | Spiked rune plate face |
+| `skins/morgul-revenant/assets/controls/face-gate-lit.svg` | NecroAmp contributors | Original SVG | MIT | Gateway face, hover and checked |
+| `skins/morgul-revenant/assets/controls/face-gate.svg` | NecroAmp contributors | Original SVG | MIT | Spiked gothic gateway for the big pause/play button |
+| `skins/morgul-revenant/assets/controls/face-hex-checked.svg` | NecroAmp contributors | Original SVG | MIT | Hexagon toggle face, checked |
+| `skins/morgul-revenant/assets/controls/face-hex.svg` | NecroAmp contributors | Original SVG | MIT | Hexagon toggle face |
+| `skins/morgul-revenant/assets/controls/face-lancet.svg` | NecroAmp contributors | Original SVG | MIT | Lancet arch face for window buttons |
+| `skins/morgul-revenant/assets/controls/face-slab.svg` | NecroAmp contributors | Original SVG | MIT | Stone slab face with corner spikes |
+| `skins/morgul-revenant/assets/controls/groove-h.svg` | NecroAmp contributors | Original SVG | MIT | Horizontal lancet-ended slider channel |
+| `skins/morgul-revenant/assets/controls/groove-v.svg` | NecroAmp contributors | Original SVG | MIT | Vertical pointed-arch fader channel |
+| `skins/morgul-revenant/assets/controls/switch-off.svg` | NecroAmp contributors | Original SVG | MIT | Bypass latch, off |
+| `skins/morgul-revenant/assets/controls/switch-on.svg` | NecroAmp contributors | Original SVG | MIT | Bypass latch, on |
+| `skins/morgul-revenant/assets/controls/thumb-bar.svg` | NecroAmp contributors | Original SVG | MIT | Carved stone bar thumb with gem for the preamp |
+| `skins/morgul-revenant/assets/controls/thumb-diamond.svg` | NecroAmp contributors | Original SVG | MIT | Faceted green crystal fader thumb |
+| `skins/morgul-revenant/assets/decor/arch-crown.svg` | NecroAmp contributors | Original SVG | MIT | Spiked arch crown ornament over panels |
+| `skins/morgul-revenant/assets/decor/brazier-flame.svg` | NecroAmp contributors | Original SVG | MIT | Green flame for the corner braziers |
+| `skins/morgul-revenant/assets/decor/mist-a.svg` | NecroAmp contributors | Original SVG | MIT | Foreground spectral mist (turbulence) |
+| `skins/morgul-revenant/assets/decor/mist-b.svg` | NecroAmp contributors | Original SVG | MIT | Background mist wisps (turbulence) |
+| `skins/morgul-revenant/assets/decor/rune-strip.svg` | NecroAmp contributors | Original SVG | MIT | Runic glyph strip for the transport row |
+| `skins/morgul-revenant/assets/decor/ward-ring.svg` | NecroAmp contributors | Original SVG | MIT | Ward ring over the artwork |
+| `skins/morgul-revenant/assets/frames/frame-arch.svg` | NecroAmp contributors | Original SVG | MIT | Nine-slice pointed-arch frame for the artwork |
+| `skins/morgul-revenant/assets/frames/frame-carved.svg` | NecroAmp contributors | Original SVG | MIT | Nine-slice thin frame with spike corners |
+| `skins/morgul-revenant/assets/frames/frame-plaque.svg` | NecroAmp contributors | Original SVG | MIT | Nine-slice ornate frame for the track plaque |
+| `skins/morgul-revenant/assets/frames/frame-spire.svg` | NecroAmp contributors | Original SVG | MIT | Nine-slice panel frame with spiked corner spires |
+| `skins/morgul-revenant/assets/frames/frame-window.svg` | NecroAmp contributors | Original SVG | MIT | Outer window frame with spike corners |
+| `skins/morgul-revenant/assets/icons/clear.svg` | NecroAmp contributors | Original SVG | MIT | Icon: clear (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/close.svg` | NecroAmp contributors | Original SVG | MIT | Icon: close (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/maximize.svg` | NecroAmp contributors | Original SVG | MIT | Icon: maximize (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/minimize.svg` | NecroAmp contributors | Original SVG | MIT | Icon: minimize (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/mute.svg` | NecroAmp contributors | Original SVG | MIT | Icon: mute (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | Icon: next (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/open.svg` | NecroAmp contributors | Original SVG | MIT | Icon: open (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/pause.svg` | NecroAmp contributors | Original SVG | MIT | Icon: pause (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/play.svg` | NecroAmp contributors | Original SVG | MIT | Icon: play (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/previous.svg` | NecroAmp contributors | Original SVG | MIT | Icon: previous (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/repeat-one.svg` | NecroAmp contributors | Original SVG | MIT | Icon: repeat-one (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/repeat.svg` | NecroAmp contributors | Original SVG | MIT | Icon: repeat (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/restore.svg` | NecroAmp contributors | Original SVG | MIT | Icon: restore (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/shuffle.svg` | NecroAmp contributors | Original SVG | MIT | Icon: shuffle (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/stop.svg` | NecroAmp contributors | Original SVG | MIT | Icon: stop (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/icons/volume.svg` | NecroAmp contributors | Original SVG | MIT | Icon: volume (angular carved glyph with green accent) |
+| `skins/morgul-revenant/assets/preview.svg` | NecroAmp contributors | Original SVG | MIT | Skin picker preview, 640 by 400 |
+| `skins/morgul-revenant/assets/textures/iron-tile.svg` | NecroAmp contributors | Original SVG | MIT | Tileable dark rune plate with spiked rivets, 128 px |
+| `skins/morgul-revenant/assets/textures/stone-glass.svg` | NecroAmp contributors | Original SVG | MIT | Tileable translucent black stone for see-through panels, 256 px |
+| `skins/morgul-revenant/assets/textures/stone-tile.svg` | NecroAmp contributors | Original SVG | MIT | Tileable black ashlar masonry, 256 px |
+| `skins/morgul-revenant/assets/textures/void-tile.svg` | NecroAmp contributors | Original SVG | MIT | Tileable near-black grain, 64 px |
 ## Analog 1984 (`skins/analog-1984/`)
 
 Details: `docs/assets/analog-1984.md`
@@ -93,6 +95,125 @@ Details: `docs/assets/analog-1984.md`
 | `skins/analog-1984/assets/icons/previous.svg` | NecroAmp contributors | Original SVG | MIT | `previous` icon |
 | `skins/analog-1984/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | `next` icon |
 
+## Biomechanical Nightmare (`skins/biomechanical-nightmare/`)
+Details: `skins/biomechanical-nightmare/LICENSE-ASSETS.md`
+| Path | Author | Source | License | Role |
+|---|---|---|---|---|
+| `skins/biomechanical-nightmare/assets/backgrounds/art-placeholder.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/biomechanical-nightmare/assets/backgrounds/titlebar-shade.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/biomechanical-nightmare/assets/backgrounds/titlebar-tile.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/biomechanical-nightmare/assets/backgrounds/tunnel.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/biomechanical-nightmare/assets/backgrounds/vis-bg.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/biomechanical-nightmare/assets/controls/face-eye-lit.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/face-eye.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/face-plate.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/face-socket-lit.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/face-socket.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/face-toggle-checked.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/face-toggle.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/groove-h.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/groove-v.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/switch-off.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/switch-on.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/thumb-bulb.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/thumb-gem.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/controls/thumb-vertebra.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/biomechanical-nightmare/assets/decor/bloom.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/biomechanical-nightmare/assets/decor/membrane.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/biomechanical-nightmare/assets/decor/orn-bottom.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/biomechanical-nightmare/assets/decor/orn-top.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/biomechanical-nightmare/assets/decor/streak.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/biomechanical-nightmare/assets/frames/frame-arch.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/biomechanical-nightmare/assets/frames/frame-bone.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/biomechanical-nightmare/assets/frames/frame-hose.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/biomechanical-nightmare/assets/frames/frame-tube.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/biomechanical-nightmare/assets/frames/frame-window.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/biomechanical-nightmare/assets/icons/clear.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/close.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/maximize.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/minimize.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/mute.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/open.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/pause.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/play.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/previous.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/repeat-one.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/repeat.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/restore.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/shuffle.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/stop.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/icons/volume.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/biomechanical-nightmare/assets/preview.svg` | NecroAmp contributors | Original SVG | MIT | preview asset |
+| `skins/biomechanical-nightmare/assets/textures/bone-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/biomechanical-nightmare/assets/textures/cable-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/biomechanical-nightmare/assets/textures/ribbed-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/biomechanical-nightmare/assets/textures/void-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/biomechanical-nightmare/skin.json` | NecroAmp contributors | Original manifest | MIT | manifest asset |
+## Necrotic Laboratory (`skins/necrotic-laboratory/`)
+Details: `skins/necrotic-laboratory/LICENSE-ASSETS.md`
+| Path | Author | Source | License | Role |
+|---|---|---|---|---|
+| `skins/necrotic-laboratory/assets/backgrounds/art-placeholder.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/necrotic-laboratory/assets/backgrounds/graveyard.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/necrotic-laboratory/assets/backgrounds/titlebar-shade.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/necrotic-laboratory/assets/backgrounds/titlebar-tile.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/necrotic-laboratory/assets/backgrounds/vis-bg.svg` | NecroAmp contributors | Original SVG | MIT | backgrounds asset |
+| `skins/necrotic-laboratory/assets/controls/face-bulb-hot.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/face-bulb.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/face-plate-close.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/face-plate.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/face-round-lit.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/face-round.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/face-toggle-on.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/face-toggle.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/groove-h.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/groove-v.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/switch-off.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/switch-on.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/thumb-bar.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/thumb-diamond.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/controls/thumb-vertebra.svg` | NecroAmp contributors | Original SVG | MIT | controls asset |
+| `skins/necrotic-laboratory/assets/decor/biohazard.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/blood-stain.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/gauge.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/glow-pool.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/patch-flesh.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/slime-drips.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/suture-strip.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/table-corpse.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/tank-zombie.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/tray.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/decor/tubes.svg` | NecroAmp contributors | Original SVG | MIT | decor asset |
+| `skins/necrotic-laboratory/assets/frames/frame-flesh.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/necrotic-laboratory/assets/frames/frame-inset.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/necrotic-laboratory/assets/frames/frame-plate.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/necrotic-laboratory/assets/frames/frame-rust.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/necrotic-laboratory/assets/frames/frame-tank.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/necrotic-laboratory/assets/frames/frame-window.svg` | NecroAmp contributors | Original SVG | MIT | frames asset |
+| `skins/necrotic-laboratory/assets/icons/clear.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/close.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/maximize.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/minimize.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/mute.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/next.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/open.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/pause.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/play.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/previous.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/repeat-one.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/repeat.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/restore.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/shuffle.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/stop.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/icons/volume.svg` | NecroAmp contributors | Original SVG | MIT | icons asset |
+| `skins/necrotic-laboratory/assets/preview.svg` | NecroAmp contributors | Original SVG | MIT | preview asset |
+| `skins/necrotic-laboratory/assets/textures/blood-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/necrotic-laboratory/assets/textures/flesh-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/necrotic-laboratory/assets/textures/grime-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/necrotic-laboratory/assets/textures/rust-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/necrotic-laboratory/assets/textures/slime-tile.svg` | NecroAmp contributors | Original SVG | MIT | textures asset |
+| `skins/necrotic-laboratory/skin.json` | NecroAmp contributors | Original manifest | MIT | manifest asset |
 ## Application icons (`resources/`)
 
 Author: NecroAmp contributors (SVG written by an AI coding agent in Kiro under the project owner's direction). License: MIT. No third-party art. Provenance of AI-authored artwork is still open decision 14.

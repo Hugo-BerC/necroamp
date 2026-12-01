@@ -13,8 +13,15 @@ const BUNDLED = readdirSync(SKINS_DIR, { withFileTypes: true })
   .map((entry) => entry.name);
 
 describe('bundled skins on disk', () => {
-  it('ships Morgul Revenant and Analog 1984', () => {
-    expect(BUNDLED).toEqual(expect.arrayContaining(['morgul-revenant', 'analog-1984']));
+  it('ships Morgul Revenant, Analog 1984, Biomechanical Nightmare and Necrotic Laboratory', () => {
+    expect(BUNDLED).toEqual(
+      expect.arrayContaining([
+        'morgul-revenant',
+        'analog-1984',
+        'biomechanical-nightmare',
+        'necrotic-laboratory',
+      ]),
+    );
   });
 
   describe.each(BUNDLED)('%s', (dir) => {

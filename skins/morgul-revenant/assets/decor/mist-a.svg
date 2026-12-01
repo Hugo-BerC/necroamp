@@ -1,20 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 320" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 320" preserveAspectRatio="none">
   <defs>
-    <radialGradient id="puff" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#A3B898" stop-opacity="0.34"/>
-      <stop offset="0.6" stop-color="#A3B898" stop-opacity="0.1"/>
-      <stop offset="1" stop-color="#A3B898" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="rise" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#A3B898" stop-opacity="0"/>
-      <stop offset="1" stop-color="#A3B898" stop-opacity="0.16"/>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DFF3A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7DFF3A" stop-opacity="0.8"/>
     </linearGradient>
+    <filter id="swirl" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.02" numOctaves="4" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 1  0 0 0 0 0.2  0 0 0 2.4 -0.9"/>
+    </filter>
+    <filter id="blur" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
   </defs>
-  <rect width="1600" height="320" fill="url(#rise)"/>
-  <ellipse cx="200" cy="250" rx="360" ry="90" fill="url(#puff)"/>
-  <ellipse cx="640" cy="270" rx="420" ry="70" fill="url(#puff)"/>
-  <ellipse cx="1080" cy="240" rx="380" ry="100" fill="url(#puff)"/>
-  <ellipse cx="1480" cy="275" rx="340" ry="75" fill="url(#puff)"/>
-  <ellipse cx="860" cy="180" rx="300" ry="60" fill="url(#puff)"/>
-  <ellipse cx="340" cy="160" rx="260" ry="50" fill="url(#puff)"/>
+  <rect width="1800" height="320" filter="url(#swirl)"/>
+  <rect width="1800" height="320" fill="url(#fade)" opacity="0.45"/>
+  <g filter="url(#blur)" fill="#B8FF8A">
+    <path d="M0 300 Q120 230 260 260 Q400 290 520 240 Q660 190 800 250 Q960 310 1100 250 Q1260 190 1400 250 Q1560 300 1800 230 L1800 320 L0 320 Z" fill-opacity="0.35"/>
+    <ellipse cx="300" cy="270" rx="220" ry="30" fill-opacity="0.3"/>
+    <ellipse cx="1300" cy="260" rx="260" ry="34" fill-opacity="0.3"/>
+  </g>
 </svg>

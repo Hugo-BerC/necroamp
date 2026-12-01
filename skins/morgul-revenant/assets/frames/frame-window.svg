@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect x="0.5" y="0.5" width="31" height="31" fill="none" stroke="#050A07" stroke-width="1"/>
-  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#354C3D" stroke-width="2"/>
-  <rect x="3.75" y="3.75" width="24.5" height="24.5" fill="none" stroke="#6A9250" stroke-opacity="0.7" stroke-width="0.5"/>
-  <g fill="#B6E88A" fill-opacity="0.8">
-    <circle cx="3" cy="3" r="1"/>
-    <circle cx="29" cy="3" r="1"/>
-    <circle cx="3" cy="29" r="1"/>
-    <circle cx="29" cy="29" r="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <rect x="14" y="0" width="20" height="7" fill="#0C130F"/>
+  <rect x="14" y="41" width="20" height="7" fill="#0C130F"/>
+  <rect x="0" y="14" width="7" height="20" fill="#0C130F"/>
+  <rect x="41" y="14" width="7" height="20" fill="#0C130F"/>
+  <path d="M14 0.5 L34 0.5 M14 47.5 L34 47.5 M0.5 14 L0.5 34 M47.5 14 L47.5 34" stroke="#39FF14" stroke-opacity="0.7" stroke-width="1"/>
+  <path d="M14 6.5 L34 6.5 M14 41.5 L34 41.5 M6.5 14 L6.5 34 M41.5 14 L41.5 34" stroke="#3FAE22" stroke-width="1.2"/>
+  <g id="c">
+    <path d="M0 0 L14 0 L14 6.5 L6.5 6.5 L6.5 14 L0 14 Z" fill="#101A14" stroke="#3FAE22" stroke-width="1"/>
+    <polygon points="0,0 11,0 0,11" fill="#39FF14"/>
   </g>
+  <use href="#c" transform="translate(48 0) scale(-1 1)"/>
+  <use href="#c" transform="translate(0 48) scale(1 -1)"/>
+  <use href="#c" transform="translate(48 48) scale(-1 -1)"/>
 </svg>

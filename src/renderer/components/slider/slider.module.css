@@ -186,6 +186,24 @@
 .slider:hover:not([data-disabled='true']) .thumb {
   filter: brightness(1.2);
 }
+/* Optional skin glow and press scale. Defaults leave the thumb unchanged. */
+.thumb {
+  filter: drop-shadow(
+    0 0 calc(var(--na-slider-thumb-glow, 0) * 8px)
+      var(--na-slider-thumb-glow-color, var(--na-color-glow))
+  );
+  transition: scale var(--na-duration-fast, 100ms) ease-out;
+}
+.slider:hover:not([data-disabled='true']) .thumb {
+  filter: brightness(1.2)
+    drop-shadow(
+      0 0 calc(var(--na-slider-thumb-glow, 0) * 8px)
+        var(--na-slider-thumb-glow-color, var(--na-color-glow))
+    );
+}
+.slider:has(.input:active):not([data-disabled='true']) .thumb {
+  scale: var(--na-slider-press-scale, 1);
+}
 
 @media (forced-colors: active) {
   .thumb {

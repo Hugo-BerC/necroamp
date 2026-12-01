@@ -11,10 +11,13 @@ const load = (id: string): SkinManifest =>
   );
 
 describe('contrast floors (SK-01)', () => {
-  it.each(['morgul-revenant', 'analog-1984'])('bundled skin %s meets the floors', (id) => {
-    expect(contrastFailures(load(id))).toEqual([]);
-    expect(validateSkinSemantics(load(id)).map((i) => i.code)).not.toContain('CONTRAST');
-  });
+  it.each(['morgul-revenant', 'analog-1984', 'biomechanical-nightmare', 'necrotic-laboratory'])(
+    'bundled skin %s meets the floors',
+    (id) => {
+      expect(contrastFailures(load(id))).toEqual([]);
+      expect(validateSkinSemantics(load(id)).map((i) => i.code)).not.toContain('CONTRAST');
+    },
+  );
 
   it('flags unreadable text and a hidden focus color', () => {
     const m = structuredClone(FOUNDATION_MANIFEST);

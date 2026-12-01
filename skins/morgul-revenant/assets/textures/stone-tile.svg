@@ -1,31 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <defs>
-    <filter id="blotch" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="4" seed="11" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.02  0 0 0 0 0.05  0 0 0 0 0.03  1.5 0 0 0 -0.5"/>
-    </filter>
-    <filter id="lichen" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="23" stitchTiles="stitch" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.57  0 0 0 0 0.31  0 3 0 0 -1.9"/>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E2C24"/>
+      <stop offset="1" stop-color="#0A100C"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0.55 -0.2"/>
     </filter>
   </defs>
-  <rect width="256" height="256" fill="#18251E"/>
-  <rect x="0" y="0" width="96" height="64" fill="#354C3D" fill-opacity="0.08"/>
-  <rect x="96" y="0" width="128" height="64" fill="#080D0A" fill-opacity="0.12"/>
-  <rect x="32" y="64" width="128" height="64" fill="#354C3D" fill-opacity="0.06"/>
-  <rect x="160" y="64" width="96" height="64" fill="#080D0A" fill-opacity="0.15"/>
-  <rect x="0" y="128" width="96" height="64" fill="#080D0A" fill-opacity="0.1"/>
-  <rect x="96" y="128" width="128" height="64" fill="#354C3D" fill-opacity="0.09"/>
-  <rect x="32" y="192" width="128" height="64" fill="#080D0A" fill-opacity="0.12"/>
-  <rect x="160" y="192" width="96" height="64" fill="#354C3D" fill-opacity="0.07"/>
-  <rect width="256" height="256" fill="none" filter="url(#blotch)"/>
-  <rect width="256" height="256" fill="none" filter="url(#lichen)" opacity="0.35"/>
-  <g transform="translate(1 1)" fill="none" stroke="#354C3D" stroke-width="1" stroke-opacity="0.45">
-    <path d="M0 0H256M0 64H256M0 128H256M0 192H256M0 256H256"/>
-    <path d="M96 0V64M224 0V64M32 64V128M160 64V128M96 128V192M224 128V192M32 192V256M160 192V256"/>
+  <rect width="256" height="256" fill="#0B110D"/>
+  <g stroke="#030504" stroke-width="3">
+    <rect x="1" y="1" width="126" height="62" fill="url(#lit)"/>
+    <rect x="129" y="1" width="126" height="62" fill="#111A14"/>
+    <rect x="-62" y="65" width="126" height="62" fill="#121C16"/>
+    <rect x="66" y="65" width="124" height="62" fill="url(#lit)"/>
+    <rect x="192" y="65" width="126" height="62" fill="#0F1812"/>
+    <rect x="1" y="129" width="126" height="62" fill="#101913"/>
+    <rect x="129" y="129" width="126" height="62" fill="url(#lit)"/>
+    <rect x="-62" y="193" width="126" height="62" fill="url(#lit)"/>
+    <rect x="66" y="193" width="124" height="62" fill="#121C16"/>
+    <rect x="192" y="193" width="126" height="62" fill="#101913"/>
   </g>
-  <g fill="none" stroke="#050A07" stroke-width="2" stroke-opacity="0.8">
-    <path d="M0 0H256M0 64H256M0 128H256M0 192H256M0 256H256"/>
-    <path d="M96 0V64M224 0V64M32 64V128M160 64V128M96 128V192M224 128V192M32 192V256M160 192V256"/>
+  <g stroke="#3FAE22" stroke-opacity="0.35" stroke-width="1">
+    <path d="M3 3 L125 3 M131 3 L253 3 M68 67 L188 67 M3 131 L125 131 M131 131 L253 131 M68 195 L188 195 M194 195 L253 195 M194 67 L253 67"/>
   </g>
+  <g fill="none" stroke="#020403" stroke-opacity="0.8" stroke-width="1.5">
+    <path d="M30 12 L38 26 L33 40 L44 58"/>
+    <path d="M170 74 L162 92 L176 108 L168 124"/>
+    <path d="M214 140 L204 158 L218 176"/>
+    <path d="M90 204 L98 220 L88 238"/>
+    <path d="M232 20 L240 36 L234 52"/>
+  </g>
+  <g fill="#39FF14" fill-opacity="0.22">
+    <circle cx="44" cy="58" r="2"/>
+    <circle cx="168" cy="124" r="2.5"/>
+    <circle cx="218" cy="176" r="2"/>
+    <circle cx="88" cy="238" r="2.2"/>
+    <circle cx="12" cy="150" r="1.6"/>
+    <circle cx="140" cy="30" r="1.4"/>
+  </g>
+  <rect width="256" height="256" filter="url(#grain)" opacity="0.5"/>
 </svg>

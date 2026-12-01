@@ -507,3 +507,7 @@ What was not observed: private repositories, revocation on GitHub, token expiry 
 Gate findings fixed: Prettier failure on the manual driver. Local `pnpm package` EBUSY and a stale `NECROAMP_PACKAGED_EXE` were environment issues, not code defects.
 Limits: no human acceptance of any ADR or of NGB-2, NGB-3, T8.6. Auth source changed in `ca2ba3d`.
 CI follow-up: the Release build failed on macOS three times after the client ID was set (harness did not exit after Browser.close, inferred Keychain prompt). Fixed in the test launch with `--use-mock-keychain` (`125ec4c`). CI run 46619670727 and Release build run 46619670594 succeeded on `125ec4c`; the downloaded bundle matched `SHA256SUMS.txt` for all 15 files.
+
+## 2026-12-02: Skins v2 milestone (branch feat/skins-v2)
+Scope: Morgul Revenant 2.0, Biomechanical Nightmare and Necrotic Laboratory from three reference images. Three parallel workflow coder steps each authored one skin as manifest plus SVG assets, then one integration step registered them in tests, installer verification and the asset register, ran the gates and captured screenshots. Skins are pure data and needed no engine change. Details: `docs/design/skin-manifest.md`, `docs/assets.md`.
+

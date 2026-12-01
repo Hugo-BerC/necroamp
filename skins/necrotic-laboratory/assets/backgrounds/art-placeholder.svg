@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+<defs>
+<radialGradient id="fl" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stop-color="#7cd01a" stop-opacity="0.9"/><stop offset="0.7" stop-color="#1c4a0a"/><stop offset="1" stop-color="#07140a"/></radialGradient>
+<radialGradient id="br" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#e8a2b6"/><stop offset="0.6" stop-color="#b45a7a"/><stop offset="1" stop-color="#6a2b50"/></radialGradient>
+<filter id="gw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<rect width="200" height="200" fill="url(#fl)"/>
+<ellipse cx="100" cy="98" rx="62" ry="50" fill="#b7ff1a" opacity="0.4" filter="url(#gw)"/>
+<path d="M100 52 C70 44 38 62 40 96 C36 116 50 140 76 142 C86 150 112 150 124 142 C152 142 164 116 160 96 C162 62 130 44 100 52Z" fill="url(#br)" stroke="#3a1230" stroke-width="3"/>
+<path d="M100 54 V140" stroke="#3a1230" stroke-width="2.5" fill="none"/>
+<g stroke="#4a1a40" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M60 80 q12 -10 24 2 q-8 12 -22 6"/><path d="M52 108 q16 -8 28 4 q-10 10 -26 4"/><path d="M70 126 q14 -6 22 6"/><path d="M140 80 q-12 -10 -24 2 q8 12 22 6"/><path d="M148 108 q-16 -8 -28 4 q10 10 26 4"/><path d="M130 126 q-14 -6 -22 6"/><path d="M78 66 q10 6 18 -2 M122 66 q-10 6 -18 -2"/></g>
+<path d="M62 70 Q78 58 96 60" stroke="#fff" stroke-opacity="0.45" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="#e8dec2" stroke-width="2.2" fill="none"><path d="M100 52 V10 H60"/><path d="M146 80 H188"/><path d="M54 120 H12"/></g>
+<g fill="#b7ff1a" stroke="#0a0f05"><circle cx="60" cy="10" r="4"/><circle cx="188" cy="80" r="4"/><circle cx="12" cy="120" r="4"/></g>
+<g fill="#eaffc0" fill-opacity="0.35" stroke="#eaffc0" stroke-opacity="0.7"><circle cx="40" cy="170" r="5"/><circle cx="150" cy="160" r="7"/><circle cx="164" cy="184" r="3"/><circle cx="62" cy="186" r="3.5"/><circle cx="120" cy="176" r="4"/></g>
+<rect x="0" y="176" width="200" height="24" fill="#1f171f" stroke="#0b070c" stroke-width="2"/><path d="M0 182H200" stroke="#a899a4" stroke-opacity="0.35"/>
+</svg>

@@ -80,6 +80,9 @@ export function Slider({
     '--na-slider-fill-color': colorRefVar(style.fillColor),
     '--na-slider-track': trackArt,
     '--na-slider-thumb-art': thumbArt,
+    '--na-slider-thumb-glow': String(style.thumb.glow ?? 0),
+    '--na-slider-thumb-glow-color': style.thumb.glowColor ?? 'var(--na-color-glow)',
+    '--na-slider-press-scale': String(style.thumb.pressScale ?? 1),
   });
   const commit = (next: number): void => {
     if (next !== current) {

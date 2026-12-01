@@ -1,14 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 256" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 200" preserveAspectRatio="none">
   <defs>
     <linearGradient id="cut" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#020504"/>
-      <stop offset="0.6" stop-color="#070C09"/>
-      <stop offset="1" stop-color="#0D1510"/>
+      <stop offset="0" stop-color="#010302"/>
+      <stop offset="0.5" stop-color="#050A07"/>
+      <stop offset="1" stop-color="#0C1610"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DFF3A"/>
+      <stop offset="0.3" stop-color="#2F8F1A"/>
+      <stop offset="1" stop-color="#1B3A22"/>
     </linearGradient>
   </defs>
-  <rect width="16" height="256" fill="url(#cut)"/>
-  <rect width="2" height="256" fill="#354C3D"/>
-  <rect x="14" width="2" height="256" fill="#6A9250"/>
-  <rect width="16" height="3" fill="#6A9250"/>
-  <rect y="253" width="16" height="3" fill="#6A9250"/>
+  <path d="M0 200 L0 34 Q1 16 10 0 Q19 16 20 34 L20 200 Z" fill="#162419" stroke="#020403" stroke-width="1"/>
+  <path d="M2 200 L2 34 Q3 18 10 3 Q17 18 18 34 L18 200 Z" fill="url(#cut)" stroke="url(#rim)" stroke-width="1.3"/>
+  <path d="M10 6 L10 196" stroke="#39FF14" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M0 196 L20 196 L20 200 L0 200 Z" fill="#26402F"/>
+  <polygon points="10,0 12,6 8,6" fill="#7DFF3A"/>
 </svg>

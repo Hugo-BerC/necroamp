@@ -32,12 +32,22 @@ const ANCHOR_CSS: Readonly<Record<string, string>> = Object.freeze({
   'bottom-right': 'right bottom',
 });
 
-const SHADOW_CSS: Readonly<Record<SkinSurface['shadow'], string>> = Object.freeze({
-  none: 'none',
-  inset: 'inset 0 1px 3px rgba(0, 0, 0, 0.6)',
-  raised: '0 2px 4px rgba(0, 0, 0, 0.5)',
-  glow: '0 0 12px var(--na-color-glow)',
-});
+function shadowValue(shadow: SkinSurface['shadow'], glow: string): string {
+  switch (shadow) {
+    case 'none':
+      return 'none';
+    case 'inset':
+      return 'inset 0 1px 3px rgba(0, 0, 0, 0.6)';
+    case 'raised':
+      return '0 2px 4px rgba(0, 0, 0, 0.5)';
+    case 'glow':
+      return `0 0 12px ${glow}`;
+    case 'deep':
+      return 'inset 0 2px 10px rgba(0, 0, 0, 0.85), inset 0 0 2px rgba(0, 0, 0, 0.9), 0 3px 8px rgba(0, 0, 0, 0.6)';
+    case 'halo':
+      return `0 0 16px ${glow}, 0 0 4px ${glow}, inset 0 0 10px rgba(0, 0, 0, 0.55)`;
+  }
+}
 
 function fontFamilyValue(skinId: string, stack: SkinFontStack): string {
   const names: string[] = [];
@@ -91,7 +101,10 @@ function surfaceVars(
   out[`${prefix}-blend`] = blends.length > 0 ? blends.join(', ') : 'normal';
   out[`${prefix}-opacity`] = opacities.length > 0 ? opacities.join(', ') : '1';
   out[`${prefix}-radius`] = `${surface.radius ?? 0}px`;
-  out[`${prefix}-shadow`] = SHADOW_CSS[surface.shadow];
+  out[`${prefix}-shadow`] = shadowValue(
+    surface.shadow,
+    surface.glowColor ?? 'var(--na-color-glow)',
+  );
   const frame = surface.frame;
   const frameImage = frame ? assetUrlValue(frame.asset, urls) : null;
   if (frame && frameImage !== null) {
@@ -137,6 +150,11 @@ export function skinToCssVariables(manifest: SkinManifest, assetUrls: AssetUrls)
   out['--na-display-transform'] = font.displayTransform === 'uppercase' ? 'uppercase' : 'none';
   out['--na-display-caps'] = font.displayTransform === 'small-caps' ? 'small-caps' : 'normal';
   out['--na-display-tracking'] = `${font.displayTracking}em`;
+  out['--na-display-weight'] = String(font.displayWeight ?? 600);
+  const icon = tokens.icon;
+  out['--na-icon-glow-radius'] = `${icon?.glowRadius ?? 0}px`;
+  out['--na-icon-glow-color'] = icon?.glowColor ?? 'var(--na-color-glow)';
+  out['--na-icon-opacity'] = String(icon?.opacity ?? 1);
   out['--na-duration-fast'] = `${motion.durationFast}ms`;
   out['--na-duration-slow'] = `${motion.durationSlow}ms`;
 

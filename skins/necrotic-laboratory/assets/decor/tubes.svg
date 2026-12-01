@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="76" viewBox="0 0 112 76">
+<defs><radialGradient id="rv" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#d9a066"/><stop offset="0.45" stop-color="#8a4a22"/><stop offset="1" stop-color="#2c140a"/></radialGradient><linearGradient id="stl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2029"/><stop offset="0.35" stop-color="#8a7a86"/><stop offset="0.6" stop-color="#4b3d47"/><stop offset="1" stop-color="#1c141b"/></linearGradient><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+
+<path d="M10 6 V52 Q10 62 17 62 Q24 62 24 52 V6Z" fill="#cfeedd" fill-opacity="0.12" stroke="#d9fff0" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M11 18 H23 V52 Q23 61 17 61 Q11 61 11 52Z" fill="#b7ff1a" fill-opacity="0.9"/>
+<path d="M11 18 H23" stroke="#fff" stroke-opacity="0.7"/>
+<ellipse cx="17" cy="40" rx="9" ry="22" fill="#b7ff1a" opacity="0.45" filter="url(#b)"/>
+<circle cx="15" cy="32" r="1.6" fill="#fff" fill-opacity="0.6"/><circle cx="19" cy="25" r="1.2" fill="#fff" fill-opacity="0.6"/>
+<path d="M13 8 V48" stroke="#fff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="9" y="3" width="16" height="4" rx="1.5" fill="#3b3037" stroke="#0b070c"/>
+<path d="M36 6 V52 Q36 62 43 62 Q50 62 50 52 V6Z" fill="#cfeedd" fill-opacity="0.12" stroke="#d9fff0" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M37 26 H49 V52 Q49 61 43 61 Q37 61 37 52Z" fill="#a54ae0" fill-opacity="0.9"/>
+<path d="M37 26 H49" stroke="#fff" stroke-opacity="0.7"/>
+<ellipse cx="43" cy="48" rx="9" ry="22" fill="#a54ae0" opacity="0.45" filter="url(#b)"/>
+<circle cx="41" cy="40" r="1.6" fill="#fff" fill-opacity="0.6"/><circle cx="45" cy="33" r="1.2" fill="#fff" fill-opacity="0.6"/>
+<path d="M39 8 V48" stroke="#fff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="35" y="3" width="16" height="4" rx="1.5" fill="#3b3037" stroke="#0b070c"/>
+<path d="M62 6 V52 Q62 62 69 62 Q76 62 76 52 V6Z" fill="#cfeedd" fill-opacity="0.12" stroke="#d9fff0" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M63 20 H75 V52 Q75 61 69 61 Q63 61 63 52Z" fill="#f4ff4a" fill-opacity="0.9"/>
+<path d="M63 20 H75" stroke="#fff" stroke-opacity="0.7"/>
+<ellipse cx="69" cy="42" rx="9" ry="22" fill="#f4ff4a" opacity="0.45" filter="url(#b)"/>
+<circle cx="67" cy="34" r="1.6" fill="#fff" fill-opacity="0.6"/><circle cx="71" cy="27" r="1.2" fill="#fff" fill-opacity="0.6"/>
+<path d="M65 8 V48" stroke="#fff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="61" y="3" width="16" height="4" rx="1.5" fill="#3b3037" stroke="#0b070c"/>
+<path d="M88 6 V52 Q88 62 95 62 Q102 62 102 52 V6Z" fill="#cfeedd" fill-opacity="0.12" stroke="#d9fff0" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M89 30 H101 V52 Q101 61 95 61 Q89 61 89 52Z" fill="#ff3a4a" fill-opacity="0.9"/>
+<path d="M89 30 H101" stroke="#fff" stroke-opacity="0.7"/>
+<ellipse cx="95" cy="52" rx="9" ry="22" fill="#ff3a4a" opacity="0.45" filter="url(#b)"/>
+<circle cx="93" cy="44" r="1.6" fill="#fff" fill-opacity="0.6"/><circle cx="97" cy="37" r="1.2" fill="#fff" fill-opacity="0.6"/>
+<path d="M91 8 V48" stroke="#fff" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="87" y="3" width="16" height="4" rx="1.5" fill="#3b3037" stroke="#0b070c"/>
+<rect x="2" y="54" width="108" height="9" rx="2" fill="url(#stl)" stroke="#0b070c" stroke-width="1.5"/>
+<path d="M2 58 H110" stroke="#fff" stroke-opacity="0.3"/>
+<path d="M8 63 V74 M104 63 V74" stroke="#1c141b" stroke-width="5" stroke-linecap="round"/>
+<path d="M8 63 V74 M104 63 V74" stroke="#8a7a86" stroke-width="2" stroke-linecap="round"/>
+<circle cx="7" cy="58.5" r="1.8" fill="url(#rv)" stroke="#120a0c" stroke-width="0.5"/><circle cx="6.46" cy="57.92" r="0.5" fill="#f0c9a0" fill-opacity="0.7"/><circle cx="105" cy="58.5" r="1.8" fill="url(#rv)" stroke="#120a0c" stroke-width="0.5"/><circle cx="104.46" cy="57.92" r="0.5" fill="#f0c9a0" fill-opacity="0.7"/>
+</svg>

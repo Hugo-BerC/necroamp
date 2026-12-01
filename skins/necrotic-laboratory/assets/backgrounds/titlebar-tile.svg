@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="36" viewBox="0 0 128 36">
+<defs>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c3d48"/><stop offset="0.85" stop-color="#1f171f"/><stop offset="1" stop-color="#0c080d"/></linearGradient>
+<radialGradient id="rv" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#d9a066"/><stop offset="0.5" stop-color="#8a4a22"/><stop offset="1" stop-color="#2c140a"/></radialGradient></defs>
+<rect width="128" height="36" fill="url(#t)"/>
+<rect y="31.5" width="128" height="4.5" fill="#0c080d"/><polygon points="-8,36 -2,36 4,32 -2,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="4,36 10,36 16,32 10,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="16,36 22,36 28,32 22,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="28,36 34,36 40,32 34,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="40,36 46,36 52,32 46,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="52,36 58,36 64,32 58,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="64,36 70,36 76,32 70,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="76,36 82,36 88,32 82,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="88,36 94,36 100,32 94,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="100,36 106,36 112,32 106,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="112,36 118,36 124,32 118,32" fill="#f4ff4a" fill-opacity="0.85"/><polygon points="124,36 130,36 136,32 130,32" fill="#f4ff4a" fill-opacity="0.85"/>
+<path d="M0 0.5H128M0 29.5H128" stroke="#a899a4" stroke-opacity="0.25"/>
+<path d="M0 0V31M127.5 0V31" stroke="#0c080d" stroke-width="2"/>
+<circle cx="8" cy="9" r="3" fill="url(#rv)" stroke="#0c080d"/><circle cx="120" cy="9" r="3" fill="url(#rv)" stroke="#0c080d"/>
+<path d="M30 17 H98" stroke="#000" stroke-opacity="0.45" stroke-width="2"/>
+<path d="M30 19 H98" stroke="#a899a4" stroke-opacity="0.2"/>
+</svg>

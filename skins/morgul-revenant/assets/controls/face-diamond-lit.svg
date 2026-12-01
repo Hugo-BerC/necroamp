@@ -1,17 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="core" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0" stop-color="#2C5238"/>
-      <stop offset="1" stop-color="#0F1A13"/>
+    <radialGradient id="core" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0" stop-color="#2F8F1A"/>
+      <stop offset="0.6" stop-color="#0F3A12"/>
+      <stop offset="1" stop-color="#030806"/>
     </radialGradient>
   </defs>
   <rect width="64" height="64" fill="url(#core)"/>
-  <polygon points="32,5 59,32 32,59 5,32" fill="none" stroke="#B6E88A" stroke-width="2"/>
-  <polygon points="32,10 54,32 32,54 10,32" fill="none" stroke="#6A9250" stroke-width="1"/>
-  <g fill="#B6E88A">
-    <circle cx="32" cy="8.5" r="2.4"/>
-    <circle cx="55.5" cy="32" r="2.4"/>
-    <circle cx="32" cy="55.5" r="2.4"/>
-    <circle cx="8.5" cy="32" r="2.4"/>
-  </g>
+  <polygon points="32,2 62,32 32,62 2,32" fill="none" stroke="#E4FFD0" stroke-width="2.5"/>
+  <polygon points="32,8 56,32 32,56 8,32" fill="none" stroke="#7DFF3A" stroke-width="1.8"/>
+  <polygon points="32,14 50,32 32,50 14,32" fill="none" stroke="#020403" stroke-width="2"/>
+  <path d="M32 2 L35 12 L32 9 L29 12 Z M62 32 L52 35 L55 32 L52 29 Z M32 62 L29 52 L32 55 L35 52 Z M2 32 L12 29 L9 32 L12 35 Z" fill="#E4FFD0"/>
+  <path d="M20 20 L25 25 M44 20 L39 25 M20 44 L25 39 M44 44 L39 39" stroke="#7DFF3A" stroke-width="1.5"/>
 </svg>

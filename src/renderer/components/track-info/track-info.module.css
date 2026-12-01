@@ -104,6 +104,7 @@
 .info[data-variant='plaque'] .title {
   font-family: var(--na-font-family-display);
   font-variant-caps: var(--na-display-caps, normal);
+  font-weight: var(--na-display-weight, 600);
   letter-spacing: var(--na-display-tracking, 0);
 }
 

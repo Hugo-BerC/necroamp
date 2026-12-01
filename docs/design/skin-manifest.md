@@ -88,7 +88,7 @@ Skin assets reach the renderer only as `media://skin/<uuid>` URLs minted by the 
 | `color` | `appBg`, `surface`, `surfaceRaised`, `surfaceInset`, `borderSubtle`, `borderControl`, `text`, `textMuted`, `textDisabled`, `accent`, `onAccent`, `focus`, `danger`, `warning`, `glow`, `displayBg`, `displayText`, `rowAlt`, `rowSelected`, `onRowSelected` (all required hex) |
 | `space` | `s1` 0 to 8, `s2` 0 to 16, `s3` 0 to 24, `s4` 0 to 32, `s5` 0 to 40, `s6` 0 to 64 (px) |
 | `shape` | `radius1` 0 to 24, `radius2` 0 to 32, `borderWidth` 0 to 6, `focusRingWidth` 2 to 4, `focusRingOffset` 0 to 6, `controlSize` 28 to 56 |
-| `font` | `size1` 9 to 16, `size2` 10 to 20, `size3` 11 to 28, `size4` 14 to 40, `ui`, `mono`, `display` (font stacks), `displayTransform` (`none`, `uppercase`, `small-caps`), `displayTracking` 0 to 0.4 |
+| `font` | `size1` 9 to 16, `size2` 10 to 20, `size3` 11 to 28, `size4` 14 to 40, `ui`, `mono`, `display` (font stacks), `displayTransform` (`none`, `uppercase`, `small-caps`), `displayTracking` 0 to 0.4, optional `displayWeight` 400 to 900 (default 600) |
 | `motion` | `durationFast` 0 to 400 ms, `durationSlow` 0 to 1200 ms |
 
 A font stack is `{ families: string[] (max 6, names match [A-Za-z0-9][A-Za-z0-9 -]{0,39}), generic: serif | sans-serif | monospace | system-ui, fontAsset?: key }`. Only locally installed families or the declared `woff2` asset are used.
@@ -110,6 +110,12 @@ Validation computes WCAG contrast for these pairs and emits `CONTRAST` with the 
 
 Colors with an alpha channel fail the contrast parse (it accepts `#rrggbb` only), so use opaque colors in these tokens.
 
+### Optional v2 additions (schemaVersion stays 1)
+
+- `tokens.icon` (optional): `glowRadius` 0 to 12, `glowColor` hex, `opacity` 0.4 to 1. Applies to built-in glyphs and skin icon art.
+- `controls.sliders.*.thumb`: optional `glow` 0 to 1, `glowColor` hex, `pressScale` 0.8 to 1.2 (applied while the slider is pressed).
+- Existing manifests without these fields load unchanged.
+
 ## `surfaces`
 
 A record of named backgrounds. `app` must exist (`SURFACE_APP_MISSING`).
@@ -127,7 +133,7 @@ A record of named backgrounds. `app` must exist (`SURFACE_APP_MISSING`).
 ```
 
 - `layers[].size`: `cover`, `contain`, `tile` (needs `tile`, 8 to 1024 px), `auto`. `position`: nine anchors. `blend`: `normal`, `multiply`, `screen`, `overlay`, `soft-light`, `lighten`, `color-dodge`.
-- `frame` is a nine-slice border image. `shadow`: `none`, `inset`, `raised`, `glow`.
+- `frame` is a nine-slice border image. `shadow`: `none`, `inset`, `raised`, `glow`, `deep` (heavy inner shadow), `halo` (tight plus wide glow). Optional `glowColor` (hex) tints `glow` and `halo`; default is `tokens.color.glow`.
 
 ## `controls`
 
@@ -163,7 +169,7 @@ There is no focus state in the schema. Keyboard focus is drawn by the trusted co
 - The mandatory regions `transport`, `seek`, `track-info`, `volume`, `playlist` must appear in every variant (`LAYOUT_MANDATORY_MISSING`).
 - Exactly one variant has `minWidth: 0` (`LAYOUT_NO_BASE_VARIANT`) and no two share a `minWidth`. The `areas` matrix must match the track counts (`LAYOUT_AREAS_SHAPE`). Every placed region needs an entry in `components.regions` (`REGION_FRAME_MISSING`).
 - The renderer picks the widest variant whose `minWidth` is at most the content width.
-- `decor` entries place an asset on `app` or a region: `anchor`, `offsetX`/`offsetY` (-400 to 400), `width`/`height`, `opacity`, `blend`, `layer` (`behind`, `above`), `motion` (`none`, `drift`, `pulse`, `flicker`). Motion is disabled by `prefers-reduced-motion`.
+- `decor` entries place an asset on `app` or a region: `anchor`, `offsetX`/`offsetY` (-400 to 400), `width`/`height`, `opacity`, `blend`, `layer` (`behind`, `above`), `motion` (`none`, `drift`, `pulse`, `flicker`, `sweep` slow horizontal travel, `breathe` opacity and scale). Motion is disabled by `prefers-reduced-motion`.
 
 **Not enforced.** Region rectangles (`LAYOUT_AREA_NOT_RECT`) and fit at `window.minSize` (`LAYOUT_DOES_NOT_FIT`) are in the issue code list but the current validator does not emit them (finding SK-01, accepted for the built-in root, see `docs/engineering/backlog.md`). The bundled skins are checked by hand and by the Playwright layout audit. Check every variant yourself, as described in the authoring guide.
 
@@ -220,3 +226,7 @@ The title bar and its minimize, maximize and close buttons are drawn by a truste
 ## Validation outcome
 
 The scanner returns one record per skin: `ok`, `invalid` or `incompatible`, with at most 8 issue codes. Codes (`SKIN_ISSUE_CODES`): schema and version (`SCHEMA`, `SCHEMA_VERSION`, `JSON_PARSE`, `ID_MISMATCH`, `RESERVED_ID`), references and limits (`ASSET_*`, `STYLE_*`, `SURFACE_APP_MISSING`, `REGION_FRAME_MISSING`, `KNOB_SWEEP`, `NEEDLES_MISSING`, `EQ_BAND_NOT_VERTICAL`, `SEEK_NOT_HORIZONTAL`), layout (`LAYOUT_*`), `CONTRAST`, and file checks (`MANIFEST_TOO_LARGE`, `FILE_MISSING`, `FILE_TOO_LARGE`, `FILE_SYMLINK`, `FILE_ESCAPE`, `MAGIC_MISMATCH`, `IMAGE_TOO_LARGE`, `IMAGE_UNPARSEABLE`, `SVG_UNSAFE`, `TOTAL_TOO_LARGE`). Codes carry a JSON path, never a file path or exception text.
+
+## Bundled skins (skins v2)
+
+Four skins ship: Morgul Revenant 2.0, Analog 1984, Biomechanical Nightmare and Necrotic Laboratory. All are pure data: one manifest plus SVG assets, no engine change. They use the existing v2 additions (shadows `halo` and `deep`, thumb glow and press scale, `tokens.icon`, `displayWeight`, decor `sweep` and `breathe`), nine-slice frames, translucent surfaces and the strict asset limits. Known engine limits that the skins work around: no per-panel clip-path silhouettes, no navigation region, shell UI (title badge, status chip) is not skinnable, and nine-slice frame edges stretch. Asset licenses: `docs/assets.md`.
