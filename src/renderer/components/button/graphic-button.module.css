@@ -53,6 +53,7 @@
   justify-content: center;
   gap: var(--na-space-2);
   min-width: 0;
+  translate: var(--na-btn-icon-x, 0px) var(--na-btn-icon-y, 0px);
 }
 
 .icon {
@@ -97,6 +98,19 @@
   inset: calc(var(--na-border-width) + 1px);
 }
 
+/* free: the transparent raster art is the outline; the whole box stays the hit area. */
+.button[data-shape='free'] .face,
+.button[data-border='none'] .face {
+  background: none;
+}
+.button[data-shape='free'] .fill,
+.button[data-border='none'] .fill {
+  inset: 0;
+  background-color: transparent;
+}
+.button[data-playing='true'] .fill {
+  background-image: var(--na-btn-face-playing, var(--na-btn-face, none));
+}
 /* States. Order matters: checked, hover, pressed, then disabled. */
 .button[aria-pressed='true'] {
   filter: brightness(var(--na-btn-b-checked, 1))
@@ -140,6 +154,11 @@
   );
 }
 
+/* Focus ring is on the rectangular button box, so clipped or irregular art cannot hide it. */
+.button:focus-visible {
+  outline: var(--na-focus-ring-width) solid var(--na-color-focus);
+  outline-offset: var(--na-focus-ring-offset);
+}
 @media (forced-colors: active) {
   .face {
     background: CanvasText;

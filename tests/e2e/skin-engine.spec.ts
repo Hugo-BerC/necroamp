@@ -533,3 +533,56 @@ test.describe('accessibility scan per skin', () => {
     });
   }
 });
+
+const RASTER_VIEWPORTS = [
+  { width: 880, height: 640 },
+  { width: 1180, height: 760 },
+  { width: 1600, height: 1000 },
+] as const;
+test.describe('raster engine: switching during playback at target viewports', () => {
+  for (const size of RASTER_VIEWPORTS) {
+    test(`${size.width}x${size.height}: every skin keeps audio, position and EQ; decor lets clicks through`, async ({
+      app,
+      page,
+    }) => {
+      await waitForSkin(page, 'foundation');
+      await loadAndPlay(app, page);
+      await setWindowSize(app, size.width, size.height);
+      await page.locator('#eq-band-3').fill('6');
+      await expect
+        .poll(async () => (await media(page)).currentTime, { timeout: 15_000 })
+        .toBeGreaterThan(0.3);
+      const before = await media(page);
+      const problems: string[] = [];
+      for (const id of SKIN_IDS) {
+        await switchSkinViaMenu(page, id);
+        const now = await media(page);
+        if (now.src !== before.src) problems.push(`${id}: audio source changed`);
+        if (now.currentTime < before.currentTime) problems.push(`${id}: position went back`);
+        if (now.paused) problems.push(`${id}: playback paused`);
+        if ((await page.locator('#eq-band-3').inputValue()) !== '6')
+          problems.push(`${id}: EQ lost`);
+        const decor = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('[data-part="decor"]')].map((el) => {
+            const box = el.getBoundingClientRect();
+            const x = box.left + box.width / 2;
+            const y = box.top + box.height / 2;
+            const hit = document.elementFromPoint(x, y);
+            return {
+              events: getComputedStyle(el).pointerEvents,
+              intercepts: hit !== null && (hit === el || el.contains(hit)),
+            };
+          }),
+        );
+        for (const item of decor) {
+          if (item.events !== 'none' || item.intercepts)
+            problems.push(`${id}: decor intercepts input`);
+        }
+        const audit = await auditLayout(page);
+        if (audit.horizontalScroll || audit.verticalScroll || audit.offscreen.length > 0)
+          problems.push(`${id}: layout problem`);
+      }
+      expect(problems).toEqual([]);
+    });
+  }
+});

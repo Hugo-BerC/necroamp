@@ -72,7 +72,23 @@ export function Slider({
   const segments = style.fill === 'segmented' ? (style.segments ?? DEFAULT_SEGMENTS) : 0;
   const trackArt = assetCssUrl(style.trackAsset, assetUrls);
   const thumbArt = assetCssUrl(style.thumb.asset, assetUrls);
+  const fillArt = style.fill === 'solid' ? assetCssUrl(style.fillAsset, assetUrls) : undefined;
+  const frameArt = assetCssUrl(style.trackFrame?.asset, assetUrls);
+  const frame = frameArt === undefined ? undefined : style.trackFrame;
   useCssVars(ref, {
+    ...(frame === undefined
+      ? {}
+      : {
+          '--na-slider-frame-source': frameArt,
+          '--na-slider-frame-slice': `${frame.slice.top} ${frame.slice.right} ${frame.slice.bottom} ${frame.slice.left}${frame.fill ? ' fill' : ''}`,
+          '--na-slider-frame-width': `${frame.width.top}px ${frame.width.right}px ${frame.width.bottom}px ${frame.width.left}px`,
+          '--na-slider-frame-repeat': frame.repeat ?? 'stretch',
+          '--na-slider-frame-outset': frame.outset
+            ? `${frame.outset.top}px ${frame.outset.right}px ${frame.outset.bottom}px ${frame.outset.left}px`
+            : '0',
+        }),
+    '--na-slider-fill-art': fillArt,
+    '--na-slider-thumb-size': style.thumb.fit === 'contain' ? 'contain' : '100% 100%',
     '--na-slider-pos': String(fraction),
     '--na-slider-thickness': `${style.thickness}px`,
     '--na-slider-thumb-w': `${style.thumb.width}px`,
@@ -100,9 +116,15 @@ export function Slider({
       data-disabled={disabled ? 'true' : undefined}
       data-has-track-art={trackArt === undefined ? undefined : 'true'}
       data-has-thumb-art={thumbArt === undefined ? undefined : 'true'}
+      data-has-fill-art={fillArt === undefined ? undefined : 'true'}
+      data-has-frame={frame === undefined ? undefined : 'true'}
+      data-track-border={style.trackBorder === false ? 'none' : undefined}
+      data-thumb-border={style.thumb.border === false ? 'none' : undefined}
     >
       <span className={styles.track} aria-hidden="true">
-        {style.fill === 'solid' ? <span className={styles.fill} /> : null}
+        {style.fill === 'solid' ? (
+          <span className={styles.fill} data-art={fillArt === undefined ? undefined : 'true'} />
+        ) : null}
         {segments > 0 ? (
           <span className={styles.segments}>
             {Array.from({ length: segments }, (_, index) => (

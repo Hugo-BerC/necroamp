@@ -152,10 +152,18 @@ const buttonState = z.strictObject({
   glow: unit,
 });
 const buttonStyle = z.strictObject({
-  shape: z.enum(['circle', 'diamond', 'rect', 'rounded-rect', 'hexagon', 'arch']),
+  shape: z.enum(['circle', 'diamond', 'rect', 'rounded-rect', 'hexagon', 'arch', 'free']),
   width: px(20, 96),
   height: px(20, 96),
   face: assetKeySchema.optional(),
+  /** Face shown while the button reports the playing state (the pause face of play/pause). */
+  playingFace: assetKeySchema.optional(),
+  /** contain keeps the art aspect ratio instead of stretching it to the button box. */
+  faceFit: z.enum(['stretch', 'contain']).optional(),
+  /** Draw the built-in control border. Default true; false leaves only the raster art. */
+  border: z.boolean().optional(),
+  /** Shifts the functional icon, in CSS px. */
+  iconOffset: z.strictObject({ x: px(-16, 16), y: px(-16, 16) }).optional(),
   iconScale: z.number().min(0.3).max(0.9),
   states: z.strictObject({
     normal: buttonState,
@@ -170,6 +178,9 @@ const thumb = z.strictObject({
   width: px(8, 64),
   height: px(8, 64),
   asset: assetKeySchema.optional(),
+  fit: z.enum(['stretch', 'contain']).optional(),
+  /** Draw the built-in thumb border. Default true. */
+  border: z.boolean().optional(),
   glow: unit.optional(),
   glowColor: hexColorSchema.optional(),
   pressScale: z.number().min(0.8).max(1.2).optional(),
@@ -178,6 +189,12 @@ const sliderStyle = z.strictObject({
   orientation: z.enum(['horizontal', 'vertical']),
   thickness: px(4, 48),
   trackAsset: assetKeySchema.optional(),
+  /** Nine-slice track. Takes the place of 	rackAsset when present. */
+  trackFrame: nineSlice.optional(),
+  /** Raster art for the solid fill. It is revealed by clipping and never rescaled by the value. */
+  fillAsset: assetKeySchema.optional(),
+  /** Draw the built-in track border. Default true. */
+  trackBorder: z.boolean().optional(),
   fill: z.enum(['none', 'solid', 'segmented']),
   fillColor: colorRefSchema,
   segments: px(4, 40).optional(),

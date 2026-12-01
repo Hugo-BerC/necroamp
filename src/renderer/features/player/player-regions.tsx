@@ -130,6 +130,7 @@ export function TransportRegion() {
         label={control.label}
         icon={TRANSPORT_ICONS[control.id]}
         iconAsset={iconAsset(icons, TRANSPORT_ICONS[control.id])}
+        playing={control.id === 'pause'}
         part={`transport-${control.id}`}
         unavailable={control.unavailable}
         describedBy={describe(control.id)}

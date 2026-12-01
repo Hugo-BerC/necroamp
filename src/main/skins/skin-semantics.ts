@@ -78,6 +78,7 @@ export function validateSkinSemantics(
   }
   for (const [name, b] of Object.entries(controls.buttons)) {
     need(b.face, `controls.buttons.${name}`);
+    need(b.playingFace, `controls.buttons.${name}.playingFace`);
     for (const [state, s] of Object.entries(b.states)) {
       need(s?.face, `controls.buttons.${name}.states.${state}`);
     }
@@ -85,6 +86,8 @@ export function validateSkinSemantics(
   for (const [name, s] of Object.entries(controls.sliders)) {
     need(s.trackAsset, `controls.sliders.${name}.trackAsset`);
     need(s.thumb.asset, `controls.sliders.${name}.thumb`);
+    need(s.trackFrame?.asset, `controls.sliders.${name}.trackFrame`);
+    need(s.fillAsset, `controls.sliders.${name}.fillAsset`);
   }
   for (const [name, k] of Object.entries(controls.knobs)) {
     need(k.capAsset, `controls.knobs.${name}.capAsset`);
