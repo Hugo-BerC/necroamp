@@ -4,7 +4,7 @@
   "name": "Necrotic Laboratory",
   "version": "1.0.0",
   "author": "NecroAmp contributors",
-  "description": "Rusted riveted steel, corroded plates and toxic lime glow in a flooded laboratory. Raster materials derived from a reference image.",
+  "description": "Corroded steel plates, brass-capped glass reservoirs, analog gauges and a flooded bench: the control console of a clandestine reanimation laboratory. All art is original vector work.",
   "license": "MIT",
   "preview": "preview",
   "assets": {
@@ -72,145 +72,69 @@
       "path": "assets/icons/volume.svg",
       "type": "svg"
     },
-    "blood-tile": {
-      "path": "assets/textures/blood-tile.webp",
-      "type": "webp"
-    },
-    "flesh-tile": {
-      "path": "assets/textures/flesh-tile.webp",
-      "type": "webp"
-    },
-    "grime-tile": {
-      "path": "assets/textures/grime-tile.webp",
-      "type": "webp"
-    },
-    "rust-tile": {
-      "path": "assets/textures/rust-tile.webp",
-      "type": "webp"
-    },
-    "slime-tile": {
-      "path": "assets/textures/slime-tile.webp",
-      "type": "webp"
-    },
     "art-placeholder": {
-      "path": "assets/backgrounds/art-placeholder.webp",
-      "type": "webp"
+      "path": "assets/backgrounds/art-placeholder.svg",
+      "type": "svg"
     },
     "titlebar-shade": {
-      "path": "assets/backgrounds/titlebar-shade.webp",
-      "type": "webp"
+      "path": "assets/backgrounds/titlebar-shade.svg",
+      "type": "svg"
     },
     "titlebar-tile": {
-      "path": "assets/backgrounds/titlebar-tile.webp",
-      "type": "webp"
+      "path": "assets/backgrounds/titlebar-tile.svg",
+      "type": "svg"
     },
     "vis-bg": {
-      "path": "assets/backgrounds/vis-bg.webp",
-      "type": "webp"
-    },
-    "fog-bg": {
-      "path": "assets/backgrounds/fog-bg.webp",
-      "type": "webp"
-    },
-    "frame-flesh": {
-      "path": "assets/frames/frame-flesh.webp",
-      "type": "webp"
+      "path": "assets/backgrounds/vis-bg.svg",
+      "type": "svg"
     },
     "frame-inset": {
-      "path": "assets/frames/frame-inset.webp",
-      "type": "webp"
+      "path": "assets/frames/frame-inset.svg",
+      "type": "svg"
     },
     "frame-plate": {
-      "path": "assets/frames/frame-plate.webp",
-      "type": "webp"
-    },
-    "frame-rust": {
-      "path": "assets/frames/frame-rust.webp",
-      "type": "webp"
-    },
-    "frame-tank": {
-      "path": "assets/frames/frame-tank.webp",
-      "type": "webp"
+      "path": "assets/frames/frame-plate.svg",
+      "type": "svg"
     },
     "frame-window": {
-      "path": "assets/frames/frame-window.webp",
-      "type": "webp"
+      "path": "assets/frames/frame-window.svg",
+      "type": "svg"
     },
     "face-bulb-hot": {
-      "path": "assets/controls/face-bulb-hot.webp",
-      "type": "webp"
+      "path": "assets/controls/face-bulb-hot.svg",
+      "type": "svg"
     },
     "face-bulb": {
-      "path": "assets/controls/face-bulb.webp",
-      "type": "webp"
-    },
-    "face-plate-close": {
-      "path": "assets/controls/face-plate-close.webp",
-      "type": "webp"
+      "path": "assets/controls/face-bulb.svg",
+      "type": "svg"
     },
     "face-plate": {
-      "path": "assets/controls/face-plate.webp",
-      "type": "webp"
+      "path": "assets/controls/face-plate.svg",
+      "type": "svg"
     },
     "face-round-lit": {
-      "path": "assets/controls/face-round-lit.webp",
-      "type": "webp"
+      "path": "assets/controls/face-round-lit.svg",
+      "type": "svg"
     },
     "face-round": {
-      "path": "assets/controls/face-round.webp",
-      "type": "webp"
+      "path": "assets/controls/face-round.svg",
+      "type": "svg"
     },
     "face-toggle-on": {
-      "path": "assets/controls/face-toggle-on.webp",
-      "type": "webp"
+      "path": "assets/controls/face-toggle-on.svg",
+      "type": "svg"
     },
     "face-toggle": {
-      "path": "assets/controls/face-toggle.webp",
-      "type": "webp"
-    },
-    "groove-h": {
-      "path": "assets/controls/groove-h.webp",
-      "type": "webp"
-    },
-    "groove-v": {
-      "path": "assets/controls/groove-v.webp",
-      "type": "webp"
+      "path": "assets/controls/face-toggle.svg",
+      "type": "svg"
     },
     "switch-off": {
-      "path": "assets/controls/switch-off.webp",
-      "type": "webp"
+      "path": "assets/controls/switch-off.svg",
+      "type": "svg"
     },
     "switch-on": {
-      "path": "assets/controls/switch-on.webp",
-      "type": "webp"
-    },
-    "thumb-bar": {
-      "path": "assets/controls/thumb-bar.webp",
-      "type": "webp"
-    },
-    "thumb-diamond": {
-      "path": "assets/controls/thumb-diamond.webp",
-      "type": "webp"
-    },
-    "thumb-block": {
-      "path": "assets/controls/thumb-block.webp",
-      "type": "webp"
-    },
-    "pipe-run": {
-      "path": "assets/decor/pipe-run.webp",
-      "type": "webp"
-    },
-    "pipe-run-flip": {
-      "path": "assets/decor/pipe-run-flip.webp",
-      "type": "webp"
-    },
-    "machinery": {
-      "path": "assets/decor/machinery.webp",
-      "type": "webp"
-    },
-    "glow-pool": {
-      "path": "assets/decor/glow-pool.webp",
-      "type": "webp"
+      "path": "assets/controls/switch-on.svg",
+      "type": "svg"
     },
     "preview": {
       "path": "assets/preview.webp",
@@ -220,13 +144,53 @@
       "path": "assets/textures/grain-tile.webp",
       "type": "webp"
     },
-    "fill-eq-vertical": {
-      "path": "assets/controls/fill-eq-vertical.webp",
-      "type": "webp"
+    "app-bg": {
+      "path": "assets/backgrounds/app-bg.svg",
+      "type": "svg"
     },
-    "fill-eq-amber": {
-      "path": "assets/controls/fill-eq-amber.webp",
-      "type": "webp"
+    "frame-steel": {
+      "path": "assets/frames/frame-steel.svg",
+      "type": "svg"
+    },
+    "frame-glass": {
+      "path": "assets/frames/frame-glass.svg",
+      "type": "svg"
+    },
+    "steel-plate-tile": {
+      "path": "assets/textures/steel-plate-tile.svg",
+      "type": "svg"
+    },
+    "steel-dark-tile": {
+      "path": "assets/textures/steel-dark-tile.svg",
+      "type": "svg"
+    },
+    "fluid-tile": {
+      "path": "assets/textures/fluid-tile.svg",
+      "type": "svg"
+    },
+    "tube-v": {
+      "path": "assets/controls/tube-v.svg",
+      "type": "svg"
+    },
+    "tube-h": {
+      "path": "assets/controls/tube-h.svg",
+      "type": "svg"
+    },
+    "thumb-valve": {
+      "path": "assets/controls/thumb-valve.svg",
+      "type": "svg"
+    },
+    "thumb-lever": {
+      "path": "assets/controls/thumb-lever.svg",
+      "type": "svg"
+    },
+    "thumb-gauge": {
+      "path": "assets/controls/thumb-gauge.svg",
+      "type": "svg"
+    },
+    "lab-bench": {
+      "path": "assets/scene/lab-bench.svg",
+      "type": "svg"
     }
   },
   "icons": {
@@ -292,15 +256,27 @@
       "size3": 15,
       "size4": 20,
       "ui": {
-        "families": ["Trebuchet MS", "Verdana", "Tahoma"],
+        "families": [
+          "Trebuchet MS",
+          "Verdana",
+          "Tahoma"
+        ],
         "generic": "sans-serif"
       },
       "mono": {
-        "families": ["Courier New", "Consolas", "Menlo"],
+        "families": [
+          "Courier New",
+          "Consolas",
+          "Menlo"
+        ],
         "generic": "monospace"
       },
       "display": {
-        "families": ["Bahnschrift Condensed", "Arial Narrow", "Segoe UI"],
+        "families": [
+          "Bahnschrift Condensed",
+          "Arial Narrow",
+          "Segoe UI"
+        ],
         "generic": "sans-serif"
       },
       "displayTransform": "none",
@@ -322,21 +298,21 @@
       "color": "#0E0716",
       "layers": [
         {
-          "asset": "fog-bg",
+          "asset": "app-bg",
           "size": "cover",
           "position": "center",
           "opacity": 1,
           "blend": "normal"
         },
         {
-          "asset": "grime-tile",
+          "asset": "steel-dark-tile",
           "size": "tile",
           "tile": {
             "width": 128,
             "height": 128
           },
           "position": "top-left",
-          "opacity": 0.25,
+          "opacity": 0.3,
           "blend": "soft-light"
         }
       ],
@@ -346,14 +322,14 @@
       "color": "#2A2130",
       "layers": [
         {
-          "asset": "grime-tile",
+          "asset": "steel-plate-tile",
           "size": "tile",
           "tile": {
-            "width": 128,
-            "height": 128
+            "width": 256,
+            "height": 256
           },
           "position": "top-left",
-          "opacity": 0.95,
+          "opacity": 1,
           "blend": "normal"
         },
         {
@@ -369,12 +345,12 @@
         }
       ],
       "frame": {
-        "asset": "frame-rust",
+        "asset": "frame-steel",
         "slice": {
-          "top": 16,
-          "right": 16,
-          "bottom": 16,
-          "left": 16
+          "top": 12,
+          "right": 12,
+          "bottom": 12,
+          "left": 12
         },
         "width": {
           "top": 12,
@@ -387,84 +363,28 @@
       "radius": 2,
       "shadow": "deep"
     },
-    "flesh": {
-      "color": "#4A2A30",
-      "layers": [
-        {
-          "asset": "flesh-tile",
-          "size": "tile",
-          "tile": {
-            "width": 128,
-            "height": 128
-          },
-          "position": "top-left",
-          "opacity": 0.9,
-          "blend": "normal"
-        },
-        {
-          "asset": "grime-tile",
-          "size": "tile",
-          "tile": {
-            "width": 128,
-            "height": 128
-          },
-          "position": "top-left",
-          "opacity": 0.55,
-          "blend": "multiply"
-        }
-      ],
-      "frame": {
-        "asset": "frame-flesh",
-        "slice": {
-          "top": 16,
-          "right": 16,
-          "bottom": 16,
-          "left": 16
-        },
-        "width": {
-          "top": 12,
-          "right": 12,
-          "bottom": 12,
-          "left": 12
-        },
-        "fill": false
-      },
-      "radius": 3,
-      "shadow": "raised"
-    },
     "plaque": {
       "color": "#1D1424",
       "layers": [
         {
-          "asset": "grime-tile",
+          "asset": "steel-dark-tile",
           "size": "tile",
           "tile": {
             "width": 128,
             "height": 128
           },
           "position": "top-left",
-          "opacity": 0.9,
+          "opacity": 1,
           "blend": "normal"
-        },
-        {
-          "asset": "rust-tile",
-          "size": "tile",
-          "tile": {
-            "width": 256,
-            "height": 256
-          },
-          "position": "top-left",
-          "opacity": 0.18,
-          "blend": "overlay"
         }
       ],
       "frame": {
         "asset": "frame-plate",
         "slice": {
-          "top": 20,
-          "right": 20,
-          "bottom": 20,
-          "left": 20
+          "top": 14,
+          "right": 14,
+          "bottom": 14,
+          "left": 14
         },
         "width": {
           "top": 14,
@@ -475,37 +395,36 @@
         "fill": false
       },
       "radius": 2,
-      "shadow": "halo",
-      "glowColor": "#6A2B9A"
+      "shadow": "deep"
     },
     "glass": {
       "color": "#07140A",
       "layers": [
         {
-          "asset": "slime-tile",
+          "asset": "fluid-tile",
           "size": "tile",
           "tile": {
             "width": 128,
             "height": 128
           },
           "position": "top-left",
-          "opacity": 0.7,
+          "opacity": 0.95,
           "blend": "normal"
         }
       ],
       "frame": {
-        "asset": "frame-tank",
+        "asset": "frame-glass",
         "slice": {
-          "top": 16,
-          "right": 16,
-          "bottom": 16,
-          "left": 16
+          "top": 14,
+          "right": 14,
+          "bottom": 14,
+          "left": 14
         },
         "width": {
-          "top": 12,
-          "right": 12,
-          "bottom": 12,
-          "left": 12
+          "top": 14,
+          "right": 14,
+          "bottom": 14,
+          "left": 14
         },
         "fill": false
       },
@@ -516,18 +435,18 @@
       "color": "#07140A",
       "layers": [],
       "frame": {
-        "asset": "frame-tank",
+        "asset": "frame-glass",
         "slice": {
-          "top": 16,
-          "right": 16,
-          "bottom": 16,
-          "left": 16
+          "top": 14,
+          "right": 14,
+          "bottom": 14,
+          "left": 14
         },
         "width": {
-          "top": 12,
-          "right": 12,
-          "bottom": 12,
-          "left": 12
+          "top": 14,
+          "right": 14,
+          "bottom": 14,
+          "left": 14
         },
         "fill": false
       },
@@ -538,14 +457,14 @@
       "color": "#120A1A",
       "layers": [
         {
-          "asset": "grime-tile",
+          "asset": "steel-dark-tile",
           "size": "tile",
           "tile": {
             "width": 128,
             "height": 128
           },
           "position": "top-left",
-          "opacity": 0.8,
+          "opacity": 1,
           "blend": "normal"
         },
         {
@@ -563,10 +482,10 @@
       "frame": {
         "asset": "frame-inset",
         "slice": {
-          "top": 8,
-          "right": 8,
-          "bottom": 8,
-          "left": 8
+          "top": 6,
+          "right": 6,
+          "bottom": 6,
+          "left": 6
         },
         "width": {
           "top": 6,
@@ -589,24 +508,24 @@
           "blend": "normal"
         },
         {
-          "asset": "slime-tile",
+          "asset": "fluid-tile",
           "size": "tile",
           "tile": {
             "width": 128,
             "height": 128
           },
           "position": "top-left",
-          "opacity": 0.22,
+          "opacity": 0.16,
           "blend": "screen"
         }
       ],
       "frame": {
         "asset": "frame-inset",
         "slice": {
-          "top": 8,
-          "right": 8,
-          "bottom": 8,
-          "left": 8
+          "top": 6,
+          "right": 6,
+          "bottom": 6,
+          "left": 6
         },
         "width": {
           "top": 6,
@@ -622,24 +541,24 @@
       "color": "#080510",
       "layers": [
         {
-          "asset": "grime-tile",
+          "asset": "steel-dark-tile",
           "size": "tile",
           "tile": {
             "width": 128,
             "height": 128
           },
           "position": "top-left",
-          "opacity": 0.7,
+          "opacity": 1,
           "blend": "normal"
         }
       ],
       "frame": {
         "asset": "frame-inset",
         "slice": {
-          "top": 8,
-          "right": 8,
-          "bottom": 8,
-          "left": 8
+          "top": 6,
+          "right": 6,
+          "bottom": 6,
+          "left": 6
         },
         "width": {
           "top": 5,
@@ -681,10 +600,10 @@
       "frame": {
         "asset": "frame-window",
         "slice": {
-          "top": 8,
-          "right": 8,
-          "bottom": 8,
-          "left": 8
+          "top": 6,
+          "right": 6,
+          "bottom": 6,
+          "left": 6
         },
         "width": {
           "top": 5,
@@ -700,24 +619,24 @@
       "color": "#0C0712",
       "layers": [
         {
-          "asset": "grime-tile",
+          "asset": "steel-dark-tile",
           "size": "tile",
           "tile": {
             "width": 128,
             "height": 128
           },
           "position": "top-left",
-          "opacity": 0.7,
+          "opacity": 1,
           "blend": "normal"
         }
       ],
       "frame": {
         "asset": "frame-inset",
         "slice": {
-          "top": 8,
-          "right": 8,
-          "bottom": 8,
-          "left": 8
+          "top": 6,
+          "right": 6,
+          "bottom": 6,
+          "left": 6
         },
         "width": {
           "top": 5,
@@ -729,6 +648,51 @@
       },
       "radius": 12,
       "shadow": "inset"
+    },
+    "console": {
+      "color": "#4A2A30",
+      "layers": [
+        {
+          "asset": "steel-plate-tile",
+          "size": "tile",
+          "tile": {
+            "width": 256,
+            "height": 256
+          },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        },
+        {
+          "asset": "steel-dark-tile",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 0.35,
+          "blend": "multiply"
+        }
+      ],
+      "frame": {
+        "asset": "frame-steel",
+        "slice": {
+          "top": 12,
+          "right": 12,
+          "bottom": 12,
+          "left": 12
+        },
+        "width": {
+          "top": 12,
+          "right": 12,
+          "bottom": 12,
+          "left": 12
+        },
+        "fill": false
+      },
+      "radius": 3,
+      "shadow": "raised"
     }
   },
   "controls": {
@@ -761,7 +725,8 @@
             "offsetY": 0,
             "glow": 0
           }
-        }
+        },
+        "border": false
       },
       "bulb": {
         "shape": "circle",
@@ -797,7 +762,8 @@
             "offsetY": 0,
             "glow": 0.9
           }
-        }
+        },
+        "border": false
       },
       "latch": {
         "shape": "rounded-rect",
@@ -832,7 +798,8 @@
             "offsetY": 0,
             "glow": 0.9
           }
-        }
+        },
+        "border": false
       },
       "rivet-sm": {
         "shape": "circle",
@@ -862,7 +829,8 @@
             "offsetY": 0,
             "glow": 0
           }
-        }
+        },
+        "border": false
       },
       "plate": {
         "shape": "rounded-rect",
@@ -891,81 +859,143 @@
             "offsetY": 0,
             "glow": 0
           }
-        }
+        },
+        "border": false
       }
     },
     "sliders": {
       "seek": {
         "orientation": "horizontal",
-        "thickness": 14,
-        "trackAsset": "groove-h",
-        "fill": "segmented",
-        "segments": 32,
+        "thickness": 16,
+        "trackFrame": {
+          "asset": "tube-h",
+          "slice": {
+            "top": 4,
+            "right": 12,
+            "bottom": 4,
+            "left": 12
+          },
+          "width": {
+            "top": 4,
+            "right": 12,
+            "bottom": 4,
+            "left": 12
+          },
+          "fill": true
+        },
+        "fill": "solid",
         "fillColor": "glow",
         "thumb": {
-          "shape": "diamond",
-          "width": 26,
-          "height": 26,
-          "asset": "thumb-diamond",
-          "glow": 0.8,
+          "shape": "circle",
+          "width": 28,
+          "height": 28,
+          "asset": "thumb-gauge",
+          "fit": "contain",
+          "glow": 0.25,
           "glowColor": "#8A9B3C",
-          "pressScale": 1.15
+          "pressScale": 1.1
         },
         "ticks": false
       },
       "volume": {
         "orientation": "horizontal",
-        "thickness": 12,
-        "trackAsset": "groove-h",
+        "thickness": 14,
+        "trackFrame": {
+          "asset": "tube-h",
+          "slice": {
+            "top": 4,
+            "right": 12,
+            "bottom": 4,
+            "left": 12
+          },
+          "width": {
+            "top": 4,
+            "right": 12,
+            "bottom": 4,
+            "left": 12
+          },
+          "fill": true
+        },
         "fill": "segmented",
         "segments": 12,
         "fillColor": "glow",
         "thumb": {
-          "shape": "diamond",
-          "width": 18,
-          "height": 18,
-          "asset": "thumb-diamond",
-          "glow": 0.6,
+          "shape": "circle",
+          "width": 20,
+          "height": 20,
+          "asset": "thumb-gauge",
+          "fit": "contain",
+          "glow": 0.2,
           "glowColor": "#8A9B3C",
-          "pressScale": 1.15
+          "pressScale": 1.1
         },
         "ticks": false
       },
       "eq-band": {
         "orientation": "vertical",
         "thickness": 16,
-        "trackAsset": "groove-v",
+        "trackFrame": {
+          "asset": "tube-v",
+          "slice": {
+            "top": 12,
+            "right": 4,
+            "bottom": 12,
+            "left": 4
+          },
+          "width": {
+            "top": 12,
+            "right": 4,
+            "bottom": 12,
+            "left": 4
+          },
+          "fill": true
+        },
         "fill": "solid",
         "fillColor": "glow",
         "thumb": {
           "shape": "rect",
-          "width": 22,
-          "height": 17,
-          "asset": "thumb-block",
-          "glow": 0.7,
+          "width": 26,
+          "height": 26,
+          "asset": "thumb-valve",
+          "fit": "contain",
+          "glow": 0.2,
           "glowColor": "#8A9B3C",
-          "pressScale": 1.12
+          "pressScale": 1.1
         },
-        "ticks": false,
-        "fillAsset": "fill-eq-vertical"
+        "ticks": false
       },
       "eq-preamp": {
         "orientation": "vertical",
         "thickness": 16,
-        "trackAsset": "groove-v",
+        "trackFrame": {
+          "asset": "tube-v",
+          "slice": {
+            "top": 12,
+            "right": 4,
+            "bottom": 12,
+            "left": 4
+          },
+          "width": {
+            "top": 12,
+            "right": 4,
+            "bottom": 12,
+            "left": 4
+          },
+          "fill": true
+        },
         "fill": "solid",
         "fillColor": "warning",
         "thumb": {
           "shape": "rect",
-          "width": 30,
-          "height": 15,
-          "asset": "thumb-bar",
-          "glow": 0.5,
+          "width": 34,
+          "height": 17,
+          "asset": "thumb-lever",
+          "fit": "contain",
+          "glow": 0.2,
           "glowColor": "#F2B134",
-          "pressScale": 1.1
+          "pressScale": 1.08
         },
-        "ticks": true,
-        "fillAsset": "fill-eq-amber"
+        "ticks": true
       }
     },
     "knobs": {},
@@ -1062,7 +1092,7 @@
           },
           {
             "kind": "px",
-            "value": 72
+            "value": 88
           },
           {
             "kind": "px",
@@ -1070,12 +1100,42 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization", "visualization"],
-          ["transport", "transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer", "equalizer"],
-          [".", ".", ".", "."],
-          ["status", "status", "status", "status"]
+          [
+            "artwork",
+            "track-info",
+            "track-info",
+            "track-info"
+          ],
+          [
+            "artwork",
+            "visualization",
+            "visualization",
+            "visualization"
+          ],
+          [
+            "transport",
+            "transport",
+            "seek",
+            "volume"
+          ],
+          [
+            "playlist",
+            "playlist",
+            "equalizer",
+            "equalizer"
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            "status",
+            "status",
+            "status",
+            "status"
+          ]
         ],
         "gap": 6,
         "padding": 10
@@ -1119,7 +1179,7 @@
           },
           {
             "kind": "px",
-            "value": 72
+            "value": 88
           },
           {
             "kind": "px",
@@ -1127,12 +1187,36 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          [".", ".", "."],
-          ["status", "status", "status"]
+          [
+            "artwork",
+            "track-info",
+            "track-info"
+          ],
+          [
+            "artwork",
+            "visualization",
+            "visualization"
+          ],
+          [
+            "transport",
+            "seek",
+            "volume"
+          ],
+          [
+            "playlist",
+            "playlist",
+            "equalizer"
+          ],
+          [
+            ".",
+            ".",
+            "."
+          ],
+          [
+            "status",
+            "status",
+            "status"
+          ]
         ],
         "gap": 6,
         "padding": 10
@@ -1176,7 +1260,7 @@
           },
           {
             "kind": "px",
-            "value": 72
+            "value": 88
           },
           {
             "kind": "px",
@@ -1184,12 +1268,36 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          [".", ".", "."],
-          ["status", "status", "status"]
+          [
+            "artwork",
+            "track-info",
+            "track-info"
+          ],
+          [
+            "artwork",
+            "visualization",
+            "visualization"
+          ],
+          [
+            "transport",
+            "seek",
+            "volume"
+          ],
+          [
+            "playlist",
+            "playlist",
+            "equalizer"
+          ],
+          [
+            ".",
+            ".",
+            "."
+          ],
+          [
+            "status",
+            "status",
+            "status"
+          ]
         ],
         "gap": 6,
         "padding": 10
@@ -1197,56 +1305,21 @@
     ],
     "decor": [
       {
-        "asset": "pipe-run",
-        "target": "app",
-        "anchor": "bottom-left",
-        "offsetX": 6,
-        "offsetY": -42,
-        "width": 420,
-        "height": 56,
-        "opacity": 0.9,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "machinery",
+        "asset": "lab-bench",
         "target": "app",
         "anchor": "bottom",
         "offsetX": 0,
         "offsetY": -42,
-        "width": 260,
-        "height": 55,
-        "opacity": 0.9,
+        "width": 1600,
+        "height": 88,
+        "opacity": 1,
         "blend": "normal",
         "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "pipe-run-flip",
-        "target": "app",
-        "anchor": "bottom-right",
-        "offsetX": -6,
-        "offsetY": -42,
-        "width": 420,
-        "height": 56,
-        "opacity": 0.9,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "glow-pool",
-        "target": "visualization",
-        "anchor": "bottom",
-        "offsetX": 0,
-        "offsetY": 0,
-        "width": 520,
-        "height": 90,
-        "opacity": 0.2,
-        "blend": "screen",
-        "layer": "above",
-        "motion": "breathe"
+        "motion": "none",
+        "sizing": {
+          "widthPercent": 100,
+          "fit": "cover"
+        }
       }
     ]
   },
@@ -1268,17 +1341,17 @@
         "heading": "visually-hidden"
       },
       "transport": {
-        "surface": "flesh",
+        "surface": "console",
         "inset": 4,
         "heading": "visually-hidden"
       },
       "seek": {
-        "surface": "flesh",
+        "surface": "console",
         "inset": 6,
         "heading": "visually-hidden"
       },
       "volume": {
-        "surface": "flesh",
+        "surface": "console",
         "inset": 6,
         "heading": "visually-hidden"
       },

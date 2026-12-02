@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="88" viewBox="0 0 1920 88" preserveAspectRatio="xMidYMax slice">
+<title>Reanimation laboratory bench</title>
+<defs>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06040a"/><stop offset="0.6" stop-color="#140f18"/><stop offset="1" stop-color="#1c1620"/></linearGradient>
+<linearGradient id="gPipeA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121114"/><stop offset="0.22" stop-color="#7a7770"/><stop offset="0.45" stop-color="#4d4b46"/><stop offset="0.8" stop-color="#1c1b1d"/><stop offset="1" stop-color="#0a090b"/></linearGradient>
+<linearGradient id="gPipeB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#121114"/><stop offset="0.22" stop-color="#7a7770"/><stop offset="0.45" stop-color="#4d4b46"/><stop offset="0.8" stop-color="#1c1b1d"/><stop offset="1" stop-color="#0a090b"/></linearGradient>
+<linearGradient id="gBrassB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b1f0b"/><stop offset="0.25" stop-color="#8f7230"/><stop offset="0.42" stop-color="#e1c56b"/><stop offset="0.65" stop-color="#7a5c22"/><stop offset="1" stop-color="#24190a"/></linearGradient>
+<linearGradient id="gBrassA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1f0b"/><stop offset="0.25" stop-color="#8f7230"/><stop offset="0.42" stop-color="#e1c56b"/><stop offset="0.65" stop-color="#7a5c22"/><stop offset="1" stop-color="#24190a"/></linearGradient>
+<linearGradient id="gGlassB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfeee0" stop-opacity="0.3"/><stop offset="0.12" stop-color="#dfeee0" stop-opacity="0.07"/><stop offset="0.5" stop-color="#dfeee0" stop-opacity="0"/><stop offset="0.88" stop-color="#dfeee0" stop-opacity="0.05"/><stop offset="1" stop-color="#dfeee0" stop-opacity="0.22"/></linearGradient>
+<linearGradient id="gCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="0.35" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></linearGradient>
+<linearGradient id="gFluidG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3d85a"/><stop offset="0.35" stop-color="#7f9a2e"/><stop offset="1" stop-color="#2f4a12"/></linearGradient>
+<linearGradient id="gFluidA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b84a"/><stop offset="0.5" stop-color="#b8661a"/><stop offset="1" stop-color="#4e2208"/></linearGradient>
+<linearGradient id="gFluidV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a56ad8"/><stop offset="0.5" stop-color="#6a2f9c"/><stop offset="1" stop-color="#2a0f48"/></linearGradient>
+<linearGradient id="gRustPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3c33"/><stop offset="0.5" stop-color="#2b211d"/><stop offset="1" stop-color="#1a1412"/></linearGradient>
+<linearGradient id="gCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a40"/><stop offset="1" stop-color="#17171b"/></linearGradient>
+<linearGradient id="gPorc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c473c"/><stop offset="0.35" stop-color="#cfc8ae"/><stop offset="0.6" stop-color="#8a8470"/><stop offset="1" stop-color="#3a362d"/></linearGradient>
+<linearGradient id="gBarrel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b1008"/><stop offset="0.35" stop-color="#3a4a2a"/><stop offset="0.7" stop-color="#1c2614"/><stop offset="1" stop-color="#080b06"/></linearGradient>
+<linearGradient id="gToroid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3a299"/><stop offset="0.5" stop-color="#55544f"/><stop offset="1" stop-color="#1f1f21"/></linearGradient>
+<linearGradient id="gBezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0c56e"/><stop offset="0.5" stop-color="#6b5320"/><stop offset="1" stop-color="#8a6f2c"/></linearGradient>
+<radialGradient id="gFace" cx="0.45" cy="0.4" r="0.75"><stop offset="0" stop-color="#e6dfc0"/><stop offset="0.7" stop-color="#b4ac88"/><stop offset="1" stop-color="#6e6850"/></radialGradient>
+<radialGradient id="lightG"><stop offset="0" stop-color="#9ab63a" stop-opacity="0.36"/><stop offset="1" stop-color="#9ab63a" stop-opacity="0"/></radialGradient>
+<radialGradient id="lightA"><stop offset="0" stop-color="#f2b134" stop-opacity="0.3"/><stop offset="1" stop-color="#f2b134" stop-opacity="0"/></radialGradient>
+<radialGradient id="lightV"><stop offset="0" stop-color="#8b4bd0" stop-opacity="0.32"/><stop offset="1" stop-color="#8b4bd0" stop-opacity="0"/></radialGradient>
+<linearGradient id="gDrop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c660" stop-opacity="0.34"/><stop offset="1" stop-color="#f6c660" stop-opacity="0"/></linearGradient>
+<linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+<linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.6"/><stop offset="0.07" stop-color="#000" stop-opacity="0"/><stop offset="0.93" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></linearGradient>
+<pattern id="pPlates" width="120" height="70" patternUnits="userSpaceOnUse"><path d="M0 0.5H120M119.5 0V70" stroke="#000" stroke-opacity="0.55" fill="none"/><path d="M1 1.5H119M118.5 1V70" stroke="#6a665c" stroke-opacity="0.14" fill="none"/><circle cx="7" cy="7" r="1.7" fill="#2a2827"/><circle cx="113" cy="7" r="1.7" fill="#2a2827"/><circle cx="7" cy="63" r="1.7" fill="#2a2827"/><circle cx="113" cy="63" r="1.7" fill="#2a2827"/></pattern>
+<pattern id="pCollar" x="0" y="2" width="150" height="15" patternUnits="userSpaceOnUse"><rect width="8" height="15" fill="#0d0c0e"/><rect x="1" width="1.6" height="15" fill="#6d6a62" fill-opacity="0.5"/><circle cx="5" cy="3.4" r="1.2" fill="#8a867b"/><circle cx="5" cy="11.6" r="1.2" fill="#8a867b"/></pattern>
+<pattern id="pHang" x="70" y="16" width="150" height="9" patternUnits="userSpaceOnUse"><rect width="5" height="9" fill="#1b181d"/><rect width="1" height="9" fill="#5a5560"/></pattern>
+<pattern id="pHazard" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#b5892a"/><rect x="5" width="5" height="10" fill="#121013"/></pattern>
+<pattern id="pGrate" width="8" height="14" patternUnits="userSpaceOnUse"><rect x="1" y="3" width="6" height="8" rx="1" fill="#040304"/><rect x="1" y="3" width="6" height="1" fill="#2c2b2e"/></pattern>
+<filter id="fRot" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.011 0.045" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.42 0 0 0 0 0.2 0 0 0 0 0.08 2.2 0 0 0 -0.95"/></filter>
+<filter id="fGrain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 0.9 0.6 0 0 0 -0.22"/></filter>
+<g id="bolt"><circle r="1.9" fill="#0f0e10"/><circle r="1.4" fill="#807d72"/><path d="M-1 0H1" stroke="#1a191b" stroke-width="0.5"/></g>
+<g id="gaugeBase"><circle r="21" fill="#0a090a"/><circle r="20" fill="url(#gBezel)"/><circle r="17" fill="#17130a"/><circle r="16" fill="url(#gFace)"/><path d="M-9.2 9.2A13 13 0 1 1 9.2 9.2" fill="none" stroke="#2a2418" stroke-width="3" stroke-dasharray="0.9 3.3"/><path d="M9.2 -9.2A13 13 0 0 1 9.2 9.2" fill="none" stroke="#9c2f1c" stroke-width="2.2"/><path d="M-12 -3A12.5 12.5 0 0 1 3 -12.2Q-4 -6 -12 -3Z" fill="#fff" fill-opacity="0.14"/></g>
+<g id="needle"><path d="M-1.1 3L0 -12.5L1.1 3Z" fill="#a52d1a"/><circle r="2.3" fill="#1d1a12"/><circle r="0.8" fill="#6a6554"/></g>
+<g id="lamp"><rect x="-1" y="0" width="2" height="12" fill="#0b0a0c"/><path d="M-10 22L-6 12H6L10 22Z" fill="#3b2d22" stroke="#0a0809" stroke-width="0.8"/><circle cx="0" cy="23" r="2.6" fill="#ffd98a"/><path d="M-8 22V27H8V22" fill="none" stroke="#2a2a2c" stroke-width="0.8"/><path d="M-8 24L-22 50H22L8 24Z" fill="url(#gDrop)"/></g>
+</defs>
+
+<rect width="1920" height="88" fill="url(#gWall)"/>
+<rect width="1920" height="70" fill="url(#pPlates)"/>
+<rect width="1920" height="70" filter="url(#fRot)" opacity="0.6"/>
+<rect x="258" y="22" width="2" height="30" fill="#3a1a0c" fill-opacity="0.3"/>
+<rect x="476" y="14" width="3" height="40" fill="#3a1a0c" fill-opacity="0.25"/>
+<rect x="838" y="16" width="2" height="34" fill="#3a1a0c" fill-opacity="0.28"/>
+<rect x="1252" y="20" width="3" height="46" fill="#3a1a0c" fill-opacity="0.25"/>
+<rect x="1730" y="18" width="2" height="38" fill="#3a1a0c" fill-opacity="0.3"/>
+
+<circle cx="560" cy="46" r="64" fill="url(#lightG)"/>
+<circle cx="190" cy="44" r="84" fill="url(#lightA)"/>
+<circle cx="960" cy="36" r="62" fill="url(#lightV)"/>
+<circle cx="1640" cy="46" r="92" fill="url(#lightA)" fill-opacity="0.75"/>
+<circle cx="1800" cy="48" r="64" fill="url(#lightV)"/>
+<circle cx="371" cy="64" r="32" fill="url(#lightA)"/>
+<circle cx="1298" cy="62" r="36" fill="url(#lightA)" fill-opacity="0.8"/>
+
+<rect x="0" y="4" width="1920" height="11" fill="url(#gPipeA)"/>
+<rect x="0" y="2" width="1920" height="15" fill="url(#pCollar)"/>
+<rect x="0" y="18" width="1920" height="5" fill="#0c0a10"/>
+<path d="M0 18.6H1920" stroke="#3b3544" stroke-width="0.8" fill="none"/>
+<path d="M0 20.8H1920" stroke="#262030" stroke-width="2.6" stroke-dasharray="2 2" fill="none"/>
+<rect x="0" y="16" width="1920" height="9" fill="url(#pHang)"/>
+
+<rect x="40" y="14" width="8" height="10" fill="url(#gPipeB)"/>
+<rect x="18" y="22" width="52" height="42" rx="2" fill="#26242a" stroke="#050405"/>
+<rect x="18" y="22" width="52" height="7" fill="url(#pHazard)" fill-opacity="0.85"/>
+<rect x="19" y="30" width="50" height="33" fill="url(#gCyl)" fill-opacity="0.5"/>
+<rect x="60" y="38" width="4" height="13" rx="1" fill="#8a867b"/>
+<rect x="26" y="36" width="28" height="15" fill="#6c5f34" fill-opacity="0.8" stroke="#1a150a"/>
+<path d="M30 41H50M30 44.5H46M30 48H48" stroke="#1a150a" stroke-width="1.2" fill="none"/>
+<circle cx="30" cy="57" r="2.6" fill="#a5c244"/><circle cx="40" cy="57" r="2.6" fill="#3a1210"/>
+<ellipse cx="58" cy="62" rx="12" ry="3" fill="#6a3414" fill-opacity="0.4"/>
+<use href="#bolt" x="22" y="26"/><use href="#bolt" x="66" y="60"/>
+
+<rect x="168" y="14" width="7" height="8" fill="url(#gPipeB)"/>
+<rect x="90" y="20" width="168" height="46" rx="2" fill="url(#gRustPlate)" stroke="#050405"/>
+<path d="M91 21H257" stroke="#8a867b" stroke-opacity="0.3" fill="none"/>
+<ellipse cx="112" cy="61" rx="24" ry="5" fill="#7a3a14" fill-opacity="0.35"/>
+<ellipse cx="238" cy="26" rx="18" ry="4" fill="#7a3a14" fill-opacity="0.25"/>
+<use href="#bolt" x="95" y="25"/><use href="#bolt" x="253" y="25"/><use href="#bolt" x="95" y="61"/><use href="#bolt" x="253" y="61"/>
+<g transform="translate(128 43) scale(0.78)"><use href="#gaugeBase"/><use href="#needle" transform="rotate(28)"/></g>
+<g transform="translate(174 43) scale(0.78)"><use href="#gaugeBase"/><use href="#needle" transform="rotate(-52)"/></g>
+<g transform="translate(222 43) scale(0.55)"><use href="#gaugeBase"/><use href="#needle" transform="rotate(78)"/></g>
+<rect x="125" y="66" width="6" height="6" fill="url(#gBrassB)"/><rect x="171" y="66" width="6" height="6" fill="url(#gBrassB)"/>
+
+<rect x="285" y="15" width="8" height="55" fill="url(#gPipeB)"/>
+<rect x="282" y="38" width="20" height="10" rx="1" fill="url(#gBrassB)" stroke="#1a1208" stroke-width="0.6"/>
+<rect x="291" y="28" width="2.4" height="10" fill="#5a574f"/>
+<ellipse cx="292.2" cy="27" rx="8" ry="2.2" fill="none" stroke="#7c5a22" stroke-width="2"/>
+<rect x="283" y="22" width="14" height="3" fill="#0d0c0e"/><rect x="283" y="58" width="14" height="3" fill="#0d0c0e"/>
+
+<rect x="322" y="66" width="64" height="4" rx="1" fill="url(#gPipeA)"/>
+<rect x="330" y="16" width="3" height="50" fill="url(#gPipeB)"/>
+<rect x="330" y="30" width="34" height="2.5" fill="url(#gPipeA)"/>
+<path d="M371 22V15H410V50" fill="none" stroke="#a9c4b0" stroke-opacity="0.6" stroke-width="2"/>
+<rect x="364" y="20" width="14" height="4" fill="#7a5a34"/>
+<path d="M365 24H377V38L394 58Q396 62 391 62H351Q346 62 348 58L365 38Z" fill="#9fc0a8" fill-opacity="0.08" stroke="#b9d1bd" stroke-opacity="0.55"/>
+<path d="M356 50H386L392 58Q394 61 390 61H352Q348 61 350 58Z" fill="url(#gFluidG)"/>
+<path d="M356 50H386" stroke="#e1f08a" stroke-opacity="0.6" fill="none"/>
+<circle cx="368" cy="55" r="1.5" fill="#d6e87a" fill-opacity="0.6"/><circle cx="376" cy="53" r="1" fill="#d6e87a" fill-opacity="0.6"/><circle cx="381" cy="57" r="1.8" fill="#d6e87a" fill-opacity="0.5"/><circle cx="372" cy="45" r="1" fill="#d6e87a" fill-opacity="0.4"/>
+<path d="M364 40L355 56" stroke="#fff" stroke-opacity="0.2" stroke-width="1.5" fill="none"/>
+<rect x="360" y="27" width="14" height="5" rx="1" fill="url(#gBrassA)"/>
+<rect x="346" y="62" width="52" height="2" fill="#3a3a3c"/>
+<path d="M350 64L346 70M394 64L398 70" stroke="#2a2a2c" stroke-width="2" fill="none"/>
+<rect x="366" y="67" width="10" height="3" fill="#1b1a1c"/>
+<path d="M371 70C367 67 369 64 371 61C373 64 375 67 371 70Z" fill="#f0a02a"/>
+<path d="M371 70C369.6 68.4 370 66.6 371 65.4C372 66.6 372.4 68.4 371 70Z" fill="#ffe08a"/>
+<path d="M398 46V66Q398 68 400 68H422Q424 68 424 66V46" fill="#b9d1bd" fill-opacity="0.06" stroke="#b9d1bd" stroke-opacity="0.55"/>
+<rect x="399.5" y="56" width="23" height="11.5" fill="url(#gFluidV)"/>
+<path d="M420.5 48V66" stroke="#d8e8da" stroke-opacity="0.55" stroke-width="4" stroke-dasharray="1 3.4" fill="none"/>
+
+<rect x="477" y="14" width="6" height="10" fill="url(#gPipeB)"/>
+<g transform="translate(480 22)"><use href="#lamp"/></g>
+<ellipse cx="480" cy="71" rx="26" ry="2" fill="#f2b134" fill-opacity="0.18"/>
+
+<ellipse cx="560" cy="71" rx="44" ry="2.6" fill="#8fae35" fill-opacity="0.25"/>
+<rect x="530" y="24" width="60" height="40" rx="3" fill="#0a1208"/>
+<rect x="532" y="32" width="56" height="31" fill="url(#gFluidG)"/>
+<ellipse cx="560" cy="32" rx="28" ry="2.6" fill="#d4e870" fill-opacity="0.55"/>
+<circle cx="544" cy="52" r="2" fill="#d6e87a" fill-opacity="0.5"/><circle cx="572" cy="46" r="1.4" fill="#d6e87a" fill-opacity="0.55"/><circle cx="550" cy="40" r="1.1" fill="#d6e87a" fill-opacity="0.5"/><circle cx="568" cy="58" r="2.2" fill="#d6e87a" fill-opacity="0.4"/><circle cx="578" cy="38" r="1.6" fill="#d6e87a" fill-opacity="0.5"/><circle cx="561" cy="54" r="1" fill="#d6e87a" fill-opacity="0.6"/>
+<rect x="557" y="12" width="6" height="38" fill="url(#gBrassB)"/>
+<rect x="555" y="48" width="10" height="3" fill="url(#gBrassB)"/>
+<rect x="530" y="24" width="60" height="40" rx="3" fill="url(#gGlassB)" stroke="#c8dccb" stroke-opacity="0.4"/>
+<path d="M584 28V60" stroke="#e6f0dc" stroke-opacity="0.55" stroke-width="6" stroke-dasharray="1 4" fill="none"/>
+<rect x="526" y="26" width="2.5" height="36" fill="url(#gPipeB)"/><rect x="591.5" y="26" width="2.5" height="36" fill="url(#gPipeB)"/>
+<rect x="524" y="20" width="72" height="6" rx="1.5" fill="url(#gBrassB)"/>
+<rect x="524" y="62" width="72" height="8" rx="1.5" fill="url(#gBrassB)"/>
+<use href="#bolt" x="530" y="23"/><use href="#bolt" x="590" y="23"/><use href="#bolt" x="530" y="66"/><use href="#bolt" x="590" y="66"/>
+<rect x="596" y="58" width="10" height="4" fill="url(#gBrassA)"/>
+<circle cx="603" cy="66" r="1.2" fill="#a5c244"/>
+<rect x="620" y="15" width="3" height="55" fill="#0c0b0e"/>
+
+<g fill="none" stroke="#0c0b0e" stroke-width="3"><circle cx="634" cy="44" r="13"/><circle cx="634" cy="44" r="9.5"/><circle cx="634" cy="44" r="6"/></g>
+<path d="M624 38A12 12 0 0 1 634 32" stroke="#5a5560" stroke-opacity="0.6" stroke-width="1" fill="none"/>
+<circle cx="634" cy="44" r="2" fill="#8a867b"/>
+
+<rect x="702" y="22" width="8" height="8" fill="url(#gPipeB)"/>
+<rect x="650" y="28" width="190" height="42" rx="2" fill="url(#gCab)" stroke="#050405"/>
+<path d="M651 29H839" stroke="#8a867b" stroke-opacity="0.3" fill="none"/>
+<path d="M705.5 29V70M792.5 29V70" stroke="#000" stroke-opacity="0.6" fill="none"/>
+<ellipse cx="660" cy="68" rx="14" ry="3" fill="#6a3414" fill-opacity="0.4"/>
+<ellipse cx="820" cy="31" rx="16" ry="2.4" fill="#6a3414" fill-opacity="0.3"/>
+<circle cx="676" cy="38" r="14" fill="url(#lightG)"/><circle cx="692" cy="38" r="12" fill="url(#lightA)"/>
+<circle cx="676" cy="38" r="6" fill="#0c0b0c" stroke="#6c6860"/><circle cx="676" cy="38" r="4.2" fill="#a5c244"/><circle cx="674.8" cy="36.8" r="1.3" fill="#fff" fill-opacity="0.55"/>
+<circle cx="692" cy="38" r="6" fill="#0c0b0c" stroke="#6c6860"/><circle cx="692" cy="38" r="4.2" fill="#e2a22c"/><circle cx="690.8" cy="36.8" r="1.3" fill="#fff" fill-opacity="0.5"/>
+<circle cx="676" cy="55" r="6" fill="#0c0b0c" stroke="#6c6860"/><circle cx="676" cy="55" r="4.2" fill="#3a1210"/>
+<circle cx="692" cy="55" r="9" fill="#17161a" stroke="#8a867b"/>
+<circle cx="692" cy="55" r="12" fill="none" stroke="#9a968a" stroke-width="2" stroke-dasharray="1 3.6"/>
+<path d="M692 55L697 48" stroke="#e9e5d3" stroke-width="2" stroke-linecap="round" fill="none"/>
+<g fill="#1c1c20" stroke="#77746c"><rect x="714" y="36" width="10" height="10"/><rect x="734" y="36" width="10" height="10"/><rect x="754" y="36" width="10" height="10"/><rect x="774" y="36" width="10" height="10"/></g>
+<g fill="#8a867b"><circle cx="719" cy="41" r="3.5"/><circle cx="739" cy="41" r="3.5"/><circle cx="759" cy="41" r="3.5"/><circle cx="779" cy="41" r="3.5"/></g>
+<g stroke="#cfcbbd" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M719 41L721 31"/><path d="M739 41L737 52"/><path d="M759 41L761 31"/><path d="M779 41L776 53"/></g>
+<g fill="#e9e5d3"><circle cx="721" cy="31" r="2"/><circle cx="737" cy="52" r="2"/><circle cx="761" cy="31" r="2"/><circle cx="776" cy="53" r="2"/></g>
+<g fill="#8a867b" fill-opacity="0.55"><rect x="716" y="60" width="6" height="1.5"/><rect x="736" y="60" width="6" height="1.5"/><rect x="756" y="60" width="6" height="1.5"/><rect x="776" y="60" width="6" height="1.5"/></g>
+<rect x="800" y="34" width="34" height="30" fill="#0f0e10" stroke="#3a3a3c"/>
+<rect x="804" y="55" width="8" height="8" fill="url(#gBrassB)"/><rect x="822" y="55" width="8" height="8" fill="url(#gBrassB)"/>
+<path d="M808 58L826 40" stroke="#b9742f" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+<circle cx="826" cy="40" r="3.4" fill="#131214" stroke="#5a5a5c"/>
+<path d="M840 52C850 52 850 62 858 62" fill="none" stroke="#0c0b0e" stroke-width="2.6"/>
+
+<rect x="865" y="15" width="6" height="18" fill="url(#gPipeB)"/>
+<rect x="862" y="31" width="12" height="6" rx="1" fill="url(#gBrassB)"/>
+<rect x="867" y="37" width="4" height="4" fill="url(#gPipeB)"/>
+<circle cx="869" cy="44" r="1.3" fill="#a5c244"/><circle cx="869" cy="47.5" r="1" fill="#a5c244" fill-opacity="0.7"/>
+<rect x="852" y="50" width="34" height="20" rx="3" fill="url(#gBarrel)"/>
+<rect x="852" y="55" width="34" height="3" fill="#0a0c08"/><rect x="852" y="64" width="34" height="3" fill="#0a0c08"/>
+<rect x="858" y="59" width="22" height="4" fill="url(#pHazard)" fill-opacity="0.8"/>
+<ellipse cx="869" cy="50" rx="17" ry="3.2" fill="#0a0f06" stroke="#4a5a38"/>
+<ellipse cx="869" cy="50.5" rx="13" ry="2" fill="#6f8a2a" fill-opacity="0.6"/>
+<path d="M883 52V66" stroke="#8fae35" stroke-opacity="0.4" stroke-width="1.4" fill="none"/>
+<ellipse cx="869" cy="71" rx="22" ry="2" fill="#000" fill-opacity="0.5"/>
+
+<ellipse cx="960" cy="71" rx="36" ry="2.4" fill="#000" fill-opacity="0.5"/>
+<rect x="930" y="62" width="60" height="8" rx="1" fill="url(#gPipeB)"/>
+<rect x="938" y="58" width="44" height="5" fill="url(#gPipeB)"/>
+<rect x="950" y="52" width="20" height="7" fill="url(#gPorc)"/>
+<rect x="951" y="36" width="18" height="17" fill="#6b3a18"/>
+<path d="M960 36V53" stroke="#c98a42" stroke-width="18" stroke-dasharray="1.3 1.7" fill="none"/>
+<rect x="951" y="36" width="18" height="17" fill="url(#gCyl)"/>
+<rect x="957" y="32" width="6" height="5" fill="url(#gBrassB)"/>
+<ellipse cx="960" cy="28" rx="21" ry="6.5" fill="url(#gToroid)" stroke="#060606"/>
+<ellipse cx="960" cy="27.5" rx="9" ry="2.2" fill="#121113"/>
+<path d="M945 24Q960 20 975 24" stroke="#fff" stroke-opacity="0.25" fill="none"/>
+<rect x="1008" y="40" width="2.4" height="30" fill="url(#gPipeB)"/>
+<circle cx="1009.2" cy="38" r="3.4" fill="#a8a69c"/><circle cx="1008.3" cy="37" r="1.1" fill="#fff" fill-opacity="0.6"/>
+<polyline points="980,28 988,31 993,28 1000,34 1005,36" fill="none" stroke="#8b4bd0" stroke-opacity="0.2" stroke-width="3"/>
+<polyline points="980,28 988,31 993,28 1000,34 1005,36" fill="none" stroke="#c9a6ff" stroke-opacity="0.85" stroke-width="0.9"/>
+
+<rect x="1036" y="15" width="8" height="55" fill="url(#gPipeB)"/>
+<rect x="1033" y="24" width="14" height="3" fill="#0d0c0e"/><rect x="1033" y="58" width="14" height="3" fill="#0d0c0e"/>
+<g transform="translate(1040 40) scale(0.5)"><use href="#gaugeBase"/><use href="#needle" transform="rotate(-20)"/></g>
+
+<rect x="1166" y="15" width="8" height="19" fill="url(#gPipeB)"/>
+<rect x="1163" y="24" width="14" height="3" fill="#0d0c0e"/>
+<rect x="1090" y="66" width="14" height="4" fill="#0d0c0e"/><rect x="1186" y="66" width="14" height="4" fill="#0d0c0e"/>
+<rect x="1070" y="34" width="150" height="34" rx="17" fill="url(#gPipeA)"/>
+<rect x="1104" y="34" width="5" height="34" fill="#0d0c0e"/><rect x="1182" y="34" width="5" height="34" fill="#0d0c0e"/>
+<path d="M1106.5 38V64M1184.5 38V64" stroke="#8a867b" stroke-width="2" stroke-dasharray="0.1 5.5" stroke-linecap="round" fill="none"/>
+<ellipse cx="1128" cy="62" rx="20" ry="4" fill="#6a3414" fill-opacity="0.4"/>
+<ellipse cx="1214" cy="44" rx="6" ry="9" fill="#6a3414" fill-opacity="0.3"/>
+<rect x="1124" y="64" width="2" height="6" fill="#6a3414" fill-opacity="0.45"/>
+<circle cx="1145" cy="51" r="9" fill="#151416" stroke="#77746c"/>
+<circle cx="1145" cy="51" r="7" fill="none" stroke="#9a968a" stroke-width="2.2" stroke-dasharray="0.1 5.4" stroke-linecap="round"/>
+<rect x="1141" y="49.5" width="8" height="3" fill="#8a867b"/>
+<g transform="translate(1198 51) scale(0.7)"><use href="#gaugeBase"/><use href="#needle" transform="rotate(62)"/></g>
+<rect x="1226" y="46" width="8" height="24" fill="url(#gPipeB)"/>
+<path d="M1221 40H1239M1230 31V49M1223.6 33.6L1236.4 46.4M1223.6 46.4L1236.4 33.6" stroke="#7c5a22" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+<circle cx="1230" cy="40" r="9" fill="none" stroke="#7c5a22" stroke-width="2.4"/>
+<circle cx="1230" cy="40" r="2.4" fill="#a07c32"/>
+
+<rect x="1336" y="16" width="3" height="54" fill="url(#gPipeB)"/>
+<rect x="1322" y="66" width="36" height="4" fill="url(#gPipeA)"/>
+<path d="M1280 58H1316V64Q1316 69 1311 69H1285Q1280 69 1280 64Z" fill="#1d1b1e" stroke="#4a4846"/>
+<path d="M1284 63.5H1312" stroke="#e06a2a" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 2" fill="none"/>
+<path d="M1294 20H1302V35.5A14 14 0 1 1 1294 35.5Z" fill="#b9d1bd" fill-opacity="0.06" stroke="#b9d1bd" stroke-opacity="0.55"/>
+<path d="M1285.35 42A14 14 0 1 0 1310.65 42Z" fill="url(#gFluidA)"/>
+<path d="M1285.35 42H1310.65" stroke="#ffe0a0" stroke-opacity="0.5" fill="none"/>
+<circle cx="1297" cy="52" r="1.4" fill="#ffe0a0" fill-opacity="0.5"/><circle cx="1302" cy="48" r="1" fill="#ffe0a0" fill-opacity="0.5"/>
+<path d="M1302 26L1352 42" stroke="#b9d1bd" stroke-opacity="0.35" stroke-width="7" fill="none"/>
+<path d="M1302 26L1352 42" stroke="#e5f0e6" stroke-opacity="0.5" stroke-width="2" fill="none"/>
+<rect x="1336" y="40" width="14" height="3" fill="url(#gPipeA)"/>
+<path d="M1352 42L1372 47" stroke="#e5f0e6" stroke-opacity="0.5" stroke-width="2.2" fill="none"/>
+<path d="M1368 48H1376V54L1384 68Q1385 70 1382 70H1362Q1359 70 1360 68L1368 54Z" fill="#b9d1bd" fill-opacity="0.06" stroke="#b9d1bd" stroke-opacity="0.55"/>
+<path d="M1363 64H1381L1384 68Q1385 70 1382 70H1362Q1359 70 1360 68Z" fill="url(#gFluidA)"/>
+<path d="M1318 30V23M1326 33V25" stroke="#101012" stroke-width="2.4" fill="none"/>
+
+<rect x="1412" y="14" width="6" height="10" fill="url(#gPipeB)"/>
+<g transform="translate(1415 22)"><use href="#lamp"/></g>
+<ellipse cx="1415" cy="71" rx="24" ry="2" fill="#f2b134" fill-opacity="0.16"/>
+
+<g stroke="#bcd3c0" stroke-opacity="0.55" fill="#fff" fill-opacity="0.05"><path d="M1443.5 32V57.5A4.5 4.5 0 0 0 1452.5 57.5V32"/><path d="M1457.5 32V57.5A4.5 4.5 0 0 0 1466.5 57.5V32"/><path d="M1471.5 32V57.5A4.5 4.5 0 0 0 1480.5 57.5V32"/><path d="M1485.5 32V57.5A4.5 4.5 0 0 0 1494.5 57.5V32"/><path d="M1499.5 32V57.5A4.5 4.5 0 0 0 1508.5 57.5V32"/></g>
+<path d="M1444.4 44V57.5A3.6 3.6 0 0 0 1451.6 57.5V44Z" fill="url(#gFluidG)"/>
+<path d="M1458.4 38V57.5A3.6 3.6 0 0 0 1465.6 57.5V38Z" fill="url(#gFluidA)"/>
+<path d="M1472.4 50V57.5A3.6 3.6 0 0 0 1479.6 57.5V50Z" fill="url(#gFluidV)"/>
+<path d="M1500.4 41V57.5A3.6 3.6 0 0 0 1507.6 57.5V41Z" fill="url(#gFluidG)"/>
+<rect x="1438" y="46" width="78" height="3" fill="url(#gPipeA)"/>
+<rect x="1438" y="62" width="78" height="4" fill="url(#gPipeA)"/>
+<rect x="1438" y="46" width="3" height="22" fill="url(#gPipeB)"/><rect x="1513" y="46" width="3" height="22" fill="url(#gPipeB)"/>
+<rect x="1440" y="66" width="5" height="4" fill="#0d0c0e"/><rect x="1509" y="66" width="5" height="4" fill="#0d0c0e"/>
+<rect x="1470" y="53" width="7" height="4.5" fill="#c8bf9a" fill-opacity="0.8"/>
+
+<rect x="1650" y="15" width="7" height="8" fill="url(#gPipeB)"/>
+<rect x="1556" y="22" width="168" height="48" rx="2" fill="url(#gRustPlate)" stroke="#050405"/>
+<path d="M1557 23H1723" stroke="#8a867b" stroke-opacity="0.3" fill="none"/>
+<ellipse cx="1700" cy="66" rx="22" ry="4" fill="#7a3a14" fill-opacity="0.35"/>
+<ellipse cx="1580" cy="26" rx="14" ry="3" fill="#7a3a14" fill-opacity="0.25"/>
+<use href="#bolt" x="1561" y="27"/><use href="#bolt" x="1719" y="27"/><use href="#bolt" x="1561" y="65"/><use href="#bolt" x="1719" y="65"/>
+<g transform="translate(1640 46) scale(0.95)"><use href="#gaugeBase"/><use href="#needle" transform="rotate(40)"/></g>
+<rect x="1568" y="26" width="17" height="42" fill="#0a090a" stroke="#5a5850"/>
+<g fill="#a5c244"><rect x="1572" y="60" width="9" height="3"/><rect x="1572" y="55" width="9" height="3"/><rect x="1572" y="50" width="9" height="3"/><rect x="1572" y="45" width="9" height="3"/><rect x="1572" y="40" width="9" height="3"/></g>
+<rect x="1572" y="35" width="9" height="3" fill="#e2a22c"/>
+<rect x="1572" y="30" width="9" height="3" fill="#3d1613"/>
+<rect x="1676" y="28" width="40" height="24" fill="#d2c9a4" stroke="#0a090a" stroke-width="2"/>
+<path d="M1686.4 37.2A16 16 0 0 1 1705.6 37.2" stroke="#2a2418" stroke-width="3" stroke-dasharray="0.8 2.2" fill="none"/>
+<path d="M1696 50L1700 35.6" stroke="#a52d1a" fill="none"/>
+<path d="M1678 30H1700L1678 46Z" fill="#fff" fill-opacity="0.12"/>
+<g stroke="#8a867b"><circle cx="1684" cy="61" r="3.4" fill="#3b1c18"/><circle cx="1696" cy="61" r="3.4" fill="#18241c"/><circle cx="1708" cy="61" r="3.4" fill="#2a2a2e"/></g>
+
+<rect x="1737" y="15" width="8" height="55" fill="url(#gPipeB)"/>
+<rect x="1734" y="22" width="14" height="3" fill="#0d0c0e"/><rect x="1734" y="60" width="14" height="3" fill="#0d0c0e"/>
+<g transform="translate(1741 42) scale(0.5)"><use href="#gaugeBase"/><use href="#needle" transform="rotate(95)"/></g>
+
+<ellipse cx="1800" cy="71" rx="34" ry="2.4" fill="#000" fill-opacity="0.5"/>
+<rect x="1798.5" y="10" width="3" height="6" fill="url(#gPipeB)"/>
+<rect x="1793" y="14" width="14" height="5" rx="1" fill="url(#gBrassB)"/>
+<path d="M1795 19H1805V35.5A17 17 0 1 1 1795 35.5Z" fill="#b9d1bd" fill-opacity="0.07" stroke="#b9d1bd" stroke-opacity="0.55"/>
+<path d="M1783.1 50A17 17 0 1 0 1816.9 50Z" fill="url(#gFluidV)"/>
+<ellipse cx="1800" cy="50" rx="16.9" ry="1.8" fill="#c9a6ff" fill-opacity="0.35"/>
+<circle cx="1794" cy="58" r="1.8" fill="#d9bfff" fill-opacity="0.45"/><circle cx="1805" cy="62" r="1.2" fill="#d9bfff" fill-opacity="0.5"/><circle cx="1801" cy="55" r="1" fill="#d9bfff" fill-opacity="0.4"/>
+<path d="M1789 40Q1785 46 1786 54" stroke="#fff" stroke-opacity="0.22" stroke-width="1.6" fill="none"/>
+<rect x="1780" y="66" width="40" height="4" fill="url(#gPipeA)"/>
+<path d="M1783 58L1786 66M1817 58L1814 66" stroke="#3a3a3d" stroke-width="2" fill="none"/>
+<rect x="1846" y="42" width="24" height="26" rx="3" fill="#0a1208"/>
+<rect x="1847" y="52" width="22" height="15" fill="url(#gFluidG)"/>
+<rect x="1846" y="42" width="24" height="26" rx="3" fill="url(#gGlassB)" stroke="#c8dccb" stroke-opacity="0.4"/>
+<rect x="1844" y="37" width="28" height="6" rx="1.5" fill="url(#gBrassB)"/>
+<rect x="1849" y="54" width="18" height="8" fill="#cdbf94" fill-opacity="0.85"/>
+<path d="M1851 57H1865M1851 60H1861" stroke="#2a2418" stroke-width="1" fill="none"/>
+<rect x="1890" y="15" width="8" height="48" fill="url(#gPipeB)"/>
+<rect x="1887" y="30" width="14" height="3" fill="#0d0c0e"/>
+<rect x="1886" y="60" width="16" height="10" rx="1" fill="url(#gPipeA)"/>
+<ellipse cx="1894" cy="71" rx="14" ry="2" fill="#8fae35" fill-opacity="0.22"/>
+
+<rect x="0" y="70" width="1920" height="4" fill="#4a4944"/>
+<path d="M0 70.5H1920" stroke="#a09c90" stroke-opacity="0.4" fill="none"/>
+<rect x="0" y="74" width="1920" height="14" fill="#0c0b0d"/>
+<rect x="0" y="74" width="1920" height="14" fill="url(#pGrate)"/>
+<path d="M0 74.5H1920" stroke="#000" stroke-opacity="0.8" fill="none"/>
+<path d="M0 76.6H1920" stroke="#5a5850" stroke-width="1.6" stroke-dasharray="0.1 20" stroke-linecap="round" fill="none"/>
+<path d="M240.5 74V88M480.5 74V88M720.5 74V88M960.5 74V88M1200.5 74V88M1440.5 74V88M1680.5 74V88" stroke="#000" stroke-opacity="0.7" fill="none"/>
+<rect x="0" y="74" width="1920" height="14" fill="#6a3414" fill-opacity="0.12"/>
+
+<rect x="0" y="0" width="1920" height="34" fill="url(#gHaze)"/>
+<rect x="0" y="0" width="1920" height="88" fill="url(#gEdge)"/>
+<rect x="0" y="0" width="1920" height="88" filter="url(#fGrain)" opacity="0.35"/>
+</svg>

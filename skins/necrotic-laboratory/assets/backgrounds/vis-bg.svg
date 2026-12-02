@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b06"/><stop offset="1" stop-color="#0b2010"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0.5H40M0.5 0V40" stroke="#8A9B3C" stroke-opacity="0.09" fill="none"/></pattern>
+<radialGradient id="v" cx="0.5" cy="0.5" r="0.7"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+</defs>
+<rect width="800" height="200" fill="url(#g)"/>
+<rect width="800" height="200" fill="url(#grid)"/>
+<path d="M0 100.5H800M400.5 0V200" stroke="#8A9B3C" stroke-opacity="0.18" fill="none"/>
+<path d="M0 100.5H800" stroke="#8A9B3C" stroke-opacity="0.35" stroke-width="5" stroke-dasharray="1 7.8" fill="none"/>
+<path d="M400.5 0V200" stroke="#8A9B3C" stroke-opacity="0.35" stroke-width="5" stroke-dasharray="1 7.8" fill="none"/>
+<rect y="150" width="800" height="50" fill="#6a2b9a" fill-opacity="0.07"/>
+<rect width="800" height="200" fill="url(#v)"/>
+</svg>
