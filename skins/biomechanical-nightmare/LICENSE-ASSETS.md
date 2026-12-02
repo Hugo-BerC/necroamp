@@ -1,9 +1,9 @@
 # Biomechanical Nightmare: asset license record
 
-All files under `assets/` and `skin.json` are original works created for NecroAmp. This is the 2.0 redesign ("The Resonator"). Nothing from the 1.0 artwork was reused.
+All files under `assets/` and `skin.json` are original works created for NecroAmp. This is the 2.0 redesign ("The Resonator"). Raster art is now derived from the owner-supplied reference mockup.
 
-- **Author:** NecroAmp contributors. Authored as procedural source code by an AI coding agent (Kiro skin-artist role) on behalf of the repository owner.
-- **Source:** `art-src/biomechanical-nightmare/*.mjs` (`controls.mjs` keys, thumbs, rails and fills; `frames.mjs` nine-slice bezels; `scenes.mjs` backgrounds and decor; `icons.mjs` the 16 SVG icons; `lib.mjs` shared helpers). `scripts/build-biomech-art.mjs` renders them deterministically (fixed seeds, fixed encoder settings) to WebP at the pixel sizes of `docs/design/biomechanical-artwork-contract.json` using `sharp` 0.35.6 (Apache-2.0; devDependency only, never shipped). `assets/preview.webp` is a downscaled NecroAmp screenshot of this skin (`art-src/biomechanical-nightmare/preview-source.png`).
+- **Author:** Derived artwork. Source image `docs/design/references/alienskin.png` is an AI-generated mockup supplied by the repository owner (who stated it was AI-generated and placed it in `docs/design/references/`). Derivatives built by NecroAmp contributors with a deterministic script.
+- **Source:** `scripts/skins/build-biomechanical-nightmare.mjs` crops, masks, grades and composites scenery, material and ornament regions of the reference (no text or icon regions) into every WebP under `assets/` using `sharp` (Apache-2.0, devDependency only). Icons under `assets/icons/` remain hand-written SVG.
 - **License:** MIT, the same license as the repository.
 - **Third-party material:** none. No photographs, scans, stock textures, fonts, sounds, film or game imagery, franchise names or logos. Giger, Alien and other franchise designs are conceptual references only; no shape was traced or copied.
 - **Not shipped:** the contract slot `decor-alien-architecture` is reserved for externally produced artwork and is absent from this skin. See `docs/design/biomech-redesign-external-assets.md`. When it arrives, its author and licence must be recorded here before it is added. `decor-exoskeleton` (spine, ribs and conduit) is now generated in code and shipped.
