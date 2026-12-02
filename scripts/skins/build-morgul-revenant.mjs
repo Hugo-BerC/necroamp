@@ -141,7 +141,13 @@ const rockRaw = await mirrorTile(await crop(105, 930, 128, 128), 256);
 const stoneTile = await png(sharp(rockRaw).modulate({ brightness: 0.8, saturation: 0.7 }));
 const stoneMid = await calmStone(256, 1984, [24, 31, 27], 12);
 await save('textures/stone-tile.webp', stoneMid);
-const stoneDark = await calmStone(256, 77, [13, 18, 15], 7);
+// Real black stone from the reference rocks, kept dark, laid over the calm plate for visible grain.
+const rockGrain = await png(sharp(rockRaw).modulate({ brightness: 0.5, saturation: 0.3 }));
+const stoneDark = await png(
+  sharp(await calmStone(256, 77, [10, 15, 12], 5)).composite([
+    { input: rockGrain, blend: 'screen' },
+  ]),
+);
 await save('textures/stone-glass.webp', stoneDark);
 const ironTile = await calmStone(128, 313, [17, 23, 19], 8);
 await save('textures/iron-tile.webp', ironTile);
@@ -207,7 +213,7 @@ await save('textures/void-tile.webp', await calmStone(64, 9, [9, 14, 11], 5));
           W,
           H,
           '<rect width="100%" height="100%" fill="url(#v)"/>',
-          '<radialGradient id="v" cx="50%" cy="50%" r="75%"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/></radialGradient>',
+          '<radialGradient id="v" cx="50%" cy="50%" r="75%"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>',
         ),
         left: 0,
         top: 0,
@@ -215,7 +221,7 @@ await save('textures/void-tile.webp', await calmStone(64, 9, [9, 14, 11], 5));
       { input: await noise(W, H, 1984, 10), left: 0, top: 0 },
     ]),
   );
-  const calm = await png(sharp(base).modulate({ saturation: 0.7, brightness: 0.85 }));
+  const calm = await png(sharp(base).modulate({ saturation: 0.85, brightness: 1.2 }));
   await save('backgrounds/vault.webp', await png(sharp(calm).flatten({ background: '#000' })), {
     quality: 82,
   });
@@ -225,17 +231,15 @@ await save('textures/void-tile.webp', await calmStone(64, 9, [9, 14, 11], 5));
     { quality: 80 },
   );
 }
-// vis-bg: darkened storm clouds (x760..1448, y8..64) behind the visualizer, 640x160.
+// vis-bg: the fortress gate and staircase (x450..1000, y780..1086), darkened, behind the visualizer, 640x356.
 await save(
   'backgrounds/vis-bg.webp',
   await png(
-    sharp(await crop(760, 8, 688, 56))
-      .resize(640, 160, { fit: 'fill' })
-      .blur(6)
-      .modulate({ brightness: 0.28, saturation: 0.7 }),
+    sharp(await crop(450, 780, 550, 306))
+      .resize(640, 356, { fit: 'fill', kernel: 'lanczos3' })
+      .modulate({ brightness: 0.55, saturation: 0.8 }),
   ),
-);
-// titlebar-tile: iron rock strip 128x36.
+);// titlebar-tile: iron rock strip 128x36.
 await save(
   'backgrounds/titlebar-tile.webp',
   await png(
@@ -280,7 +284,7 @@ async function buildFrame(file, n, bt) {
       create: { width: C, height: C, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
     }).composite(layers),
   );
-  await save(file, await png(sharp(img).modulate({ brightness: 0.75, saturation: 0.8 })), {
+  await save(file, await png(sharp(img).modulate({ brightness: 1.0, saturation: 0.9 })), {
     quality: 90,
   });
 }

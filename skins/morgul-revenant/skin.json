@@ -314,7 +314,7 @@
             "height": 256
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.72,
           "blend": "normal"
         }
       ],
@@ -339,7 +339,6 @@
       "glowColor": "#5FB67E"
     },
     "iron": {
-      "color": "#0A100C",
       "layers": [
         {
           "asset": "iron-tile",
@@ -349,7 +348,7 @@
             "height": 128
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.7,
           "blend": "normal"
         }
       ],
@@ -382,7 +381,7 @@
             "height": 256
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.8,
           "blend": "normal"
         }
       ],
@@ -456,7 +455,7 @@
             "height": 256
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.82,
           "blend": "normal"
         }
       ],
@@ -553,7 +552,6 @@
       "shadow": "none"
     },
     "status": {
-      "color": "#0A110D",
       "layers": [
         {
           "asset": "void-tile",
@@ -563,19 +561,52 @@
             "height": 64
           },
           "position": "top-left",
-          "opacity": 0.5,
+          "opacity": 0.7,
           "blend": "normal"
         }
       ],
       "shadow": "inset"
+    },
+    "rail": {
+      "layers": [
+        {
+          "asset": "iron-tile",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 0.7,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-carved",
+        "slice": {
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
+        },
+        "width": {
+          "top": 8,
+          "right": 8,
+          "bottom": 8,
+          "left": 8
+        },
+        "fill": false,
+        "repeat": "round"
+      },
+      "shadow": "deep"
     }
   },
   "controls": {
     "buttons": {
       "rune": {
-        "shape": "diamond",
-        "width": 30,
-        "height": 30,
+        "shape": "free",
+        "width": 44,
+        "height": 44,
         "face": "face-diamond",
         "iconScale": 0.46,
         "states": {
@@ -609,11 +640,11 @@
         }
       },
       "rune-play": {
-        "shape": "rect",
-        "width": 50,
-        "height": 55,
+        "shape": "free",
+        "width": 72,
+        "height": 76,
         "face": "face-gate",
-        "iconScale": 0.36,
+        "iconScale": 0.4,
         "states": {
           "normal": {
             "brightness": 1,
@@ -645,9 +676,9 @@
         }
       },
       "rune-toggle": {
-        "shape": "hexagon",
-        "width": 30,
-        "height": 30,
+        "shape": "free",
+        "width": 40,
+        "height": 40,
         "face": "face-hex",
         "iconScale": 0.48,
         "states": {
@@ -906,49 +937,53 @@
         "columns": [
           {
             "kind": "px",
-            "value": 288
+            "value": 200
           },
           {
             "kind": "minmax",
-            "min": 224,
+            "min": 170,
             "maxFr": 1
           },
           {
             "kind": "minmax",
-            "min": 320,
-            "maxFr": 1.2
+            "min": 210,
+            "maxFr": 1
+          },
+          {
+            "kind": "px",
+            "value": 220
           }
         ],
         "rows": [
           {
             "kind": "px",
-            "value": 96
+            "value": 84
           },
           {
             "kind": "minmax",
-            "min": 96,
-            "maxFr": 0.9
+            "min": 80,
+            "maxFr": 0.8
           },
           {
             "kind": "px",
-            "value": 68
+            "value": 108
           },
           {
             "kind": "minmax",
-            "min": 250,
+            "min": 190,
             "maxFr": 1.6
           },
           {
             "kind": "px",
-            "value": 28
+            "value": 26
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          ["status", "status", "status"]
+          ["artwork", "track-info", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization", "visualization"],
+          ["transport", "transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer", "equalizer"],
+          ["status", "status", "status", "status"]
         ],
         "gap": 8,
         "padding": 12
@@ -958,32 +993,36 @@
         "columns": [
           {
             "kind": "px",
-            "value": 300
+            "value": 260
           },
           {
             "kind": "minmax",
-            "min": 320,
+            "min": 200,
             "maxFr": 1
           },
           {
             "kind": "minmax",
-            "min": 440,
-            "maxFr": 1.3
+            "min": 240,
+            "maxFr": 1
+          },
+          {
+            "kind": "px",
+            "value": 260
           }
         ],
         "rows": [
           {
             "kind": "px",
-            "value": 112
+            "value": 108
           },
           {
             "kind": "minmax",
             "min": 96,
-            "maxFr": 0.9
+            "maxFr": 0.8
           },
           {
             "kind": "px",
-            "value": 72
+            "value": 112
           },
           {
             "kind": "minmax",
@@ -996,14 +1035,70 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          ["status", "status", "status"]
+          ["artwork", "track-info", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization", "visualization"],
+          ["transport", "transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer", "equalizer"],
+          ["status", "status", "status", "status"]
         ],
         "gap": 10,
         "padding": 14
+      },
+      {
+        "minWidth": 1500,
+        "columns": [
+          {
+            "kind": "px",
+            "value": 320
+          },
+          {
+            "kind": "minmax",
+            "min": 240,
+            "maxFr": 1
+          },
+          {
+            "kind": "minmax",
+            "min": 300,
+            "maxFr": 1
+          },
+          {
+            "kind": "px",
+            "value": 340
+          }
+        ],
+        "rows": [
+          {
+            "kind": "px",
+            "value": 128
+          },
+          {
+            "kind": "minmax",
+            "min": 120,
+            "maxFr": 0.8
+          },
+          {
+            "kind": "px",
+            "value": 120
+          },
+          {
+            "kind": "minmax",
+            "min": 280,
+            "maxFr": 1.6
+          },
+          {
+            "kind": "px",
+            "value": 30
+          }
+        ],
+        "areas": [
+          ["artwork", "track-info", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization", "visualization"],
+          ["transport", "transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer", "equalizer"],
+          ["status", "status", "status", "status"]
+        ],
+        "gap": 12,
+        "padding": 20
       }
     ],
     "decor": [
@@ -1079,8 +1174,8 @@
         "heading": "visually-hidden"
       },
       "transport": {
-        "surface": "iron",
-        "inset": 2,
+        "surface": "rail",
+        "inset": 4,
         "heading": "visually-hidden"
       },
       "seek": {
@@ -1114,7 +1209,7 @@
       "button": "rune",
       "playButton": "rune-play",
       "toggleButton": "rune-toggle",
-      "gap": 3
+      "gap": 8
     },
     "seek": {
       "control": "seek",
