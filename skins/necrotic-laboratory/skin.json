@@ -4,178 +4,10 @@
   "name": "Necrotic Laboratory",
   "version": "1.0.0",
   "author": "NecroAmp contributors",
-  "description": "A zombie reanimation console: riveted rusty steel, dripping toxic slime, stitched flesh patches, specimen tanks and a purple graveyard night. Vertebra faders glow acid green.",
+  "description": "Rusted riveted steel, corroded plates and toxic lime glow in a flooded laboratory. Raster materials derived from a reference image.",
   "license": "MIT",
   "preview": "preview",
   "assets": {
-    "blood-tile": {
-      "path": "assets/textures/blood-tile.svg",
-      "type": "svg"
-    },
-    "flesh-tile": {
-      "path": "assets/textures/flesh-tile.svg",
-      "type": "svg"
-    },
-    "grime-tile": {
-      "path": "assets/textures/grime-tile.svg",
-      "type": "svg"
-    },
-    "rust-tile": {
-      "path": "assets/textures/rust-tile.svg",
-      "type": "svg"
-    },
-    "slime-tile": {
-      "path": "assets/textures/slime-tile.svg",
-      "type": "svg"
-    },
-    "art-placeholder": {
-      "path": "assets/backgrounds/art-placeholder.svg",
-      "type": "svg"
-    },
-    "graveyard": {
-      "path": "assets/backgrounds/graveyard.svg",
-      "type": "svg"
-    },
-    "titlebar-shade": {
-      "path": "assets/backgrounds/titlebar-shade.svg",
-      "type": "svg"
-    },
-    "titlebar-tile": {
-      "path": "assets/backgrounds/titlebar-tile.svg",
-      "type": "svg"
-    },
-    "vis-bg": {
-      "path": "assets/backgrounds/vis-bg.svg",
-      "type": "svg"
-    },
-    "frame-flesh": {
-      "path": "assets/frames/frame-flesh.svg",
-      "type": "svg"
-    },
-    "frame-inset": {
-      "path": "assets/frames/frame-inset.svg",
-      "type": "svg"
-    },
-    "frame-plate": {
-      "path": "assets/frames/frame-plate.svg",
-      "type": "svg"
-    },
-    "frame-rust": {
-      "path": "assets/frames/frame-rust.svg",
-      "type": "svg"
-    },
-    "frame-tank": {
-      "path": "assets/frames/frame-tank.svg",
-      "type": "svg"
-    },
-    "frame-window": {
-      "path": "assets/frames/frame-window.svg",
-      "type": "svg"
-    },
-    "face-bulb-hot": {
-      "path": "assets/controls/face-bulb-hot.svg",
-      "type": "svg"
-    },
-    "face-bulb": {
-      "path": "assets/controls/face-bulb.svg",
-      "type": "svg"
-    },
-    "face-plate-close": {
-      "path": "assets/controls/face-plate-close.svg",
-      "type": "svg"
-    },
-    "face-plate": {
-      "path": "assets/controls/face-plate.svg",
-      "type": "svg"
-    },
-    "face-round-lit": {
-      "path": "assets/controls/face-round-lit.svg",
-      "type": "svg"
-    },
-    "face-round": {
-      "path": "assets/controls/face-round.svg",
-      "type": "svg"
-    },
-    "face-toggle-on": {
-      "path": "assets/controls/face-toggle-on.svg",
-      "type": "svg"
-    },
-    "face-toggle": {
-      "path": "assets/controls/face-toggle.svg",
-      "type": "svg"
-    },
-    "groove-h": {
-      "path": "assets/controls/groove-h.svg",
-      "type": "svg"
-    },
-    "groove-v": {
-      "path": "assets/controls/groove-v.svg",
-      "type": "svg"
-    },
-    "switch-off": {
-      "path": "assets/controls/switch-off.svg",
-      "type": "svg"
-    },
-    "switch-on": {
-      "path": "assets/controls/switch-on.svg",
-      "type": "svg"
-    },
-    "thumb-bar": {
-      "path": "assets/controls/thumb-bar.svg",
-      "type": "svg"
-    },
-    "thumb-diamond": {
-      "path": "assets/controls/thumb-diamond.svg",
-      "type": "svg"
-    },
-    "thumb-vertebra": {
-      "path": "assets/controls/thumb-vertebra.svg",
-      "type": "svg"
-    },
-    "biohazard": {
-      "path": "assets/decor/biohazard.svg",
-      "type": "svg"
-    },
-    "blood-stain": {
-      "path": "assets/decor/blood-stain.svg",
-      "type": "svg"
-    },
-    "gauge": {
-      "path": "assets/decor/gauge.svg",
-      "type": "svg"
-    },
-    "glow-pool": {
-      "path": "assets/decor/glow-pool.svg",
-      "type": "svg"
-    },
-    "patch-flesh": {
-      "path": "assets/decor/patch-flesh.svg",
-      "type": "svg"
-    },
-    "slime-drips": {
-      "path": "assets/decor/slime-drips.svg",
-      "type": "svg"
-    },
-    "suture-strip": {
-      "path": "assets/decor/suture-strip.svg",
-      "type": "svg"
-    },
-    "table-corpse": {
-      "path": "assets/decor/table-corpse.svg",
-      "type": "svg"
-    },
-    "tank-zombie": {
-      "path": "assets/decor/tank-zombie.svg",
-      "type": "svg"
-    },
-    "tray": {
-      "path": "assets/decor/tray.svg",
-      "type": "svg"
-    },
-    "tubes": {
-      "path": "assets/decor/tubes.svg",
-      "type": "svg"
-    },
     "icon-clear": {
       "path": "assets/icons/clear.svg",
       "type": "svg"
@@ -240,9 +72,149 @@
       "path": "assets/icons/volume.svg",
       "type": "svg"
     },
+    "blood-tile": {
+      "path": "assets/textures/blood-tile.webp",
+      "type": "webp"
+    },
+    "flesh-tile": {
+      "path": "assets/textures/flesh-tile.webp",
+      "type": "webp"
+    },
+    "grime-tile": {
+      "path": "assets/textures/grime-tile.webp",
+      "type": "webp"
+    },
+    "rust-tile": {
+      "path": "assets/textures/rust-tile.webp",
+      "type": "webp"
+    },
+    "slime-tile": {
+      "path": "assets/textures/slime-tile.webp",
+      "type": "webp"
+    },
+    "art-placeholder": {
+      "path": "assets/backgrounds/art-placeholder.webp",
+      "type": "webp"
+    },
+    "titlebar-shade": {
+      "path": "assets/backgrounds/titlebar-shade.webp",
+      "type": "webp"
+    },
+    "titlebar-tile": {
+      "path": "assets/backgrounds/titlebar-tile.webp",
+      "type": "webp"
+    },
+    "vis-bg": {
+      "path": "assets/backgrounds/vis-bg.webp",
+      "type": "webp"
+    },
+    "fog-bg": {
+      "path": "assets/backgrounds/fog-bg.webp",
+      "type": "webp"
+    },
+    "frame-flesh": {
+      "path": "assets/frames/frame-flesh.webp",
+      "type": "webp"
+    },
+    "frame-inset": {
+      "path": "assets/frames/frame-inset.webp",
+      "type": "webp"
+    },
+    "frame-plate": {
+      "path": "assets/frames/frame-plate.webp",
+      "type": "webp"
+    },
+    "frame-rust": {
+      "path": "assets/frames/frame-rust.webp",
+      "type": "webp"
+    },
+    "frame-tank": {
+      "path": "assets/frames/frame-tank.webp",
+      "type": "webp"
+    },
+    "frame-window": {
+      "path": "assets/frames/frame-window.webp",
+      "type": "webp"
+    },
+    "face-bulb-hot": {
+      "path": "assets/controls/face-bulb-hot.webp",
+      "type": "webp"
+    },
+    "face-bulb": {
+      "path": "assets/controls/face-bulb.webp",
+      "type": "webp"
+    },
+    "face-plate-close": {
+      "path": "assets/controls/face-plate-close.webp",
+      "type": "webp"
+    },
+    "face-plate": {
+      "path": "assets/controls/face-plate.webp",
+      "type": "webp"
+    },
+    "face-round-lit": {
+      "path": "assets/controls/face-round-lit.webp",
+      "type": "webp"
+    },
+    "face-round": {
+      "path": "assets/controls/face-round.webp",
+      "type": "webp"
+    },
+    "face-toggle-on": {
+      "path": "assets/controls/face-toggle-on.webp",
+      "type": "webp"
+    },
+    "face-toggle": {
+      "path": "assets/controls/face-toggle.webp",
+      "type": "webp"
+    },
+    "groove-h": {
+      "path": "assets/controls/groove-h.webp",
+      "type": "webp"
+    },
+    "groove-v": {
+      "path": "assets/controls/groove-v.webp",
+      "type": "webp"
+    },
+    "switch-off": {
+      "path": "assets/controls/switch-off.webp",
+      "type": "webp"
+    },
+    "switch-on": {
+      "path": "assets/controls/switch-on.webp",
+      "type": "webp"
+    },
+    "thumb-bar": {
+      "path": "assets/controls/thumb-bar.webp",
+      "type": "webp"
+    },
+    "thumb-diamond": {
+      "path": "assets/controls/thumb-diamond.webp",
+      "type": "webp"
+    },
+    "thumb-block": {
+      "path": "assets/controls/thumb-block.webp",
+      "type": "webp"
+    },
+    "pipe-run": {
+      "path": "assets/decor/pipe-run.webp",
+      "type": "webp"
+    },
+    "pipe-run-flip": {
+      "path": "assets/decor/pipe-run-flip.webp",
+      "type": "webp"
+    },
+    "machinery": {
+      "path": "assets/decor/machinery.webp",
+      "type": "webp"
+    },
+    "glow-pool": {
+      "path": "assets/decor/glow-pool.webp",
+      "type": "webp"
+    },
     "preview": {
-      "path": "assets/preview.svg",
-      "type": "svg"
+      "path": "assets/preview.webp",
+      "type": "webp"
     }
   },
   "icons": {
@@ -308,15 +280,27 @@
       "size3": 15,
       "size4": 20,
       "ui": {
-        "families": ["Trebuchet MS", "Verdana", "Tahoma"],
+        "families": [
+          "Trebuchet MS",
+          "Verdana",
+          "Tahoma"
+        ],
         "generic": "sans-serif"
       },
       "mono": {
-        "families": ["Courier New", "Consolas", "Menlo"],
+        "families": [
+          "Courier New",
+          "Consolas",
+          "Menlo"
+        ],
         "generic": "monospace"
       },
       "display": {
-        "families": ["Impact", "Haettenschweiler", "Arial Black"],
+        "families": [
+          "Impact",
+          "Haettenschweiler",
+          "Arial Black"
+        ],
         "generic": "sans-serif"
       },
       "displayTransform": "uppercase",
@@ -338,7 +322,7 @@
       "color": "#0E0716",
       "layers": [
         {
-          "asset": "graveyard",
+          "asset": "fog-bg",
           "size": "cover",
           "position": "center",
           "opacity": 1,
@@ -348,8 +332,8 @@
           "asset": "grime-tile",
           "size": "tile",
           "tile": {
-            "width": 64,
-            "height": 64
+            "width": 128,
+            "height": 128
           },
           "position": "top-left",
           "opacity": 0.25,
@@ -421,8 +405,8 @@
           "asset": "grime-tile",
           "size": "tile",
           "tile": {
-            "width": 64,
-            "height": 64
+            "width": 128,
+            "height": 128
           },
           "position": "top-left",
           "opacity": 0.55,
@@ -455,8 +439,8 @@
           "asset": "grime-tile",
           "size": "tile",
           "tile": {
-            "width": 64,
-            "height": 64
+            "width": 128,
+            "height": 128
           },
           "position": "top-left",
           "opacity": 0.9,
@@ -501,8 +485,8 @@
           "asset": "slime-tile",
           "size": "tile",
           "tile": {
-            "width": 64,
-            "height": 64
+            "width": 128,
+            "height": 128
           },
           "position": "top-left",
           "opacity": 0.7,
@@ -558,8 +542,8 @@
           "asset": "grime-tile",
           "size": "tile",
           "tile": {
-            "width": 64,
-            "height": 64
+            "width": 128,
+            "height": 128
           },
           "position": "top-left",
           "opacity": 0.8,
@@ -598,8 +582,8 @@
           "asset": "slime-tile",
           "size": "tile",
           "tile": {
-            "width": 64,
-            "height": 64
+            "width": 128,
+            "height": 128
           },
           "position": "top-left",
           "opacity": 0.22,
@@ -631,8 +615,8 @@
           "asset": "grime-tile",
           "size": "tile",
           "tile": {
-            "width": 64,
-            "height": 64
+            "width": 128,
+            "height": 128
           },
           "position": "top-left",
           "opacity": 0.7,
@@ -709,8 +693,8 @@
           "asset": "grime-tile",
           "size": "tile",
           "tile": {
-            "width": 64,
-            "height": 64
+            "width": 128,
+            "height": 128
           },
           "position": "top-left",
           "opacity": 0.7,
@@ -948,7 +932,7 @@
           "shape": "rect",
           "width": 22,
           "height": 17,
-          "asset": "thumb-vertebra",
+          "asset": "thumb-block",
           "glow": 0.7,
           "glowColor": "#B7FF1A",
           "pressScale": 1.12
@@ -1076,12 +1060,42 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization", "visualization"],
-          ["transport", "transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer", "equalizer"],
-          [".", ".", ".", "."],
-          ["status", "status", "status", "status"]
+          [
+            "artwork",
+            "track-info",
+            "track-info",
+            "track-info"
+          ],
+          [
+            "artwork",
+            "visualization",
+            "visualization",
+            "visualization"
+          ],
+          [
+            "transport",
+            "transport",
+            "seek",
+            "volume"
+          ],
+          [
+            "playlist",
+            "playlist",
+            "equalizer",
+            "equalizer"
+          ],
+          [
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            "status",
+            "status",
+            "status",
+            "status"
+          ]
         ],
         "gap": 6,
         "padding": 10
@@ -1133,12 +1147,36 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          [".", ".", "."],
-          ["status", "status", "status"]
+          [
+            "artwork",
+            "track-info",
+            "track-info"
+          ],
+          [
+            "artwork",
+            "visualization",
+            "visualization"
+          ],
+          [
+            "transport",
+            "seek",
+            "volume"
+          ],
+          [
+            "playlist",
+            "playlist",
+            "equalizer"
+          ],
+          [
+            ".",
+            ".",
+            "."
+          ],
+          [
+            "status",
+            "status",
+            "status"
+          ]
         ],
         "gap": 6,
         "padding": 10
@@ -1190,12 +1228,36 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          [".", ".", "."],
-          ["status", "status", "status"]
+          [
+            "artwork",
+            "track-info",
+            "track-info"
+          ],
+          [
+            "artwork",
+            "visualization",
+            "visualization"
+          ],
+          [
+            "transport",
+            "seek",
+            "volume"
+          ],
+          [
+            "playlist",
+            "playlist",
+            "equalizer"
+          ],
+          [
+            ".",
+            ".",
+            "."
+          ],
+          [
+            "status",
+            "status",
+            "status"
+          ]
         ],
         "gap": 6,
         "padding": 10
@@ -1203,157 +1265,40 @@
     ],
     "decor": [
       {
-        "asset": "tank-zombie",
+        "asset": "pipe-run",
         "target": "app",
         "anchor": "bottom-left",
-        "offsetX": 12,
+        "offsetX": 6,
         "offsetY": -42,
-        "width": 62,
-        "height": 72,
-        "opacity": 1,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "table-corpse",
-        "target": "app",
-        "anchor": "bottom-left",
-        "offsetX": 80,
-        "offsetY": -42,
-        "width": 200,
-        "height": 72,
-        "opacity": 1,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "gauge",
-        "target": "app",
-        "anchor": "bottom",
-        "offsetX": -62,
-        "offsetY": -42,
-        "width": 70,
-        "height": 70,
-        "opacity": 1,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "tubes",
-        "target": "app",
-        "anchor": "bottom",
-        "offsetX": 52,
-        "offsetY": -42,
-        "width": 106,
-        "height": 72,
-        "opacity": 1,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "breathe"
-      },
-      {
-        "asset": "tray",
-        "target": "app",
-        "anchor": "bottom-right",
-        "offsetX": -84,
-        "offsetY": -42,
-        "width": 150,
+        "width": 420,
         "height": 56,
-        "opacity": 1,
+        "opacity": 0.9,
         "blend": "normal",
         "layer": "above",
         "motion": "none"
       },
       {
-        "asset": "biohazard",
+        "asset": "machinery",
         "target": "app",
-        "anchor": "bottom-right",
-        "offsetX": -10,
-        "offsetY": -42,
-        "width": 66,
-        "height": 66,
-        "opacity": 1,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "pulse"
-      },
-      {
-        "asset": "slime-drips",
-        "target": "visualization",
-        "anchor": "top",
-        "offsetX": 0,
-        "offsetY": 0,
-        "width": 360,
-        "height": 44,
-        "opacity": 0.95,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "slime-drips",
-        "target": "transport",
-        "anchor": "top-left",
-        "offsetX": 4,
-        "offsetY": 0,
-        "width": 240,
-        "height": 32,
-        "opacity": 0.95,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "slime-drips",
-        "target": "artwork",
-        "anchor": "top-left",
-        "offsetX": 4,
-        "offsetY": 0,
-        "width": 200,
-        "height": 30,
-        "opacity": 0.95,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "patch-flesh",
-        "target": "artwork",
-        "anchor": "bottom-right",
-        "offsetX": -6,
-        "offsetY": -6,
-        "width": 66,
-        "height": 40,
-        "opacity": 0.95,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "suture-strip",
-        "target": "track-info",
         "anchor": "bottom",
         "offsetX": 0,
-        "offsetY": -3,
-        "width": 240,
-        "height": 12,
-        "opacity": 0.8,
+        "offsetY": -42,
+        "width": 260,
+        "height": 55,
+        "opacity": 0.9,
         "blend": "normal",
         "layer": "above",
         "motion": "none"
       },
       {
-        "asset": "blood-stain",
-        "target": "status",
-        "anchor": "right",
+        "asset": "pipe-run-flip",
+        "target": "app",
+        "anchor": "bottom-right",
         "offsetX": -6,
-        "offsetY": 0,
-        "width": 150,
-        "height": 26,
-        "opacity": 0.6,
+        "offsetY": -42,
+        "width": 420,
+        "height": 56,
+        "opacity": 0.9,
         "blend": "normal",
         "layer": "above",
         "motion": "none"
