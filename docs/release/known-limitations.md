@@ -38,5 +38,5 @@ Supported platforms are Windows, macOS and Linux (x64, and arm64 on macOS).## Pr
 - Hand-test the AppImage, DEB, both DMGs and both Windows installers.
 - Decide signing (open decision 11) and Linux targets (open decision 12).
 - Make the Release build jobs required status checks in branch protection (repository setting, human).
-- Register a GitHub App and set `BUILT_IN_CLIENT_ID` so NecroGit sign-in works in packaged builds.
+- Create the repository Secret `NECROAMP_GITHUB_CLIENT_ID` (ADR 0018, Proposed) so official release builds can embed the GitHub App client ID.
 - Connect a source provider in Kiro web settings to retry the cloud-session demonstration.
