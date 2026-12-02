@@ -35,7 +35,7 @@ function context2d(canvas: HTMLCanvasElement | null): StyledContext | null {
 }
 
 /** Fits the backing store to the element size. Returns true when the size changed. */
-function fitCanvas(canvas: HTMLCanvasElement): boolean {
+export function fitCanvas(canvas: HTMLCanvasElement): boolean {
   const ratio = Math.min(MAX_PIXEL_RATIO, Math.max(1, window.devicePixelRatio || 1));
   const width = Math.max(1, Math.round((canvas.clientWidth || CANVAS_DEFAULT_WIDTH) * ratio));
   const height = Math.max(1, Math.round((canvas.clientHeight || CANVAS_DEFAULT_HEIGHT) * ratio));

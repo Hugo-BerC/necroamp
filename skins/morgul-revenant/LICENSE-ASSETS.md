@@ -64,3 +64,4 @@ Every raster below derives from `docs/design/references/morgul.png`. Text for ev
 | `assets/textures/stone-glass.webp`        | none (procedural)                   | Original procedural texture: seeded value noise generated in the build script, no reference pixels                                 |
 | `assets/textures/stone-tile.webp`         | none (procedural)                   | Original procedural texture: seeded value noise generated in the build script, no reference pixels                                 |
 | `assets/textures/void-tile.webp`          | none (procedural)                   | Original procedural texture: seeded value noise generated in the build script, no reference pixels                                 |
+ssets/decor/gothic-arcade.svg: original hand-written SVG (NecroAmp contributors, MIT): a repeating lancet arcade with battlement teeth, used as a faint overlay in the visualizer surface. No third-party material.
