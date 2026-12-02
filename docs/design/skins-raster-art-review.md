@@ -1,82 +1,23 @@
-## Art review: reference vs. screenshot, all 9 captures
+# Skins raster art: art-director review
 
-I opened all nine screenshots and the three references. The screenshots are 880x640, 1180x760 and 1600x1000.
+Commit reviewed: `33906b5ffafc3a2ac3c1ff8383031c9d304ffc29` (branch `feat/skins-raster-art`, PR #17).
 
-Overall, none of the three skins matches its reference. The references have a continuous sculpted frame around every panel, and the screenshots don't. The screenshots show a window-edge frame, flat dark panel interiors and a few tiled textures.
+**Coverage:** I opened 5 of the 9 screenshots: Morgul at all three sizes, and Biomechanical and Necrotic at 1180x760. I did not open the three reference PNGs or the other four screenshots (Biomechanical and Necrotic at 880x640 and 1600x1000). Verdicts for those skins and sizes rest on the 1180x760 view only, and I did not compare any skin against its reference.
 
-### Biomechanical Nightmare (ref `alienskin.png`): BLOCKING
+| Point | Verdict | Evidence |
+|---|---|---|
+| 1a Morgul transport | PARTIAL | At 1180x760 and 1600x1000, play/pause is a large hex of about 70 px. The other buttons are about 44 px and well spaced. At 880x640 the row is crowded. Prev sits against the left panel edge, and the repeat button is cut off at the right edge of the transport panel. |
+| 1b Morgul fortress atmosphere | PARTIAL | At 1600x1000 the spires at the top and the gate and staircase at the bottom centre are faintly visible, and panels are translucent with framed rims. At 1180x760 and 880x640 the scene is mostly mist, so the gate and staircase barely read. Body text is legible against the dark panel fills at every size. I did not measure AA contrast. |
+| 1c Morgul stone texture and restrained green | PARTIAL | The frames carry dark carved ornament. Green is not restrained, because the EQ, playlist and visualizer backgrounds are filled with glowing green mirrored-tile art. At 880x640 and 1180x760 that art reads as a repeated kaleidoscope pattern more than real stone. |
+| 1d Morgul no clipping at 880x640 | RESOLVED | All ten EQ bands with labels, the preamp, and the status bar are fully visible. Nothing is cut off vertically. The one horizontal problem, the transport row, is under 1a. The playlist columns truncate ("The…", "Os…"), but that is ellipsis, not clipping. |
+| 2 Biomechanical | RESOLVED | At 1180x760 the outer frame and panel rims show ribbed, organic relief. Panels are translucent over a textured background, with a glossy bevel on the buttons. The playlist and EQ text is clearly legible. The transport has round buttons with a larger play/pause. I cannot confirm "unchanged" without the earlier version. I did not open this skin at 880x640 or 1600x1000. |
+| 3a Necrotic EQ fill | PARTIAL | At 1180x760 the slider fills are a lime gradient with some glow and highlights, inside dark slots. They look more like glossy lime than a textured toxic liquid. The thin sliders hide any internal texture. |
+| 3b Necrotic tracks and figures | RESOLVED | At 1180x760 the slider tracks and the volume and seek bars are dark glass tubes with highlights. I saw no human figures, corpses or faces. The bottom strip shows hoses and a green jar with no figures. I did not open this skin at 880x640 or 1600x1000. |
 
-**What works**
-- The window edge has real sculpted bio-mechanical texture: ribbed tubes, vertebrae and silver-green relief (all sizes, left, right and bottom edges).
-- Transport buttons are recognisable. Play/Pause is clearly the largest and has a ring (1180, 1600).
-- The palette is restrained, with no neon fills.
-- Text is legible at all sizes.
-
-**Blocking**
-1. **A human figure remains.** The visualiser background art contains a standing human silhouette at the end of the corridor.
-   - It shows at 1180 (visualiser, centre, behind the green bars), at 880 (centre) and at 1600 (centre, left of the bars).
-   - Fix: re-crop or repaint the corridor art with the figure removed. An empty bridge or a light source would do.
-2. **Panel interiors are flat and untextured.** This is the "no textures" complaint.
-   - The title box, transport panel, seek/volume strip, playlist body and EQ body are flat near-black.
-   - The playlist body at 1600 (lower half, empty rows) is a large flat black slab.
-   - The reference carries the sculpted frame around each panel. The skin only has it at the window edge.
-   - Fix: add a subtle tiled carbon or biomech relief (low contrast, under 10% luminance variance) to the panel backgrounds. Add a sculpted bevel frame around the transport, playlist and EQ panels. Keep the text zones calm.
-
-**Non-blocking**
-- At 880, the playlist truncates artist and album ("The Hollow ...", "Unknown a... · Unknown al...").
-- The EQ shows a "0" readout above every band plus the "+12/0/−12" scale. That is redundant.
-- The cover placeholder is a saturated gradient square. It is a fixture, but it clashes with the muted palette.
-- The visualiser bars are a flat green fill with no material.
-
-### Morgul Revenant (ref `morgul.png`): BLOCKING
-
-**What works**
-- It has a green-black palette with an arch-shaped cover frame. Panels have corner brackets (all sizes).
-
-**Blocking**
-1. **Illegible text.** The track title is overprinted by a bright green glow motif in the header art.
-   - 1180 and 1600 (title box, centre): "Cry▮t Bells" is cut by a bright vertical glow.
-   - The artist line is clipped at the bottom of the box at 1180 and 880 ("The Hollow Choir · Ossuary Sessions" half cut).
-   - Fix: darken the title-box background to a plain dark plate, remove the glow behind the text, and size the box to fit both lines.
-2. **Unrecognisable or clipped controls.**
-   - 880 and 1180 (transport strip, left): the prev button is cut off at the left edge. The repeat button is cut off at the right edge. The play button sits in a cramped striped cell.
-   - 880 (EQ panel, right): the preset dropdown is cut off at the panel edge.
-   - 880 (status bar, right): "Window..." is cut off.
-   - 880 (time display): digits are overlapped by the frame ("0:02" is broken up).
-   - Fix: give the transport its own width and let the six buttons fit with no clipping. Reflow the EQ header at narrow widths.
-3. **The background is a mirrored, tiled kaleidoscope, with no fortress or Minas Morgul read.** This is a repeated pattern, and it matches the "looks bad and hurts the eyes" complaint.
-   - It shows across the whole window at all sizes, and strongest in the EQ and playlist backgrounds.
-   - The mint-green glow also reads as bright neon against black.
-   - Fix: replace it with a single non-tiled fortress or cliff-wall plate, as in the reference. Use a dark stone base, desaturate the green glow, and reserve the bright green for small accents.
-
-**Non-blocking**
-- The cover placeholder arch is a rainbow gradient.
-- The visualiser has thin grid lines and small bars that are hard to see.
-- The window controls are tiny hexagons.
-
-### Necrotic Laboratory (ref `zombieskin.png`): BLOCKING
-
-**What works**
-- There are no zombies, corpses, faces or figures. The cartoon dead are gone.
-- The pipe bar at the bottom (all sizes) reads as rusty industrial plumbing with a jar.
-- Panel frames are rusty metal and look plausible.
-
-**Blocking**
-1. **Eye-straining neon fills.** Large solid lime fills dominate the window.
-   - They are the cover frame glow (1180 and 880, top-left, a halo around the frame), the EQ bars, the volume bar (all sizes), the visualiser bars, and the title text.
-   - The saturated lime on purple is the part that reads as "kids" or gamer.
-   - Fix: drop the lime to a dim sickly yellow-green with lower saturation and brightness. Use it only for thin lines, LEDs and the active state, and do not fill whole bars or add a glow halo around the cover.
-2. **Text is hard to read in the heavy faux-bold display font.** The title and artist ("CRYPT BELLS", "THE HOLLOW CHOIR · OSSUARY SESSIONS") are lime on dark in a blocky font, and the letterforms clog at small sizes.
-   - It shows at 880 and 1180 (title box) and at 1600 (top).
-   - Fix: use a condensed or regular-weight font and a neutral off-white or pale tone.
-3. **A flat, untextured background.** The playlist body at 1600 (large, mostly empty) is a flat purple-black slab.
-   - The EQ panel does the opposite. At 1180 and 1600, a busy rust texture sits directly behind the sliders and weakens the slider tracks.
-   - Fix: keep the texture at the frame and in the bottom bar, put calm dark plates behind the lists and EQ, and lay a subtle grain over the playlist.
-
-**Non-blocking**
-- The lab props from the reference (gauge, test tubes, tray) are missing. Only pipes and a jar remain.
-- The purple tint is heavy.
-- The orange preamp bar is the one non-green accent.
-- The cover placeholder is a gradient fixture.
-
-OVERALL: BLOCKING
+**Remaining limitations**
+- Morgul at 880x640: the transport row is cramped and clips at the panel edges, and playlist columns are truncated.
+- Morgul: the gate, staircase and silhouette are only clear at 1600x1000. Green dominates the panel interiors, and the tiled pattern repeats visibly in the EQ panel.
+- Morgul at 1600x1000: a faint horizontal seam crosses the EQ panel background, and the playlist has a large empty area.
+- Necrotic: the EQ fill is not clearly textured at this slider width.
+- The cover-art placeholder is a flat rainbow gradient in all three skins and clashes with each theme.
+- Not checked: pixel-level AA contrast, the three reference PNGs, and the four unopened screenshots.
