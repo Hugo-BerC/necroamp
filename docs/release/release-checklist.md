@@ -30,7 +30,7 @@ The official build embeds the public Client ID of the NecroAmp GitHub App (ADR 0
 
 ## 4. Demo music pack as a separate Release asset
 The pack is not bundled in any installer and is not MIT licensed. It is built, not published.
-- Build: `node scripts/demo-pack/build-pack.mjs`. It needs the original audio files under `dist-demo/originals` (untracked) and FFprobe. Output, all untracked in `dist-demo/`: `necroamp-demo-music.zip` and `necroamp-demo-music.zip.sha256`. The zip holds `pack/` with 12 tracks (3 each of MP3, WAV, FLAC and OGG), `playlist.m3u`, `README.md`, `LICENSES.md`, `provenance.json` and a `SHA256SUMS` file with 16 entries.
+- Build: `node scripts/demo-pack/build-pack.mjs`. It needs the original audio files under `dist-demo/originals` (untracked) and FFprobe. Output, all untracked in `dist-demo/`: `necroamp-demo-music.zip` and `necroamp-demo-music.zip.sha256`. The zip holds `pack/` with 12 tracks (3 each of MP3, WAV, FLAC and OGG), `necroamp-demo.m3u`, `README.md`, `LICENSES.md`, `provenance.json` and a `SHA256SUMS` file with 16 entries.
 - Verified on the working branch (`.agents/tasks/pre-release-hardening/b-verification.md`): all 16 checksums match, the zip SHA-256 equals the sidecar, and `tests/e2e/demo-pack.spec.ts` opened the folder and played all 12 tracks. This was automated. Nobody listened to the audio.
 - [ ] Rebuild if any source file changed, and record the zip SHA-256 from the build you upload. Do not reuse a hash from this document.
 - [ ] HUMAN: independent licence review of the 12 tracks (each track's licence, credits, the CC BY-SA track, the weakest-licence track). `docs/engineering/demo-music-pack.md` lists known weak points.

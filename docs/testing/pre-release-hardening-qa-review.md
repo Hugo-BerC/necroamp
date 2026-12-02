@@ -74,3 +74,8 @@ The review below is persisted verbatim from the independent reviewer.
 - Cross-platform gap: playback of the pack was verified on Windows only. macOS is skipped because it has no in-app menu, and Linux was not run.
 
 Files reviewed: `docs/demo-music/provenance.json`, `LICENSES.pack.md`, `README.md`, `README.pack.md`, `docs/engineering/demo-music-pack.md`, `docs/release/release-checklist.md`, `docs/assets.md`, `tests/e2e/demo-pack.spec.ts`, `src/main/github/config.test.ts`, `src/main/github/client-id-build.test.ts`, and `.agents/tasks/pre-release-hardening/validation-final.md` and `b-verification.md`.
+
+## Fix pass
+
+- HIGH (stale `docs/engineering/demo-music-pack.md`): fixed. The document was rewritten to describe the shipped 12-track CC0 pack (OpenGameArt, originals renamed only, `necroamp-demo-music.zip`, `necroamp-demo.m3u`) and its known weak points. The release checklist now names `necroamp-demo.m3u` instead of `playlist.m3u`. No code changed.
+
