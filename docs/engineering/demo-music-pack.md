@@ -1,6 +1,6 @@
 # Demo music pack (Workstream B)
 
-Status: built locally, not published. Nothing was uploaded, tagged or released (decision D6, rule 13). Publication needs explicit human authorization.
+Status: built locally, not published. Superseded in part: the current pack has 12 tracks, the zip is `necroamp-demo-music.zip`, and playback was verified by `tests/e2e/demo-pack.spec.ts` (see `docs/release/release-checklist.md` section 4). The table and counts below describe the first 10-track build. Nothing was uploaded, tagged or released (decision D6, rule 13). Publication needs explicit human authorization.
 
 ## Decisions applied
 
