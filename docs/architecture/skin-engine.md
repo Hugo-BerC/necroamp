@@ -102,11 +102,11 @@ Captured by Playwright on the production build. Automated evidence only.
 | Skin | Files in `docs/screenshots/skin-engine/` |
 |---|---|
 | Foundation | `foundation-1100x700.png`, `foundation-900x600.png`, `foundation-800x600.png` |
-| Morgul Revenant | `morgul-revenant-1100x700.png`, `morgul-revenant-900x640.png`, `morgul-revenant-880x640.png` |
+| Morgul Revenant | `morgul-revenant-1100x700.png`, `morgul-revenant-1600x1000.png`, `morgul-revenant-880x640.png` |
 | Analog 1984 | `analog-1984-1100x700.png`, `analog-1984-900x600.png`, `analog-1984-880x600.png` |
 
 ![Foundation](../screenshots/skin-engine/foundation-1100x700.png)
-![Morgul Revenant](../screenshots/skin-engine/morgul-revenant-1100x700.png)
+![Morgul Revenant](../screenshots/morgul-revenant-1180x760.png)
 ![Analog 1984](../screenshots/skin-engine/analog-1984-1100x700.png)
 
 ## Deviations from the spec and ADRs

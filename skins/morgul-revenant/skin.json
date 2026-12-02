@@ -2,123 +2,103 @@
   "schemaVersion": 1,
   "id": "morgul-revenant",
   "name": "Morgul Revenant",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": "NecroAmp contributors",
-  "description": "A haunted black-stone fortress: jagged spiked arches frame every panel, a ruined castle with a glowing gate and staircase, hooded wraith statues, rune banners and green braziers. Pointed-arch faders with crystal thumbs and a spiked gothic gateway pause button.",
+  "description": "Black jagged stone under a cold green storm: a ruined fortress with a glowing gate and stairs, spiked stone frames, mist and braziers. Real raster artwork derived from the reference mockup; restrained spectral light on lit edges and active controls.",
   "license": "MIT",
   "preview": "preview",
   "assets": {
     "stone-tile": {
-      "path": "assets/textures/stone-tile.svg",
-      "type": "svg"
+      "path": "assets/textures/stone-tile.webp",
+      "type": "webp"
     },
     "iron-tile": {
-      "path": "assets/textures/iron-tile.svg",
-      "type": "svg"
+      "path": "assets/textures/iron-tile.webp",
+      "type": "webp"
     },
     "void-tile": {
-      "path": "assets/textures/void-tile.svg",
-      "type": "svg"
+      "path": "assets/textures/void-tile.webp",
+      "type": "webp"
     },
     "vault": {
-      "path": "assets/backgrounds/vault.svg",
-      "type": "svg"
+      "path": "assets/backgrounds/vault.webp",
+      "type": "webp"
     },
     "vis-bg": {
-      "path": "assets/backgrounds/vis-bg.svg",
-      "type": "svg"
+      "path": "assets/backgrounds/vis-bg.webp",
+      "type": "webp"
     },
     "titlebar-tile": {
-      "path": "assets/backgrounds/titlebar-tile.svg",
-      "type": "svg"
-    },
-    "titlebar-shade": {
-      "path": "assets/backgrounds/titlebar-shade.svg",
-      "type": "svg"
+      "path": "assets/backgrounds/titlebar-tile.webp",
+      "type": "webp"
     },
     "art-placeholder": {
-      "path": "assets/backgrounds/art-placeholder.svg",
-      "type": "svg"
+      "path": "assets/backgrounds/art-placeholder.webp",
+      "type": "webp"
     },
     "preview": {
-      "path": "assets/preview.svg",
-      "type": "svg"
+      "path": "assets/preview.webp",
+      "type": "webp"
     },
     "frame-carved": {
-      "path": "assets/frames/frame-carved.svg",
-      "type": "svg"
-    },
-    "frame-plaque": {
-      "path": "assets/frames/frame-plaque.svg",
-      "type": "svg"
-    },
-    "frame-arch": {
-      "path": "assets/frames/frame-arch.svg",
-      "type": "svg"
-    },
-    "frame-window": {
-      "path": "assets/frames/frame-window.svg",
-      "type": "svg"
+      "path": "assets/frames/frame-carved.webp",
+      "type": "webp"
     },
     "face-diamond": {
-      "path": "assets/controls/face-diamond.svg",
-      "type": "svg"
+      "path": "assets/controls/face-diamond.webp",
+      "type": "webp"
     },
     "face-diamond-lit": {
-      "path": "assets/controls/face-diamond-lit.svg",
-      "type": "svg"
+      "path": "assets/controls/face-diamond-lit.webp",
+      "type": "webp"
     },
     "face-hex": {
-      "path": "assets/controls/face-hex.svg",
-      "type": "svg"
+      "path": "assets/controls/face-hex.webp",
+      "type": "webp"
     },
     "face-hex-checked": {
-      "path": "assets/controls/face-hex-checked.svg",
-      "type": "svg"
+      "path": "assets/controls/face-hex-checked.webp",
+      "type": "webp"
     },
     "face-slab": {
-      "path": "assets/controls/face-slab.svg",
-      "type": "svg"
+      "path": "assets/controls/face-slab.webp",
+      "type": "webp"
     },
     "face-lancet": {
-      "path": "assets/controls/face-lancet.svg",
-      "type": "svg"
+      "path": "assets/controls/face-lancet.webp",
+      "type": "webp"
     },
     "groove-h": {
-      "path": "assets/controls/groove-h.svg",
-      "type": "svg"
+      "path": "assets/controls/groove-h.webp",
+      "type": "webp"
     },
     "groove-v": {
-      "path": "assets/controls/groove-v.svg",
-      "type": "svg"
+      "path": "assets/controls/groove-v.webp",
+      "type": "webp"
     },
     "thumb-diamond": {
-      "path": "assets/controls/thumb-diamond.svg",
-      "type": "svg"
+      "path": "assets/controls/thumb-diamond.webp",
+      "type": "webp"
     },
     "thumb-bar": {
-      "path": "assets/controls/thumb-bar.svg",
-      "type": "svg"
+      "path": "assets/controls/thumb-bar.webp",
+      "type": "webp"
     },
     "switch-on": {
-      "path": "assets/controls/switch-on.svg",
-      "type": "svg"
+      "path": "assets/controls/switch-on.webp",
+      "type": "webp"
     },
     "switch-off": {
-      "path": "assets/controls/switch-off.svg",
-      "type": "svg"
+      "path": "assets/controls/switch-off.webp",
+      "type": "webp"
     },
     "mist-a": {
-      "path": "assets/decor/mist-a.svg",
-      "type": "svg"
+      "path": "assets/decor/mist-a.webp",
+      "type": "webp"
     },
     "mist-b": {
-      "path": "assets/decor/mist-b.svg",
-      "type": "svg"
-    },
-    "ward-ring": {
-      "path": "assets/decor/ward-ring.svg",
-      "type": "svg"
+      "path": "assets/decor/mist-b.webp",
+      "type": "webp"
     },
     "icon-play": {
       "path": "assets/icons/play.svg",
@@ -185,32 +165,24 @@
       "type": "svg"
     },
     "stone-glass": {
-      "path": "assets/textures/stone-glass.svg",
-      "type": "svg"
+      "path": "assets/textures/stone-glass.webp",
+      "type": "webp"
     },
     "frame-spire": {
-      "path": "assets/frames/frame-spire.svg",
-      "type": "svg"
+      "path": "assets/frames/frame-spire.webp",
+      "type": "webp"
     },
     "face-gate": {
-      "path": "assets/controls/face-gate.svg",
-      "type": "svg"
+      "path": "assets/controls/face-gate.webp",
+      "type": "webp"
     },
     "face-gate-lit": {
-      "path": "assets/controls/face-gate-lit.svg",
-      "type": "svg"
-    },
-    "arch-crown": {
-      "path": "assets/decor/arch-crown.svg",
-      "type": "svg"
+      "path": "assets/controls/face-gate-lit.webp",
+      "type": "webp"
     },
     "brazier-flame": {
-      "path": "assets/decor/brazier-flame.svg",
-      "type": "svg"
-    },
-    "rune-strip": {
-      "path": "assets/decor/rune-strip.svg",
-      "type": "svg"
+      "path": "assets/decor/brazier-flame.webp",
+      "type": "webp"
     }
   },
   "icons": {
@@ -234,25 +206,25 @@
   "tokens": {
     "color": {
       "appBg": "#040806",
-      "surface": "#101813",
-      "surfaceRaised": "#18241D",
+      "surface": "#0C1411",
+      "surfaceRaised": "#131E19",
       "surfaceInset": "#080D0A",
-      "borderSubtle": "#2C4A34",
-      "borderControl": "#3FAE22",
-      "text": "#E4FFD8",
-      "textMuted": "#A9D49C",
-      "textDisabled": "#8AAA84",
-      "accent": "#39FF14",
+      "borderSubtle": "#2A4A3C",
+      "borderControl": "#4FA67A",
+      "text": "#E3F2E8",
+      "textMuted": "#A7C4B2",
+      "textDisabled": "#8AA394",
+      "accent": "#5FB67E",
       "onAccent": "#041006",
       "focus": "#FFF2A8",
       "danger": "#E8806C",
       "warning": "#E3B75A",
-      "glow": "#7DFF3A",
+      "glow": "#6FC48D",
       "displayBg": "#030705",
-      "displayText": "#7DFF3A",
+      "displayText": "#A8D8B8",
       "rowAlt": "#0B130E",
-      "rowSelected": "#1F6A16",
-      "onRowSelected": "#F4FFEC"
+      "rowSelected": "#1A4D2C",
+      "onRowSelected": "#F2FFF6"
     },
     "space": {
       "s1": 2,
@@ -303,7 +275,7 @@
     },
     "icon": {
       "glowRadius": 4,
-      "glowColor": "#39FF14",
+      "glowColor": "#5FB67E",
       "opacity": 1
     }
   },
@@ -342,17 +314,17 @@
             "height": 256
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.72,
           "blend": "normal"
         }
       ],
       "frame": {
-        "asset": "frame-spire",
+        "asset": "frame-carved",
         "slice": {
-          "top": 24,
-          "right": 24,
-          "bottom": 24,
-          "left": 24
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
         },
         "width": {
           "top": 16,
@@ -360,13 +332,13 @@
           "bottom": 16,
           "left": 16
         },
-        "fill": false
+        "fill": false,
+        "repeat": "round"
       },
-      "shadow": "halo",
-      "glowColor": "#39FF14"
+      "shadow": "raised",
+      "glowColor": "#5FB67E"
     },
     "iron": {
-      "color": "#0A100C",
       "layers": [
         {
           "asset": "iron-tile",
@@ -376,25 +348,26 @@
             "height": 128
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.7,
           "blend": "normal"
         }
       ],
       "frame": {
         "asset": "frame-carved",
         "slice": {
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
+        },
+        "width": {
           "top": 16,
           "right": 16,
           "bottom": 16,
           "left": 16
         },
-        "width": {
-          "top": 10,
-          "right": 10,
-          "bottom": 10,
-          "left": 10
-        },
-        "fill": false
+        "fill": false,
+        "repeat": "round"
       },
       "shadow": "deep"
     },
@@ -408,17 +381,17 @@
             "height": 256
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.8,
           "blend": "normal"
         }
       ],
       "frame": {
-        "asset": "frame-plaque",
+        "asset": "frame-carved",
         "slice": {
-          "top": 28,
-          "right": 28,
-          "bottom": 28,
-          "left": 28
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
         },
         "width": {
           "top": 16,
@@ -426,10 +399,11 @@
           "bottom": 16,
           "left": 16
         },
-        "fill": false
+        "fill": false,
+        "repeat": "round"
       },
-      "shadow": "halo",
-      "glowColor": "#39FF14"
+      "shadow": "raised",
+      "glowColor": "#5FB67E"
     },
     "vault": {
       "color": "#080D0A",
@@ -452,23 +426,24 @@
       "color": "#030705",
       "layers": [],
       "frame": {
-        "asset": "frame-arch",
+        "asset": "frame-spire",
         "slice": {
-          "top": 28,
-          "right": 28,
-          "bottom": 28,
-          "left": 28
+          "top": 72,
+          "right": 72,
+          "bottom": 72,
+          "left": 72
         },
         "width": {
-          "top": 14,
-          "right": 14,
-          "bottom": 14,
-          "left": 14
+          "top": 24,
+          "right": 24,
+          "bottom": 24,
+          "left": 24
         },
-        "fill": false
+        "fill": false,
+        "repeat": "round"
       },
       "shadow": "halo",
-      "glowColor": "#39FF14"
+      "glowColor": "#5FB67E"
     },
     "playlist": {
       "layers": [
@@ -480,17 +455,17 @@
             "height": 256
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.82,
           "blend": "normal"
         }
       ],
       "frame": {
-        "asset": "frame-spire",
+        "asset": "frame-carved",
         "slice": {
-          "top": 24,
-          "right": 24,
-          "bottom": 24,
-          "left": 24
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
         },
         "width": {
           "top": 16,
@@ -498,7 +473,8 @@
           "bottom": 16,
           "left": 16
         },
-        "fill": false
+        "fill": false,
+        "repeat": "round"
       },
       "shadow": "deep"
     },
@@ -516,48 +492,30 @@
       "frame": {
         "asset": "frame-carved",
         "slice": {
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
+        },
+        "width": {
           "top": 16,
           "right": 16,
           "bottom": 16,
           "left": 16
         },
-        "width": {
-          "top": 10,
-          "right": 10,
-          "bottom": 10,
-          "left": 10
-        },
-        "fill": false
+        "fill": false,
+        "repeat": "round"
       },
       "shadow": "deep"
     },
     "well": {
-      "color": "#050A07",
-      "layers": [
-        {
-          "asset": "void-tile",
-          "size": "tile",
-          "tile": {
-            "width": 64,
-            "height": 64
-          },
-          "position": "top-left",
-          "opacity": 0.6,
-          "blend": "normal"
-        }
-      ],
+      "color": "#050806",
+      "layers": [],
       "shadow": "inset"
     },
     "titlebar": {
       "color": "#0E1612",
       "layers": [
-        {
-          "asset": "titlebar-shade",
-          "size": "cover",
-          "position": "center",
-          "opacity": 1,
-          "blend": "normal"
-        },
         {
           "asset": "titlebar-tile",
           "size": "tile",
@@ -575,25 +533,25 @@
     "window-frame": {
       "layers": [],
       "frame": {
-        "asset": "frame-window",
+        "asset": "frame-carved",
         "slice": {
-          "top": 12,
-          "right": 12,
-          "bottom": 12,
-          "left": 12
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
         },
         "width": {
-          "top": 8,
-          "right": 8,
-          "bottom": 8,
-          "left": 8
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
         },
-        "fill": false
+        "fill": false,
+        "repeat": "round"
       },
       "shadow": "none"
     },
     "status": {
-      "color": "#0A110D",
       "layers": [
         {
           "asset": "void-tile",
@@ -603,19 +561,52 @@
             "height": 64
           },
           "position": "top-left",
-          "opacity": 0.5,
+          "opacity": 0.7,
           "blend": "normal"
         }
       ],
       "shadow": "inset"
+    },
+    "rail": {
+      "layers": [
+        {
+          "asset": "iron-tile",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 0.7,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-carved",
+        "slice": {
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
+        },
+        "width": {
+          "top": 8,
+          "right": 8,
+          "bottom": 8,
+          "left": 8
+        },
+        "fill": false,
+        "repeat": "round"
+      },
+      "shadow": "deep"
     }
   },
   "controls": {
     "buttons": {
       "rune": {
-        "shape": "diamond",
-        "width": 34,
-        "height": 34,
+        "shape": "free",
+        "width": 44,
+        "height": 44,
         "face": "face-diamond",
         "iconScale": 0.46,
         "states": {
@@ -649,11 +640,11 @@
         }
       },
       "rune-play": {
-        "shape": "rect",
-        "width": 56,
-        "height": 61,
+        "shape": "free",
+        "width": 72,
+        "height": 76,
         "face": "face-gate",
-        "iconScale": 0.36,
+        "iconScale": 0.4,
         "states": {
           "normal": {
             "brightness": 1,
@@ -685,9 +676,9 @@
         }
       },
       "rune-toggle": {
-        "shape": "hexagon",
-        "width": 34,
-        "height": 34,
+        "shape": "free",
+        "width": 40,
+        "height": 40,
         "face": "face-hex",
         "iconScale": 0.48,
         "states": {
@@ -832,7 +823,7 @@
           "height": 28,
           "asset": "thumb-diamond",
           "glow": 0.8,
-          "glowColor": "#39FF14",
+          "glowColor": "#5FB67E",
           "pressScale": 1.12
         },
         "ticks": false
@@ -850,7 +841,7 @@
           "height": 22,
           "asset": "thumb-diamond",
           "glow": 0.8,
-          "glowColor": "#39FF14",
+          "glowColor": "#5FB67E",
           "pressScale": 1.12
         },
         "ticks": false
@@ -868,7 +859,7 @@
           "height": 30,
           "asset": "thumb-diamond",
           "glow": 0.8,
-          "glowColor": "#39FF14",
+          "glowColor": "#5FB67E",
           "pressScale": 1.12
         },
         "ticks": false
@@ -885,7 +876,7 @@
           "height": 16,
           "asset": "thumb-bar",
           "glow": 0.5,
-          "glowColor": "#39FF14",
+          "glowColor": "#5FB67E",
           "pressScale": 1.08
         },
         "ticks": true
@@ -907,10 +898,10 @@
       "plaque-text": {
         "kind": "text",
         "font": "display",
-        "fontSize": 18,
+        "fontSize": 16,
         "color": "displayText",
         "background": "well",
-        "glowRadius": 4,
+        "glowRadius": 0,
         "letterSpacing": 0.04,
         "uppercase": false,
         "scanlines": false
@@ -946,49 +937,53 @@
         "columns": [
           {
             "kind": "px",
-            "value": 288
+            "value": 200
           },
           {
             "kind": "minmax",
-            "min": 224,
+            "min": 170,
             "maxFr": 1
           },
           {
             "kind": "minmax",
-            "min": 320,
-            "maxFr": 1.2
+            "min": 210,
+            "maxFr": 1
+          },
+          {
+            "kind": "px",
+            "value": 220
           }
         ],
         "rows": [
           {
             "kind": "px",
-            "value": 96
+            "value": 84
           },
           {
             "kind": "minmax",
-            "min": 96,
-            "maxFr": 0.9
+            "min": 80,
+            "maxFr": 0.8
           },
           {
             "kind": "px",
-            "value": 68
+            "value": 108
           },
           {
             "kind": "minmax",
-            "min": 250,
+            "min": 190,
             "maxFr": 1.6
           },
           {
             "kind": "px",
-            "value": 28
+            "value": 26
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          ["status", "status", "status"]
+          ["artwork", "track-info", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization", "visualization"],
+          ["transport", "transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer", "equalizer"],
+          ["status", "status", "status", "status"]
         ],
         "gap": 8,
         "padding": 12
@@ -998,32 +993,36 @@
         "columns": [
           {
             "kind": "px",
-            "value": 300
+            "value": 260
           },
           {
             "kind": "minmax",
-            "min": 320,
+            "min": 200,
             "maxFr": 1
           },
           {
             "kind": "minmax",
-            "min": 440,
-            "maxFr": 1.3
+            "min": 240,
+            "maxFr": 1
+          },
+          {
+            "kind": "px",
+            "value": 260
           }
         ],
         "rows": [
           {
             "kind": "px",
-            "value": 112
+            "value": 108
           },
           {
             "kind": "minmax",
             "min": 96,
-            "maxFr": 0.9
+            "maxFr": 0.8
           },
           {
             "kind": "px",
-            "value": 72
+            "value": 112
           },
           {
             "kind": "minmax",
@@ -1036,14 +1035,70 @@
           }
         ],
         "areas": [
-          ["artwork", "track-info", "track-info"],
-          ["artwork", "visualization", "visualization"],
-          ["transport", "seek", "volume"],
-          ["playlist", "playlist", "equalizer"],
-          ["status", "status", "status"]
+          ["artwork", "track-info", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization", "visualization"],
+          ["transport", "transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer", "equalizer"],
+          ["status", "status", "status", "status"]
         ],
         "gap": 10,
         "padding": 14
+      },
+      {
+        "minWidth": 1500,
+        "columns": [
+          {
+            "kind": "px",
+            "value": 320
+          },
+          {
+            "kind": "minmax",
+            "min": 240,
+            "maxFr": 1
+          },
+          {
+            "kind": "minmax",
+            "min": 300,
+            "maxFr": 1
+          },
+          {
+            "kind": "px",
+            "value": 340
+          }
+        ],
+        "rows": [
+          {
+            "kind": "px",
+            "value": 112
+          },
+          {
+            "kind": "minmax",
+            "min": 96,
+            "maxFr": 0.8
+          },
+          {
+            "kind": "px",
+            "value": 112
+          },
+          {
+            "kind": "minmax",
+            "min": 200,
+            "maxFr": 1.6
+          },
+          {
+            "kind": "px",
+            "value": 28
+          }
+        ],
+        "areas": [
+          ["artwork", "track-info", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization", "visualization"],
+          ["transport", "transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer", "equalizer"],
+          ["status", "status", "status", "status"]
+        ],
+        "gap": 10,
+        "padding": 16
       }
     ],
     "decor": [
@@ -1055,7 +1110,7 @@
         "offsetY": 0,
         "width": 1800,
         "height": 240,
-        "opacity": 0.2,
+        "opacity": 0.14,
         "blend": "screen",
         "layer": "behind",
         "motion": "drift"
@@ -1066,9 +1121,9 @@
         "anchor": "bottom-left",
         "offsetX": -6,
         "offsetY": -96,
-        "width": 84,
-        "height": 108,
-        "opacity": 0.85,
+        "width": 70,
+        "height": 100,
+        "opacity": 0.8,
         "blend": "screen",
         "layer": "behind",
         "motion": "flicker"
@@ -1079,9 +1134,9 @@
         "anchor": "bottom-right",
         "offsetX": -6,
         "offsetY": -96,
-        "width": 84,
-        "height": 108,
-        "opacity": 0.85,
+        "width": 70,
+        "height": 100,
+        "opacity": 0.8,
         "blend": "screen",
         "layer": "behind",
         "motion": "flicker"
@@ -1094,101 +1149,10 @@
         "offsetY": 0,
         "width": 1800,
         "height": 320,
-        "opacity": 0.24,
+        "opacity": 0.16,
         "blend": "screen",
         "layer": "above",
         "motion": "sweep"
-      },
-      {
-        "asset": "ward-ring",
-        "target": "artwork",
-        "anchor": "center",
-        "offsetX": 0,
-        "offsetY": 0,
-        "width": 188,
-        "height": 188,
-        "opacity": 0.4,
-        "blend": "screen",
-        "layer": "above",
-        "motion": "pulse"
-      },
-      {
-        "asset": "arch-crown",
-        "target": "track-info",
-        "anchor": "top",
-        "offsetX": 0,
-        "offsetY": -17,
-        "width": 300,
-        "height": 41,
-        "opacity": 1,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "arch-crown",
-        "target": "playlist",
-        "anchor": "top",
-        "offsetX": 0,
-        "offsetY": -17,
-        "width": 300,
-        "height": 41,
-        "opacity": 1,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "arch-crown",
-        "target": "equalizer",
-        "anchor": "top",
-        "offsetX": 0,
-        "offsetY": -17,
-        "width": 300,
-        "height": 41,
-        "opacity": 1,
-        "blend": "normal",
-        "layer": "above",
-        "motion": "none"
-      },
-      {
-        "asset": "rune-strip",
-        "target": "transport",
-        "anchor": "top",
-        "offsetX": 0,
-        "offsetY": 3,
-        "width": 280,
-        "height": 16,
-        "opacity": 0.7,
-        "blend": "screen",
-        "layer": "behind",
-        "motion": "breathe"
-      },
-      {
-        "asset": "rune-strip",
-        "target": "transport",
-        "anchor": "bottom",
-        "offsetX": 0,
-        "offsetY": -3,
-        "width": 280,
-        "height": 16,
-        "opacity": 0.7,
-        "blend": "screen",
-        "layer": "behind",
-        "motion": "breathe"
-      },
-      {
-        "asset": "rune-strip",
-        "target": "volume",
-        "anchor": "bottom",
-        "offsetX": 0,
-        "offsetY": -3,
-        "width": 240,
-        "height": 14,
-        "opacity": 0.6,
-        "blend": "screen",
-        "layer": "behind",
-        "motion": "breathe"
       }
     ]
   },
@@ -1210,8 +1174,8 @@
         "heading": "visually-hidden"
       },
       "transport": {
-        "surface": "iron",
-        "inset": 2,
+        "surface": "rail",
+        "inset": 4,
         "heading": "visually-hidden"
       },
       "seek": {
@@ -1245,7 +1209,7 @@
       "button": "rune",
       "playButton": "rune-play",
       "toggleButton": "rune-toggle",
-      "gap": 4
+      "gap": 8
     },
     "seek": {
       "control": "seek",
@@ -1314,19 +1278,19 @@
       "stops": [
         {
           "at": 0,
-          "color": "#1B5A12"
+          "color": "#1D5A3A"
         },
         {
           "at": 0.5,
-          "color": "#2FC018"
+          "color": "#35B067"
         },
         {
           "at": 0.85,
-          "color": "#7DFF3A"
+          "color": "#6FC48D"
         },
         {
           "at": 1,
-          "color": "#E4FFD8"
+          "color": "#E3F2E8"
         }
       ]
     },
