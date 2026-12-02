@@ -1069,25 +1069,25 @@
         "rows": [
           {
             "kind": "px",
-            "value": 128
+            "value": 112
           },
           {
             "kind": "minmax",
-            "min": 120,
+            "min": 96,
             "maxFr": 0.8
           },
           {
             "kind": "px",
-            "value": 120
+            "value": 112
           },
           {
             "kind": "minmax",
-            "min": 280,
+            "min": 200,
             "maxFr": 1.6
           },
           {
             "kind": "px",
-            "value": 30
+            "value": 28
           }
         ],
         "areas": [
@@ -1097,8 +1097,8 @@
           ["playlist", "playlist", "equalizer", "equalizer"],
           ["status", "status", "status", "status"]
         ],
-        "gap": 12,
-        "padding": 20
+        "gap": 10,
+        "padding": 16
       }
     ],
     "decor": [
