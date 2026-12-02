@@ -23,13 +23,16 @@ const WEBP = { quality: 86, effort: 6, smartSubsample: true, alphaQuality: 92 };
 // Crop of the reference as a PNG buffer, optionally scaled (lanczos3).
 const crop = (l, t, w, h, scale = 1) => {
   let s = sharp(SRC).extract({ left: l, top: t, width: w, height: h });
-  if (scale !== 1) s = s.resize(Math.round(w * scale), Math.round(h * scale), { kernel: 'lanczos3' });
+  if (scale !== 1)
+    s = s.resize(Math.round(w * scale), Math.round(h * scale), { kernel: 'lanczos3' });
   return s.png().toBuffer();
 };
 const png = (s) => s.png().toBuffer();
 const save = async (rel, input, opts = {}) => {
   const file = path.join(OUT, rel);
-  await sharp(input).webp({ ...WEBP, ...opts }).toFile(file);
+  await sharp(input)
+    .webp({ ...WEBP, ...opts })
+    .toFile(file);
   if (statSync(file).size > MAX_RASTER) throw new Error(`${rel} exceeds 3 MiB`);
 };
 
@@ -73,8 +76,16 @@ const gradMask = (w, h, { l = 0, r = 0, t = 0, b = 0 }) => {
 };
 // Applies a feather (alpha) to an image using an SVG luminance mask.
 async function feather(buf, w, h, f) {
-  const m = await sharp(gradMask(w, h, f)).resize(w, h).greyscale().raw().toBuffer();
-  const { data } = await sharp(buf).resize(w, h).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const m = await sharp(gradMask(w, h, f))
+    .resize(w, h)
+    .greyscale()
+    .raw()
+    .toBuffer();
+  const { data } = await sharp(buf)
+    .resize(w, h)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   for (let i = 0; i < w * h; i++) data[i * 4 + 3] = Math.round((data[i * 4 + 3] * m[i]) / 255);
   return png(sharp(data, { raw: { width: w, height: h, channels: 4 } }));
 }
@@ -90,7 +101,9 @@ function noise(w, h, seed, alpha) {
   return png(sharp(d, { raw: { width: w, height: h, channels: 4 } }));
 }
 const svg = (w, h, body, defs = '') =>
-  Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>${defs}</defs>${body}</svg>`);
+  Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>${defs}</defs>${body}</svg>`,
+  );
 
 // ---------------------------------------------------------------- textures
 // stone-tile: black jagged rock face, bottom-left rocks (x105..233, y930..1058). 256 px, mirrored for seamlessness.
@@ -102,10 +115,16 @@ const stoneDark = await png(sharp(rockRaw).modulate({ brightness: 0.38, saturati
 await save('textures/stone-glass.webp', stoneDark);
 // iron-tile: right-hand rocks (x1320..1384, y835..899), 128 px.
 const ironTile = await mirrorTile(await crop(1320, 835, 64, 64), 128);
-await save('textures/iron-tile.webp', await png(sharp(ironTile).modulate({ brightness: 0.45, saturation: 0.5 })));
+await save(
+  'textures/iron-tile.webp',
+  await png(sharp(ironTile).modulate({ brightness: 0.45, saturation: 0.5 })),
+);
 // void-tile: storm cloud (x200..264, y5..69), 64 px.
 const voidTile = await mirrorTile(await crop(200, 5, 64, 64), 64);
-await save('textures/void-tile.webp', await png(sharp(voidTile).modulate({ brightness: 0.5, saturation: 0.7 })));
+await save(
+  'textures/void-tile.webp',
+  await png(sharp(voidTile).modulate({ brightness: 0.5, saturation: 0.7 })),
+);
 
 // ------------------------------------------------------------- backgrounds
 {
@@ -115,8 +134,11 @@ await save('textures/void-tile.webp', await png(sharp(voidTile).modulate({ brigh
   // mid: dark stone texture tiled over the whole canvas, so the middle is quiet and carries no gradient bands.
   const tileDark = await png(sharp(stoneDark).modulate({ brightness: 0.8 }));
   const tiles = [];
-  for (let y = 0; y < H; y += 256) for (let x = 0; x < W; x += 256) tiles.push({ input: tileDark, left: x, top: y });
-  const mid = await png(sharp({ create: { width: W, height: H, channels: 3, background: '#050807' } }).composite(tiles));
+  for (let y = 0; y < H; y += 256)
+    for (let x = 0; x < W; x += 256) tiles.push({ input: tileDark, left: x, top: y });
+  const mid = await png(
+    sharp({ create: { width: W, height: H, channels: 3, background: '#050807' } }).composite(tiles),
+  );
   // top: ridge of the fortress, mirrored around the central spire (x725), logo side not used.
   const topRight = await crop(725, 0, 723, 96);
   const topL = await png(sharp(topRight).flop());
@@ -127,7 +149,12 @@ await save('textures/void-tile.webp', await png(sharp(voidTile).modulate({ brigh
     ]),
   );
   const topH = Math.round(96 * K);
-  const top = await feather(await png(sharp(topFull).resize(W, topH, { kernel: 'lanczos3' })), W, topH, { b: 40 });
+  const top = await feather(
+    await png(sharp(topFull).resize(W, topH, { kernel: 'lanczos3' })),
+    W,
+    topH,
+    { b: 40 },
+  );
   // bottom: ruins, gate and stairs (x0..1448, y790..1086).
   const botH = Math.round(296 * K);
   const bot = await feather(await crop(0, 790, 1448, 296, K), W, botH, { t: 110 });
@@ -141,25 +168,48 @@ await save('textures/void-tile.webp', await png(sharp(voidTile).modulate({ brigh
       { input: bot, left: 0, top: H - botH },
       { input: gate, left: Math.round(585 * K), top: H - gh },
       {
-        input: svg(W, H, '<rect width="100%" height="100%" fill="url(#v)"/>', '<radialGradient id="v" cx="50%" cy="50%" r="75%"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/></radialGradient>'),
+        input: svg(
+          W,
+          H,
+          '<rect width="100%" height="100%" fill="url(#v)"/>',
+          '<radialGradient id="v" cx="50%" cy="50%" r="75%"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/></radialGradient>',
+        ),
         left: 0,
         top: 0,
       },
       { input: await noise(W, H, 1984, 10), left: 0, top: 0 },
     ]),
   );
-  await save('backgrounds/vault.webp', await png(sharp(base).flatten({ background: '#000' })), { quality: 82 });
-  await save('preview.webp', await png(sharp(base).resize(640, 400, { kernel: 'lanczos3' }).flatten({ background: '#000' })), { quality: 80 });
+  await save('backgrounds/vault.webp', await png(sharp(base).flatten({ background: '#000' })), {
+    quality: 82,
+  });
+  await save(
+    'preview.webp',
+    await png(sharp(base).resize(640, 400, { kernel: 'lanczos3' }).flatten({ background: '#000' })),
+    { quality: 80 },
+  );
 }
 // vis-bg: darkened storm clouds (x760..1448, y8..64) behind the visualizer, 640x160.
 await save(
   'backgrounds/vis-bg.webp',
-  await png(sharp(await crop(760, 8, 688, 56)).resize(640, 160, { fit: 'fill' }).blur(6).modulate({ brightness: 0.28, saturation: 0.7 })),
+  await png(
+    sharp(await crop(760, 8, 688, 56))
+      .resize(640, 160, { fit: 'fill' })
+      .blur(6)
+      .modulate({ brightness: 0.28, saturation: 0.7 }),
+  ),
 );
 // titlebar-tile: iron rock strip 128x36.
 await save(
   'backgrounds/titlebar-tile.webp',
-  await png(sharp(await png(sharp(ironTile).modulate({ brightness: 0.8 }))).extract({ left: 0, top: 20, width: 128, height: 36 })),
+  await png(
+    sharp(await png(sharp(ironTile).modulate({ brightness: 0.8 }))).extract({
+      left: 0,
+      top: 20,
+      width: 128,
+      height: 36,
+    }),
+  ),
 );
 // art-placeholder: the fortress picture from the album art box (x184..332, y190..326).
 await save('backgrounds/art-placeholder.webp', await crop(184, 190, 148, 136, 2));
@@ -190,9 +240,13 @@ async function buildFrame(file, n, bt) {
     { input: rightE, left: C - b2, top: c2 },
   ];
   const img = await png(
-    sharp({ create: { width: C, height: C, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite(layers),
+    sharp({
+      create: { width: C, height: C, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+    }).composite(layers),
   );
-  await save(file, await png(sharp(img).modulate({ brightness: 0.75, saturation: 0.8 })), { quality: 90 });
+  await save(file, await png(sharp(img).modulate({ brightness: 0.75, saturation: 0.8 })), {
+    quality: 90,
+  });
 }
 await buildFrame('frames/frame-spire.webp', 36, 16);
 await buildFrame('frames/frame-carved.webp', 24, 14);
@@ -201,10 +255,14 @@ await buildFrame('frames/frame-carved.webp', 24, 14);
 const STONE = await sharp(stoneTile).modulate({ brightness: 0.85 }).png().toBuffer();
 const shapes = {
   diamond: (w, h) => `M${w / 2} 1 L${w - 1} ${h / 2} L${w / 2} ${h - 1} L1 ${h / 2} Z`,
-  hex: (w, h) => `M${w * 0.25} 1 L${w * 0.75} 1 L${w - 1} ${h / 2} L${w * 0.75} ${h - 1} L${w * 0.25} ${h - 1} L1 ${h / 2} Z`,
-  slab: (w, h) => `M5 1 L${w - 5} 1 L${w - 1} 5 L${w - 1} ${h - 5} L${w - 5} ${h - 1} L5 ${h - 1} L1 ${h - 5} L1 5 Z`,
-  lancet: (w, h) => `M1 ${h - 1} L1 ${h * 0.5} Q1 ${h * 0.14} ${w / 2} 1 Q${w - 1} ${h * 0.14} ${w - 1} ${h * 0.5} L${w - 1} ${h - 1} Z`,
-  gate: (w, h) => `M${w / 2} 1 L${w - 3} ${h * 0.2} L${w - 3} ${h * 0.78} L${w / 2} ${h - 1} L3 ${h * 0.78} L3 ${h * 0.2} Z`,
+  hex: (w, h) =>
+    `M${w * 0.25} 1 L${w * 0.75} 1 L${w - 1} ${h / 2} L${w * 0.75} ${h - 1} L${w * 0.25} ${h - 1} L1 ${h / 2} Z`,
+  slab: (w, h) =>
+    `M5 1 L${w - 5} 1 L${w - 1} 5 L${w - 1} ${h - 5} L${w - 5} ${h - 1} L5 ${h - 1} L1 ${h - 5} L1 5 Z`,
+  lancet: (w, h) =>
+    `M1 ${h - 1} L1 ${h * 0.5} Q1 ${h * 0.14} ${w / 2} 1 Q${w - 1} ${h * 0.14} ${w - 1} ${h * 0.5} L${w - 1} ${h - 1} Z`,
+  gate: (w, h) =>
+    `M${w / 2} 1 L${w - 3} ${h * 0.2} L${w - 3} ${h * 0.78} L${w / 2} ${h - 1} L3 ${h * 0.78} L3 ${h * 0.2} Z`,
 };
 async function face(file, kind, w, h, lit, base = STONE) {
   const d = shapes[kind](w, h);
@@ -216,8 +274,20 @@ async function face(file, kind, w, h, lit, base = STONE) {
     `<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient><radialGradient id="gl" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#6CFF9A" stop-opacity=".45"/><stop offset="1" stop-color="#6CFF9A" stop-opacity="0"/></radialGradient>`,
   );
   const mask = svg(w, h, `<path d="${d}" fill="#fff"/>`);
-  const b = await png(sharp(base).resize(w, h, { fit: 'cover' }).composite([{ input: bevel }]));
-  await save(file, await png(sharp(b).ensureAlpha().composite([{ input: mask, blend: 'dest-in' }])), { quality: 90 });
+  const b = await png(
+    sharp(base)
+      .resize(w, h, { fit: 'cover' })
+      .composite([{ input: bevel }]),
+  );
+  await save(
+    file,
+    await png(
+      sharp(b)
+        .ensureAlpha()
+        .composite([{ input: mask, blend: 'dest-in' }]),
+    ),
+    { quality: 90 },
+  );
 }
 await face('controls/face-diamond.webp', 'diamond', 68, 68, false);
 await face('controls/face-diamond-lit.webp', 'diamond', 68, 68, true);
@@ -228,7 +298,14 @@ await face('controls/face-lancet.webp', 'lancet', 60, 52, false);
 // gate faces use the real glowing gate light (x690..760, y800..910); lit is full strength, idle is dimmed.
 const gateArt = await crop(690, 800, 70, 110, 2);
 await face('controls/face-gate-lit.webp', 'gate', 112, 122, true, gateArt);
-await face('controls/face-gate.webp', 'gate', 112, 122, false, await png(sharp(gateArt).modulate({ brightness: 0.55, saturation: 0.8 })));
+await face(
+  'controls/face-gate.webp',
+  'gate',
+  112,
+  122,
+  false,
+  await png(sharp(gateArt).modulate({ brightness: 0.55, saturation: 0.8 })),
+);
 // sliders: dark inset grooves from the dark stone.
 async function groove(file, w, h) {
   const horizontal = w > h;
@@ -238,13 +315,23 @@ async function groove(file, w, h) {
     `<rect width="${w}" height="${h}" fill="url(#g)"/><rect x=".5" y=".5" width="${w - 1}" height="${h - 1}" fill="none" stroke="#000" stroke-opacity=".9"/>`,
     `<linearGradient id="g" x1="0" y1="0" x2="${horizontal ? 0 : 1}" y2="${horizontal ? 1 : 0}"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset=".5" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>`,
   );
-  await save(file, await png(sharp(stoneDark).extract({ left: 0, top: 0, width: w, height: h }).composite([{ input: inset }])));
+  await save(
+    file,
+    await png(
+      sharp(stoneDark)
+        .extract({ left: 0, top: 0, width: w, height: h })
+        .composite([{ input: inset }]),
+    ),
+  );
 }
 await groove('controls/groove-h.webp', 256, 24);
 await groove('controls/groove-v.webp', 28, 256);
 // thumbs: stone body with a spectral crystal.
 async function thumb(file, w, h, kind) {
-  const d = kind === 'bar' ? `M4 1 H${w - 4} L${w - 1} 4 V${h - 4} L${w - 4} ${h - 1} H4 L1 ${h - 4} V4 Z` : shapes.diamond(w, h);
+  const d =
+    kind === 'bar'
+      ? `M4 1 H${w - 4} L${w - 1} 4 V${h - 4} L${w - 4} ${h - 1} H4 L1 ${h - 4} V4 Z`
+      : shapes.diamond(w, h);
   const crystal =
     kind === 'bar'
       ? `<rect x="${w * 0.2}" y="${h / 2 - 2}" width="${w * 0.6}" height="4" fill="#9CF8BC"/>`
@@ -255,8 +342,20 @@ async function thumb(file, w, h, kind) {
     `<path d="${d}" fill="url(#sh)"/><path d="${d}" fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-opacity=".85"/><path d="${d}" fill="none" stroke="#8CF5B0" stroke-width="2" stroke-linejoin="round"/>${crystal}`,
     '<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>',
   );
-  const b = await png(sharp(STONE).resize(w, h, { fit: 'cover' }).composite([{ input: art }]));
-  await save(file, await png(sharp(b).ensureAlpha().composite([{ input: svg(w, h, `<path d="${d}" fill="#fff"/>`), blend: 'dest-in' }])), { quality: 90 });
+  const b = await png(
+    sharp(STONE)
+      .resize(w, h, { fit: 'cover' })
+      .composite([{ input: art }]),
+  );
+  await save(
+    file,
+    await png(
+      sharp(b)
+        .ensureAlpha()
+        .composite([{ input: svg(w, h, `<path d="${d}" fill="#fff"/>`), blend: 'dest-in' }]),
+    ),
+    { quality: 90 },
+  );
 }
 await thumb('controls/thumb-diamond.webp', 48, 60, 'diamond');
 await thumb('controls/thumb-bar.webp', 68, 32, 'bar');
@@ -270,20 +369,66 @@ async function sw(file, on) {
     h,
     `<path d="${d}" fill="none" stroke="#000" stroke-width="5" stroke-opacity=".85"/><path d="${d}" fill="none" stroke="${on ? '#8CF5B0' : '#55665D'}" stroke-width="2"/><rect x="${on ? 58 : 14}" y="14" width="40" height="28" rx="3" fill="${on ? '#8CF5B0' : '#1B2420'}" stroke="#000" stroke-width="2"/>`,
   );
-  const b = await png(sharp(STONE).resize(w, h, { fit: 'cover' }).composite([{ input: art }]));
-  await save(file, await png(sharp(b).ensureAlpha().composite([{ input: svg(w, h, `<path d="${d}" fill="#fff"/>`), blend: 'dest-in' }])), { quality: 90 });
+  const b = await png(
+    sharp(STONE)
+      .resize(w, h, { fit: 'cover' })
+      .composite([{ input: art }]),
+  );
+  await save(
+    file,
+    await png(
+      sharp(b)
+        .ensureAlpha()
+        .composite([{ input: svg(w, h, `<path d="${d}" fill="#fff"/>`), blend: 'dest-in' }]),
+    ),
+    { quality: 90 },
+  );
 }
 await sw('controls/switch-on.webp', true);
 await sw('controls/switch-off.webp', false);
 
 // ------------------------------------------------------------------- decor
 // arch-crown: central spire of the reference frame (x670..780, y92..200), light only.
-await save('decor/arch-crown.webp', await feather(await lumAlpha(await crop(670, 92, 110, 108, 2), 28, 3.2), 220, 216, { l: 50, r: 50, t: 40, b: 50 }), { quality: 88 });
+await save(
+  'decor/arch-crown.webp',
+  await feather(await lumAlpha(await crop(670, 92, 110, 108, 2), 28, 3.2), 220, 216, {
+    l: 50,
+    r: 50,
+    t: 40,
+    b: 50,
+  }),
+  { quality: 88 },
+);
 // brazier-flame: green brazier flame and bowl (x1335..1425, y715..845).
-await save('decor/brazier-flame.webp', await feather(await lumAlpha(await crop(1335, 715, 90, 130, 2), 30, 3), 180, 260, { l: 40, r: 40, t: 30, b: 60 }), { quality: 88 });
+await save(
+  'decor/brazier-flame.webp',
+  await feather(await lumAlpha(await crop(1335, 715, 90, 130, 2), 30, 3), 180, 260, {
+    l: 40,
+    r: 40,
+    t: 30,
+    b: 60,
+  }),
+  { quality: 88 },
+);
 // mist: blurred storm cloud bands, light only (screen blended in the manifest).
-await save('decor/mist-a.webp', await png(sharp(await crop(200, 4, 520, 70)).resize(1024, 160, { fit: 'fill' }).blur(8)), { quality: 70 });
-await save('decor/mist-b.webp', await png(sharp(await crop(860, 4, 560, 66)).resize(1024, 128, { fit: 'fill' }).blur(8)), { quality: 70 });
+await save(
+  'decor/mist-a.webp',
+  await png(
+    sharp(await crop(200, 4, 520, 70))
+      .resize(1024, 160, { fit: 'fill' })
+      .blur(8),
+  ),
+  { quality: 70 },
+);
+await save(
+  'decor/mist-b.webp',
+  await png(
+    sharp(await crop(860, 4, 560, 66))
+      .resize(1024, 128, { fit: 'fill' })
+      .blur(8),
+  ),
+  { quality: 70 },
+);
 
 // ------------------------------------------------------------------- limits
 let total = 0;

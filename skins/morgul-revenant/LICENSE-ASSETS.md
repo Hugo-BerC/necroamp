@@ -15,52 +15,53 @@
 - Visualizer backdrop 760,8,688x56. Artwork placeholder 184,190,148x136.
 
 ## Raster provenance
+
 Every raster below derives from `docs/design/references/morgul.png`. Text for every raster: AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author).
 
-| Path | Source reference | Provenance |
-| --- | --- | --- |
+| Path                                      | Source reference                    | Provenance                                                                                                                              |
+| ----------------------------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `assets/backgrounds/art-placeholder.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/backgrounds/titlebar-tile.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/backgrounds/vault.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/backgrounds/vis-bg.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/face-diamond-lit.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/face-diamond.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/face-gate-lit.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/face-gate.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/face-hex-checked.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/face-hex.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/face-lancet.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/face-slab.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/groove-h.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/groove-v.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/switch-off.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/switch-on.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/thumb-bar.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/controls/thumb-diamond.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/decor/arch-crown.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/decor/brazier-flame.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/decor/mist-a.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/decor/mist-b.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/frames/frame-carved.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/frames/frame-spire.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/icons/clear.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/close.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/maximize.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/minimize.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/mute.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/next.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/open.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/pause.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/play.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/previous.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/repeat-one.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/repeat.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/restore.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/shuffle.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/stop.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/icons/volume.svg` | none (hand-written SVG) | Original, MIT |
-| `assets/preview.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/textures/iron-tile.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/textures/stone-glass.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/textures/stone-tile.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/textures/void-tile.webp` | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/titlebar-tile.webp`   | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/vault.webp`           | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/vis-bg.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-diamond-lit.webp`   | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-diamond.webp`       | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-gate-lit.webp`      | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-gate.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-hex-checked.webp`   | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-hex.webp`           | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-lancet.webp`        | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-slab.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/groove-h.webp`           | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/groove-v.webp`           | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/switch-off.webp`         | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/switch-on.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-bar.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-diamond.webp`      | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/arch-crown.webp`            | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/brazier-flame.webp`         | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/mist-a.webp`                | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/mist-b.webp`                | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-carved.webp`         | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-spire.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/icons/clear.svg`                  | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/close.svg`                  | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/maximize.svg`               | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/minimize.svg`               | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/mute.svg`                   | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/next.svg`                   | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/open.svg`                   | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/pause.svg`                  | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/play.svg`                   | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/previous.svg`               | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/repeat-one.svg`             | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/repeat.svg`                 | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/restore.svg`                | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/shuffle.svg`                | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/stop.svg`                   | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/icons/volume.svg`                 | none (hand-written SVG)             | Original, MIT                                                                                                                           |
+| `assets/preview.webp`                     | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/iron-tile.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/stone-glass.webp`        | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/stone-tile.webp`         | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/void-tile.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |

@@ -252,19 +252,11 @@
       "size3": 15,
       "size4": 20,
       "ui": {
-        "families": [
-          "Segoe UI",
-          "Helvetica Neue",
-          "Arial"
-        ],
+        "families": ["Segoe UI", "Helvetica Neue", "Arial"],
         "generic": "sans-serif"
       },
       "mono": {
-        "families": [
-          "Cascadia Mono",
-          "Consolas",
-          "Menlo"
-        ],
+        "families": ["Cascadia Mono", "Consolas", "Menlo"],
         "generic": "monospace"
       },
       "display": {
@@ -968,31 +960,11 @@
           }
         ],
         "areas": [
-          [
-            "artwork",
-            "track-info",
-            "track-info"
-          ],
-          [
-            "artwork",
-            "visualization",
-            "visualization"
-          ],
-          [
-            "transport",
-            "seek",
-            "volume"
-          ],
-          [
-            "playlist",
-            "playlist",
-            "equalizer"
-          ],
-          [
-            "status",
-            "status",
-            "status"
-          ]
+          ["artwork", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization"],
+          ["transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer"],
+          ["status", "status", "status"]
         ],
         "gap": 8,
         "padding": 12
@@ -1040,31 +1012,11 @@
           }
         ],
         "areas": [
-          [
-            "artwork",
-            "track-info",
-            "track-info"
-          ],
-          [
-            "artwork",
-            "visualization",
-            "visualization"
-          ],
-          [
-            "transport",
-            "seek",
-            "volume"
-          ],
-          [
-            "playlist",
-            "playlist",
-            "equalizer"
-          ],
-          [
-            "status",
-            "status",
-            "status"
-          ]
+          ["artwork", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization"],
+          ["transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer"],
+          ["status", "status", "status"]
         ],
         "gap": 10,
         "padding": 14

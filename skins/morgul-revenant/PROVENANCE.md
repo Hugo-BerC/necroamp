@@ -16,50 +16,50 @@
 
 ## Files
 
-| Path | Purpose |
-| --- | --- |
+| Path                                      | Purpose                                                                               |
+| ----------------------------------------- | ------------------------------------------------------------------------------------- |
 | `assets/backgrounds/art-placeholder.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/backgrounds/titlebar-tile.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/backgrounds/vault.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/backgrounds/vis-bg.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/face-diamond-lit.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/face-diamond.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/face-gate-lit.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/face-gate.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/face-hex-checked.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/face-hex.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/face-lancet.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/face-slab.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/groove-h.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/groove-v.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/switch-off.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/switch-on.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/thumb-bar.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/controls/thumb-diamond.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/decor/arch-crown.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/decor/brazier-flame.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/decor/mist-a.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/decor/mist-b.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/frames/frame-carved.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/frames/frame-spire.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/icons/clear.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/close.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/maximize.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/minimize.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/mute.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/next.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/open.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/pause.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/play.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/previous.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/repeat-one.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/repeat.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/restore.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/shuffle.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/stop.svg` | Functional icon, hand-written SVG (original) |
-| `assets/icons/volume.svg` | Functional icon, hand-written SVG (original) |
-| `assets/preview.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/textures/iron-tile.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/textures/stone-glass.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/textures/stone-tile.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
-| `assets/textures/void-tile.webp` | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/backgrounds/titlebar-tile.webp`   | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/backgrounds/vault.webp`           | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/backgrounds/vis-bg.webp`          | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/face-diamond-lit.webp`   | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/face-diamond.webp`       | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/face-gate-lit.webp`      | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/face-gate.webp`          | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/face-hex-checked.webp`   | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/face-hex.webp`           | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/face-lancet.webp`        | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/face-slab.webp`          | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/groove-h.webp`           | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/groove-v.webp`           | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/switch-off.webp`         | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/switch-on.webp`          | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/thumb-bar.webp`          | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/controls/thumb-diamond.webp`      | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/decor/arch-crown.webp`            | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/decor/brazier-flame.webp`         | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/decor/mist-a.webp`                | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/decor/mist-b.webp`                | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/frames/frame-carved.webp`         | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/frames/frame-spire.webp`          | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/icons/clear.svg`                  | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/close.svg`                  | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/maximize.svg`               | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/minimize.svg`               | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/mute.svg`                   | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/next.svg`                   | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/open.svg`                   | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/pause.svg`                  | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/play.svg`                   | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/previous.svg`               | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/repeat-one.svg`             | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/repeat.svg`                 | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/restore.svg`                | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/shuffle.svg`                | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/stop.svg`                   | Functional icon, hand-written SVG (original)                                          |
+| `assets/icons/volume.svg`                 | Functional icon, hand-written SVG (original)                                          |
+| `assets/preview.webp`                     | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/textures/iron-tile.webp`          | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/textures/stone-glass.webp`        | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/textures/stone-tile.webp`         | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
+| `assets/textures/void-tile.webp`          | Raster derived by `scripts/skins/build-morgul-revenant.mjs` from the reference mockup |
