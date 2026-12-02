@@ -57,7 +57,8 @@ test.describe('biomech redesign screenshots (opt-in)', () => {
     await stubDialog(app, files.tracks);
     await page.getByRole('button', { name: 'Add files', exact: true }).click();
     await expect(page.locator('[data-part="playlist-count"]')).toHaveText('3 tracks');
-    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    // Track 2 has no embedded cover, so the skin's own artwork placeholder is on screen.
+    await page.getByRole('button', { name: 'Tape Hiss at Midnight' }).first().click();
     await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
     const measurements: Record<string, unknown> = {};
     for (const size of SIZES) {

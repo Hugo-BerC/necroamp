@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "biomechanical-nightmare",
   "name": "Biomechanical Nightmare",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "author": "NecroAmp contributors",
   "description": "A purpose-built alien instrument: a blackened titanium slab, machined keys set into a console, recessed instrument glass and spectral emerald light that appears only where something is live.",
   "license": "MIT",
@@ -242,6 +242,18 @@
     },
     "preview": {
       "path": "assets/preview.webp",
+      "type": "webp"
+    },
+    "decor-exoskeleton": {
+      "path": "assets/decor/decor-exoskeleton.webp",
+      "type": "webp"
+    },
+    "decor-vis-grid": {
+      "path": "assets/decor/decor-vis-grid.webp",
+      "type": "webp"
+    },
+    "decor-vis-lamps": {
+      "path": "assets/decor/decor-vis-lamps.webp",
       "type": "webp"
     }
   },
@@ -550,7 +562,7 @@
         "height": 44,
         "face": "transport-normal",
         "border": false,
-        "iconScale": 0.52,
+        "iconScale": 0.58,
         "iconOffset": {
           "x": 0,
           "y": -2
@@ -583,14 +595,14 @@
       },
       "key-play": {
         "shape": "free",
-        "width": 64,
-        "height": 64,
+        "width": 80,
+        "height": 80,
         "face": "key-play-normal",
         "border": false,
-        "iconScale": 0.5,
+        "iconScale": 0.56,
         "iconOffset": {
           "x": 0,
-          "y": -3
+          "y": -4
         },
         "playingFace": "key-play-playing",
         "states": {
@@ -744,11 +756,11 @@
       },
       "win": {
         "shape": "free",
-        "width": 28,
-        "height": 22,
+        "width": 34,
+        "height": 26,
         "face": "win-normal",
         "border": false,
-        "iconScale": 0.62,
+        "iconScale": 0.66,
         "states": {
           "normal": {
             "brightness": 1,
@@ -773,19 +785,19 @@
     "sliders": {
       "seek": {
         "orientation": "horizontal",
-        "thickness": 10,
+        "thickness": 14,
         "trackFrame": {
           "asset": "track-seek",
           "slice": {
-            "top": 6,
+            "top": 8,
             "right": 20,
-            "bottom": 6,
+            "bottom": 8,
             "left": 20
           },
           "width": {
-            "top": 3,
+            "top": 4,
             "right": 10,
-            "bottom": 3,
+            "bottom": 4,
             "left": 10
           },
           "fill": true,
@@ -796,8 +808,8 @@
         "fillAsset": "fill-seek",
         "thumb": {
           "shape": "bar",
-          "width": 14,
-          "height": 24,
+          "width": 18,
+          "height": 32,
           "asset": "thumb-seek",
           "pressScale": 1.06
         },
@@ -805,19 +817,19 @@
       },
       "volume": {
         "orientation": "horizontal",
-        "thickness": 10,
+        "thickness": 14,
         "trackFrame": {
           "asset": "track-volume",
           "slice": {
-            "top": 6,
+            "top": 8,
             "right": 20,
-            "bottom": 6,
+            "bottom": 8,
             "left": 20
           },
           "width": {
-            "top": 3,
+            "top": 4,
             "right": 10,
-            "bottom": 3,
+            "bottom": 4,
             "left": 10
           },
           "fill": true,
@@ -828,8 +840,8 @@
         "fillAsset": "fill-volume",
         "thumb": {
           "shape": "bar",
-          "width": 14,
-          "height": 24,
+          "width": 18,
+          "height": 32,
           "asset": "thumb-volume",
           "pressScale": 1.06
         },
@@ -837,20 +849,20 @@
       },
       "eq-band": {
         "orientation": "vertical",
-        "thickness": 12,
+        "thickness": 16,
         "trackFrame": {
           "asset": "track-eq-vertical",
           "slice": {
             "top": 24,
-            "right": 8,
+            "right": 10,
             "bottom": 24,
-            "left": 8
+            "left": 10
           },
           "width": {
             "top": 12,
-            "right": 4,
+            "right": 5,
             "bottom": 12,
-            "left": 4
+            "left": 5
           },
           "fill": true,
           "repeat": "stretch"
@@ -860,8 +872,8 @@
         "fillAsset": "fill-eq-vertical",
         "thumb": {
           "shape": "bar",
-          "width": 24,
-          "height": 14,
+          "width": 28,
+          "height": 16,
           "asset": "thumb-eq-fader",
           "pressScale": 1.06
         },
@@ -869,20 +881,20 @@
       },
       "eq-preamp": {
         "orientation": "vertical",
-        "thickness": 12,
+        "thickness": 16,
         "trackFrame": {
           "asset": "track-eq-vertical",
           "slice": {
             "top": 24,
-            "right": 8,
+            "right": 10,
             "bottom": 24,
-            "left": 8
+            "left": 10
           },
           "width": {
             "top": 12,
-            "right": 4,
+            "right": 5,
             "bottom": 12,
-            "left": 4
+            "left": 5
           },
           "fill": true,
           "repeat": "stretch"
@@ -892,8 +904,8 @@
         "fillAsset": "fill-eq-vertical",
         "thumb": {
           "shape": "bar",
-          "width": 30,
-          "height": 14,
+          "width": 36,
+          "height": 16,
           "asset": "thumb-preamp",
           "pressScale": 1.06
         },
@@ -964,11 +976,11 @@
           },
           {
             "kind": "px",
-            "value": 160
+            "value": 176
           },
           {
             "kind": "minmax",
-            "min": 330,
+            "min": 320,
             "maxFr": 0.9
           }
         ],
@@ -989,11 +1001,11 @@
           },
           {
             "kind": "px",
-            "value": 48
+            "value": 52
           },
           {
             "kind": "px",
-            "value": 96
+            "value": 112
           },
           {
             "kind": "px",
@@ -1054,11 +1066,11 @@
           },
           {
             "kind": "px",
-            "value": 48
+            "value": 52
           },
           {
             "kind": "px",
-            "value": 96
+            "value": 112
           },
           {
             "kind": "px",
@@ -1110,20 +1122,20 @@
           {
             "kind": "minmax",
             "min": 120,
-            "maxFr": 0.55
+            "maxFr": 0.4
           },
           {
             "kind": "minmax",
             "min": 100,
-            "maxFr": 0.45
+            "maxFr": 0.6
           },
           {
             "kind": "px",
-            "value": 52
+            "value": 56
           },
           {
             "kind": "px",
-            "value": 100
+            "value": 120
           },
           {
             "kind": "px",
@@ -1157,6 +1169,19 @@
         "motion": "none"
       },
       {
+        "asset": "decor-exoskeleton",
+        "target": "app",
+        "anchor": "left",
+        "offsetX": 16,
+        "offsetY": 0,
+        "width": 56,
+        "height": 500,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "behind",
+        "motion": "none"
+      },
+      {
         "asset": "decor-core",
         "target": "app",
         "anchor": "left",
@@ -1167,6 +1192,37 @@
         "opacity": 1,
         "blend": "normal",
         "layer": "behind",
+        "motion": "none"
+      },
+      {
+        "asset": "decor-vis-grid",
+        "target": "visualization",
+        "anchor": "center",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 600,
+        "height": 200,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none",
+        "sizing": {
+          "widthPercent": 100,
+          "heightPercent": 100,
+          "fit": "stretch"
+        }
+      },
+      {
+        "asset": "decor-vis-lamps",
+        "target": "visualization",
+        "anchor": "top-right",
+        "offsetX": -12,
+        "offsetY": 10,
+        "width": 40,
+        "height": 10,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
         "motion": "none"
       }
     ]
@@ -1224,7 +1280,7 @@
       "button": "key",
       "playButton": "key-play",
       "toggleButton": "toggle",
-      "gap": 10
+      "gap": 12
     },
     "seek": {
       "control": "seek",

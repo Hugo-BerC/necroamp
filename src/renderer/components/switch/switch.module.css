@@ -150,3 +150,14 @@
     border-color: CanvasText;
   }
 }
+
+/* Biomechanical Nightmare only: the art draws the slider cap and the LED, so the plain handle and dot are hidden. */
+:global([data-skin='biomechanical-nightmare']) .switch {
+  border-color: transparent;
+  border-radius: 0;
+  background-color: transparent;
+}
+:global([data-skin='biomechanical-nightmare']) .switch .handle,
+:global([data-skin='biomechanical-nightmare']) .switch .led {
+  display: none;
+}

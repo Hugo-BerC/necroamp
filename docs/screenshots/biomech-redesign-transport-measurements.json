@@ -5,8 +5,8 @@
       "height": 44
     },
     "transport-pause": {
-      "width": 64,
-      "height": 64
+      "width": 80,
+      "height": 80
     },
     "transport-stop": {
       "width": 44,
@@ -35,8 +35,8 @@
       "height": 44
     },
     "transport-pause": {
-      "width": 64,
-      "height": 64
+      "width": 80,
+      "height": 80
     },
     "transport-stop": {
       "width": 44,
@@ -65,8 +65,8 @@
       "height": 44
     },
     "transport-pause": {
-      "width": 64,
-      "height": 64
+      "width": 80,
+      "height": 80
     },
     "transport-stop": {
       "width": 44,

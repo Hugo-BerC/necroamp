@@ -15,7 +15,7 @@ const GRAD = (id, top, bottom) =>
  * so the focus ring and the baked light never clip.
  * state: normal hover pressed disabled checked playing
  */
-function key({ W, H, c, state, slit = 0.34, seed }) {
+function key({ W, H, c, state, slit = 0.34, seed, ring = 0 }) {
   const m = 4;
   const lit = state === 'checked' || state === 'playing';
   const hover = state === 'hover';
@@ -41,7 +41,7 @@ function key({ W, H, c, state, slit = 0.34, seed }) {
   // Baked, localised light. Only lit or hovered keys emit it.
   if (lit || hover) {
     const col = lit ? P.em : P.emDeep;
-    b += `<path d="${chamfer(x - 0.5, y - 0.5, w + 1, h + 1, c)}" fill="none" stroke="${col}" stroke-width="${lit ? 3 : 2}" opacity="${lit ? 0.55 : 0.5}" filter="url(#glow)"/>`;
+    b += `<path d="${chamfer(x - 0.5, y - 0.5, w + 1, h + 1, c)}" fill="none" stroke="${col}" stroke-width="${ring > 0 ? (lit ? ring : ring * 0.7) : lit ? 3 : 2}" opacity="${lit ? 0.7 : 0.5}" filter="url(#glow)"/>`;
   }
   // Collar: the recess the key sits in. Dark on the lit side, a thin titanium lip on the far side.
   b += `<path d="${chamfer(x, y, w, h, c)}" fill="#050707"/>`;
@@ -83,8 +83,8 @@ function key({ W, H, c, state, slit = 0.34, seed }) {
 
 // Window control key, 28x22 CSS at 2x with 3 CSS px chamfer. state: normal hover pressed
 function winKey(state) {
-  const W = 56;
-  const H = 44;
+  const W = 68;
+  const H = 52;
   const hover = state === 'hover';
   const pressed = state === 'pressed';
   const defs =
@@ -149,51 +149,49 @@ function cap({ W, H, horizontalMarker, seed }) {
   return svg(W, H, b, defs);
 }
 
-// Vertical EQ rail, 24x600 px (12x300 CSS). Nine-slice: slice 24/8. The channel centre is 8 px wide.
+// Vertical EQ rail, 32x600 px (16x300 CSS). Nine-slice: slice 24/10. The channel centre is 12 px wide.
 function railV() {
   const H = 600;
-  const defs = GRAD('cap', '#242c2c', '#161b1b');
-  let b = `<path d="${chamfer(0, 0, 24, H, 5)}" fill="#171c1c"/>`;
-  b += `<rect x="0" y="0" width="1.6" height="${H}" fill="${P.edge}" opacity="0.6"/>`;
-  b += `<rect x="22.4" y="0" width="1.6" height="${H}" fill="#050707"/>`;
-  b += `<rect x="8" y="24" width="8" height="${H - 48}" fill="#020404"/>`;
-  b += `<rect x="8" y="24" width="1.6" height="${H - 48}" fill="#000"/>`;
-  b += `<rect x="14.4" y="24" width="1.6" height="${H - 48}" fill="#1c2525"/>`;
-  // Tick marks on the walls: 0 dB centre line is longer. Spaced by dB, not decoration.
+  const defs = GRAD('cap', '#2c3535', '#181e1e');
+  let b = `<path d="${chamfer(0, 0, 32, H, 5)}" fill="#1a2020"/>`;
+  b += `<rect x="0" y="0" width="1.8" height="${H}" fill="${P.edge}" opacity="0.75"/>`;
+  b += `<rect x="30.2" y="0" width="1.8" height="${H}" fill="#050707"/>`;
+  b += `<rect x="10" y="24" width="12" height="${H - 48}" fill="#010303"/>`;
+  b += `<rect x="10" y="24" width="1.8" height="${H - 48}" fill="#000"/>`;
+  b += `<rect x="20.2" y="24" width="1.8" height="${H - 48}" fill="#26302f"/>`;
+  // Tick marks on the walls: the 0 dB centre line and both ends are longer. Spaced by dB, not decoration.
   const top = 24;
   const span = H - 48;
   for (let i = 0; i <= 8; i++) {
     const y = top + (span * i) / 8;
     const major = i === 4 || i === 0 || i === 8;
-    b += `<rect x="${major ? 0 : 2}" y="${f(y - 0.8)}" width="${major ? 7 : 5}" height="1.6" fill="${major ? P.pale : P.edge}" opacity="${major ? 0.9 : 0.7}"/>`;
-    b += `<rect x="${major ? 17 : 17}" y="${f(y - 0.8)}" width="${major ? 7 : 5}" height="1.6" fill="${major ? P.pale : P.edge}" opacity="${major ? 0.9 : 0.7}"/>`;
+    const len = major ? 9 : 6;
+    const col = major ? P.pale : '#6b7a78';
+    b += `<rect x="1.5" y="${f(y - 1)}" width="${len}" height="2" fill="${col}"/>`;
+    b += `<rect x="${f(30.5 - len)}" y="${f(y - 1)}" width="${len}" height="2" fill="${col}"/>`;
   }
-  // End caps
   for (const y of [0, H - 24]) {
-    b += `<path d="${chamfer(0, y, 24, 24, 5)}" fill="url(#cap)" stroke="#050707" stroke-width="1.4"/>`;
-    b += `<rect x="8" y="${y + 10}" width="8" height="4" rx="1" fill="#020404"/>`;
+    b += `<path d="${chamfer(0, y, 32, 24, 5)}" fill="url(#cap)" stroke="#050707" stroke-width="1.4"/>`;
+    b += `<rect x="10" y="${y + 10}" width="12" height="4" rx="1" fill="#010303"/>`;
   }
-  return svg(24, H, b, defs);
+  return svg(32, H, b, defs);
 }
-
-// Horizontal rail, 800x20 px (400x10 CSS). Nine-slice: slice 6 / 20. Centre channel is 8 px (4 CSS).
+// Horizontal rail, 800x28 px (400x14 CSS). Nine-slice: slice 8 / 20. Centre channel is 12 px (6 CSS).
 function railH() {
   const W = 800;
-  const H = 20;
-  let b = `<path d="${chamfer(0, 0, W, H, 5)}" fill="#171c1c"/>`;
-  b += `<rect x="0" y="0" width="${W}" height="1.4" fill="${P.edge}" opacity="0.6"/>`;
-  b += `<rect x="0" y="${H - 1.4}" width="${W}" height="1.4" fill="#050707"/>`;
-  b += `<rect x="20" y="6" width="${W - 40}" height="8" fill="#020404"/>`;
-  b += `<rect x="20" y="6" width="${W - 40}" height="1.4" fill="#000"/>`;
-  b += `<rect x="20" y="12.6" width="${W - 40}" height="1.4" fill="#1c2525"/>`;
-  // End stops
+  const H = 28;
+  let b = `<path d="${chamfer(0, 0, W, H, 5)}" fill="#1a2020"/>`;
+  b += `<rect x="0" y="0" width="${W}" height="1.8" fill="${P.edge}" opacity="0.75"/>`;
+  b += `<rect x="0" y="${H - 1.8}" width="${W}" height="1.8" fill="#050707"/>`;
+  b += `<rect x="20" y="8" width="${W - 40}" height="12" fill="#010303"/>`;
+  b += `<rect x="20" y="8" width="${W - 40}" height="1.8" fill="#000"/>`;
+  b += `<rect x="20" y="18.2" width="${W - 40}" height="1.8" fill="#26302f"/>`;
   for (const x of [0, W - 20]) {
-    b += `<path d="${chamfer(x, 0, 20, H, 4)}" fill="#1f2727" stroke="#050707" stroke-width="1.2"/>`;
-    b += `<rect x="${x + 8}" y="6" width="4" height="8" rx="1" fill="#020404"/>`;
+    b += `<path d="${chamfer(x, 0, 20, H, 4)}" fill="#252e2e" stroke="#050707" stroke-width="1.2"/>`;
+    b += `<rect x="${x + 8}" y="8" width="4" height="12" rx="1" fill="#010303"/>`;
   }
   return svg(W, H, b);
 }
-
 function fillV() {
   const H = 600;
   const defs = lin(
@@ -208,9 +206,9 @@ function fillV() {
     1,
     0,
   );
-  let b = `<rect x="0" y="0" width="8" height="${H}" fill="url(#fv)"/>`;
-  b += `<rect x="2.6" y="0" width="1.6" height="${H}" fill="${P.emPale}" opacity="0.6"/>`;
-  return svg(8, H, b, defs);
+  let b = `<rect x="0" y="0" width="12" height="${H}" fill="url(#fv)"/>`;
+  b += `<rect x="4" y="0" width="2" height="${H}" fill="${P.emPale}" opacity="0.6"/>`;
+  return svg(12, H, b, defs);
 }
 function fillH() {
   const W = 2400;
@@ -219,11 +217,10 @@ function fillH() {
     [0.4, P.em],
     [1, P.emMid],
   ]);
-  let b = `<rect x="0" y="0" width="${W}" height="8" fill="url(#fh)"/>`;
-  b += `<rect x="0" y="2.4" width="${W}" height="1.6" fill="${P.emPale}" opacity="0.6"/>`;
-  return svg(W, 8, b, defs);
+  let b = `<rect x="0" y="0" width="${W}" height="12" fill="url(#fh)"/>`;
+  b += `<rect x="0" y="3.6" width="${W}" height="2" fill="${P.emPale}" opacity="0.6"/>`;
+  return svg(W, 12, b, defs);
 }
-
 export function renderControls() {
   const o = {};
   for (const s of ['normal', 'hover', 'pressed', 'disabled'])
@@ -231,14 +228,14 @@ export function renderControls() {
   for (const s of ['normal', 'hover', 'pressed', 'checked', 'disabled'])
     o[`toggle-${s}`] = key({ W: 80, H: 80, c: 9, state: s, seed: 23 });
   for (const s of ['normal', 'hover', 'pressed', 'playing', 'disabled'])
-    o[`key-play-${s}`] = key({ W: 128, H: 128, c: 14, state: s, slit: 0.3, seed: 25 });
+    o[`key-play-${s}`] = key({ W: 160, H: 160, c: 17, state: s, slit: 0.3, seed: 25, ring: 6 });
   for (const s of ['normal', 'hover', 'pressed']) o[`win-${s}`] = winKey(s);
   o['switch-off'] = sw(false);
   o['switch-on'] = sw(true);
-  o['thumb-eq-fader'] = cap({ W: 48, H: 28, horizontalMarker: true, seed: 41 });
-  o['thumb-preamp'] = cap({ W: 60, H: 28, horizontalMarker: true, seed: 42 });
-  o['thumb-volume'] = cap({ W: 28, H: 48, horizontalMarker: false, seed: 43 });
-  o['thumb-seek'] = cap({ W: 28, H: 48, horizontalMarker: false, seed: 44 });
+  o['thumb-eq-fader'] = cap({ W: 56, H: 32, horizontalMarker: true, seed: 41 });
+  o['thumb-preamp'] = cap({ W: 72, H: 32, horizontalMarker: true, seed: 42 });
+  o['thumb-volume'] = cap({ W: 36, H: 64, horizontalMarker: false, seed: 43 });
+  o['thumb-seek'] = cap({ W: 36, H: 64, horizontalMarker: false, seed: 44 });
   o['track-eq-vertical'] = railV();
   o['track-seek'] = railH();
   o['track-volume'] = railH();

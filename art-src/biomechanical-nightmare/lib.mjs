@@ -73,9 +73,11 @@ export function chamfer(x, y, w, h, c) {
 }
 
 // The lit (top, left) and shaded (bottom, right) edge runs of a chamfered rectangle.
+// c is one number or [tl, tr, br, bl], like chamfer().
 export function litEdges(x, y, w, h, c) {
+  const [tl, tr, br, bl] = Array.isArray(c) ? c : [c, c, c, c];
   return {
-    light: `M${f(x)} ${f(y + h - c)}V${f(y + c)}L${f(x + c)} ${f(y)}H${f(x + w - c)}`,
-    shade: `M${f(x + w - c)} ${f(y)}L${f(x + w)} ${f(y + c)}V${f(y + h - c)}L${f(x + w - c)} ${f(y + h)}H${f(x + c)}L${f(x)} ${f(y + h - c)}`,
+    light: `M${f(x)} ${f(y + h - bl)}V${f(y + tl)}L${f(x + tl)} ${f(y)}H${f(x + w - tr)}`,
+    shade: `M${f(x + w - tr)} ${f(y)}L${f(x + w)} ${f(y + tr)}V${f(y + h - br)}L${f(x + w - br)} ${f(y + h)}H${f(x + bl)}L${f(x)} ${f(y + h - bl)}`,
   };
 }

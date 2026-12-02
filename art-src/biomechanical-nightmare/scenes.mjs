@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 import sharp from 'sharp';
-import { P, blurF, chamfer, f, lin, litEdges, rad, rng, svg } from './lib.mjs';
+import { P, blurF, chamfer, f, grainF, lin, litEdges, rad, rng, svg } from './lib.mjs';
 
 // Backgrounds and decor. Sources are either an SVG string or an async function returning a PNG buffer
 // (the brushed-titanium slab needs pixel operations that SVG cannot express).
@@ -179,15 +179,7 @@ function bgVisualizer() {
       );
     let b = `<rect width="${W}" height="${H}" fill="url(#glass)"/>`;
     b += `<rect width="${W}" height="${H}" fill="url(#haze)"/>`;
-    // Etched dB lines and frequency divisions. Static, so they cost nothing per frame.
-    for (const k of [0.2, 0.4, 0.6, 0.8]) {
-      const y = Math.round(H * k);
-      b += `<rect y="${y}" width="${W}" height="1.4" fill="${P.pale}" opacity="0.07"/>`;
-    }
-    for (let i = 1; i < 8; i++) {
-      const x = Math.round((W * i) / 8);
-      b += `<rect x="${x}" width="1.4" height="${H}" fill="${P.pale}" opacity="0.045"/>`;
-    }
+    // The etched scale and grid live in decor-vis-grid, so they follow the panel size instead of the crop.
     b += `<rect width="${W}" height="70" fill="url(#top)"/>`;
     b += `<rect width="50" height="${H}" fill="url(#side)"/>`;
     b += `<rect x="${W - 50}" width="50" height="${H}" fill="url(#sider)"/>`;
@@ -201,40 +193,54 @@ function bgVisualizer() {
   };
 }
 
-// No-artwork placeholder: a quiet level meter mark. Not figurative, not a face.
+// No-artwork placeholder: a monochrome emerald glyph on graphite. A hexagonal housing around a short level
+// meter. Not figurative, not a face.
 function bgArtworkPlaceholder() {
   const W = 512;
-  const heights = [
-    0.18, 0.3, 0.46, 0.34, 0.6, 0.78, 0.5, 0.92, 0.64, 0.42, 0.7, 0.36, 0.52, 0.26, 0.16,
-  ];
   const defs =
     lin('pbg', [
-      [0, '#12181a'],
-      [1, '#080b0b'],
+      [0, '#1a2121'],
+      [1, '#0a0d0d'],
     ]) +
+    rad(
+      'halo',
+      [
+        [0, P.emDeep, 0.35],
+        [1, P.emDeep, 0],
+      ],
+      0.5,
+      0.5,
+      0.5,
+    ) +
     lin('bar', [
-      [0, P.edge],
-      [1, '#232b2b'],
-    ]) +
-    lin('lit', [
-      [0, P.emDeep],
-      [1, '#0a3326'],
+      [0, P.em],
+      [1, P.emMid],
     ]);
   let b = `<rect width="${W}" height="${W}" fill="url(#pbg)"/>`;
-  const bw = 16;
-  const gap = 8;
-  const total = heights.length * bw + (heights.length - 1) * gap;
-  const x0 = (W - total) / 2;
+  b += `<rect width="${W}" height="${W}" fill="url(#halo)"/>`;
+  const cx = W / 2;
+  const cy = W / 2;
+  const hex = (r) =>
+    'M' +
+    [0, 1, 2, 3, 4, 5]
+      .map((k) => {
+        const a = (Math.PI / 3) * k + Math.PI / 6;
+        return `${f(cx + r * Math.cos(a))} ${f(cy + r * Math.sin(a))}`;
+      })
+      .join('L') +
+    'Z';
+  b += `<path d="${hex(188)}" fill="none" stroke="${P.emDeep}" stroke-width="3" opacity="0.8"/>`;
+  b += `<path d="${hex(160)}" fill="none" stroke="${P.em}" stroke-width="5" opacity="0.9"/>`;
+  b += `<path d="${hex(132)}" fill="#070a0a" stroke="#000" stroke-width="3"/>`;
+  const heights = [0.3, 0.55, 0.9, 0.62, 0.38];
   heights.forEach((hh, i) => {
-    const h = 200 * hh + 12;
-    const x = x0 + i * (bw + gap);
-    b += `<rect x="${f(x)}" y="${f(W / 2 - h / 2)}" width="${bw}" height="${f(h)}" rx="2" fill="${i === 7 ? 'url(#lit)' : 'url(#bar)'}" opacity="${i === 7 ? 1 : 0.75}"/>`;
+    const h = 150 * hh;
+    const x = cx - 74 + i * 30 - 8;
+    b += `<rect x="${f(x)}" y="${f(cy + 52 - h)}" width="16" height="${f(h)}" rx="2" fill="url(#bar)"/>`;
   });
-  b += `<path d="M0 ${W - 1}H${W}" stroke="#000" stroke-width="2"/>`;
+  b += `<path d="M${cx - 86} ${cy + 60}H${cx + 86}" stroke="${P.emDeep}" stroke-width="3"/>`;
   return svg(W, W, b, defs);
-}
-
-// Soft emerald bloom placed once behind the energy cell. Static.
+} // Soft emerald bloom placed once behind the energy cell. Static.
 function bloom() {
   const defs = rad('b', [
     [0, P.em, 0.5],
@@ -300,6 +306,141 @@ function core() {
   return svg(W, H, b, defs);
 }
 
+// Spine: a vertebral column with swept ribs and a clamped conduit, for the left rail. 112x1000 px (56x500 CSS).
+// The vertebra axis is at x=60 so it lines up with the energy cell. The middle 240 px stay clear for the cell.
+// Bone grey, one rim light from the top left, no emerald except two tiny lit points. No head, no face.
+function spine() {
+  const W = 112;
+  const H = 1000;
+  const r = rng(77);
+  const defs =
+    lin(
+      'bone',
+      [
+        [0, '#5b625d'],
+        [0.35, '#3a3f3c'],
+        [1, '#121513'],
+      ],
+      0,
+      0,
+      1,
+      0,
+    ) +
+    lin(
+      'rib',
+      [
+        [0, '#444a46'],
+        [1, '#171a18'],
+      ],
+      0,
+      0,
+      1,
+      1,
+    ) +
+    lin(
+      'tube',
+      [
+        [0, '#0d100f'],
+        [0.3, '#4b5755'],
+        [0.55, '#252c2b'],
+        [1, '#080a0a'],
+      ],
+      0,
+      0,
+      1,
+      0,
+    ) +
+    lin('fadeg', [
+      [0, '#fff', 0],
+      [0.08, '#fff', 1],
+      [0.92, '#fff', 1],
+      [1, '#fff', 0],
+    ]) +
+    `<mask id="fade"><rect width="${W}" height="${H}" fill="url(#fadeg)"/></mask>` +
+    grainF('grain', 79, 0.08);
+  let b = '';
+  const GAP = [380, 620];
+  const rows = [];
+  for (let y = 30; y < H - 30; y += 30) if (y + 26 < GAP[0] || y > GAP[1]) rows.push(y);
+  // Ribs first, so the column overlaps their roots. Every second vertebra carries one long swept rib.
+  rows.forEach((y, i) => {
+    if (i % 2 === 1) return;
+    const toGap = Math.min(Math.abs(y - GAP[0]), Math.abs(y - GAP[1]));
+    const len = 34 + Math.min(70, toGap * 0.22) + r() * 12;
+    const dir = y < GAP[0] ? 1 : -1;
+    const sx = 66;
+    const sy = y + 13;
+    const ex = 103 - r() * 3;
+    const ey = sy + dir * len;
+    const d = `M${sx} ${sy}C${f(sx + 30)} ${f(sy - dir * 4)} ${f(ex + 2)} ${f(sy + dir * len * 0.3)} ${f(ex)} ${f(ey)}`;
+    b += `<path d="${d}" fill="none" stroke="#070908" stroke-width="8.4" stroke-linecap="round"/>`;
+    b += `<path d="${d}" fill="none" stroke="url(#rib)" stroke-width="5" stroke-linecap="round"/>`;
+    b += `<path d="${d}" fill="none" stroke="#8a928d" stroke-width="1" stroke-linecap="round" opacity="0.35" transform="translate(-1 -1)"/>`;
+  });
+  // Vertebrae: a tight, continuous column. Slightly varied widths, shaded as cylinders.
+  b += `<rect x="55" y="${GAP[0] - 350}" width="10" height="${GAP[0] - 30 - (GAP[0] - 350)}" fill="#0c0f0d"/>`;
+  b += `<rect x="55" y="${GAP[1]}" width="10" height="340" fill="#0c0f0d"/>`;
+  b += `<g filter="url(#grain)">`;
+  rows.forEach((y, i) => {
+    const w = 26 + 5 * Math.sin(i * 0.9) + r() * 2;
+    const x = 60 - w / 2;
+    b += `<rect x="${f(x - 1.5)}" y="${y - 1.5}" width="${f(w + 3)}" height="29" rx="9" fill="#050706"/>`;
+    b += `<rect x="${f(x)}" y="${y}" width="${f(w)}" height="26" rx="8" fill="url(#bone)"/>`;
+    b += `<rect x="${f(x + 3)}" y="${y + 3}" width="${f(w * 0.3)}" height="2" rx="1" fill="#9aa39d" opacity="0.45"/>`;
+  });
+  b += `</g>`; // Conduit along the left edge, clamped, with a branch into the column.
+  b += `<rect x="9" y="0" width="16" height="${H}" rx="8" fill="#050706"/>`;
+  b += `<rect x="11" y="0" width="12" height="${H}" rx="6" fill="url(#tube)"/>`;
+  for (const [y, lit] of [
+    [84, true],
+    [196, false],
+    [336, false],
+    [660, false],
+    [790, true],
+    [930, false],
+  ]) {
+    b += `<rect x="6" y="${y}" width="22" height="9" rx="2.5" fill="#1d2322" stroke="#050706" stroke-width="1.6"/>`;
+    b += `<rect x="7" y="${y + 1}" width="20" height="1.4" fill="${P.edge}" opacity="0.7"/>`;
+    b += `<rect x="${lit ? 15 : 29}" y="${y + 3}" width="3" height="3" fill="${lit ? P.em : '#0d1c17'}"/>`;
+  }
+  for (const y of [140, 722]) {
+    b += `<rect x="24" y="${y}" width="22" height="8" rx="4" fill="#050706"/>`;
+    b += `<rect x="24" y="${y + 1}" width="22" height="6" rx="3" fill="url(#tube)" transform="rotate(0)"/>`;
+  }
+  return svg(W, H, `<g mask="url(#fade)">${b}</g>`, defs);
+}
+// Spectrum scale: etched dB lines, frequency divisions and edge ticks, stretched over the spectrum panel.
+// Transparent, static. 1200x400 px.
+function visGrid() {
+  const W = 1200;
+  const H = 400;
+  let b = '';
+  for (const k of [0.2, 0.4, 0.6, 0.8])
+    b += `<rect y="${Math.round(H * k)}" width="${W}" height="1.6" fill="${P.pale}" opacity="0.13"/>`;
+  for (let i = 1; i < 8; i++)
+    b += `<rect x="${Math.round((W * i) / 8)}" width="1.6" height="${H}" fill="${P.pale}" opacity="0.08"/>`;
+  for (let i = 1; i < 10; i++) {
+    const y = Math.round((H * i) / 10);
+    const major = i % 2 === 0;
+    const len = major ? 28 : 14;
+    b += `<rect x="0" y="${y - 1}" width="${len}" height="2.4" fill="${P.pale}" opacity="${major ? 0.7 : 0.45}"/>`;
+    b += `<rect x="${W - len}" y="${y - 1}" width="${len}" height="2.4" fill="${P.pale}" opacity="${major ? 0.7 : 0.45}"/>`;
+  }
+  return svg(W, H, b);
+}
+// Four ambient status lamps for the spectrum bezel. 80x20 px (40x10 CSS).
+function visLamps() {
+  const defs = blurF('g', 2);
+  let b = '';
+  [true, false, true, false].forEach((on, i) => {
+    const x = 6 + i * 18;
+    if (on)
+      b += `<rect x="${x}" y="4" width="12" height="12" rx="2" fill="${P.em}" opacity="0.55" filter="url(#g)"/>`;
+    b += `<rect x="${x}" y="4" width="12" height="12" rx="2" fill="${on ? P.em : '#0d1c17'}" stroke="#050808" stroke-width="1.4"/>`;
+    if (on) b += `<rect x="${x + 2}" y="6" width="5" height="2" fill="${P.emPale}" opacity="0.8"/>`;
+  });
+  return svg(80, 20, b, defs);
+}
 export const SCENES = {
   'bg-app': bgApp(),
   'bg-titlebar': bgTitlebar(),
@@ -307,4 +448,7 @@ export const SCENES = {
   'bg-artwork-placeholder': () => bgArtworkPlaceholder(),
   'overlay-luminous-bloom': () => bloom(),
   'decor-core': () => core(),
+  'decor-exoskeleton': () => spine(),
+  'decor-vis-grid': () => visGrid(),
+  'decor-vis-lamps': () => visLamps(),
 };

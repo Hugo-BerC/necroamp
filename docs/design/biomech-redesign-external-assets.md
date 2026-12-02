@@ -1,6 +1,9 @@
 # Biomechanical Nightmare redesign: assets that need external production
 
-Two contract slots are not shipped. Code generation cannot produce sculpted, lit, organic-mechanical relief at professional quality. A code-generated attempt at the left-rail structure was rendered and rejected: it read as a stack of plain boxes with cables, which is the "amateur" look the redesign removes. The skin therefore ships a clean machined chassis plus the code-made energy cell (`decor-core`), and these two slots stay empty.
+One contract slot is not shipped, and one is shipped only as a code-made stand-in. Code generation cannot produce sculpted, lit, organic-mechanical relief at professional quality.
+
+- decor-exoskeleton ships as a code-drawn spine (vertebral column, swept ribs, clamped conduit) added in the review fix pass. It reads as a restrained structural layer but is flat vector work. A sculpted, lit replacement from an external artist would raise the quality. Keep the file name and size so it drops in.
+- decor-alien-architecture is not shipped and stays empty.
 
 Open decision 14 in `structure.md` still applies. The user must choose the producer and the licence before the files are added. Nothing is blocked: the skin is complete and consistent without them.
 

@@ -312,3 +312,20 @@
     outline-offset: -2px;
   }
 }
+
+/* Biomechanical Nightmare only: title and artist line get full width, the marker moves to the title row. */
+:global([data-skin='biomechanical-nightmare']) .root[data-variant='two-line'] .title {
+  grid-column: 1;
+  grid-row: 1;
+}
+:global([data-skin='biomechanical-nightmare']) .root[data-variant='two-line'] .marker,
+:global([data-skin='biomechanical-nightmare']) .root[data-variant='two-line'] .missing {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+:global([data-skin='biomechanical-nightmare']) .root[data-variant='two-line'] .meta {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+}
