@@ -8,10 +8,10 @@
 
 ## Reference regions (pixel boxes x, y, width, height)
 
-- Stone texture: 105,930,128x128 and 1320,835,64x64; cloud texture 200,5,64x64.
-- Application scene: 725,0,723x96 (ridge, mirrored around the central spire), 0,790,1448x296 (ruins, gate, stairs), 585,735,265x351 (gate extension).
+- Stone 105,930,128x128 is used only for small control faces. Panel textures (stone-tile, stone-glass, iron-tile, void-tile) are procedural since the art-review fix pass, to remove the mirrored kaleidoscope pattern.
+- Application scene: 725,0,723x96 (ridge, mirrored around the central spire), on a smooth non-tiled dark plate, 0,790,1448x296 (ruins, gate, stairs), 585,735,265x351 (gate extension).
 - Frames: corner 279,414 (36x36 and 24x24), edge strips 400,414 and 279,500.
-- Gate control faces: 690,800,70x110. Decor: crown 670,92,110x108; brazier 1335,715,90x130; mist 200,4,520x70 and 860,4,560x66.
+- Gate control faces: 690,800,70x110. Decor (the crown glow was removed in the art-review fix pass because it overprinted the title): brazier 1335,715,90x130; mist 200,4,520x70 and 860,4,560x66.
 - Visualizer backdrop 760,8,688x56. Artwork placeholder 184,190,148x136.
 
 ## Raster provenance
@@ -38,7 +38,6 @@ Every raster below derives from `docs/design/references/morgul.png`. Text for ev
 | `assets/controls/switch-on.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/controls/thumb-bar.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/controls/thumb-diamond.webp`      | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/decor/arch-crown.webp`            | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/decor/brazier-flame.webp`         | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/decor/mist-a.webp`                | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/decor/mist-b.webp`                | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
@@ -61,7 +60,7 @@ Every raster below derives from `docs/design/references/morgul.png`. Text for ev
 | `assets/icons/stop.svg`                   | none (hand-written SVG)             | Original, MIT                                                                                                                           |
 | `assets/icons/volume.svg`                 | none (hand-written SVG)             | Original, MIT                                                                                                                           |
 | `assets/preview.webp`                     | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/textures/iron-tile.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/textures/stone-glass.webp`        | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/textures/stone-tile.webp`         | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
-| `assets/textures/void-tile.webp`          | `docs/design/references/morgul.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/iron-tile.webp`          | none (procedural)                   | Original procedural texture: seeded value noise generated in the build script, no reference pixels                                      |
+| `assets/textures/stone-glass.webp`        | none (procedural)                   | Original procedural texture: seeded value noise generated in the build script, no reference pixels                                      |
+| `assets/textures/stone-tile.webp`         | none (procedural)                   | Original procedural texture: seeded value noise generated in the build script, no reference pixels                                      |
+| `assets/textures/void-tile.webp`          | none (procedural)                   | Original procedural texture: seeded value noise generated in the build script, no reference pixels                                      |

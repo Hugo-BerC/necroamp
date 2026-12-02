@@ -106,39 +106,74 @@ const svg = (w, h, body, defs = '') =>
   );
 
 // ---------------------------------------------------------------- textures
-// stone-tile: black jagged rock face, bottom-left rocks (x105..233, y930..1058). 256 px, mirrored for seamlessness.
+// Panel stone is a calm, seamless, non-mirrored procedural plate (seeded value noise, wrapped blur),
+// so no repeated kaleidoscope pattern shows. The reference rock crop is kept only for small control faces.
+async function calmStone(size, seed, base, amp) {
+  const n = size * 3;
+  const rnd = (() => {
+    let s = seed >>> 0;
+    return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) >>> 24) & 255;
+  })();
+  const field = async (sigma) => {
+    const raw = Buffer.alloc(n * n);
+    for (let i = 0; i < raw.length; i++) raw[i] = rnd();
+    const out = await sharp(raw, { raw: { width: n, height: n, channels: 1 } })
+      .blur(sigma)
+      .normalise()
+      .extract({ left: size, top: size, width: size, height: size })
+      .raw()
+      .toBuffer();
+    return out;
+  };
+  const coarse = await field(Math.max(4, size / 14));
+  const fine = await field(1.2);
+  const d = Buffer.alloc(size * size * 3);
+  for (let i = 0; i < size * size; i++) {
+    const v = ((coarse[i] - 128) / 128) * amp + ((fine[i] - 128) / 128) * (amp * 0.45);
+    d[i * 3] = Math.max(0, Math.min(255, Math.round(base[0] + v * 0.8)));
+    d[i * 3 + 1] = Math.max(0, Math.min(255, Math.round(base[1] + v)));
+    d[i * 3 + 2] = Math.max(0, Math.min(255, Math.round(base[2] + v * 0.85)));
+  }
+  return png(sharp(d, { raw: { width: size, height: size, channels: 3 } }));
+}
+// Rock crop (bottom-left rocks x105..233, y930..1058) is only used by small control faces.
 const rockRaw = await mirrorTile(await crop(105, 930, 128, 128), 256);
 const stoneTile = await png(sharp(rockRaw).modulate({ brightness: 0.8, saturation: 0.7 }));
-await save('textures/stone-tile.webp', stoneTile);
-// stone-glass: same rock, much darker so text on panels keeps AA contrast.
-const stoneDark = await png(sharp(rockRaw).modulate({ brightness: 0.38, saturation: 0.55 }));
+const stoneMid = await calmStone(256, 1984, [24, 31, 27], 12);
+await save('textures/stone-tile.webp', stoneMid);
+const stoneDark = await calmStone(256, 77, [13, 18, 15], 7);
 await save('textures/stone-glass.webp', stoneDark);
-// iron-tile: right-hand rocks (x1320..1384, y835..899), 128 px.
-const ironTile = await mirrorTile(await crop(1320, 835, 64, 64), 128);
-await save(
-  'textures/iron-tile.webp',
-  await png(sharp(ironTile).modulate({ brightness: 0.45, saturation: 0.5 })),
-);
-// void-tile: storm cloud (x200..264, y5..69), 64 px.
-const voidTile = await mirrorTile(await crop(200, 5, 64, 64), 64);
-await save(
-  'textures/void-tile.webp',
-  await png(sharp(voidTile).modulate({ brightness: 0.5, saturation: 0.7 })),
-);
+const ironTile = await calmStone(128, 313, [17, 23, 19], 8);
+await save('textures/iron-tile.webp', ironTile);
+await save('textures/void-tile.webp', await calmStone(64, 9, [9, 14, 11], 5));
 
 // ------------------------------------------------------------- backgrounds
 {
   const W = 1600;
   const H = 1000;
   const K = W / 1448;
-  // mid: dark stone texture tiled over the whole canvas, so the middle is quiet and carries no gradient bands.
-  const tileDark = await png(sharp(stoneDark).modulate({ brightness: 0.8 }));
-  const tiles = [];
-  for (let y = 0; y < H; y += 256)
-    for (let x = 0; x < W; x += 256) tiles.push({ input: tileDark, left: x, top: y });
-  const mid = await png(
-    sharp({ create: { width: W, height: H, channels: 3, background: '#050807' } }).composite(tiles),
-  );
+  // mid: one smooth, non-tiled dark plate with soft fog, no repeated pattern.
+  const lowW = 14;
+  const lowH = 9;
+  let sd = 4242;
+  const low = Buffer.alloc(lowW * lowH);
+  for (let i = 0; i < low.length; i++) {
+    sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0;
+    low[i] = 40 + ((sd >>> 24) % 170);
+  }
+  const fogGrey = await sharp(low, { raw: { width: lowW, height: lowH, channels: 1 } })
+    .resize(W, H, { kernel: 'cubic' })
+    .blur(24)
+    .raw()
+    .toBuffer();
+  const midRaw = Buffer.alloc(W * H * 3);
+  for (let i = 0; i < W * H; i++) {
+    const v = fogGrey[i] / 255;
+    midRaw[i * 3] = Math.round(4 + v * 9);
+    midRaw[i * 3 + 1] = Math.round(8 + v * 17);
+    midRaw[i * 3 + 2] = Math.round(6 + v * 12);
+  }
+  const mid = await png(sharp(midRaw, { raw: { width: W, height: H, channels: 3 } }));
   // top: ridge of the fortress, mirrored around the central spire (x725), logo side not used.
   const topRight = await crop(725, 0, 723, 96);
   const topL = await png(sharp(topRight).flop());
@@ -180,7 +215,8 @@ await save(
       { input: await noise(W, H, 1984, 10), left: 0, top: 0 },
     ]),
   );
-  await save('backgrounds/vault.webp', await png(sharp(base).flatten({ background: '#000' })), {
+  const calm = await png(sharp(base).modulate({ saturation: 0.7, brightness: 0.85 }));
+  await save('backgrounds/vault.webp', await png(sharp(calm).flatten({ background: '#000' })), {
     quality: 82,
   });
   await save(
@@ -388,17 +424,6 @@ await sw('controls/switch-on.webp', true);
 await sw('controls/switch-off.webp', false);
 
 // ------------------------------------------------------------------- decor
-// arch-crown: central spire of the reference frame (x670..780, y92..200), light only.
-await save(
-  'decor/arch-crown.webp',
-  await feather(await lumAlpha(await crop(670, 92, 110, 108, 2), 28, 3.2), 220, 216, {
-    l: 50,
-    r: 50,
-    t: 40,
-    b: 50,
-  }),
-  { quality: 88 },
-);
 // brazier-flame: green brazier flame and bowl (x1335..1425, y715..845).
 await save(
   'decor/brazier-flame.webp',

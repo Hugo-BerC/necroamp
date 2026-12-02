@@ -180,10 +180,6 @@
       "path": "assets/controls/face-gate-lit.webp",
       "type": "webp"
     },
-    "arch-crown": {
-      "path": "assets/decor/arch-crown.webp",
-      "type": "webp"
-    },
     "brazier-flame": {
       "path": "assets/decor/brazier-flame.webp",
       "type": "webp"
@@ -218,14 +214,14 @@
       "text": "#E3F2E8",
       "textMuted": "#A7C4B2",
       "textDisabled": "#8AA394",
-      "accent": "#5DF08A",
+      "accent": "#5FB67E",
       "onAccent": "#041006",
       "focus": "#FFF2A8",
       "danger": "#E8806C",
       "warning": "#E3B75A",
-      "glow": "#8BF0A8",
+      "glow": "#6FC48D",
       "displayBg": "#030705",
-      "displayText": "#8BF0A8",
+      "displayText": "#A8D8B8",
       "rowAlt": "#0B130E",
       "rowSelected": "#1A4D2C",
       "onRowSelected": "#F2FFF6"
@@ -279,7 +275,7 @@
     },
     "icon": {
       "glowRadius": 4,
-      "glowColor": "#5DF08A",
+      "glowColor": "#5FB67E",
       "opacity": 1
     }
   },
@@ -323,24 +319,24 @@
         }
       ],
       "frame": {
-        "asset": "frame-spire",
+        "asset": "frame-carved",
         "slice": {
-          "top": 72,
-          "right": 72,
-          "bottom": 72,
-          "left": 72
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
         },
         "width": {
-          "top": 24,
-          "right": 24,
-          "bottom": 24,
-          "left": 24
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
         },
         "fill": false,
         "repeat": "round"
       },
       "shadow": "raised",
-      "glowColor": "#5DF08A"
+      "glowColor": "#5FB67E"
     },
     "iron": {
       "color": "#0A100C",
@@ -391,24 +387,24 @@
         }
       ],
       "frame": {
-        "asset": "frame-spire",
+        "asset": "frame-carved",
         "slice": {
-          "top": 72,
-          "right": 72,
-          "bottom": 72,
-          "left": 72
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
         },
         "width": {
-          "top": 24,
-          "right": 24,
-          "bottom": 24,
-          "left": 24
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
         },
         "fill": false,
         "repeat": "round"
       },
       "shadow": "raised",
-      "glowColor": "#5DF08A"
+      "glowColor": "#5FB67E"
     },
     "vault": {
       "color": "#080D0A",
@@ -448,7 +444,7 @@
         "repeat": "round"
       },
       "shadow": "halo",
-      "glowColor": "#5DF08A"
+      "glowColor": "#5FB67E"
     },
     "playlist": {
       "layers": [
@@ -465,18 +461,18 @@
         }
       ],
       "frame": {
-        "asset": "frame-spire",
+        "asset": "frame-carved",
         "slice": {
-          "top": 72,
-          "right": 72,
-          "bottom": 72,
-          "left": 72
+          "top": 48,
+          "right": 48,
+          "bottom": 48,
+          "left": 48
         },
         "width": {
-          "top": 24,
-          "right": 24,
-          "bottom": 24,
-          "left": 24
+          "top": 16,
+          "right": 16,
+          "bottom": 16,
+          "left": 16
         },
         "fill": false,
         "repeat": "round"
@@ -514,20 +510,8 @@
       "shadow": "deep"
     },
     "well": {
-      "color": "#050A07",
-      "layers": [
-        {
-          "asset": "void-tile",
-          "size": "tile",
-          "tile": {
-            "width": 64,
-            "height": 64
-          },
-          "position": "top-left",
-          "opacity": 0.6,
-          "blend": "normal"
-        }
-      ],
+      "color": "#050806",
+      "layers": [],
       "shadow": "inset"
     },
     "titlebar": {
@@ -590,8 +574,8 @@
     "buttons": {
       "rune": {
         "shape": "diamond",
-        "width": 34,
-        "height": 34,
+        "width": 30,
+        "height": 30,
         "face": "face-diamond",
         "iconScale": 0.46,
         "states": {
@@ -626,8 +610,8 @@
       },
       "rune-play": {
         "shape": "rect",
-        "width": 56,
-        "height": 61,
+        "width": 50,
+        "height": 55,
         "face": "face-gate",
         "iconScale": 0.36,
         "states": {
@@ -662,8 +646,8 @@
       },
       "rune-toggle": {
         "shape": "hexagon",
-        "width": 34,
-        "height": 34,
+        "width": 30,
+        "height": 30,
         "face": "face-hex",
         "iconScale": 0.48,
         "states": {
@@ -808,7 +792,7 @@
           "height": 28,
           "asset": "thumb-diamond",
           "glow": 0.8,
-          "glowColor": "#5DF08A",
+          "glowColor": "#5FB67E",
           "pressScale": 1.12
         },
         "ticks": false
@@ -826,7 +810,7 @@
           "height": 22,
           "asset": "thumb-diamond",
           "glow": 0.8,
-          "glowColor": "#5DF08A",
+          "glowColor": "#5FB67E",
           "pressScale": 1.12
         },
         "ticks": false
@@ -844,7 +828,7 @@
           "height": 30,
           "asset": "thumb-diamond",
           "glow": 0.8,
-          "glowColor": "#5DF08A",
+          "glowColor": "#5FB67E",
           "pressScale": 1.12
         },
         "ticks": false
@@ -861,7 +845,7 @@
           "height": 16,
           "asset": "thumb-bar",
           "glow": 0.5,
-          "glowColor": "#5DF08A",
+          "glowColor": "#5FB67E",
           "pressScale": 1.08
         },
         "ticks": true
@@ -883,10 +867,10 @@
       "plaque-text": {
         "kind": "text",
         "font": "display",
-        "fontSize": 18,
+        "fontSize": 16,
         "color": "displayText",
         "background": "well",
-        "glowRadius": 4,
+        "glowRadius": 0,
         "letterSpacing": 0.04,
         "uppercase": false,
         "scanlines": false
@@ -1074,19 +1058,6 @@
         "blend": "screen",
         "layer": "above",
         "motion": "sweep"
-      },
-      {
-        "asset": "arch-crown",
-        "target": "track-info",
-        "anchor": "top",
-        "offsetX": 0,
-        "offsetY": -30,
-        "width": 84,
-        "height": 82,
-        "opacity": 0.9,
-        "blend": "screen",
-        "layer": "above",
-        "motion": "none"
       }
     ]
   },
@@ -1143,7 +1114,7 @@
       "button": "rune",
       "playButton": "rune-play",
       "toggleButton": "rune-toggle",
-      "gap": 4
+      "gap": 3
     },
     "seek": {
       "control": "seek",
@@ -1220,7 +1191,7 @@
         },
         {
           "at": 0.85,
-          "color": "#8BF0A8"
+          "color": "#6FC48D"
         },
         {
           "at": 1,

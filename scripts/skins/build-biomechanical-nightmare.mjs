@@ -48,8 +48,34 @@ const rect = (name, i) => {
 const svg = (w, h, body) =>
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`);
 
+// The reference shows a human silhouette at the end of the corridor. Paint it out by stretching
+// the clean corridor floor and light just beside it over the figure, feathered at the edges.
+async function cleanSource() {
+  const patchSrc = await sharp(SRC)
+    .extract({ left: 762, top: 862, width: 26, height: 84 })
+    .resize(52, 84, { fit: 'fill' })
+    .blur(1.5)
+    .png()
+    .toBuffer();
+  const feather = svg(
+    52,
+    84,
+    '<defs><radialGradient id="r" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="52" height="84" fill="url(#r)"/>',
+  );
+  const soft = await sharp(patchSrc)
+    .ensureAlpha()
+    .composite([{ input: feather, blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+  return sharp(SRC)
+    .composite([{ input: soft, left: 709, top: 862 }])
+    .png()
+    .toBuffer();
+}
+const CLEAN = await cleanSource();
+
 async function crop(box, w, h, { sat = 1, bright = 1, blur = 0 } = {}) {
-  let p = sharp(SRC)
+  let p = sharp(CLEAN)
     .extract(typeof box === 'string' ? rect(box) : box)
     .resize(w, h, { fit: 'cover', kernel: 'lanczos3' });
   if (blur) p = p.blur(blur);
@@ -109,6 +135,30 @@ async function backgrounds() {
   await write('backgrounds/bg-titlebar.webp', sharp(tb));
   const art = await crop('tunnelSquare', 512, 512, { sat: 0.9, bright: 0.85 });
   await write('backgrounds/bg-artwork-placeholder.webp', sharp(art));
+}
+
+// ---- panel relief: calm, low-contrast ribbed tile for panel interiors ----
+async function panelRelief() {
+  const q = await crop('hoseTexture', 64, 64, { sat: 0.2, bright: 0.28 });
+  const fx = await sharp(q).flop().png().toBuffer();
+  const fy = await sharp(q).flip().png().toBuffer();
+  const fxy = await sharp(q).flip().flop().png().toBuffer();
+  const tile = await sharp({
+    create: { width: 128, height: 128, channels: 3, background: '#0b0e0e' },
+  })
+    .composite([
+      { input: q, left: 0, top: 0 },
+      { input: fx, left: 64, top: 0 },
+      { input: fy, left: 0, top: 64 },
+      { input: fxy, left: 64, top: 64 },
+    ])
+    .png()
+    .toBuffer();
+  // Flatten contrast to a few percent around a near-black base so text zones stay calm.
+  await write(
+    'textures/panel-relief.webp',
+    sharp(tile).greyscale().linear(0.35, 8).tint('#1c2321'),
+  );
 }
 
 // ---- nine-slice frames ---------------------------------------------------
@@ -383,6 +433,7 @@ async function decor() {
 }
 
 await backgrounds();
+await panelRelief();
 await frames();
 await controls();
 await tracks();

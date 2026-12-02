@@ -27,6 +27,8 @@ Removed in 2.0: the skull and insectoid ornaments, the eye-socket play key, the 
 
 ## Raster provenance
 
+Art-review fix pass: the human silhouette at the end of the reference corridor (box 709,862,52x84) is painted out in memory before any crop, by stretching the clean corridor light beside it (762,862,26x84) over it with a feathered mask. No derived asset contains the figure. `panel-relief` is a low-contrast tile from the ribbed hose region (4,10,70x70) used inside panels.
+
 Every raster below derives from `docs/design/references/alienskin.png`. Text for every raster: AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author).
 
 | Path                                             | Source reference                       | Provenance                                                                                                                              |
@@ -35,6 +37,7 @@ Every raster below derives from `docs/design/references/alienskin.png`. Text for
 | `assets/backgrounds/bg-artwork-placeholder.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/backgrounds/bg-titlebar.webp`            | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/backgrounds/bg-visualizer.webp`          | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/panel-relief.webp`              | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/controls/fill-eq-vertical.webp`          | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/controls/fill-seek.webp`                 | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/controls/fill-volume.webp`               | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |

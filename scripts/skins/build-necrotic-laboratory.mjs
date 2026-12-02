@@ -64,6 +64,18 @@ async function tile(rel, region, size, mod, tintHex) {
   await save(img, rel);
 }
 
+// Fine seeded film grain (seamless: every pixel is independent), used at low opacity over lists.
+function grain(size, seed) {
+  let s = seed >>> 0;
+  const d = Buffer.alloc(size * size * 3);
+  for (let i = 0; i < size * size; i++) {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    const v = 96 + ((s >>> 24) % 64);
+    d[i * 3] = d[i * 3 + 1] = d[i * 3 + 2] = v;
+  }
+  return sharp(d, { raw: { width: size, height: size, channels: 3 } });
+}
+
 async function textures() {
   await tile('textures/rust-tile.webp', REGION.rust, 256, { brightness: 0.55, saturation: 0.8 });
   await tile('textures/blood-tile.webp', REGION.rust, 128, { brightness: 0.5 }, '#6a2b24');
@@ -75,7 +87,8 @@ async function textures() {
     '#4a3a4a',
   );
   await tile('textures/grime-tile.webp', REGION.fog, 128, { brightness: 0.4, saturation: 0.7 });
-  await tile('textures/slime-tile.webp', REGION.fluid, 64, { brightness: 0.55, saturation: 0.9 });
+  await tile('textures/slime-tile.webp', REGION.fluid, 64, { brightness: 0.5, saturation: 0.45 });
+  await save(grain(128, 5150), 'textures/grain-tile.webp');
 }
 
 async function backgrounds() {
@@ -100,7 +113,7 @@ async function backgrounds() {
         input: svg(
           400,
           400,
-          '<defs><radialGradient id="g" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#b7ff1a" stop-opacity="0.16"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient></defs><rect width="400" height="400" fill="url(#g)"/>',
+          '<defs><radialGradient id="g" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#8a9b3c" stop-opacity="0.16"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient></defs><rect width="400" height="400" fill="url(#g)"/>',
         ),
       },
     ]);
@@ -193,7 +206,7 @@ async function frames() {
   });
   await frame('frames/frame-tank.webp', REGION.stripB, 16, {
     mod: { brightness: 0.75 },
-    tintLine: '#b7ff1a',
+    tintLine: '#8a9b3c',
   });
   await frame('frames/frame-inset.webp', REGION.stripA, 8, { size: 24, mod: { brightness: 0.45 } });
   await frame('frames/frame-window.webp', REGION.stripB, 8, { size: 24, mod: { brightness: 0.6 } });
@@ -216,17 +229,17 @@ async function face(rel, region, w, h, shape, overlay, mod = {}, tintHex) {
 
 const bevelCircle = (w, lit) => {
   const r = w / 2;
-  const ring = lit ? '#b7ff1a' : '#000';
+  const ring = lit ? '#8a9b3c' : '#000';
   return `<defs><radialGradient id="h" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0.28"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs>
 <circle cx="${r}" cy="${r}" r="${r}" fill="url(#h)"/>
 <circle cx="${r}" cy="${r}" r="${r - 2}" fill="none" stroke="${ring}" stroke-width="${lit ? 4 : 3}" opacity="${lit ? 0.9 : 0.75}"/>
 <circle cx="${r}" cy="${r}" r="${r * 0.62}" fill="none" stroke="#000" stroke-width="2" opacity="0.5"/>`;
 };
 const bevelRect = (w, h, rad, lit, hot) => {
-  const ring = lit ? '#b7ff1a' : '#000';
+  const ring = lit ? '#8a9b3c' : '#000';
   return `<defs><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.26"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs>
 <rect width="${w}" height="${h}" rx="${rad}" fill="url(#h)"/>
-${hot ? `<rect width="${w}" height="${h}" rx="${rad}" fill="#b7ff1a" opacity="0.2"/>` : ''}
+${hot ? `<rect width="${w}" height="${h}" rx="${rad}" fill="#8a9b3c" opacity="0.2"/>` : ''}
 <rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="${rad}" fill="none" stroke="${ring}" stroke-width="${lit ? 3 : 2.5}" opacity="${lit ? 0.9 : 0.75}"/>`;
 };
 const circle = (w) => `<circle cx="${w / 2}" cy="${w / 2}" r="${w / 2}" fill="#fff"/>`;
@@ -248,11 +261,11 @@ async function controls() {
   // Play button: dirty glass dome over lime fluid, rimmed by rusted steel.
   const dome = (
     hot,
-  ) => `<defs><radialGradient id="d" cx="40%" cy="32%" r="70%"><stop offset="0" stop-color="#e8ff9a" stop-opacity="${hot ? 0.6 : 0.4}"/><stop offset="0.6" stop-color="#b7ff1a" stop-opacity="${hot ? 0.28 : 0.1}"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs>
+  ) => `<defs><radialGradient id="d" cx="40%" cy="32%" r="70%"><stop offset="0" stop-color="#b9c48a" stop-opacity="${hot ? 0.6 : 0.4}"/><stop offset="0.6" stop-color="#8a9b3c" stop-opacity="${hot ? 0.28 : 0.1}"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs>
 <circle cx="64" cy="64" r="64" fill="#000" opacity="0.25"/>
 <circle cx="64" cy="64" r="46" fill="url(#d)"/>
 <circle cx="64" cy="64" r="46" fill="none" stroke="#000" stroke-width="3" opacity="0.8"/>
-<circle cx="64" cy="64" r="61" fill="none" stroke="${hot ? '#b7ff1a' : '#000'}" stroke-width="${hot ? 4 : 3}" opacity="0.85"/>`;
+<circle cx="64" cy="64" r="61" fill="none" stroke="${hot ? '#8a9b3c' : '#000'}" stroke-width="${hot ? 4 : 3}" opacity="0.85"/>`;
   await face('controls/face-bulb.webp', REGION.rust, 128, 128, circle(128), dome(false), {
     brightness: 0.85,
   });
@@ -323,7 +336,7 @@ async function controls() {
   );
 
   const diamond = `<polygon points="32,0 64,32 32,64 0,32" fill="#fff"/>`;
-  const diamondOv = `<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient></defs><polygon points="32,0 64,32 32,64 0,32" fill="url(#h)"/><polygon points="32,3 61,32 32,61 3,32" fill="none" stroke="#b7ff1a" stroke-width="3" opacity="0.9"/><polygon points="32,0 64,32 32,64 0,32" fill="none" stroke="#000" stroke-width="2"/>`;
+  const diamondOv = `<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient></defs><polygon points="32,0 64,32 32,64 0,32" fill="url(#h)"/><polygon points="32,3 61,32 32,61 3,32" fill="none" stroke="#8a9b3c" stroke-width="3" opacity="0.9"/><polygon points="32,0 64,32 32,64 0,32" fill="none" stroke="#000" stroke-width="2"/>`;
   await face('controls/thumb-diamond.webp', REGION.rust, 64, 64, diamond, diamondOv, {
     brightness: 1,
   });
@@ -334,7 +347,7 @@ async function controls() {
     68,
     rrect(88, 68, 8),
     bevelRect(88, 68, 8, true, false) +
-      '<rect x="8" y="31" width="72" height="6" rx="3" fill="#b7ff1a" opacity="0.9"/>',
+      '<rect x="8" y="31" width="72" height="6" rx="3" fill="#8a9b3c" opacity="0.9"/>',
     { brightness: 1 },
   );
   await face(
@@ -351,11 +364,11 @@ async function controls() {
   const sw = (
     on,
   ) => `<defs><linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs>
-<rect width="112" height="56" rx="28" fill="${on ? '#b7ff1a' : '#000'}" opacity="${on ? 0.28 : 0.55}"/>
+<rect width="112" height="56" rx="28" fill="${on ? '#8a9b3c' : '#000'}" opacity="${on ? 0.28 : 0.55}"/>
 <rect width="112" height="56" rx="28" fill="url(#h)"/>
-<circle cx="${on ? 84 : 28}" cy="28" r="20" fill="${on ? '#b7ff1a' : '#4a3a4a'}" opacity="${on ? 0.95 : 0.9}"/>
+<circle cx="${on ? 84 : 28}" cy="28" r="20" fill="${on ? '#8a9b3c' : '#4a3a4a'}" opacity="${on ? 0.95 : 0.9}"/>
 <circle cx="${on ? 84 : 28}" cy="28" r="20" fill="none" stroke="#000" stroke-width="3"/>
-<rect x="1.5" y="1.5" width="109" height="53" rx="26.5" fill="none" stroke="${on ? '#b7ff1a' : '#000'}" stroke-width="3" opacity="0.85"/>`;
+<rect x="1.5" y="1.5" width="109" height="53" rx="26.5" fill="none" stroke="${on ? '#8a9b3c' : '#000'}" stroke-width="3" opacity="0.85"/>`;
   await face('controls/switch-off.webp', REGION.fog, 112, 56, rrect(112, 56, 28), sw(false), {
     brightness: 0.4,
   });
@@ -399,7 +412,7 @@ async function decor() {
       svg(
         520,
         90,
-        '<defs><radialGradient id="g" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#b7ff1a" stop-opacity="0.8"/><stop offset="0.5" stop-color="#b7ff1a" stop-opacity="0.22"/><stop offset="1" stop-color="#b7ff1a" stop-opacity="0"/></radialGradient></defs><rect width="520" height="90" fill="url(#g)"/>',
+        '<defs><radialGradient id="g" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#8a9b3c" stop-opacity="0.8"/><stop offset="0.5" stop-color="#8a9b3c" stop-opacity="0.22"/><stop offset="1" stop-color="#8a9b3c" stop-opacity="0"/></radialGradient></defs><rect width="520" height="90" fill="url(#g)"/>',
       ),
     ),
     'decor/glow-pool.webp',
@@ -426,7 +439,7 @@ async function preview() {
         input: svg(
           640,
           400,
-          '<rect x="40" y="60" width="560" height="70" fill="#080510" opacity="0.8"/><rect x="40" y="180" width="560" height="60" fill="#080510" opacity="0.7"/><rect x="60" y="92" width="360" height="6" rx="3" fill="#b7ff1a"/>',
+          '<rect x="40" y="60" width="560" height="70" fill="#080510" opacity="0.8"/><rect x="40" y="180" width="560" height="60" fill="#080510" opacity="0.7"/><rect x="60" y="92" width="360" height="6" rx="3" fill="#8a9b3c"/>',
         ),
       },
     ]),

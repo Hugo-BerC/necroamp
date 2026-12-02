@@ -23,6 +23,8 @@ All files under `assets/` and `skin.json` are original works created for NecroAm
 
 ## Raster provenance
 
+Art-review fix pass: lime accents (#B7FF1A) in the generated controls, frames and glow were dimmed to a desaturated olive (#8A9B3C).
+
 Every raster below derives from `docs/design/references/zombieskin.png`. Text for every raster: AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author).
 
 | Path                                      | Source reference                        | Provenance                                                                                                                              |
@@ -76,6 +78,7 @@ Every raster below derives from `docs/design/references/zombieskin.png`. Text fo
 | `assets/preview.webp`                     | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/textures/blood-tile.webp`         | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/textures/flesh-tile.webp`         | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/grain-tile.webp`         | none (procedural)                       | Original procedural film grain: seeded noise generated in the build script, no reference pixels                                         |
 | `assets/textures/grime-tile.webp`         | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/textures/rust-tile.webp`          | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
 | `assets/textures/slime-tile.webp`         | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |

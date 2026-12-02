@@ -255,6 +255,10 @@
     "decor-vis-lamps": {
       "path": "assets/decor/decor-vis-lamps.webp",
       "type": "webp"
+    },
+    "panel-relief": {
+      "path": "assets/textures/panel-relief.webp",
+      "type": "webp"
     }
   },
   "icons": {
@@ -356,7 +360,19 @@
     },
     "bay": {
       "color": "#0b0e0e",
-      "layers": [],
+      "layers": [
+        {
+          "asset": "panel-relief",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
       "frame": {
         "asset": "frame-equalizer",
         "slice": {
@@ -366,10 +382,10 @@
           "left": 8
         },
         "width": {
-          "top": 4,
-          "right": 4,
-          "bottom": 4,
-          "left": 4
+          "top": 7,
+          "right": 7,
+          "bottom": 7,
+          "left": 7
         },
         "fill": false,
         "repeat": "stretch"
@@ -378,7 +394,19 @@
     },
     "console": {
       "color": "#101515",
-      "layers": [],
+      "layers": [
+        {
+          "asset": "panel-relief",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
       "frame": {
         "asset": "frame-transport",
         "slice": {
@@ -388,10 +416,10 @@
           "left": 16
         },
         "width": {
-          "top": 8,
-          "right": 8,
-          "bottom": 8,
-          "left": 8
+          "top": 10,
+          "right": 10,
+          "bottom": 10,
+          "left": 10
         },
         "fill": false,
         "repeat": "stretch"
@@ -400,12 +428,20 @@
     },
     "trough": {
       "color": "#0b0e0e",
-      "layers": [],
-      "shadow": "inset"
-    },
-    "readout": {
-      "color": "#050808",
-      "layers": [],
+      "layers": [
+        {
+          "asset": "panel-relief",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "shadow": "inset",
       "frame": {
         "asset": "frame-readout",
         "slice": {
@@ -419,6 +455,39 @@
           "right": 5,
           "bottom": 5,
           "left": 5
+        },
+        "fill": false,
+        "repeat": "stretch"
+      }
+    },
+    "readout": {
+      "color": "#050808",
+      "layers": [
+        {
+          "asset": "panel-relief",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
+      "frame": {
+        "asset": "frame-readout",
+        "slice": {
+          "top": 10,
+          "right": 10,
+          "bottom": 10,
+          "left": 10
+        },
+        "width": {
+          "top": 7,
+          "right": 7,
+          "bottom": 7,
+          "left": 7
         },
         "fill": false,
         "repeat": "stretch"
@@ -454,7 +523,19 @@
     },
     "playlist": {
       "color": "#0b0e0e",
-      "layers": [],
+      "layers": [
+        {
+          "asset": "panel-relief",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
       "frame": {
         "asset": "frame-playlist",
         "slice": {
@@ -464,10 +545,10 @@
           "left": 8
         },
         "width": {
-          "top": 4,
-          "right": 4,
-          "bottom": 4,
-          "left": 4
+          "top": 7,
+          "right": 7,
+          "bottom": 7,
+          "left": 7
         },
         "fill": false,
         "repeat": "stretch"
@@ -550,7 +631,19 @@
     },
     "status": {
       "color": "#0b0e0e",
-      "layers": [],
+      "layers": [
+        {
+          "asset": "panel-relief",
+          "size": "tile",
+          "tile": {
+            "width": 128,
+            "height": 128
+          },
+          "position": "top-left",
+          "opacity": 1,
+          "blend": "normal"
+        }
+      ],
       "shadow": "inset"
     }
   },
