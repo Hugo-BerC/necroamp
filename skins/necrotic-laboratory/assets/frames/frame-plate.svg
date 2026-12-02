@@ -2,8 +2,8 @@
 <path fill-rule="evenodd" d="M0 0H48V48H0ZM14 14V34H34V14Z" fill="#0d0a12"/>
 <path d="M0.5 47.5V0.5H47.5" fill="none" stroke="#8a867b" stroke-opacity="0.35"/>
 <path d="M47.5 0.5V47.5H0.5" fill="none" stroke="#000"/>
-<path d="M3.5 44.5V3.5H44.5V44.5Z" fill="none" stroke="#8f7230" stroke-opacity="0.85"/>
+<path d="M3.5 44.5V3.5H44.5V44.5Z" fill="none" stroke="#6e6a5f" stroke-opacity="0.85"/>
 <path d="M13.5 34.5V13.5H34.5" fill="none" stroke="#000" stroke-opacity="0.9"/>
 <path d="M34.5 13.5V34.5H13.5" fill="none" stroke="#8a867b" stroke-opacity="0.25"/>
-<circle cx="8.5" cy="8.5" r="2" fill="#8f7230"/><circle cx="39.5" cy="8.5" r="2" fill="#8f7230"/><circle cx="8.5" cy="39.5" r="2" fill="#8f7230"/><circle cx="39.5" cy="39.5" r="2" fill="#8f7230"/>
+<circle cx="8.5" cy="8.5" r="2" fill="#6e6a5f"/><circle cx="39.5" cy="8.5" r="2" fill="#6e6a5f"/><circle cx="8.5" cy="39.5" r="2" fill="#6e6a5f"/><circle cx="39.5" cy="39.5" r="2" fill="#6e6a5f"/>
 </svg>

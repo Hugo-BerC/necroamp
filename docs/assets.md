@@ -206,11 +206,14 @@ Details: `skins/necrotic-laboratory/LICENSE-ASSETS.md`. All art is original hand
 | `skins/necrotic-laboratory/assets/icons/stop.svg` | NecroAmp contributors | Original SVG, hand-written | MIT | 344 B |
 | `skins/necrotic-laboratory/assets/icons/volume.svg` | NecroAmp contributors | Original SVG, hand-written | MIT | 332 B |
 | `skins/necrotic-laboratory/43468 B |
-| `skins/necrotic-laboratory/assets/scene/lab-bench.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 29935 B |
+| `skins/necrotic-laboratory/assets/scene/lab-bench.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 31681 B |
+| `skins/necrotic-laboratory/assets/scene/lab-instruments.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 4380 B |
+| `skins/necrotic-laboratory/assets/scene/light-olive.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 334 B |
+| `skins/necrotic-laboratory/assets/scene/light-amber.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 333 B |
 | `skins/necrotic-laboratory/assets/textures/fluid-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 898 B |
 | `skins/necrotic-laboratory/assets/textures/grain-tile.webp` | NecroAmp contributors | Original procedural noise | MIT | 6874 B |
 | `skins/necrotic-laboratory/assets/textures/steel-dark-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1029 B |
-| `skins/necrotic-laboratory/assets/textures/steel-plate-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1400 B |
+| `skins/necrotic-laboratory/assets/textures/steel-plate-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1861 B |
 
 ## Application icons (`resources/`)
 

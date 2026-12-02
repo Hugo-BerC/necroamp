@@ -191,6 +191,18 @@
     "lab-bench": {
       "path": "assets/scene/lab-bench.svg",
       "type": "svg"
+    },
+    "light-olive": {
+      "path": "assets/scene/light-olive.svg",
+      "type": "svg"
+    },
+    "light-amber": {
+      "path": "assets/scene/light-amber.svg",
+      "type": "svg"
+    },
+    "lab-instruments": {
+      "path": "assets/scene/lab-instruments.svg",
+      "type": "svg"
     }
   },
   "icons": {
@@ -1092,7 +1104,7 @@
           },
           {
             "kind": "px",
-            "value": 88
+            "value": 112
           },
           {
             "kind": "px",
@@ -1166,7 +1178,7 @@
           {
             "kind": "minmax",
             "min": 70,
-            "maxFr": 0.8
+            "maxFr": 1.1
           },
           {
             "kind": "px",
@@ -1179,7 +1191,7 @@
           },
           {
             "kind": "px",
-            "value": 88
+            "value": 112
           },
           {
             "kind": "px",
@@ -1247,7 +1259,7 @@
           {
             "kind": "minmax",
             "min": 70,
-            "maxFr": 0.8
+            "maxFr": 1.1
           },
           {
             "kind": "px",
@@ -1260,7 +1272,7 @@
           },
           {
             "kind": "px",
-            "value": 88
+            "value": 112
           },
           {
             "kind": "px",
@@ -1311,7 +1323,7 @@
         "offsetX": 0,
         "offsetY": -42,
         "width": 1600,
-        "height": 88,
+        "height": 112,
         "opacity": 1,
         "blend": "normal",
         "layer": "above",
@@ -1319,6 +1331,78 @@
         "sizing": {
           "widthPercent": 100,
           "fit": "cover"
+        }
+      },
+      {
+        "asset": "lab-instruments",
+        "target": "track-info",
+        "anchor": "right",
+        "offsetX": -14,
+        "offsetY": 0,
+        "width": 240,
+        "height": 60,
+        "opacity": 1,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none",
+        "sizing": {
+          "heightPercent": 66,
+          "widthPercent": 40,
+          "fit": "contain"
+        }
+      },
+      {
+        "asset": "light-olive",
+        "target": "artwork",
+        "anchor": "top",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 400,
+        "height": 300,
+        "opacity": 0.7,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "none",
+        "sizing": {
+          "widthPercent": 100,
+          "heightPercent": 100,
+          "fit": "stretch"
+        }
+      },
+      {
+        "asset": "light-amber",
+        "target": "equalizer",
+        "anchor": "top-right",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 400,
+        "height": 300,
+        "opacity": 0.35,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "none",
+        "sizing": {
+          "widthPercent": 90,
+          "heightPercent": 60,
+          "fit": "stretch"
+        }
+      },
+      {
+        "asset": "light-olive",
+        "target": "visualization",
+        "anchor": "bottom",
+        "offsetX": 0,
+        "offsetY": 0,
+        "width": 400,
+        "height": 300,
+        "opacity": 0.35,
+        "blend": "screen",
+        "layer": "behind",
+        "motion": "none",
+        "sizing": {
+          "widthPercent": 70,
+          "heightPercent": 100,
+          "fit": "stretch"
         }
       }
     ]

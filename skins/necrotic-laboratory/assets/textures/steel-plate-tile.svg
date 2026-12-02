@@ -8,7 +8,7 @@
 <rect width="256" height="256" fill="url(#b)"/>
 <rect width="256" height="256" filter="url(#brush)" opacity="0.12"/>
 <rect width="256" height="256" filter="url(#rust)" opacity="0.3"/>
-<path d="M0 0.5H256M0.5 0V256" stroke="#000" stroke-opacity="0.7" fill="none"/>
+<g fill="#6a3414"><rect x="30" y="2" width="3" height="70" fill-opacity="0.22"/><rect x="31" y="2" width="1" height="110" fill-opacity="0.2"/><rect x="170" y="2" width="4" height="48" fill-opacity="0.2"/><rect x="171.5" y="2" width="1" height="130" fill-opacity="0.2"/><rect x="236" y="246" width="2" height="-40" fill-opacity="0"/><ellipse cx="120" cy="250" rx="40" ry="6" fill-opacity="0.25"/><ellipse cx="14" cy="120" rx="5" ry="30" fill-opacity="0.15"/></g><path d="M0 0.5H256M0.5 0V256" stroke="#000" stroke-opacity="0.7" fill="none"/>
 <path d="M0 1.5H256M1.5 0V256" stroke="#8a867b" stroke-opacity="0.15" fill="none"/>
 <use href="#rv" x="10" y="10"/><use href="#rv" x="246" y="10"/><use href="#rv" x="10" y="246"/><use href="#rv" x="246" y="246"/>
 </svg>
