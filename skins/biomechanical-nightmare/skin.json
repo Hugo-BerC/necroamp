@@ -359,7 +359,6 @@
       "shadow": "none"
     },
     "bay": {
-      "color": "#0b0e0e",
       "layers": [
         {
           "asset": "panel-relief",
@@ -369,7 +368,7 @@
             "height": 128
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.88,
           "blend": "normal"
         }
       ],
@@ -393,7 +392,6 @@
       "shadow": "none"
     },
     "console": {
-      "color": "#101515",
       "layers": [
         {
           "asset": "panel-relief",
@@ -403,7 +401,7 @@
             "height": 128
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.78,
           "blend": "normal"
         }
       ],
@@ -427,7 +425,6 @@
       "shadow": "none"
     },
     "trough": {
-      "color": "#0b0e0e",
       "layers": [
         {
           "asset": "panel-relief",
@@ -437,7 +434,7 @@
             "height": 128
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.78,
           "blend": "normal"
         }
       ],
@@ -461,7 +458,6 @@
       }
     },
     "readout": {
-      "color": "#050808",
       "layers": [
         {
           "asset": "panel-relief",
@@ -471,7 +467,7 @@
             "height": 128
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.88,
           "blend": "normal"
         }
       ],
@@ -522,7 +518,6 @@
       "shadow": "none"
     },
     "playlist": {
-      "color": "#0b0e0e",
       "layers": [
         {
           "asset": "panel-relief",
@@ -532,7 +527,7 @@
             "height": 128
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.88,
           "blend": "normal"
         }
       ],
@@ -630,7 +625,6 @@
       "shadow": "none"
     },
     "status": {
-      "color": "#0b0e0e",
       "layers": [
         {
           "asset": "panel-relief",
@@ -640,7 +634,7 @@
             "height": 128
           },
           "position": "top-left",
-          "opacity": 1,
+          "opacity": 0.78,
           "blend": "normal"
         }
       ],

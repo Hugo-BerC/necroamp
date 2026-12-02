@@ -139,7 +139,7 @@ async function backgrounds() {
 
 // ---- panel relief: calm, low-contrast ribbed tile for panel interiors ----
 async function panelRelief() {
-  const q = await crop('hoseTexture', 64, 64, { sat: 0.2, bright: 0.28 });
+  const q = await crop('hoseTexture', 64, 64, { sat: 0.3, bright: 0.62 });
   const fx = await sharp(q).flop().png().toBuffer();
   const fy = await sharp(q).flip().png().toBuffer();
   const fxy = await sharp(q).flip().flop().png().toBuffer();
@@ -157,7 +157,7 @@ async function panelRelief() {
   // Flatten contrast to a few percent around a near-black base so text zones stay calm.
   await write(
     'textures/panel-relief.webp',
-    sharp(tile).greyscale().linear(0.35, 8).tint('#1c2321'),
+    sharp(tile).greyscale().linear(0.8, 4).tint('#3a4a45'),
   );
 }
 
