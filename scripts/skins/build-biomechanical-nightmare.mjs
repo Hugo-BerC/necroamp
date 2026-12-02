@@ -155,10 +155,7 @@ async function panelRelief() {
     .png()
     .toBuffer();
   // Flatten contrast to a few percent around a near-black base so text zones stay calm.
-  await write(
-    'textures/panel-relief.webp',
-    sharp(tile).greyscale().linear(0.8, 4).tint('#3a4a45'),
-  );
+  await write('textures/panel-relief.webp', sharp(tile).greyscale().linear(0.8, 4).tint('#3a4a45'));
 }
 
 // ---- nine-slice frames ---------------------------------------------------

@@ -239,7 +239,7 @@ await save(
       .resize(640, 356, { fit: 'fill', kernel: 'lanczos3' })
       .modulate({ brightness: 0.55, saturation: 0.8 }),
   ),
-);// titlebar-tile: iron rock strip 128x36.
+); // titlebar-tile: iron rock strip 128x36.
 await save(
   'backgrounds/titlebar-tile.webp',
   await png(

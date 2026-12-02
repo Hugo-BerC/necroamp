@@ -350,7 +350,16 @@ async function controls() {
       bubbles += `<circle cx="${cx}" cy="${cy}" r="${1 + (i % 3)}" fill="#e8ffb0" opacity="0.28"/>`;
     }
     const ov = `<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs><rect width="24" height="256" fill="url(#f)"/>${bubbles}`;
-    await face(rel, REGION.fluid, 24, 256, rrect(24, 256, 10), ov, { brightness: 0.95, saturation: 0.9 }, tint);
+    await face(
+      rel,
+      REGION.fluid,
+      24,
+      256,
+      rrect(24, 256, 10),
+      ov,
+      { brightness: 0.95, saturation: 0.9 },
+      tint,
+    );
   };
   await fluid('controls/fill-eq-vertical.webp');
   await fluid('controls/fill-eq-amber.webp', '#d9962a');
