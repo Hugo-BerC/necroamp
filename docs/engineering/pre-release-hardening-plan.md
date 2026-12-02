@@ -173,7 +173,7 @@ Documentation must state: a Client ID in a distributed desktop client can be ext
 | A1 | ADR 0018 (Proposed): build-time injection, Variable not Secret, release guard (I draft after A0) | necro-architect | human |
 | A2 | `electron.vite.config.ts` define plus build validation; `config.ts` reads the constant; remove the literal | desktop-engineer | security-reviewer |
 | A3 | Rewrite `config.test.ts` with fictitious values; add tests: missing, malformed, valid, packaged ignores env, no value in error messages; fast-check on validation | qa-engineer | github-engineer |
-| A4 | Release workflow: pass `vars.NECROAMP_GITHUB_CLIENT_ID` to build and harness steps; release-only fail-fast; no secrets added | release-engineer | security-reviewer |
+| A4 | Release workflow: pass `secrets.NECROAMP_GITHUB_CLIENT_ID (owner decision D1: Secret, not Variable; see ADR 0018)` to build and harness steps; release-only fail-fast; no secrets added | release-engineer | security-reviewer |
 | A5 | Template file and `github-auth-setup.md`; scrub the 8 files in 1.2 (replace with a redacted form such as `Iv23...` and a pointer to the configuration); ADR 0017 addendum; fix the stale "BUILT_IN_CLIENT_ID is empty" statements | github-engineer (docs), necro-architect (ADR addendum) | security-reviewer |
 | A6 | Exposure report in `docs/security/` (references, nature, real risk, measures, rotation need) | security-reviewer | necro-architect |
 | A7 | Independent security review of A2 to A5 | security-reviewer | none (independent) |

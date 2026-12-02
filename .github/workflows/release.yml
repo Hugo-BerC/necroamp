@@ -170,6 +170,8 @@ jobs:
       - name: Build and package (${{ matrix.arch }}, publish never)
         env:
           ARCH: ${{ matrix.arch }}
+          NECROAMP_RELEASE_BUILD: 'true'
+          NECROAMP_GITHUB_CLIENT_ID: ${{ secrets.NECROAMP_GITHUB_CLIENT_ID }}
         run: |
           if [ "$RUNNER_OS" = "macOS" ]; then
             pnpm package --mac "dmg:$ARCH"
@@ -183,6 +185,8 @@ jobs:
       - name: Build test harness (${{ matrix.arch }}, never published)
         env:
           ARCH: ${{ matrix.arch }}
+          NECROAMP_RELEASE_BUILD: 'true'
+          NECROAMP_GITHUB_CLIENT_ID: ${{ secrets.NECROAMP_GITHUB_CLIENT_ID }}
         run: pnpm package:harness "--$ARCH"
       - name: Allow user namespaces for the Chromium sandbox (Linux runner)
         if: ${{ runner.os == 'Linux' }}

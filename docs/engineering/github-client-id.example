@@ -1,0 +1,4 @@
+# Build-time configuration template. Set it in your shell environment. This file is only a template: do not put real
+# values in tracked files. Fictitious example below. The client ID is a public identifier, not a
+# secret (ADR 0018). Official release builds read it from the GitHub Actions Secret of the same name.
+NECROAMP_GITHUB_CLIENT_ID=Iv23liExampleOnly0000

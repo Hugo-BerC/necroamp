@@ -2,16 +2,18 @@
  * NecroGit configuration (ADR 0012 item 1). The GitHub App client ID is public and optional. No
  * client secret, private key or webhook secret is read or accepted anywhere.
  */
+import { CLIENT_ID_PATTERN } from './client-id-build';
+
 export const CLIENT_ID_ENV = 'NECROAMP_GITHUB_CLIENT_ID';
 
 /**
- * Public client ID of the dedicated NecroAmp GitHub App (Device Authorization Flow, read-only
- * permissions). A client ID is public by design. Never put a client secret, private key or token
- * here: none is used (ADR 0012, ADR 0017).
+ * Public client ID of the official NecroAmp GitHub App, injected at build time as
+ * `__NECROAMP_GITHUB_CLIENT_ID__` (ADR 0018). Empty when the build had no value (local and
+ * community builds: sign-in unavailable). A client ID is public by design and is still visible in
+ * the shipped binary. Never put a client secret, private key or token here: none is used (ADR 0012).
  */
-export const BUILT_IN_CLIENT_ID = 'Iv23lion6tLtCujLgv1X';
-
-const CLIENT_ID_PATTERN = /^[A-Za-z0-9._-]{8,64}$/;
+export const BUILT_IN_CLIENT_ID: string =
+  typeof __NECROAMP_GITHUB_CLIENT_ID__ === 'string' ? __NECROAMP_GITHUB_CLIENT_ID__ : '';
 
 /**
  * Environment visible to `resolveClientId` (NG-03, ADR 0017). A packaged build ignores

@@ -1,6 +1,6 @@
 # NecroGit: GitHub sign-in setup (maintainer)
 
-Sign-in is optional. Without it NecroGit browses public repositories anonymously and lists Actions runs for public repositories. The maintainer registered the dedicated NecroAmp GitHub App. Its public client ID is committed as `BUILT_IN_CLIENT_ID`. No agent registered an app, account or credential, and none is needed to build or test NecroAmp.
+Sign-in is optional. Without it NecroGit browses public repositories anonymously and lists Actions runs for public repositories. The maintainer registered the dedicated NecroAmp GitHub App. Its public client ID is not stored in the repository: it is injected at build time (ADR 0018). No agent registered an app, account or credential, and none is needed to build or test NecroAmp.
 
 Design basis: ADR 0012 (GitHub App, device flow, no client secret).
 
@@ -9,7 +9,7 @@ Design basis: ADR 0012 (GitHub App, device flow, no client secret).
 Only the public **client ID** of a GitHub App. The code accepts it from two places, in this order:
 
 1. The environment variable `NECROAMP_GITHUB_CLIENT_ID`, read in the Electron main process. **Unpackaged (development) builds only.** Packaged builds ignore it (NG-03, ADR 0017).
-2. `BUILT_IN_CLIENT_ID` in `src/main/github/config.ts`: the NecroAmp GitHub App client ID `Iv23lion6tLtCujLgv1X` (public, safe to commit).
+2. `BUILT_IN_CLIENT_ID` in `src/main/github/config.ts`: a constant that the main-process build fills from `NECROAMP_GITHUB_CLIENT_ID` through a Vite `define` (ADR 0018). It is empty when the build had no value. The renderer bundle never receives it.
 
 A valid value matches `^[A-Za-z0-9._-]{8,64}$`. Anything else is ignored. If no valid value remains, sign-in shows "not set up in this build". A client ID is public. A client secret, private key or webhook secret is never read and must never be committed.
 
@@ -33,7 +33,11 @@ $env:NECROAMP_GITHUB_CLIENT_ID = '<client id>'
 pnpm dev
 ```
 
-Release builds use `BUILT_IN_CLIENT_ID`. To test with another GitHub App, set the variable in a development run only.
+Build time: set the same variable in the shell before `pnpm build` or `pnpm package`, and the value is embedded in the main bundle. A template with a fictitious value is in `docs/engineering/github-client-id.example`. With no value, the build prints one warning (without any value) and sign-in shows "not set up in this build". A malformed value fails the build with a message that names the variable and the rule, never the value. To test with another GitHub App in a development run, set the variable at run time.
+
+Official release builds: the release workflow sets `NECROAMP_RELEASE_BUILD=true` and takes the value from the GitHub Actions **Secret** `NECROAMP_GITHUB_CLIENT_ID` (repository Settings > Secrets and variables > Actions), only in the package and harness build steps. If the secret is missing, empty or malformed the build fails before packaging. Pull request and ordinary CI builds do not need it, and it is never exposed to `pull_request_target` or fork workflows.
+
+The client ID is a **public identifier, not a secret**. Using a Secret keeps it out of the repository and the logs; it does not hide it at runtime. Anyone can read it from the shipped binary, from the device-code request, or from earlier commits. It is not rotated and history is not rewritten.
 
 ## What the user sees
 
