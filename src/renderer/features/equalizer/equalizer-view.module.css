@@ -127,3 +127,43 @@
   margin-block: var(--na-space-2);
   background: var(--na-color-border-subtle);
 }
+
+/* Biomechanical Nightmare only (art review fix pass): machined select, readable values, taller board. */
+:global([data-skin='biomechanical-nightmare']) .select {
+  height: 28px;
+  padding: 0 26px 0 10px;
+  border-color: var(--na-color-border-control);
+  border-radius: var(--na-radius-1);
+  appearance: none;
+  background-color: var(--na-color-surface-inset);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--na-color-accent) 50%),
+    linear-gradient(135deg, var(--na-color-accent) 50%, transparent 50%),
+    linear-gradient(var(--na-color-surface-raised), var(--na-color-surface-inset));
+  background-position:
+    calc(100% - 14px) 12px,
+    calc(100% - 9px) 12px,
+    0 0;
+  background-repeat: no-repeat;
+  background-size:
+    5px 5px,
+    5px 5px,
+    100% 100%;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
+  color: var(--na-color-text);
+}
+:global([data-skin='biomechanical-nightmare']) .select option {
+  background: var(--na-color-surface-inset);
+  color: var(--na-color-text);
+}
+:global([data-skin='biomechanical-nightmare']) .value,
+:global([data-skin='biomechanical-nightmare']) .scale {
+  color: var(--na-color-text);
+  font-size: var(--na-font-size-2);
+}
+:global([data-skin='biomechanical-nightmare']) .label {
+  color: var(--na-color-text);
+}
+:global([data-skin='biomechanical-nightmare']) .board {
+  max-height: 440px;
+}

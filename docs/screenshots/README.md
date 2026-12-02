@@ -24,3 +24,31 @@ Assessed by eye on the 1180x760 capture. The 880x640 and 1600x1000 captures were
 | Round pause button in eye / orifice socket | Met. The transport has a round button in a ringed socket. Its icon is a dotted grid, which is small and not clearly a pause glyph. |
 
 Other observations: the artwork slot shows the fixture's placeholder gradient (a test-data effect, not skin art). The empty lower EQ panel area is filled by the ribbed texture and looks unused.
+## Redesign 2.0 ("The Resonator")
+
+Captured from a production build with three tracks loaded and playback running. Supersedes the before/after pair above and the gap list below, which describe the 1.0 artwork. The states image shows hover on Stop and Shuffle switched on.
+
+| Size | Image |
+|---|---|
+| 880x640 | `biomech-redesign-880x640.png` |
+| 1180x760 | `biomech-redesign-1180x760.png` |
+| 1600x1000 | `biomech-redesign-1600x1000.png` |
+| 1180x760 states | `biomech-redesign-states-1180x760.png` |
+
+### Redesign 2.0 validation captures
+
+Captured by `tests/e2e/biomech-redesign-screenshots.spec.ts` (opt-in: `NECROAMP_CAPTURE_SCREENSHOTS=1 pnpm exec playwright test tests/e2e/biomech-redesign-screenshots.spec.ts`) from the production build, with three tracks loaded and playback running. The full-window captures replace the 2.0 images above. State images are 418x96 crops of the transport at 1180x760. Results are in `docs/design/biomech-redesign-validation.md`.
+
+| Capture | Image |
+|---|---|
+| 880x640 | `biomech-redesign-880x640.png` |
+| 1180x760 | `biomech-redesign-1180x760.png` |
+| 1600x1000 | `biomech-redesign-1600x1000.png` |
+| Playing (Pause shown) | `biomech-redesign-state-playing-1180x760.png` |
+| Paused (Play shown) | `biomech-redesign-state-paused-1180x760.png` |
+| Hover (Stop) | `biomech-redesign-state-hover-stop-1180x760.png` |
+| Pressed (Next) | `biomech-redesign-state-pressed-next-1180x760.png` |
+| Focus-visible (Previous) | `biomech-redesign-state-focus-visible-previous-1180x760.png` |
+| Shuffle and repeat checked | `biomech-redesign-state-shuffle-repeat-checked-1180x760.png` |
+| Disabled (no playlist: Previous, Play, Stop, Next) | `biomech-redesign-state-disabled-1180x760.png` |
+| Measured hit areas | `biomech-redesign-transport-measurements.json` |

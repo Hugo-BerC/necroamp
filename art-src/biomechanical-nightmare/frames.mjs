@@ -1,131 +1,177 @@
-import { C, GRADS, f, fx, lin, svg } from './lib.mjs';
-
-// Nine-slice frames, 256x256 px (2x art). Corners are unique, the four edge strips hold whole repeating units
-// so `border-image-repeat: round` never cuts a feature. Each side is the same horizontal band, rotated.
-
-function band(S, n, kind, o) {
-  const mid = 256 - 2 * S;
-  const u = mid / n;
-  const cy = S * (kind === 'rib' ? 0.78 : 0.5);
-  let b = `<rect x="0" y="0" width="256" height="${S}" fill="url(#gm)"/>`;
-  b += `<rect x="0" y="0" width="256" height="2" fill="#7f918b" opacity="0.5"/>`;
-  const xs = [];
-  for (let k = -1; k <= n; k++) xs.push([k, S + u * (k + 0.5)]);
-
-  if (kind === 'vertebra') {
-    const th = S * 0.46;
-    b += `<rect x="0" y="${f(cy - th / 2)}" width="256" height="${f(th)}" fill="url(#tb)"/>`;
-    for (const [, x] of xs) {
-      // tendons crossing to the next vertebra
-      const nx = x + u;
-      b += `<path d="M${f(x)} ${f(cy - th * 0.28)} Q${f(x + u / 2)} ${f(cy - th * 0.62)} ${f(nx)} ${f(cy - th * 0.28)}" fill="none" stroke="#0a1010" stroke-width="2.6"/>`;
-      b += `<path d="M${f(x)} ${f(cy - th * 0.28)} Q${f(x + u / 2)} ${f(cy - th * 0.62)} ${f(nx)} ${f(cy - th * 0.28)}" fill="none" stroke="#9fb0aa" stroke-width="1.1" opacity="0.8"/>`;
-      b += `<path d="M${f(x)} ${f(cy + th * 0.3)} Q${f(x + u / 2)} ${f(cy + th * 0.66)} ${f(nx)} ${f(cy + th * 0.3)}" fill="none" stroke="#0a1010" stroke-width="2.2"/>`;
-      b += `<path d="M${f(x)} ${f(cy + th * 0.3)} Q${f(x + u / 2)} ${f(cy + th * 0.66)} ${f(nx)} ${f(cy + th * 0.3)}" fill="none" stroke="#6c7e79" stroke-width="0.9" opacity="0.8"/>`;
-    }
-    for (const [k, x] of xs) {
-      const w = u * 0.42;
-      b += `<rect x="${f(x - w / 2)}" y="${f(S * 0.09)}" width="${f(w)}" height="${f(S * 0.82)}" rx="${f(w * 0.36)}" fill="url(#bn)" stroke="#0a1010" stroke-width="1.4"/>`;
-      b += `<path d="M${f(x - w * 0.22)} ${f(S * 0.13)} L${f(x)} 2 L${f(x + w * 0.22)} ${f(S * 0.13)}Z" fill="#c4d0cb" stroke="#0a1010" stroke-width="1"/>`;
-      b += `<ellipse cx="${f(x)}" cy="${f(S * 0.5)}" rx="${f(w * 0.16)}" ry="${f(S * 0.2)}" fill="#050909"/>`;
-      b += `<ellipse cx="${f(x - w * 0.18)}" cy="${f(S * 0.26)}" rx="${f(w * 0.1)}" ry="${f(S * 0.07)}" fill="#fff" opacity="0.55"/>`;
-      if (o.led && k % 2 === 0)
-        b += `<circle cx="${f(x)}" cy="${f(S * 0.5)}" r="2.1" fill="${C.green}" opacity="0.85"/>`;
-    }
-  } else if (kind === 'rib') {
-    // slanted ribs over a spine rod, equalizer cage
-    b += `<rect x="0" y="${f(S * 0.66)}" width="256" height="${f(S * 0.24)}" fill="url(#tb)"/>`;
-    for (const [k, x] of xs) {
-      for (const dx of [-u * 0.22, u * 0.22]) {
-        const xc = x + dx;
-        b += `<path d="M${f(xc - 5)} 0 L${f(xc + 5)} 0 L${f(xc + 9)} ${f(S * 0.74)} Q${f(xc + 2)} ${f(S * 0.88)} ${f(xc - 4)} ${f(S * 0.74)}Z" fill="url(#bn)" stroke="#0a1010" stroke-width="1.3"/>`;
-        b += `<path d="M${f(xc - 2)} 3 L${f(xc + 1)} 3 L${f(xc + 4)} ${f(S * 0.6)}" fill="none" stroke="#fff" stroke-width="1" opacity="0.5"/>`;
-      }
-      b += `<path d="M${f(x - u * 0.5)} ${f(S * 0.78)} Q${f(x)} ${f(S * 0.62)} ${f(x + u * 0.5)} ${f(S * 0.78)}" fill="none" stroke="#0a1010" stroke-width="2"/>`;
-      if (o.led && k % 2 === 0)
-        b += `<circle cx="${f(x)}" cy="${f(S * 0.78)}" r="1.9" fill="${C.green}" opacity="0.8"/>`;
-    }
-  } else if (kind === 'hose') {
-    const th = S * 0.7;
-    b += `<rect x="0" y="${f(cy - th / 2)}" width="256" height="${f(th)}" fill="url(#tbd)"/>`;
-    const step = u / 5;
-    for (let x = S - u; x < 256; x += step) {
-      b += `<rect x="${f(x)}" y="${f(cy - th / 2)}" width="${f(step * 0.34)}" height="${f(th)}" fill="#030606" opacity="0.85"/>`;
-      b += `<rect x="${f(x + step * 0.4)}" y="${f(cy - th / 2)}" width="${f(step * 0.12)}" height="${f(th)}" fill="#a6b6b0" opacity="0.4"/>`;
-    }
-    for (const [k, x] of xs) {
-      b += `<rect x="${f(x - 2.5)}" y="${f(cy - th / 2 - 1.5)}" width="5" height="${f(th + 3)}" rx="2" fill="url(#bn)" stroke="#0a1010" stroke-width="1"/>`;
-      if (o.led && k % 2 === 0)
-        b += `<circle cx="${f(x)}" cy="${f(cy)}" r="1.5" fill="${C.green}" opacity="0.8"/>`;
-    }
-  } else if (kind === 'socket') {
-    b += `<rect x="0" y="0" width="256" height="${f(S)}" fill="url(#bnv)" opacity="0.8"/>`;
-    b += `<rect x="0" y="${f(S * 0.18)}" width="256" height="${f(S * 0.34)}" fill="#111a1a" opacity="0.55"/>`;
-    for (const [k, x] of xs) {
-      b += `<path d="M${f(x - u * 0.32)} ${f(S)} L${f(x)} ${f(S * 0.46)} L${f(x + u * 0.32)} ${f(S)}Z" fill="url(#bn)" stroke="#0a1010" stroke-width="1.3"/>`;
-      b += `<ellipse cx="${f(x)}" cy="${f(S * 0.3)}" rx="${f(u * 0.2)}" ry="${f(S * 0.1)}" fill="#030606"/>`;
-      b += `<ellipse cx="${f(x - u * 0.06)}" cy="${f(S * 0.27)}" rx="${f(u * 0.06)}" ry="${f(S * 0.03)}" fill="#fff" opacity="0.5"/>`;
-      if (o.led && k % 2 === 0)
-        b += `<circle cx="${f(x)}" cy="${f(S * 0.3)}" r="1.6" fill="${C.green}" opacity="0.7"/>`;
-    }
-  }
-  // inner lip: dark depth plus a thin dim sea-green seam
-  b += `<rect x="0" y="${f(S - 7)}" width="256" height="7" fill="url(#sh)"/>`;
-  b += `<rect x="0" y="${f(S - 1.8)}" width="256" height="1.8" fill="${C.deep}" opacity="0.9"/>`;
-  return b;
+import { P, chamfer, f, grainF, lin, litEdges, svg } from './lib.mjs';
+// Nine-slice frames, 256x256 px (2x art). Tier 2 of the three-tier rule: matte machined chassis. Each role has
+// its own silhouette and depth (review fix pass): window chassis with two large cut corners, a deep lit cavity
+// for the spectrum, a flush cut-corner plate for the transport, a notched readout, thin hairlines for the lists.
+// No feature crosses an edge-strip boundary: the strips are plain gradients, so `stretch` shows no seam at any
+// size. Slice = 2 x the CSS border width.
+const N = 256;
+// Chamfer sets are [top-left, top-right, bottom-right, bottom-left].
+const WIN_C = [18, 5, 18, 5];
+const VIS_C = [12, 3, 12, 3];
+const TR_C = [16, 4, 16, 4];
+const RD_C = [10, 3, 3, 10];
+const EQ_C = [8, 2, 8, 2];
+function ringClip(S, outerC) {
+  const outer = chamfer(0, 0, N, N, outerC);
+  const inner = `M${S} ${S}H${N - S}V${N - S}H${S}Z`;
+  return `<clipPath id="ring"><path clip-rule="evenodd" d="${outer}${inner}"/></clipPath>`;
 }
-
-function corner(S, style) {
-  const c = S * 0.5;
-  let o = `<path d="M0 0 H${S} V${f(S * 0.42)} Q${f(S * 0.58)} ${f(S * 0.58)} ${f(S * 0.42)} ${S} H0Z" fill="url(#gm)"/>`;
-  o += `<path d="M2 2 H${S} V${f(S * 0.3)} Q${f(S * 0.5)} ${f(S * 0.5)} ${f(S * 0.3)} ${S} H2Z" fill="none" stroke="#0a1010" stroke-width="2"/>`;
-  // arch spurs growing out of the knuckle along both edges
-  o += `<path d="M${c} ${c} Q${f(S * 0.78)} ${f(S * 0.36)} ${S} ${f(S * 0.14)} L${S} ${f(S * 0.46)} Q${f(S * 0.74)} ${f(S * 0.6)} ${c} ${f(c + S * 0.1)}Z" fill="url(#bnv)" stroke="#0a1010" stroke-width="1.5"/>`;
-  o += `<path d="M${c} ${c} Q${f(S * 0.36)} ${f(S * 0.78)} ${f(S * 0.14)} ${S} L${f(S * 0.46)} ${S} Q${f(S * 0.6)} ${f(S * 0.74)} ${f(c + S * 0.1)} ${c}Z" fill="url(#bn)" stroke="#0a1010" stroke-width="1.5"/>`;
-  o += `<circle cx="${c}" cy="${c}" r="${f(S * 0.43)}" fill="url(#ball)" stroke="#050909" stroke-width="2"/>`;
-  o += `<circle cx="${c}" cy="${c}" r="${f(S * 0.32)}" fill="none" stroke="#0d1414" stroke-width="1.6" opacity="0.8"/>`;
-  o += `<circle cx="${c}" cy="${c}" r="${f(S * 0.2)}" fill="url(#well)" stroke="#0a1010" stroke-width="1.4"/>`;
-  if (style === 'eye') {
-    o += `<circle cx="${c}" cy="${c}" r="${f(S * 0.12)}" fill="url(#lit)" opacity="0.8"/>`;
-    o += `<ellipse cx="${f(c - S * 0.04)}" cy="${f(c - S * 0.05)}" rx="${f(S * 0.035)}" ry="${f(S * 0.025)}" fill="#fff" opacity="0.8"/>`;
-  } else {
-    o += `<circle cx="${c}" cy="${c}" r="${f(S * 0.07)}" fill="${C.green}" opacity="0.55"/>`;
-    o += `<ellipse cx="${f(c - S * 0.14)}" cy="${f(c - S * 0.18)}" rx="${f(S * 0.1)}" ry="${f(S * 0.06)}" fill="#fff" opacity="0.55" transform="rotate(-35 ${f(c - S * 0.14)} ${f(c - S * 0.18)})"/>`;
-  }
-  return o;
-}
-
-export function frameSvg({ S, n, kind, cornerStyle = 'knuckle', led = true, seed = 3 }) {
-  const trap = `M0 0 H256 L${256 - S} ${S} H${S}Z`;
-  const bandMarkup = band(S, n, kind, { led });
-  const sides = [0, 90, 180, 270]
-    .map(
-      (r, i) =>
-        `<clipPath id="c${i}"><path d="${trap}" transform="rotate(${r} 128 128)"/></clipPath><g clip-path="url(#c${i})"><g transform="rotate(${r} 128 128)">${bandMarkup}</g></g>`,
-    )
-    .join('');
-  const cm = corner(S, cornerStyle);
-  const corners = `<g>${cm}</g><g transform="translate(256 0) scale(-1 1)">${cm}</g><g transform="translate(0 256) scale(1 -1)">${cm}</g><g transform="translate(256 256) scale(-1 -1)">${cm}</g>`;
-  return svg(
-    256,
-    256,
-    `<g filter="url(#fx)">${sides}${corners}</g>`,
-    GRADS.join('') + fx('fx', { blur: 1.4, scale: 3.4, grain: 0.2, seed, freq: 0.7 }),
+// A pair of stroked edge runs (lit top-left, shaded bottom-right) at a given inset from the outside.
+function edge(inset, c, lightColor, shadeColor, width = 1.6, op = 1) {
+  const cc = Array.isArray(c) ? c.map((v) => Math.max(0, v - inset)) : Math.max(0, c - inset);
+  const e = litEdges(inset, inset, N - 2 * inset, N - 2 * inset, cc);
+  return (
+    `<path d="${e.light}" fill="none" stroke="${lightColor}" stroke-width="${width}" opacity="${op}"/>` +
+    `<path d="${e.shade}" fill="none" stroke="${shadeColor}" stroke-width="${width}" opacity="${op}"/>`
   );
 }
-
-export const FRAMES = {
-  'frame-window': { S: 48, n: 4, kind: 'vertebra', cornerStyle: 'knuckle', seed: 3 },
-  'frame-playlist': { S: 40, n: 4, kind: 'vertebra', cornerStyle: 'knuckle', led: false, seed: 5 },
-  'frame-equalizer': { S: 40, n: 8, kind: 'rib', cornerStyle: 'knuckle', seed: 7 },
-  'frame-visualizer': { S: 40, n: 4, kind: 'hose', cornerStyle: 'eye', seed: 9 },
-  'frame-artwork': { S: 48, n: 5, kind: 'socket', cornerStyle: 'eye', seed: 13 },
-  'frame-transport': { S: 32, n: 4, kind: 'hose', cornerStyle: 'knuckle', led: false, seed: 17 },
-};
-
-export function renderFrames() {
-  const out = {};
-  for (const [id, p] of Object.entries(FRAMES)) out[id] = frameSvg(p);
-  return out;
+function wrap(S, outerC, body, defs = '') {
+  return svg(N, N, `<g clip-path="url(#ring)">${body}</g>`, ringClip(S, outerC) + defs);
 }
-void lin;
+// Outer chassis rim, 10 CSS px. Dark titanium slab edge, two large cut corners, two fasteners on the uncut corners.
+function windowFrame() {
+  const S = 20;
+  const defs =
+    lin(
+      'rim',
+      [
+        [0, '#2e3838'],
+        [0.35, '#1a2121'],
+        [1, '#0a0d0d'],
+      ],
+      0,
+      0,
+      1,
+      1,
+    ) + grainF('grain', 61, 0.05);
+  let b = `<g filter="url(#grain)"><rect width="${N}" height="${N}" fill="url(#rim)"/></g>`;
+  b += edge(0.8, WIN_C, '#000', '#000', 1.8);
+  b += edge(2.6, WIN_C, P.edge, '#050707', 1.6, 0.95);
+  b += edge(S - 7, [6, 3, 6, 3], '#050707', '#050707', 2.4);
+  b += edge(S - 4.2, [4, 2, 4, 2], '#000', P.titanium, 1.6, 0.9);
+  for (const [cx, cy] of [
+    [N - 10, 10],
+    [10, N - 10],
+  ]) {
+    b += `<circle cx="${cx}" cy="${cy}" r="4.4" fill="#06090a" stroke="${P.edge}" stroke-width="1.1"/>`;
+    b += `<circle cx="${cx}" cy="${cy}" r="2.6" fill="#161b1b"/>`;
+    b += `<path d="M${cx - 2} ${cy + 0.6}L${cx + 2} ${cy - 0.6}" stroke="#050707" stroke-width="1.2"/>`;
+  }
+  return wrap(S, WIN_C, b, defs);
+}
+// Instrument cavity around the spectrum glass, 6 CSS px. Two dark steps down to the glass, then a lit emerald
+// lip on all four inner edges, brightest along the bottom.
+function visualizerFrame() {
+  const S = 12;
+  const defs =
+    lin('rim', [
+      [0, '#222a2a'],
+      [1, '#0c0f0f'],
+    ]) +
+    lin(
+      'lamp',
+      [
+        [0, P.emDeep],
+        [0.5, P.em],
+        [1, P.emDeep],
+      ],
+      0,
+      0,
+      1,
+      0,
+    ) +
+    grainF('grain', 63, 0.05);
+  let b = `<g filter="url(#grain)"><rect width="${N}" height="${N}" fill="url(#rim)"/></g>`;
+  b += edge(0.8, VIS_C, '#000', '#000', 1.6);
+  b += edge(2.2, VIS_C, P.edge, '#050707', 1.4, 0.9);
+  b += `<path d="M${S - 3} ${S - 3}H${N - S + 3}V${N - S + 3}H${S - 3}Z" fill="none" stroke="#000" stroke-width="3"/>`;
+  b += `<path d="M${S - 5.4} ${S - 5.4}H${N - S + 5.4}V${N - S + 5.4}H${S - 5.4}Z" fill="none" stroke="#070a0a" stroke-width="1.6"/>`;
+  b += `<path d="M${S - 1.2} ${S - 1.2}H${N - S + 1.2}V${N - S + 1.2}H${S - 1.2}Z" fill="none" stroke="${P.emDeep}" stroke-width="1.6" opacity="0.85"/>`;
+  b += `<rect x="${S + 8}" y="${N - S + 0.6}" width="${N - 2 * S - 16}" height="2.2" fill="url(#lamp)"/>`;
+  return wrap(S, VIS_C, b, defs);
+}
+// Track-info readout bezel, 5 CSS px. Notched at the top left and bottom right, titanium lip only.
+function readoutFrame() {
+  const S = 10;
+  const defs =
+    lin('rim', [
+      [0, '#1f2727'],
+      [1, '#0b0e0e'],
+    ]) + grainF('grain', 65, 0.045);
+  let b = `<g filter="url(#grain)"><rect width="${N}" height="${N}" fill="url(#rim)"/></g>`;
+  b += edge(0.8, RD_C, '#000', '#000', 1.6);
+  b += edge(2.2, RD_C, P.edge, '#050707', 1.4, 0.8);
+  b += edge(S - 2.6, 0, '#000', '#1a2121', 1.4);
+  return wrap(S, RD_C, b, defs);
+}
+// Equalizer bay, 4 CSS px. A thin line with small notched corners, so the faders are the focus.
+function equalizerFrame() {
+  const S = 8;
+  const defs = lin('rim', [
+    [0, '#181e1e'],
+    [1, '#0a0d0d'],
+  ]);
+  let b = `<rect width="${N}" height="${N}" fill="url(#rim)"/>`;
+  b += edge(0.7, EQ_C, '#000', '#000', 1.4);
+  b += edge(1.9, EQ_C, '#3a4545', '#1b2222', 1.2, 0.9);
+  return wrap(S, EQ_C, b, defs);
+}
+// Playlist, 4 CSS px. A hairline only, no bevel, no ornament.
+function playlistFrame() {
+  const S = 8;
+  const defs = lin('rim', [
+    [0, '#141919'],
+    [1, '#090b0b'],
+  ]);
+  let b = `<rect width="${N}" height="${N}" fill="url(#rim)"/>`;
+  b += edge(0.7, 2, '#000', '#000', 1.4);
+  b += edge(1.9, 2, '#2f3939', '#2f3939', 1.1, 0.8);
+  return wrap(S, 2, b, defs);
+}
+// Console plate, 8 CSS px. Flush with the chassis, cut at the top left and bottom right, one lip.
+function transportFrame() {
+  const S = 16;
+  const defs =
+    lin(
+      'rim',
+      [
+        [0, '#2a3333'],
+        [0.4, '#181e1e'],
+        [1, '#0b0e0e'],
+      ],
+      0,
+      0,
+      1,
+      1,
+    ) + grainF('grain', 67, 0.05);
+  let b = `<g filter="url(#grain)"><rect width="${N}" height="${N}" fill="url(#rim)"/></g>`;
+  b += edge(0.8, TR_C, '#000', '#000', 1.6);
+  b += edge(2.4, TR_C, P.edge, '#050707', 1.6, 0.95);
+  b += edge(S - 3, 0, '#000', '#1d2525', 1.4);
+  return wrap(S, TR_C, b, defs);
+}
+// Artwork mat, 6 CSS px. Flush, dark and quiet so the album art is the focus.
+function artworkFrame() {
+  const S = 12;
+  const defs = lin('rim', [
+    [0, '#1b2222'],
+    [1, '#080a0a'],
+  ]);
+  let b = `<rect width="${N}" height="${N}" fill="url(#rim)"/>`;
+  b += edge(0.8, 8, '#000', '#000', 1.6);
+  b += edge(2.2, 8, P.edge, '#050707', 1.4, 0.8);
+  b += `<path d="M${S - 4} ${S - 4}H${N - S + 4}V${N - S + 4}H${S - 4}Z" fill="none" stroke="#020404" stroke-width="4"/>`;
+  return wrap(S, 8, b, defs);
+}
+export function renderFrames() {
+  void f;
+  return {
+    'frame-window': windowFrame(),
+    'frame-visualizer': visualizerFrame(),
+    'frame-readout': readoutFrame(),
+    'frame-equalizer': equalizerFrame(),
+    'frame-playlist': playlistFrame(),
+    'frame-transport': transportFrame(),
+    'frame-artwork': artworkFrame(),
+  };
+}

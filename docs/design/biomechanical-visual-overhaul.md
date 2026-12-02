@@ -1,3 +1,5 @@
+> **Superseded.** This document describes the 1.0 artwork (tube frames, skull ornaments, eye-socket play key, tiled materials). All of that was removed in the 2.0 redesign. Current direction: docs/design/biomech-redesign-proposal.md. Current asset list: docs/design/biomechanical-artwork-contract.md.
+
 # Biomechanical Nightmare: visual overhaul (Phase 1 review and proposal)
 
 Sources: `biomechanical-artwork-contract.{md,json}`, `skin-manifest.md`, `skins/biomechanical-nightmare` (`skin.json` 30 KB plus 50 SVG assets, about 140 KB in total).

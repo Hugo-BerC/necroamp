@@ -151,3 +151,13 @@
     overflow: hidden;
   }
 }
+
+/* Biomechanical Nightmare only: artist brighter and accent-colored, album smaller and dimmer. */
+:global([data-skin='biomechanical-nightmare']) .info [data-part='now-playing-artist'] {
+  color: var(--na-color-accent);
+  font-size: calc(var(--na-display-size, 14px) * 0.8);
+}
+:global([data-skin='biomechanical-nightmare']) .info [data-part='now-playing-album'] {
+  color: var(--na-color-text-muted);
+  font-size: calc(var(--na-display-size, 14px) * 0.68);
+}

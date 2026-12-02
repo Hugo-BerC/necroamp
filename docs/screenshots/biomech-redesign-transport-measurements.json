@@ -1,0 +1,92 @@
+{
+  "880x640": {
+    "transport-previous": {
+      "width": 44,
+      "height": 44
+    },
+    "transport-pause": {
+      "width": 80,
+      "height": 80
+    },
+    "transport-stop": {
+      "width": 44,
+      "height": 44
+    },
+    "transport-next": {
+      "width": 44,
+      "height": 44
+    },
+    "open-file": {
+      "width": 40,
+      "height": 40
+    },
+    "playlist-shuffle": {
+      "width": 40,
+      "height": 40
+    },
+    "playlist-repeat": {
+      "width": 40,
+      "height": 40
+    }
+  },
+  "1180x760": {
+    "transport-previous": {
+      "width": 44,
+      "height": 44
+    },
+    "transport-pause": {
+      "width": 80,
+      "height": 80
+    },
+    "transport-stop": {
+      "width": 44,
+      "height": 44
+    },
+    "transport-next": {
+      "width": 44,
+      "height": 44
+    },
+    "open-file": {
+      "width": 40,
+      "height": 40
+    },
+    "playlist-shuffle": {
+      "width": 40,
+      "height": 40
+    },
+    "playlist-repeat": {
+      "width": 40,
+      "height": 40
+    }
+  },
+  "1600x1000": {
+    "transport-previous": {
+      "width": 44,
+      "height": 44
+    },
+    "transport-pause": {
+      "width": 80,
+      "height": 80
+    },
+    "transport-stop": {
+      "width": 44,
+      "height": 44
+    },
+    "transport-next": {
+      "width": 44,
+      "height": 44
+    },
+    "open-file": {
+      "width": 40,
+      "height": 40
+    },
+    "playlist-shuffle": {
+      "width": 40,
+      "height": 40
+    },
+    "playlist-repeat": {
+      "width": 40,
+      "height": 40
+    }
+  }
+}

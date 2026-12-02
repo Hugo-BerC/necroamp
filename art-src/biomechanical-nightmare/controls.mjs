@@ -1,277 +1,246 @@
-import { C, GRADS, blurF, f, fx, lin, rad, svg } from './lib.mjs';
+import { P, blurF, chamfer, f, grainF, lin, litEdges, svg } from './lib.mjs';
 
-const FX = (seed) => fx('fx', { blur: 1.3, scale: 3, grain: 0.16, seed, freq: 0.9 });
+// Machined keys, thumbs, switches, rails and fills. Tier 1 of the three-tier rule: crisp, flat-lit,
+// high contrast, no organic form. All emerald light in the skin lives on these parts.
+// Glyphs are NOT baked in. The SVG icons under assets/icons sit on top of the faces.
 
-// Round socket (transport button), 64x64. state: normal hover pressed disabled
-function socket(state) {
-  const lit = state === 'hover';
-  const dim = state === 'disabled';
-  const dy = state === 'pressed' ? 1.5 : 0;
-  let b = '';
-  if (lit) b += `<circle cx="32" cy="32" r="31" fill="url(#ember)"/>`;
-  b += `<g filter="url(#fx)" opacity="${dim ? 0.45 : 1}">`;
-  b += `<circle cx="32" cy="32" r="28.5" fill="url(#ball)" stroke="#050909" stroke-width="2"/>`;
-  for (let i = 0; i < 10; i++) {
-    const a = (i / 10) * Math.PI * 2;
-    b += `<path d="M${f(32 + Math.cos(a - 0.12) * 27)} ${f(32 + Math.sin(a - 0.12) * 27)} L${f(32 + Math.cos(a) * 30.5)} ${f(32 + Math.sin(a) * 30.5)} L${f(32 + Math.cos(a + 0.12) * 27)} ${f(32 + Math.sin(a + 0.12) * 27)}Z" fill="#aab9b3" stroke="#0a1010" stroke-width="0.8"/>`;
-  }
-  b += `<circle cx="32" cy="${32 + dy}" r="21" fill="#050909"/>`;
-  b += `<circle cx="32" cy="${32 + dy}" r="19" fill="url(#well)"/>`;
-  b += `<circle cx="32" cy="${32 + dy}" r="19" fill="none" stroke="${lit ? C.glow : state === 'pressed' ? '#0b2a22' : '#1c4a3e'}" stroke-width="${lit ? 2 : 1.4}"/>`;
-  if (state === 'pressed') b += `<circle cx="32" cy="32" r="28" fill="#000" opacity="0.28"/>`;
-  b += `<ellipse cx="22" cy="17" rx="8" ry="3" fill="#fff" opacity="${state === 'pressed' ? 0.2 : 0.6}" transform="rotate(-32 22 17)"/>`;
-  b += `</g>`;
-  return svg(64, 64, b, GRADS.join('') + FX(21));
-}
+const GRAD = (id, top, bottom) =>
+  lin(id, [
+    [0, top],
+    [1, bottom],
+  ]);
 
-// Square toggle plate, 64x64. state: normal hover pressed checked disabled
-function toggle(state) {
-  const on = state === 'checked';
-  const dim = state === 'disabled';
-  let b = '';
-  if (on || state === 'hover')
-    b += `<rect x="2" y="2" width="60" height="60" rx="20" fill="url(#ember)" opacity="${on ? 1 : 0.6}"/>`;
-  b += `<g filter="url(#fx)" opacity="${dim ? 0.45 : 1}">`;
-  b += `<rect x="5" y="5" width="54" height="54" rx="15" fill="url(#bnv)" stroke="#050909" stroke-width="2"/>`;
-  b += `<path d="M9 16 Q9 9 16 9 H48" fill="none" stroke="#fff" stroke-width="1.6" opacity="0.5"/>`;
-  b += `<rect x="13" y="13" width="38" height="38" rx="10" fill="#060c0c" stroke="${on ? C.glow : '#1c4a3e'}" stroke-width="${on ? 2.4 : 1.5}"/>`;
-  b += `<rect x="15" y="15" width="34" height="34" rx="9" fill="${on ? '#0f3a2e' : state === 'pressed' ? '#030606' : '#0a1414'}"/>`;
-  if (on)
-    b += `<rect x="15" y="15" width="34" height="34" rx="9" fill="url(#ember)" opacity="0.7"/>`;
-  b += `<circle cx="9" cy="9" r="2" fill="#0a1010"/><circle cx="55" cy="55" r="2" fill="#0a1010"/><circle cx="55" cy="9" r="2" fill="#0a1010"/><circle cx="9" cy="55" r="2" fill="#0a1010"/>`;
-  if (state === 'pressed')
-    b += `<rect x="5" y="5" width="54" height="54" rx="15" fill="#000" opacity="0.3"/>`;
-  b += `</g>`;
-  return svg(64, 64, b, GRADS.join('') + FX(23));
-}
-
-// Eye in an orifice socket for play and pause, 112x112. state: normal hover pressed playing disabled
-function eye(state) {
-  const open = state === 'playing' || state === 'hover';
-  const dim = state === 'disabled';
+/**
+ * One physical key set into a collar. W and H are pixels at 2x. The box keeps a 4 px transparent margin
+ * so the focus ring and the baked light never clip.
+ * state: normal hover pressed disabled checked playing
+ */
+function key({ W, H, c, state, slit = 0.34, seed, ring = 0 }) {
+  const m = 4;
+  const lit = state === 'checked' || state === 'playing';
+  const hover = state === 'hover';
   const pressed = state === 'pressed';
-  const dy = pressed ? 2.5 : 0;
+  const dim = state === 'disabled';
+  const dy = pressed ? 2 : state === 'playing' ? 1 : 0;
+  const x = m;
+  const y = m;
+  const w = W - 2 * m;
+  const h = H - 2 * m;
+  const collar = Math.max(4, Math.round(W / 22));
+  const topC = dim ? '#171c1c' : pressed ? '#141919' : hover ? '#2d3636' : '#262e2e';
+  const botC = dim ? '#101414' : pressed ? '#0e1212' : hover ? '#1a2020' : '#151a1a';
+  const planeTop = dim ? '#151a1a' : pressed ? '#101515' : hover ? '#283030' : '#20282a';
+  const planeBot = dim ? '#101414' : pressed ? '#0d1111' : hover ? '#1b2222' : '#181e1e';
+  const defs =
+    GRAD('body', topC, botC) +
+    GRAD('plane', planeTop, planeBot) +
+    blurF('glow', 2.4) +
+    blurF('soft', 1.6) +
+    grainF('grain', seed, dim ? 0.03 : 0.065);
   let b = '';
-  if (open)
-    b += `<circle cx="56" cy="56" r="55" fill="url(#ember)" opacity="${state === 'playing' ? 1 : 0.75}"/>`;
-  b += `<g filter="url(#fx)" opacity="${dim ? 0.45 : 1}">`;
-  // outer fleshy bone ring with 14 spurs
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2 + 0.1;
-    const l = i % 2 === 0 ? 55 : 51;
-    b += `<path d="M${f(56 + Math.cos(a - 0.15) * 46)} ${f(56 + Math.sin(a - 0.15) * 46)} L${f(56 + Math.cos(a) * l)} ${f(56 + Math.sin(a) * l)} L${f(56 + Math.cos(a + 0.15) * 46)} ${f(56 + Math.sin(a + 0.15) * 46)}Z" fill="#9aaba5" stroke="#070c0c" stroke-width="1.2"/>`;
+  // Baked, localised light. Only lit or hovered keys emit it.
+  if (lit || hover) {
+    const col = lit ? P.em : P.emDeep;
+    b += `<path d="${chamfer(x - 0.5, y - 0.5, w + 1, h + 1, c)}" fill="none" stroke="${col}" stroke-width="${ring > 0 ? (lit ? ring : ring * 0.7) : lit ? 3 : 2}" opacity="${lit ? 0.7 : 0.5}" filter="url(#glow)"/>`;
   }
-  b += `<circle cx="56" cy="56" r="47" fill="url(#ball)" stroke="#050909" stroke-width="2.4"/>`;
-  b += `<circle cx="56" cy="56" r="40" fill="#08100f" stroke="#2a3a37" stroke-width="2"/>`;
-  b += `<circle cx="56" cy="${56 + dy}" r="36" fill="url(#well)"/>`;
-  // iris
-  const iris = open ? 'url(#lit)' : dim ? '#0b1514' : pressed ? '#0a2a22' : '#124337';
-  b += `<circle cx="56" cy="${56 + dy}" r="28" fill="${iris}"/>`;
-  b += `<circle cx="56" cy="${56 + dy}" r="28" fill="none" stroke="${open ? C.pale : '#2c7a63'}" stroke-width="1.6" opacity="${open ? 0.9 : 0.6}"/>`;
-  for (let i = 0; i < 24; i++) {
-    const a = (i / 24) * Math.PI * 2;
-    b += `<path d="M${f(56 + Math.cos(a) * 17)} ${f(56 + dy + Math.sin(a) * 17)} L${f(56 + Math.cos(a) * 27)} ${f(56 + dy + Math.sin(a) * 27)}" stroke="#031210" stroke-width="1" opacity="${open ? 0.35 : 0.5}"/>`;
-  }
-  // pupil, dark so the play and pause glyph stays readable
-  b += `<circle cx="56" cy="${56 + dy}" r="17" fill="#010404"/>`;
-  b += `<circle cx="56" cy="${56 + dy}" r="17" fill="none" stroke="#000" stroke-width="2"/>`;
-  // upper lid: heavy when idle, retracted when open
-  if (!open) {
-    b += `<path d="M24 ${50 + dy} Q56 ${14 + dy} 88 ${50 + dy} Q56 ${30 + dy} 24 ${50 + dy}Z" fill="#1b2627" stroke="#050909" stroke-width="1.6"/>`;
-    b += `<path d="M28 ${47 + dy} Q56 ${22 + dy} 84 ${47 + dy}" fill="none" stroke="#9fb0aa" stroke-width="1.4" opacity="0.6"/>`;
-  }
-  if (pressed) b += `<circle cx="56" cy="56" r="46" fill="#000" opacity="0.3"/>`;
-  b += `<ellipse cx="38" cy="30" rx="14" ry="4.6" fill="#fff" opacity="${pressed ? 0.25 : 0.7}" transform="rotate(-34 38 30)"/>`;
-  b += `<ellipse cx="73" cy="76" rx="6" ry="2.2" fill="#fff" opacity="0.3" transform="rotate(-34 73 76)"/>`;
+  // Collar: the recess the key sits in. Dark on the lit side, a thin titanium lip on the far side.
+  b += `<path d="${chamfer(x, y, w, h, c)}" fill="#050707"/>`;
+  const outer = litEdges(x + 0.8, y + 0.8, w - 1.6, h - 1.6, c);
+  b += `<path d="${outer.shade}" fill="none" stroke="${dim ? '#1a2020' : P.titanium}" stroke-width="1.6" opacity="0.9"/>`;
+  b += `<path d="${outer.light}" fill="none" stroke="#000" stroke-width="1.6" opacity="0.9"/>`;
+  // Key body.
+  const bx = x + collar;
+  const by = y + collar + dy;
+  const bw = w - 2 * collar;
+  const bh = h - 2 * collar - (pressed ? 0 : 0);
+  b += `<g filter="url(#grain)">`;
+  b += `<path d="${chamfer(bx, by, bw, bh, Math.max(3, c - collar + 1))}" fill="url(#body)"/>`;
   b += `</g>`;
-  return svg(112, 112, b, GRADS.join('') + FX(25));
+  const e = litEdges(bx + 0.8, by + 0.8, bw - 1.6, bh - 1.6, Math.max(3, c - collar + 1));
+  b += `<path d="${e.light}" fill="none" stroke="${dim ? '#2a3232' : pressed ? '#2a3434' : P.edge}" stroke-width="1.8" opacity="${dim ? 0.5 : 0.95}"/>`;
+  b += `<path d="${e.shade}" fill="none" stroke="#050707" stroke-width="1.8" opacity="0.95"/>`;
+  // Face plane, one step in. Defines the cap without a gradient across the whole face.
+  const pi = Math.round(W / 14);
+  b += `<path d="${chamfer(bx + pi, by + pi, bw - 2 * pi, bh - 2 * pi, Math.max(2, c - collar - pi + 3))}" fill="url(#plane)" stroke="#0a0d0d" stroke-width="1.2"/>`;
+  if (!pressed && !dim)
+    b += `<path d="M${f(bx + pi + 2)} ${f(by + pi + 0.9)}H${f(bx + bw - pi - 4)}" stroke="#ffffff" stroke-width="1" opacity="${hover ? 0.2 : 0.12}"/>`;
+  // LED slit under the glyph. Dim when idle, emerald when checked or playing.
+  const sw = (bw - 2 * pi) * (state === 'playing' ? slit * 1.5 : slit);
+  const sx = bx + (bw - sw) / 2;
+  const sy = by + bh - pi - 7;
+  if (lit) {
+    b += `<rect x="${f(sx)}" y="${f(sy)}" width="${f(sw)}" height="3.4" rx="1.7" fill="${P.em}" opacity="0.8" filter="url(#glow)"/>`;
+    b += `<rect x="${f(sx)}" y="${f(sy)}" width="${f(sw)}" height="3.4" rx="1.7" fill="${P.emPale}"/>`;
+  } else {
+    const col = hover ? P.emDeep : dim ? '#0b1210' : '#0d1c17';
+    b += `<rect x="${f(sx)}" y="${f(sy)}" width="${f(sw)}" height="3.4" rx="1.7" fill="${col}" stroke="#050808" stroke-width="0.8"/>`;
+  }
+  if (pressed) {
+    b += `<path d="${chamfer(bx, by, bw, bh, Math.max(3, c - collar + 1))}" fill="#000" opacity="0.22"/>`;
+  }
+  return svg(W, H, b, defs);
 }
 
-// Latch switch 96x48
+// Window control key, 28x22 CSS at 2x with 3 CSS px chamfer. state: normal hover pressed
+function winKey(state) {
+  const W = 68;
+  const H = 52;
+  const hover = state === 'hover';
+  const pressed = state === 'pressed';
+  const defs =
+    GRAD(
+      'body',
+      pressed ? '#101515' : hover ? '#2c3535' : '#222a2a',
+      pressed ? '#0d1111' : '#161b1b',
+    ) + blurF('glow', 1.8);
+  let b = '';
+  if (hover)
+    b += `<path d="${chamfer(2.5, 2.5, W - 5, H - 5, 6)}" fill="none" stroke="${P.em}" stroke-width="2" opacity="0.5" filter="url(#glow)"/>`;
+  b += `<path d="${chamfer(3, 3, W - 6, H - 6, 6)}" fill="url(#body)" stroke="#050707" stroke-width="1.4"/>`;
+  const e = litEdges(4, 4, W - 8, H - 8, 5);
+  b += `<path d="${e.light}" fill="none" stroke="${pressed ? '#2a3434' : P.edge}" stroke-width="1.6" opacity="0.9"/>`;
+  if (hover)
+    b += `<path d="M10 ${H - 5}H${W - 10}" stroke="${P.em}" stroke-width="2.2" opacity="0.9"/>`;
+  return svg(W, H, b, defs);
+}
+
+// Latch switch 96x48 (48x24 CSS). A recessed slot with a machined slider cap and a status LED.
 function sw(on) {
-  let b = on
-    ? `<rect x="2" y="2" width="92" height="44" rx="22" fill="url(#ember)" opacity="0.8"/>`
-    : '';
-  b += `<g filter="url(#fx)">`;
-  b += `<rect x="6" y="8" width="84" height="32" rx="16" fill="url(#bnv)" stroke="#050909" stroke-width="2"/>`;
-  b += `<rect x="11" y="13" width="74" height="22" rx="11" fill="${on ? '#0e3b2f' : '#050a0a'}" stroke="${on ? C.glow : '#1c4a3e'}" stroke-width="1.6"/>`;
-  const cx = on ? 70 : 26;
-  b += `<circle cx="${cx}" cy="24" r="11" fill="url(#ball)" stroke="#050909" stroke-width="1.6"/>`;
-  b += `<circle cx="${cx}" cy="24" r="4.6" fill="${on ? 'url(#lit)' : '#0d1717'}"/>`;
-  b += `<ellipse cx="${cx - 3}" cy="19" rx="4" ry="1.6" fill="#fff" opacity="0.7"/>`;
-  b += `</g>`;
-  return svg(96, 48, b, GRADS.join('') + FX(27));
+  const defs =
+    GRAD('cap', '#2b3434', '#171d1d') + blurF('glow', 2.2) + GRAD('slot', '#050707', '#0d1111');
+  let b = '';
+  if (on)
+    b += `<rect x="9" y="11" width="78" height="26" rx="6" fill="none" stroke="${P.em}" stroke-width="2" opacity="0.45" filter="url(#glow)"/>`;
+  b += `<path d="${chamfer(6, 8, 84, 32, 8)}" fill="url(#slot)" stroke="#000" stroke-width="1.4"/>`;
+  b += `<path d="M9 38H${81 + 6}" stroke="${P.titanium}" stroke-width="1.4" opacity="0.8"/>`;
+  // lit travel
+  if (on)
+    b += `<rect x="12" y="20" width="72" height="8" rx="2" fill="${P.emDeep}" opacity="0.8"/>`;
+  else b += `<rect x="12" y="20" width="72" height="8" rx="2" fill="#0a0e0e"/>`;
+  const cx = on ? 54 : 12;
+  b += `<path d="${chamfer(cx, 11, 30, 26, 5)}" fill="url(#cap)" stroke="#050707" stroke-width="1.4"/>`;
+  const e = litEdges(cx + 1, 12, 28, 24, 4);
+  b += `<path d="${e.light}" fill="none" stroke="${P.edge}" stroke-width="1.5" opacity="0.9"/>`;
+  b += `<rect x="${cx + 12}" y="16" width="6" height="16" rx="1.5" fill="${on ? P.em : '#0d1a16'}" stroke="#050808" stroke-width="0.8"/>`;
+  if (on)
+    b += `<rect x="${cx + 13.5}" y="16" width="3" height="16" fill="${P.emPale}" opacity="0.9"/>`;
+  return svg(96, 48, b, defs);
 }
 
-// Thumbs
-function bulb(seed, collar) {
-  let b = `<circle cx="24" cy="24" r="22" fill="url(#ember)" opacity="0.7"/><g filter="url(#fx)">`;
-  b += `<circle cx="24" cy="24" r="16" fill="url(#ball)" stroke="#050909" stroke-width="1.8"/>`;
-  if (collar)
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2;
-      b += `<path d="M${f(24 + Math.cos(a - 0.2) * 15)} ${f(24 + Math.sin(a - 0.2) * 15)} L${f(24 + Math.cos(a) * 19.5)} ${f(24 + Math.sin(a) * 19.5)} L${f(24 + Math.cos(a + 0.2) * 15)} ${f(24 + Math.sin(a + 0.2) * 15)}Z" fill="#a8b8b2" stroke="#0a1010" stroke-width="0.9"/>`;
-    }
-  b += `<circle cx="24" cy="24" r="10" fill="url(#lit)" stroke="#06100d" stroke-width="1.4"/>`;
-  b += `<ellipse cx="20" cy="19" rx="4.4" ry="2.2" fill="#fff" opacity="0.85" transform="rotate(-30 20 19)"/>`;
-  b += `</g>`;
-  return svg(48, 48, b, GRADS.join('') + FX(seed));
-}
-function vertebra() {
-  let b = `<ellipse cx="34" cy="16" rx="32" ry="14" fill="url(#ember)" opacity="0.5"/><g filter="url(#fx)">`;
-  b += `<path d="M5 8 Q5 3 11 3 H57 Q63 3 63 8 V24 Q63 29 57 29 H11 Q5 29 5 24Z" fill="url(#bnv)" stroke="#050909" stroke-width="1.8"/>`;
-  b += `<path d="M20 3 L26 -1 L42 -1 L48 3Z" fill="#c4d0cb" stroke="#0a1010" stroke-width="1"/>`;
-  b += `<rect x="16" y="10" width="36" height="12" rx="6" fill="#050a0a" stroke="#1c4a3e" stroke-width="1.2"/>`;
-  b += `<rect x="20" y="13" width="28" height="6" rx="3" fill="url(#lit)"/>`;
-  b += `<ellipse cx="14" cy="9" rx="5" ry="1.8" fill="#fff" opacity="0.7"/>`;
-  b += `</g>`;
-  return svg(68, 32, b, GRADS.join('') + FX(29));
-}
-function gem() {
-  let b = `<circle cx="24" cy="24" r="22" fill="url(#ember)" opacity="0.65"/><g filter="url(#fx)">`;
-  b += `<path d="M24 2 L46 24 L24 46 L2 24Z" fill="url(#bnv)" stroke="#050909" stroke-width="1.8"/>`;
-  b += `<path d="M24 9 L39 24 L24 39 L9 24Z" fill="#050a0a" stroke="#1c4a3e" stroke-width="1.2"/>`;
-  b += `<path d="M24 13 L35 24 L24 35 L13 24Z" fill="url(#lit)"/>`;
-  b += `<path d="M24 13 L29 18 L24 21 L19 18Z" fill="#fff" opacity="0.6"/>`;
-  b += `</g>`;
-  return svg(48, 48, b, GRADS.join('') + FX(31));
+// Slider caps. A machined bar cap with a crisp emerald marker line. Not an orb.
+function cap({ W, H, horizontalMarker, seed }) {
+  const defs = GRAD('cb', '#313a3a', '#171d1d') + blurF('glow', 1.6) + grainF('grain', seed, 0.06);
+  const m = 3;
+  const c = 4;
+  let b = `<path d="${chamfer(m + 0.5, m + 2, W - 2 * m - 1, H - 2 * m - 1, c)}" fill="#000" opacity="0.55" filter="url(#glow)"/>`;
+  b += `<g filter="url(#grain)"><path d="${chamfer(m, m, W - 2 * m, H - 2 * m, c)}" fill="url(#cb)" stroke="#040606" stroke-width="1.6"/></g>`;
+  const e = litEdges(m + 1.2, m + 1.2, W - 2 * m - 2.4, H - 2 * m - 2.4, c - 1);
+  b += `<path d="${e.light}" fill="none" stroke="${P.edge}" stroke-width="1.6" opacity="0.95"/>`;
+  b += `<path d="${e.shade}" fill="none" stroke="#050707" stroke-width="1.6" opacity="0.9"/>`;
+  if (horizontalMarker) {
+    const y = H / 2;
+    b += `<rect x="${f(m + 5)}" y="${f(y - 1.6)}" width="${f(W - 2 * m - 10)}" height="3.2" rx="1" fill="${P.em}" filter="url(#glow)" opacity="0.7"/>`;
+    b += `<rect x="${f(m + 5)}" y="${f(y - 1.1)}" width="${f(W - 2 * m - 10)}" height="2.2" rx="0.8" fill="${P.emPale}"/>`;
+  } else {
+    const x = W / 2;
+    b += `<rect x="${f(x - 1.6)}" y="${f(m + 5)}" width="3.2" height="${f(H - 2 * m - 10)}" rx="1" fill="${P.em}" filter="url(#glow)" opacity="0.7"/>`;
+    b += `<rect x="${f(x - 1.1)}" y="${f(m + 5)}" width="2.2" height="${f(H - 2 * m - 10)}" rx="0.8" fill="${P.emPale}"/>`;
+  }
+  return svg(W, H, b, defs);
 }
 
-// Slider tracks and fills. Vertical 24x600, horizontal 800x28.
-function trackV() {
+// Vertical EQ rail, 32x600 px (16x300 CSS). Nine-slice: slice 24/10. The channel centre is 12 px wide.
+function railV() {
   const H = 600;
-  let b = `<g filter="url(#fx)">`;
-  b += `<rect x="0" y="0" width="24" height="${H}" fill="url(#rod)"/>`;
-  b += `<rect x="8" y="24" width="8" height="${H - 48}" fill="#010404"/>`;
-  b += `<rect x="8" y="24" width="1.5" height="${H - 48}" fill="#000"/>`;
-  for (let y = 24; y < H - 24; y += 24) {
-    b += `<rect x="0" y="${y}" width="8" height="2.2" fill="#020606" opacity="0.8"/>`;
-    b += `<rect x="16" y="${y}" width="8" height="2.2" fill="#020606" opacity="0.8"/>`;
-    b += `<rect x="1" y="${y + 3}" width="2" height="9" rx="1" fill="#fff" opacity="0.28"/>`;
+  const defs = GRAD('cap', '#2c3535', '#181e1e');
+  let b = `<path d="${chamfer(0, 0, 32, H, 5)}" fill="#1a2020"/>`;
+  b += `<rect x="0" y="0" width="1.8" height="${H}" fill="${P.edge}" opacity="0.75"/>`;
+  b += `<rect x="30.2" y="0" width="1.8" height="${H}" fill="#050707"/>`;
+  b += `<rect x="10" y="24" width="12" height="${H - 48}" fill="#010303"/>`;
+  b += `<rect x="10" y="24" width="1.8" height="${H - 48}" fill="#000"/>`;
+  b += `<rect x="20.2" y="24" width="1.8" height="${H - 48}" fill="#26302f"/>`;
+  // Tick marks on the walls: the 0 dB centre line and both ends are longer. Spaced by dB, not decoration.
+  const top = 24;
+  const span = H - 48;
+  for (let i = 0; i <= 8; i++) {
+    const y = top + (span * i) / 8;
+    const major = i === 4 || i === 0 || i === 8;
+    const len = major ? 9 : 6;
+    const col = major ? P.pale : '#6b7a78';
+    b += `<rect x="1.5" y="${f(y - 1)}" width="${len}" height="2" fill="${col}"/>`;
+    b += `<rect x="${f(30.5 - len)}" y="${f(y - 1)}" width="${len}" height="2" fill="${col}"/>`;
   }
-  // end caps: bone knuckles
   for (const y of [0, H - 24]) {
-    b += `<rect x="0" y="${y}" width="24" height="24" rx="8" fill="url(#bn)" stroke="#050909" stroke-width="1.6"/>`;
-    b += `<circle cx="12" cy="${y + 12}" r="4.4" fill="#050a0a" stroke="#1c4a3e" stroke-width="1"/>`;
+    b += `<path d="${chamfer(0, y, 32, 24, 5)}" fill="url(#cap)" stroke="#050707" stroke-width="1.4"/>`;
+    b += `<rect x="10" y="${y + 10}" width="12" height="4" rx="1" fill="#010303"/>`;
   }
-  b += `</g>`;
-  return svg(
-    24,
-    H,
-    b,
-    GRADS.join('') +
-      lin(
-        'rod',
-        [
-          [0, '#050909'],
-          [0.2, '#8a9a94'],
-          [0.34, '#dfe9e4'],
-          [0.5, '#2a3a38'],
-          [1, '#050909'],
-        ],
-        0,
-        0,
-        1,
-        0,
-      ) +
-      fx('fx', { blur: 0.9, scale: 2.4, grain: 0.14, seed: 33, freq: 1 }),
-  );
+  return svg(32, H, b, defs);
 }
-function trackH() {
+// Horizontal rail, 800x28 px (400x14 CSS). Nine-slice: slice 8 / 20. Centre channel is 12 px (6 CSS).
+function railH() {
   const W = 800;
-  let b = `<g filter="url(#fx)">`;
-  b += `<rect x="0" y="0" width="${W}" height="28" fill="url(#rod)"/>`;
-  b += `<rect x="28" y="8" width="${W - 56}" height="12" fill="#010404"/>`;
-  for (let x = 28; x < W - 28; x += 28) {
-    b += `<rect x="${x}" y="0" width="2.4" height="8" fill="#020606" opacity="0.85"/><rect x="${x}" y="20" width="2.4" height="8" fill="#020606" opacity="0.85"/>`;
-    b += `<rect x="${x + 4}" y="1.5" width="10" height="1.8" rx="1" fill="#fff" opacity="0.3"/>`;
+  const H = 28;
+  let b = `<path d="${chamfer(0, 0, W, H, 5)}" fill="#1a2020"/>`;
+  b += `<rect x="0" y="0" width="${W}" height="1.8" fill="${P.edge}" opacity="0.75"/>`;
+  b += `<rect x="0" y="${H - 1.8}" width="${W}" height="1.8" fill="#050707"/>`;
+  b += `<rect x="20" y="8" width="${W - 40}" height="12" fill="#010303"/>`;
+  b += `<rect x="20" y="8" width="${W - 40}" height="1.8" fill="#000"/>`;
+  b += `<rect x="20" y="18.2" width="${W - 40}" height="1.8" fill="#26302f"/>`;
+  for (const x of [0, W - 20]) {
+    b += `<path d="${chamfer(x, 0, 20, H, 4)}" fill="#252e2e" stroke="#050707" stroke-width="1.2"/>`;
+    b += `<rect x="${x + 8}" y="8" width="4" height="12" rx="1" fill="#010303"/>`;
   }
-  for (const x of [0, W - 28]) {
-    b += `<rect x="${x}" y="0" width="28" height="28" rx="10" fill="url(#bnv)" stroke="#050909" stroke-width="1.6"/>`;
-    b += `<circle cx="${x + 14}" cy="14" r="5" fill="#050a0a" stroke="#1c4a3e" stroke-width="1.1"/>`;
-    b += `<circle cx="${x + 14}" cy="14" r="2" fill="${C.green}" opacity="0.6"/>`;
-  }
-  b += `</g>`;
-  return svg(
-    W,
-    28,
-    b,
-    GRADS.join('') +
-      lin('rod', [
-        [0, '#050909'],
-        [0.2, '#8a9a94'],
-        [0.34, '#dfe9e4'],
-        [0.5, '#2a3a38'],
-        [1, '#050909'],
-      ]) +
-      fx('fx', { blur: 0.9, scale: 2.4, grain: 0.14, seed: 35, freq: 1 }),
-  );
+  return svg(W, H, b);
 }
 function fillV() {
   const H = 600;
-  let b = `<rect x="6" y="0" width="12" height="${H}" fill="${C.green}" opacity="0.22" filter="url(#bl)"/>`;
-  b += `<rect x="8" y="0" width="8" height="${H}" fill="url(#fv)"/>`;
-  for (let y = 12; y < H; y += 24)
-    b += `<rect x="8" y="${y}" width="8" height="2" fill="${C.pale}" opacity="0.5"/>`;
-  b += `<rect x="11" y="0" width="2" height="${H}" fill="#fff" opacity="0.55"/>`;
-  return svg(
-    24,
-    H,
-    b,
-    blurF('bl', 3) +
-      lin(
-        'fv',
-        [
-          [0, '#8ff0c4'],
-          [0.5, '#3fae80'],
-          [1, '#2f9d78'],
-        ],
-        0,
-        0,
-        1,
-        0,
-      ),
+  const defs = lin(
+    'fv',
+    [
+      [0, P.emPale],
+      [0.35, P.em],
+      [1, P.emMid],
+    ],
+    0,
+    0,
+    1,
+    0,
   );
+  let b = `<rect x="0" y="0" width="12" height="${H}" fill="url(#fv)"/>`;
+  b += `<rect x="4" y="0" width="2" height="${H}" fill="${P.emPale}" opacity="0.6"/>`;
+  return svg(12, H, b, defs);
 }
 function fillH() {
-  const W = 800;
-  let b = `<rect x="0" y="7" width="${W}" height="14" fill="${C.green}" opacity="0.25" filter="url(#bl)"/>`;
-  b += `<rect x="0" y="8" width="${W}" height="12" fill="url(#fh)"/>`;
-  for (let x = 14; x < W; x += 28)
-    b += `<rect x="${x}" y="8" width="2" height="12" fill="${C.pale}" opacity="0.45"/>`;
-  b += `<rect x="0" y="13" width="${W}" height="2" fill="#fff" opacity="0.55"/>`;
-  return svg(
-    W,
-    28,
-    b,
-    blurF('bl', 3) +
-      lin('fh', [
-        [0, '#8ff0c4'],
-        [0.5, '#3fae80'],
-        [1, '#2f9d78'],
-      ]),
-  );
+  const W = 2400;
+  const defs = lin('fh', [
+    [0, P.emPale],
+    [0.4, P.em],
+    [1, P.emMid],
+  ]);
+  let b = `<rect x="0" y="0" width="${W}" height="12" fill="url(#fh)"/>`;
+  b += `<rect x="0" y="3.6" width="${W}" height="2" fill="${P.emPale}" opacity="0.6"/>`;
+  return svg(W, 12, b, defs);
 }
-
 export function renderControls() {
   const o = {};
-  for (const s of ['normal', 'hover', 'pressed', 'disabled']) o[`transport-${s}`] = socket(s);
+  for (const s of ['normal', 'hover', 'pressed', 'disabled'])
+    o[`transport-${s}`] = key({ W: 88, H: 88, c: 10, state: s, seed: 21 });
   for (const s of ['normal', 'hover', 'pressed', 'checked', 'disabled'])
-    o[`toggle-${s}`] = toggle(s);
+    o[`toggle-${s}`] = key({ W: 80, H: 80, c: 9, state: s, seed: 23 });
   for (const s of ['normal', 'hover', 'pressed', 'playing', 'disabled'])
-    o[`play-core-${s}`] = eye(s);
+    o[`key-play-${s}`] = key({ W: 160, H: 160, c: 17, state: s, slit: 0.3, seed: 25, ring: 6 });
+  for (const s of ['normal', 'hover', 'pressed']) o[`win-${s}`] = winKey(s);
   o['switch-off'] = sw(false);
   o['switch-on'] = sw(true);
-  o['thumb-eq-fader'] = bulb(41, false);
-  o['thumb-volume'] = bulb(43, true);
-  o['thumb-seek'] = gem();
-  o['thumb-preamp-vertebra'] = vertebra();
-  o['track-eq-vertical'] = trackV();
-  o['track-seek'] = trackH();
-  o['track-volume'] = trackH();
+  o['thumb-eq-fader'] = cap({ W: 56, H: 32, horizontalMarker: true, seed: 41 });
+  o['thumb-preamp'] = cap({ W: 72, H: 32, horizontalMarker: true, seed: 42 });
+  o['thumb-volume'] = cap({ W: 36, H: 64, horizontalMarker: false, seed: 43 });
+  o['thumb-seek'] = cap({ W: 36, H: 64, horizontalMarker: false, seed: 44 });
+  o['track-eq-vertical'] = railV();
+  o['track-seek'] = railH();
+  o['track-volume'] = railH();
   o['fill-eq-vertical'] = fillV();
   o['fill-seek'] = fillH();
   o['fill-volume'] = fillH();
   return o;
 }
-void rad;
