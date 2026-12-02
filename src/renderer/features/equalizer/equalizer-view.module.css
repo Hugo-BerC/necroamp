@@ -167,3 +167,16 @@
 :global([data-skin='biomechanical-nightmare']) .board {
   max-height: 440px;
 }
+/* Final polish: frequency labels scale with the window so "125 250 500" never run together at
+   880 px, and bar text over the relief texture gets a dark halo. */
+:global([data-skin='biomechanical-nightmare']) .label {
+  font-size: clamp(10.5px, 1vw, 13px);
+  letter-spacing: 0;
+}
+:global([data-skin='biomechanical-nightmare']) .bar {
+  color: var(--na-color-text);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+}
+:global([data-skin='biomechanical-nightmare']) .preset {
+  color: var(--na-color-text);
+}
