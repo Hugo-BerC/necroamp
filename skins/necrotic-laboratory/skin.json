@@ -219,6 +219,14 @@
     "grain-tile": {
       "path": "assets/textures/grain-tile.webp",
       "type": "webp"
+    },
+    "fill-eq-vertical": {
+      "path": "assets/controls/fill-eq-vertical.webp",
+      "type": "webp"
+    },
+    "fill-eq-amber": {
+      "path": "assets/controls/fill-eq-amber.webp",
+      "type": "webp"
     }
   },
   "icons": {
@@ -927,8 +935,7 @@
         "orientation": "vertical",
         "thickness": 16,
         "trackAsset": "groove-v",
-        "fill": "segmented",
-        "segments": 12,
+        "fill": "solid",
         "fillColor": "glow",
         "thumb": {
           "shape": "rect",
@@ -939,14 +946,14 @@
           "glowColor": "#8A9B3C",
           "pressScale": 1.12
         },
-        "ticks": false
+        "ticks": false,
+        "fillAsset": "fill-eq-vertical"
       },
       "eq-preamp": {
         "orientation": "vertical",
         "thickness": 16,
         "trackAsset": "groove-v",
-        "fill": "segmented",
-        "segments": 12,
+        "fill": "solid",
         "fillColor": "warning",
         "thumb": {
           "shape": "rect",
@@ -957,7 +964,8 @@
           "glowColor": "#F2B134",
           "pressScale": 1.1
         },
-        "ticks": true
+        "ticks": true,
+        "fillAsset": "fill-eq-amber"
       }
     },
     "knobs": {},

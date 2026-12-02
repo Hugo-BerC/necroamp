@@ -314,7 +314,10 @@ async function controls() {
     const g = vertical
       ? `<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.85"/><stop offset="0.5" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient>`
       : `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.85"/><stop offset="0.5" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient>`;
-    return `<defs>${g}</defs><rect width="${w}" height="${h}" fill="url(#g)"/><rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${Math.min(w, h) / 2}" fill="none" stroke="#000" stroke-width="1.5"/>`;
+    const spec = vertical
+      ? `<rect x="${w * 0.2}" y="8" width="3" height="${h - 16}" rx="1.5" fill="#fff" opacity="0.38"/><rect x="${w * 0.74}" y="14" width="1.5" height="${h - 28}" rx="1" fill="#cfe0d6" opacity="0.18"/>`
+      : `<rect x="8" y="${h * 0.2}" width="${w - 16}" height="3" rx="1.5" fill="#fff" opacity="0.38"/><rect x="14" y="${h * 0.74}" width="${w - 28}" height="1.5" rx="1" fill="#cfe0d6" opacity="0.18"/>`;
+    return `<defs>${g}</defs><rect width="${w}" height="${h}" fill="url(#g)"/>${spec}<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${Math.min(w, h) / 2 - 1}" fill="none" stroke="#9fb4aa" stroke-opacity="0.45" stroke-width="1.5"/><rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${Math.min(w, h) / 2}" fill="none" stroke="#000" stroke-width="1.5"/>`;
   };
   await face(
     'controls/groove-h.webp',
@@ -335,6 +338,22 @@ async function controls() {
     { brightness: 0.35 },
   );
 
+  // Toxic fluid fill for the equalizer tubes: lime fluid from the sample jar, bubbles and a glass sheen.
+  const fluid = async (rel, tint) => {
+    let bubbles = '';
+    let s = 7;
+    for (let i = 0; i < 26; i++) {
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      const cx = 4 + ((s >>> 8) % 17);
+      s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+      const cy = 6 + ((s >>> 8) % 244);
+      bubbles += `<circle cx="${cx}" cy="${cy}" r="${1 + (i % 3)}" fill="#e8ffb0" opacity="0.28"/>`;
+    }
+    const ov = `<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.45"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.5"/></linearGradient></defs><rect width="24" height="256" fill="url(#f)"/>${bubbles}`;
+    await face(rel, REGION.fluid, 24, 256, rrect(24, 256, 10), ov, { brightness: 0.95, saturation: 0.9 }, tint);
+  };
+  await fluid('controls/fill-eq-vertical.webp');
+  await fluid('controls/fill-eq-amber.webp', '#d9962a');
   const diamond = `<polygon points="32,0 64,32 32,64 0,32" fill="#fff"/>`;
   const diamondOv = `<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></linearGradient></defs><polygon points="32,0 64,32 32,64 0,32" fill="url(#h)"/><polygon points="32,3 61,32 32,61 3,32" fill="none" stroke="#8a9b3c" stroke-width="3" opacity="0.9"/><polygon points="32,0 64,32 32,64 0,32" fill="none" stroke="#000" stroke-width="2"/>`;
   await face('controls/thumb-diamond.webp', REGION.rust, 64, 64, diamond, diamondOv, {
