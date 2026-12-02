@@ -24,3 +24,71 @@ Every file has the author, source and license above. Per-file list with sizes: `
 | `assets/preview.webp` | skin picker preview                                                                                                                                                              |
 
 Removed in 2.0: the skull and insectoid ornaments, the eye-socket play key, the membrane overlay, the tube and tendon decor, the tiled `mat-*` textures and the streak overlay.
+
+## Raster provenance
+Every raster below derives from `docs/design/references/alienskin.png`. Text for every raster: AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author).
+
+| Path | Source reference | Provenance |
+| --- | --- | --- |
+| `assets/backgrounds/bg-app.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/bg-artwork-placeholder.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/bg-titlebar.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/bg-visualizer.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/fill-eq-vertical.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/fill-seek.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/fill-volume.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/key-play-disabled.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/key-play-hover.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/key-play-normal.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/key-play-playing.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/key-play-pressed.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/switch-off.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/switch-on.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-eq-fader.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-preamp.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-seek.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-volume.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/toggle-checked.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/toggle-disabled.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/toggle-hover.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/toggle-normal.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/toggle-pressed.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/track-eq-vertical.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/track-seek.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/track-volume.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/transport-disabled.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/transport-hover.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/transport-normal.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/transport-pressed.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/win-hover.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/win-normal.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/win-pressed.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/decor-core.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/decor-exoskeleton.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/decor-vis-grid.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/decor-vis-lamps.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/overlay-luminous-bloom.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-artwork.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-equalizer.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-playlist.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-readout.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-transport.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-visualizer.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-window.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/icons/clear.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/close.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/maximize.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/minimize.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/mute.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/next.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/open.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/pause.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/play.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/previous.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/repeat-one.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/repeat.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/restore.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/shuffle.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/stop.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/volume.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/preview.webp` | `docs/design/references/alienskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |

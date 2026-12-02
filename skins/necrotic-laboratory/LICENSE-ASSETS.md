@@ -21,59 +21,60 @@ All files under `assets/` and `skin.json` are original works created for NecroAm
 | hose | 0 1030 420 56 | pipe decor (left and mirrored right) |
 | bench | 600 985 260 55 | machinery decor |
 
-## Files
+## Raster provenance
+Every raster below derives from `docs/design/references/zombieskin.png`. Text for every raster: AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author).
 
-| Path | Author | Source | License |
-| --- | --- | --- | --- |
-| `assets/preview.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/backgrounds/art-placeholder.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/backgrounds/fog-bg.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/backgrounds/titlebar-shade.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/backgrounds/titlebar-tile.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/backgrounds/vis-bg.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/face-bulb-hot.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/face-bulb.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/face-plate-close.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/face-plate.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/face-round-lit.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/face-round.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/face-toggle-on.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/face-toggle.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/groove-h.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/groove-v.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/switch-off.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/switch-on.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/thumb-bar.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/thumb-block.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/controls/thumb-diamond.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/decor/glow-pool.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/decor/machinery.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/decor/pipe-run-flip.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/decor/pipe-run.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/frames/frame-flesh.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/frames/frame-inset.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/frames/frame-plate.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/frames/frame-rust.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/frames/frame-tank.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/frames/frame-window.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/icons/clear.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/close.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/maximize.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/minimize.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/mute.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/next.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/open.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/pause.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/play.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/previous.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/repeat-one.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/repeat.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/restore.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/shuffle.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/stop.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/icons/volume.svg` | NecroAmp contributors | Hand-written SVG | MIT |
-| `assets/textures/blood-tile.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/textures/flesh-tile.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/textures/grime-tile.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/textures/rust-tile.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
-| `assets/textures/slime-tile.webp` | NecroAmp contributors | Derived from reference regions by `scripts/skins/build-necrotic-laboratory.mjs` | MIT |
+| Path | Source reference | Provenance |
+| --- | --- | --- |
+| `assets/backgrounds/art-placeholder.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/fog-bg.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/titlebar-shade.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/titlebar-tile.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/backgrounds/vis-bg.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-bulb-hot.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-bulb.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-plate-close.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-plate.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-round-lit.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-round.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-toggle-on.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/face-toggle.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/groove-h.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/groove-v.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/switch-off.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/switch-on.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-bar.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-block.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/controls/thumb-diamond.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/glow-pool.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/machinery.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/pipe-run-flip.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/decor/pipe-run.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-flesh.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-inset.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-plate.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-rust.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-tank.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/frames/frame-window.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/icons/clear.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/close.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/maximize.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/minimize.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/mute.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/next.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/open.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/pause.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/play.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/previous.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/repeat-one.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/repeat.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/restore.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/shuffle.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/stop.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/icons/volume.svg` | none (hand-written SVG) | Original, MIT |
+| `assets/preview.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/blood-tile.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/flesh-tile.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/grime-tile.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/rust-tile.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
+| `assets/textures/slime-tile.webp` | `docs/design/references/zombieskin.png` | AI-generated image supplied by the project author; derived crops/edits by Kiro; generating tool: NOT YET RECORDED (pending from author) |
