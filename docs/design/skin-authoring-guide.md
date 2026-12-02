@@ -103,8 +103,8 @@ Real captures of the production build, taken by Playwright with three synthetic 
 | Skin | Captures |
 |---|---|
 | Foundation | `docs/screenshots/skin-engine/foundation-1100x700.png`, `foundation-900x600.png`, `foundation-800x600.png` |
-| Morgul Revenant | `docs/screenshots/skin-engine/morgul-revenant-1100x700.png`, `morgul-revenant-900x640.png`, `morgul-revenant-880x640.png` |
+| Morgul Revenant | `docs/screenshots/morgul-revenant-1180x760.png`, `morgul-revenant-1600x1000.png`, `morgul-revenant-880x640.png` |
 | Analog 1984 | `docs/screenshots/skin-engine/analog-1984-1100x700.png`, `analog-1984-900x600.png`, `analog-1984-880x600.png` |
 
-![Morgul Revenant at 1100x700](../screenshots/skin-engine/morgul-revenant-1100x700.png)
+![Morgul Revenant at 1180x760](../screenshots/morgul-revenant-1180x760.png)
 ![Analog 1984 at 1100x700](../screenshots/skin-engine/analog-1984-1100x700.png)
