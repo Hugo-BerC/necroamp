@@ -27,3 +27,24 @@ PRs #16 to #20 are merged, no PR is open, and CI on `main` at `b8cc81a` was gree
 - The workflows were not linted with `actionlint`.
 - macOS and Linux installer sizes, and any installer run by hand, are not measured.
 - No tag and no publication. Tagging, merging and publishing remain human gates (`release-process.md`).
+## FEAT-004 validation sweep (screenshots, README, Kiro evidence)
+Host: Windows x64, PowerShell, Node 24. Nothing was pushed, tagged, published or merged. Every command ran in the worktree.
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm format:check` | pass |
+| `pnpm exec vitest run tests/docs/readme-links.test.ts` | 3 tests passed (every relative link and image in `README.md` resolves; the five skin and three NecroGit screenshots are referenced) |
+| `pnpm test` | 206 files passed, 1 skipped; 2766 tests passed, 9 skipped (the skips existed before) |
+| `pnpm test:coverage` | pass. Statements 93.53%, branches 88.18%, functions 90.85%, lines 94.59% (thresholds met) |
+| `pnpm build` | pass |
+| `pnpm test:e2e` | First run: 141 passed, 1 failed, 23 skipped. The failure was `playback.spec.ts` "bridge exposes only the typed library and playlist methods": the exact-key assertion lacked `loadDemo`, added by FEAT-002. The assertion was updated (not relaxed) and the spec passed 15 of 15. Full rerun: 142 passed, 23 skipped, 0 failed. The skips are opt-in capture specs and macOS-only conditions |
+| `pnpm audit --audit-level high` | No known vulnerabilities found |
+| `pnpm package` | pass. NSIS installer and portable exe for 1.0.0-beta.2 built (demo music included) |
+| `pnpm test:e2e:packaged` | First run: 25 passed, 1 failed, 1 skipped. The failure was a stale `dist-harness` still at 1.0.0-beta.1 (`package:harness` is a separate build). After `pnpm package:harness`: 26 passed, 1 skipped (opt-in screenshot test) |
+## FEAT-004 not verified
+- Screenshots come from the development build (`out/`, electron-vite production bundle run with the staged demo pack), not from an installed or packaged executable. macOS and Linux screenshots do not exist.
+- Playback in the captures is real (media element time advanced past 2 s and the visualizer canvas changed between frames). Nobody listened to it.
+- NecroGit captures are anonymous. No signed-in state was captured and no sign-in was performed.
+- GitHub Actions: the changed workflows have not run. Installers were not run by hand.
+- No Kiro hook firing is recorded in the repository (`docs/kiroween/kiro-harness-evidence.md`).
