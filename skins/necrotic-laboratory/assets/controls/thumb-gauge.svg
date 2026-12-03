@@ -1,14 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+<title>Small pressure gauge with cracked glass</title>
 <defs>
-<linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9a69b"/><stop offset="0.5" stop-color="#3a3a3d"/><stop offset="1" stop-color="#5c5a54"/></linearGradient>
-<radialGradient id="fc" cx="0.45" cy="0.4" r="0.75"><stop offset="0" stop-color="#e6dfc0"/><stop offset="0.7" stop-color="#b4ac88"/><stop offset="1" stop-color="#6e6850"/></radialGradient>
+<linearGradient id="bz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a68c68"/><stop offset="0.5" stop-color="#352a22"/><stop offset="1" stop-color="#5e4a38"/></linearGradient>
+<radialGradient id="fc" cx="0.45" cy="0.4" r="0.75"><stop offset="0" stop-color="#d8ceac"/><stop offset="0.7" stop-color="#a39a76"/><stop offset="1" stop-color="#5e5842"/></radialGradient>
+<filter id="rust" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 0.5 0 0 0 0 0.2 0 0 0 0 0.06 2.6 0 0 0 -1.25"/></filter>
+<clipPath id="face"><circle cx="26" cy="26" r="19.5"/></clipPath>
+<clipPath id="bezel"><circle cx="26" cy="26" r="24"/></clipPath>
 </defs>
 <circle cx="26" cy="26" r="25.5" fill="#050405"/>
 <circle cx="26" cy="26" r="24" fill="url(#bz)"/>
+<g clip-path="url(#bezel)"><rect width="52" height="52" filter="url(#rust)" opacity="0.7"/></g>
 <circle cx="26" cy="26" r="20.5" fill="#17130a"/>
 <circle cx="26" cy="26" r="19.5" fill="url(#fc)"/>
+<g clip-path="url(#face)"><rect width="52" height="52" filter="url(#rust)" opacity="0.35"/></g>
 <path d="M13.3 38.7A18 18 0 1 1 38.7 38.7" fill="none" stroke="#2a2418" stroke-width="4" stroke-dasharray="1 4.2"/>
-<path d="M26 26L26 10" stroke="#a52d1a" stroke-width="2.2" stroke-linecap="round" transform="rotate(35 26 26)"/>
+<path d="M33.4 8.8A18 18 0 0 1 38.7 13.3" fill="none" stroke="#8c1a14" stroke-width="2.4"/>
+<path d="M26 26L26 10" stroke="#9a1c12" stroke-width="2.2" stroke-linecap="round" transform="rotate(35 26 26)"/>
 <circle cx="26" cy="26" r="3.4" fill="#1d1a12"/>
-<path d="M12 22A15 15 0 0 1 24 10Q16 14 12 22Z" fill="#fff" fill-opacity="0.18"/>
+<path d="M33 9L29 17L34 21L31 29" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7"/>
+<path d="M29 17L24 16" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.6"/>
+<path d="M14 36L16 38L15 44Z" fill="#5a0b0b" fill-opacity="0.8" clip-path="url(#bezel)"/>
 </svg>

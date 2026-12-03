@@ -1,14 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice">
+<title>Oscilloscope tube with dirty glass</title>
 <defs>
-<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b06"/><stop offset="1" stop-color="#0b2010"/></linearGradient>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0.5H40M0.5 0V40" stroke="#8A9B3C" stroke-opacity="0.09" fill="none"/></pattern>
-<radialGradient id="v" cx="0.5" cy="0.5" r="0.7"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050805"/><stop offset="1" stop-color="#0c1a0d"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 0.5H40M0.5 0V40" stroke="#9aa84a" stroke-opacity="0.08" fill="none"/></pattern>
+<radialGradient id="v" cx="0.5" cy="0.5" r="0.7"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/></radialGradient>
+<filter id="smudge" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="15"/><feColorMatrix type="matrix" values="0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.3 1.6 0 0 0 -0.85"/></filter>
+<filter id="blood" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.05" numOctaves="4" seed="52"/><feColorMatrix type="matrix" values="0 0 0 0 0.35 0 0 0 0 0.03 0 0 0 0 0.03 3.4 0 0 0 -2"/></filter>
 </defs>
 <rect width="800" height="200" fill="url(#g)"/>
 <rect width="800" height="200" fill="url(#grid)"/>
-<path d="M0 100.5H800M400.5 0V200" stroke="#8A9B3C" stroke-opacity="0.18" fill="none"/>
-<path d="M0 100.5H800" stroke="#8A9B3C" stroke-opacity="0.35" stroke-width="5" stroke-dasharray="1 7.8" fill="none"/>
-<path d="M400.5 0V200" stroke="#8A9B3C" stroke-opacity="0.35" stroke-width="5" stroke-dasharray="1 7.8" fill="none"/>
-<rect y="150" width="800" height="50" fill="#6a2b9a" fill-opacity="0.07"/>
+<path d="M0 100.5H800M400.5 0V200" stroke="#9aa84a" stroke-opacity="0.16" fill="none"/>
+<path d="M0 100.5H800" stroke="#9aa84a" stroke-opacity="0.3" stroke-width="5" stroke-dasharray="1 7.8" fill="none"/>
+<path d="M400.5 0V200" stroke="#9aa84a" stroke-opacity="0.3" stroke-width="5" stroke-dasharray="1 7.8" fill="none"/>
+<rect width="800" height="200" filter="url(#smudge)" opacity="0.35"/>
+<rect x="0" y="0" width="260" height="200" filter="url(#blood)" opacity="0.7"/>
+<path d="M606 0L610 22L604 40L611 58" fill="none" stroke="#c8d0b0" stroke-opacity="0.22"/>
+<path d="M610 22L626 30M604 40L590 48" fill="none" stroke="#c8d0b0" stroke-opacity="0.15"/>
 <rect width="800" height="200" fill="url(#v)"/>
 </svg>

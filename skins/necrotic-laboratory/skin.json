@@ -225,25 +225,25 @@
   },
   "tokens": {
     "color": {
-      "appBg": "#0E0716",
-      "surface": "#2A2130",
-      "surfaceRaised": "#3A2E38",
-      "surfaceInset": "#150E1B",
+      "appBg": "#0F0B09",
+      "surface": "#2B221D",
+      "surfaceRaised": "#3D312A",
+      "surfaceInset": "#16100D",
       "borderSubtle": "#5A4636",
       "borderControl": "#8C6A48",
       "text": "#EFE6D2",
       "textMuted": "#C2B5A2",
-      "textDisabled": "#8E8294",
+      "textDisabled": "#9C9080",
       "accent": "#8A9B3C",
       "onAccent": "#10140A",
-      "focus": "#FF8AE8",
-      "danger": "#FF6B5A",
+      "focus": "#FFB454",
+      "danger": "#CC4430",
       "warning": "#F2B134",
       "glow": "#8A9B3C",
-      "displayBg": "#080510",
+      "displayBg": "#080605",
       "displayText": "#E2DAC4",
-      "rowAlt": "#1C1423",
-      "rowSelected": "#4B2A6B",
+      "rowAlt": "#1C1511",
+      "rowSelected": "#5C1A18",
       "onRowSelected": "#F5FFE0"
     },
     "space": {
@@ -295,7 +295,7 @@
   },
   "surfaces": {
     "app": {
-      "color": "#0E0716",
+      "color": "#0F0B09",
       "layers": [
         {
           "asset": "app-bg",
@@ -319,7 +319,7 @@
       "shadow": "none"
     },
     "steel": {
-      "color": "#2A2130",
+      "color": "#2B221D",
       "layers": [
         {
           "asset": "steel-plate-tile",
@@ -364,7 +364,7 @@
       "shadow": "deep"
     },
     "plaque": {
-      "color": "#1D1424",
+      "color": "#1D1511",
       "layers": [
         {
           "asset": "steel-dark-tile",
@@ -454,7 +454,7 @@
       "shadow": "deep"
     },
     "playlist": {
-      "color": "#120A1A",
+      "color": "#120C09",
       "layers": [
         {
           "asset": "steel-dark-tile",
@@ -538,7 +538,7 @@
       "shadow": "deep"
     },
     "well": {
-      "color": "#080510",
+      "color": "#080605",
       "layers": [
         {
           "asset": "steel-dark-tile",
@@ -572,7 +572,7 @@
       "shadow": "inset"
     },
     "titlebar": {
-      "color": "#1F171F",
+      "color": "#1F1713",
       "layers": [
         {
           "asset": "titlebar-shade",
@@ -616,7 +616,7 @@
       "shadow": "none"
     },
     "status": {
-      "color": "#0C0712",
+      "color": "#0C0907",
       "layers": [
         {
           "asset": "steel-dark-tile",
@@ -650,7 +650,7 @@
       "shadow": "inset"
     },
     "console": {
-      "color": "#4A2A30",
+      "color": "#4A2420",
       "layers": [
         {
           "asset": "steel-plate-tile",
@@ -951,7 +951,7 @@
           "fill": true
         },
         "fill": "solid",
-        "fillColor": "glow",
+        "fillColor": "danger",
         "thumb": {
           "shape": "rect",
           "width": 26,
@@ -959,7 +959,7 @@
           "asset": "thumb-valve",
           "fit": "contain",
           "glow": 0.2,
-          "glowColor": "#8A9B3C",
+          "glowColor": "#B02A1E",
           "pressScale": 1.1
         },
         "ticks": false
@@ -1439,7 +1439,7 @@
       "stops": [
         {
           "at": 0,
-          "color": "#6A2B9A"
+          "color": "#6A1A14"
         },
         {
           "at": 0.45,
