@@ -7,6 +7,7 @@ name: Release build
 #   - workflow_dispatch (requires repository write access; rehearsal build of the selected ref)
 #   - pull_request limited by a paths filter (rehearsal: builds the merge ref with the package.json version and only
 #     uploads artifacts and checksums; the tag and main-ancestry checks apply to tag pushes only)
+# Besides the six installers it builds the standalone demo music ZIP (job demo-zip) and ships it in the same bundle.
 # Never triggered by pull_request_target or schedule. The only secret is NECROAMP_GITHUB_CLIENT_ID (a public identifier, ADR 0018). It is passed to the two build steps on tag pushes only; pull_request and workflow_dispatch rehearsals build with it empty (warning, sign-in shows not set up) and the release guard is off.
 on:
   push:
@@ -23,6 +24,7 @@ on:
       - 'THIRD_PARTY_NOTICES.md'
       - 'skins/**'
       - 'src/main/**'
+      - 'docs/demo-music/**'
   workflow_dispatch:
     inputs:
       expected_version:
@@ -160,6 +162,17 @@ jobs:
       - name: Install (frozen lockfile)
         run: pnpm install --frozen-lockfile
 
+      # Demo music originals (about 214 MB, never committed). The cache only saves bandwidth: fetch-originals.mjs verifies
+      # every file against the SHA-256 and size in docs/demo-music/provenance.json and re-downloads or fails closed on any
+      # mismatch, so a poisoned or stale cache cannot reach an installer.
+      - name: Restore demo music originals (cache)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: dist-demo/originals
+          key: demo-originals-${{ hashFiles('docs/demo-music/provenance.json') }}
+
+      - name: Fetch and verify demo music originals (fails closed)
+        run: node scripts/demo-pack/fetch-originals.mjs
       - name: Download Electron binary
         run: pnpm exec install-electron
 
@@ -259,9 +272,67 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # Standalone demo music ZIP (extra release asset). Uses the same verified originals as the installers; the ZIP is built by
+  # scripts/demo-pack/build-pack.mjs with ffprobe from the ffmpeg package. It is only uploaded as a workflow artifact.
+  demo-zip:
+    name: Build standalone demo music ZIP
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SOURCE_DATE_EPOCH: ${{ needs.prepare.outputs.source_date_epoch }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Restore demo music originals (cache)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: dist-demo/originals
+          key: demo-originals-${{ hashFiles('docs/demo-music/provenance.json') }}
+
+      - name: Fetch and verify demo music originals (fails closed)
+        run: node scripts/demo-pack/fetch-originals.mjs
+
+      - name: Install ffprobe (ffmpeg package)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffprobe -version | head -n 1
+
+      - name: Build the demo music ZIP
+        run: node scripts/demo-pack/build-pack.mjs
+
+      - name: Verify the ZIP and its checksum file
+        run: |
+          set -euo pipefail
+          cd dist-demo
+          sha256sum -c necroamp-demo-music.zip.sha256
+          unzip -tq necroamp-demo-music.zip
+          tracks="$(unzip -Z1 necroamp-demo-music.zip | grep -Ec '^pack/tracks/.+\.(mp3|flac|wav|ogg)$')"
+          [ "$tracks" -eq 12 ] || { echo "::error::expected 12 tracks in the ZIP, found $tracks"; exit 1; }
+          unzip -Z1 necroamp-demo-music.zip | grep -qx 'pack/LICENSES.md'
+          unzip -Z1 necroamp-demo-music.zip | grep -qx 'pack/provenance.json'
+
+      - name: Upload demo music ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demo-music-zip
+          path: |
+            dist-demo/necroamp-demo-music.zip
+            dist-demo/necroamp-demo-music.zip.sha256
+          retention-days: 30
+          if-no-files-found: error
   validate:
     name: Validate and bundle
-    needs: [prepare, build]
+    needs: [prepare, build, demo-zip]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -296,6 +367,11 @@ jobs:
           path: incoming
           merge-multiple: true
 
+      - name: Download demo music ZIP
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: demo-music-zip
+          path: incoming-demo
       - name: Check expected artifacts, checksums and smoke status
         run: |
           set -euo pipefail
@@ -338,6 +414,12 @@ jobs:
             done
           fi
 
+      - name: Add and verify the standalone demo music ZIP
+        run: |
+          set -euo pipefail
+          (cd incoming-demo && sha256sum -c necroamp-demo-music.zip.sha256)
+          cp incoming-demo/necroamp-demo-music.zip incoming-demo/necroamp-demo-music.zip.sha256 bundle/
+          ls -l bundle
       - name: Dependency inventory (production dependencies)
         run: |
           set -euo pipefail
@@ -367,8 +449,8 @@ jobs:
           cp "docs/release/RELEASE_NOTES-$VERSION.md" bundle/RELEASE_NOTES.md
           PNPM_VERSION="$(pnpm --version)" node scripts/write-release-metadata.mjs bundle
           cat bundle/release-metadata.json
-      # Fails the job unless the bundle holds the six installers and the SBOM, SHA256SUMS.txt and release-metadata.json
-      # agree with the real files, and the metadata and the SBOM name the exact source commit.
+      # Fails the job unless the bundle holds the six installers, the demo music ZIP and its checksum file and the SBOM, SHA256SUMS.txt and release-metadata.json
+      # agree with the real files (the demo ZIP and its checksum file included), the SBOM lists the 12 demo tracks, and the metadata and the SBOM name the exact source commit.
       - name: Verify bundle (checksums, metadata, SBOM)
         env:
           EXPECTED_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}

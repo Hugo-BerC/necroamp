@@ -171,7 +171,12 @@ for (const f of ['README.md', 'LICENSES.md'])
 copyFileSync(join(packDir, 'provenance.json'), join(root, 'docs/demo-music/provenance.built.json'));
 
 rmSync(zipPath, { force: true });
-execFileSync('tar', ['-a', '-cf', zipPath, '-C', join(root, 'dist-demo'), 'pack']);
+// bsdtar (Windows, macOS) writes a zip with "tar -a"; GNU tar (Linux runners) cannot, so use the standard zip tool there.
+if (process.platform === 'linux') {
+  execFileSync('zip', ['-q', '-r', '-X', zipPath, 'pack'], { cwd: join(root, 'dist-demo') });
+} else {
+  execFileSync('tar', ['-a', '-cf', zipPath, '-C', join(root, 'dist-demo'), 'pack']);
+}
 const zsha = await sha256(zipPath);
 writeFileSync(`${zipPath}.sha256`, `${zsha}  necroamp-demo-music.zip\n`);
 console.log(

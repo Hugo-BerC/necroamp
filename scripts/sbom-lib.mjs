@@ -59,6 +59,18 @@ export function flattenInventory(inventory) {
 }
 
 /**
+ * @typedef {object} DemoTrack
+ * @property {string} id
+ * @property {string} title
+ * @property {string} artist
+ * @property {string} sourceUrl
+ * @property {string} licenceUrl
+ * @property {string} originalSha256 SHA-256 of the distributed file (tracks are copied unmodified, only renamed)
+ * @property {string} distributedFileName
+ * @property {string} format
+ */
+
+/**
  * @param {object} input
  * @param {Array<object>} input.inventory parsed "pnpm list --prod --depth Infinity --json"
  * @param {Record<string, Array<{name: string, versions: string[], author?: string, homepage?: string}>>} input.licenses
@@ -68,6 +80,7 @@ export function flattenInventory(inventory) {
  * @param {string} input.commit source commit (40 hex characters)
  * @param {number} input.sourceDateEpoch seconds since the epoch
  * @param {string} input.toolVersion version of @cyclonedx/cyclonedx-library
+ * @param {Array<DemoTrack>} [input.demoTracks] bundled demo music tracks (docs/demo-music/provenance.json "tracks")
  */
 export function buildSbomJson({
   inventory,
@@ -77,6 +90,7 @@ export function buildSbomJson({
   commit,
   sourceDateEpoch,
   toolVersion,
+  demoTracks = [],
 }) {
   const licenseOf = new Map();
   for (const [id, packages] of Object.entries(licenses)) {
@@ -156,6 +170,28 @@ export function buildSbomJson({
   linkAll(appComponent, roots);
   appComponent.dependencies.add(electronComponent.bomRef);
   for (const [key, node] of nodes) linkAll(refs.get(key), node.depends);
+
+  // Bundled demo music (resources/demo-music): audio data, not code. Each track is CC0 1.0 per its uploader's declaration.
+  for (const track of demoTracks) {
+    const bomRef = `demo-music:${track.id}`;
+    const data = new Models.Component(Enums.ComponentType.Data, track.title, {
+      bomRef,
+      version: track.originalSha256.slice(0, 12),
+      author: track.artist,
+      scope: Enums.ComponentScope.Required,
+      licenses: new Models.LicenseRepository([makeLicense('CC0-1.0')]),
+      hashes: new Models.HashDictionary([[Enums.HashAlgorithm['SHA-256'], track.originalSha256]]),
+      description: `Demo music track ${track.distributedFileName} (${track.format}), shipped in resources/demo-music and in necroamp-demo-music.zip.`,
+    });
+    data.externalReferences.add(
+      new Models.ExternalReference(track.sourceUrl, Enums.ExternalReferenceType.Website),
+    );
+    data.externalReferences.add(
+      new Models.ExternalReference(track.licenceUrl, Enums.ExternalReferenceType.License),
+    );
+    bom.components.add(data);
+    appComponent.dependencies.add(data.bomRef);
+  }
 
   const serializer = new Serialize.JsonSerializer(new Serialize.JSON.Normalize.Factory(SBOM_SPEC));
   return `${serializer.serialize(bom, { sortLists: true, space: 2 })}\n`;

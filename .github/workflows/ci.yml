@@ -163,6 +163,17 @@ jobs:
       - name: Install (frozen lockfile)
         run: pnpm install --frozen-lockfile
 
+      # Demo music originals for the demo seeding e2e tests and the packaged build (about 214 MB, never committed). The
+      # cache only saves bandwidth: fetch-originals.mjs verifies every file against docs/demo-music/provenance.json and
+      # fails closed on any mismatch.
+      - name: Restore demo music originals (cache)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: dist-demo/originals
+          key: demo-originals-${{ hashFiles('docs/demo-music/provenance.json') }}
+
+      - name: Fetch and verify demo music originals (fails closed)
+        run: node scripts/demo-pack/fetch-originals.mjs
       - name: Download Electron binary
         run: pnpm exec install-electron
 

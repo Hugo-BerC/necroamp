@@ -28,6 +28,6 @@ macOS DMG and Linux AppImage/DEB grow by a similar amount. Those figures are not
 - The installers themselves were not installed and run (NSIS install, portable launch). The tests run the unpacked output of the same build (`dist/win-unpacked`, `dist-harness/win-unpacked`).
 - No audio was heard. The tests prove decoding and advancing time in the media element, not audibility.
 - macOS and Linux: not built or run. The macOS native File menu item is covered by unit and integration tests only.
-- The CI fetch and cache wiring is part of FEAT-003 and was not exercised in GitHub Actions.
+- The CI fetch, cache and demo ZIP wiring (FEAT-003, `release.yml` and `ci.yml`) is written but was not exercised in GitHub Actions. With the version now `1.0.0-beta.2` the Windows installers measure 327,047,329 bytes (NSIS) and 316,311,437 bytes (portable), within 1,300 bytes of the figures above.
 - Running the packaged app with the repository and `dist-demo` physically absent was not done. The code path never reads them, and the test asserts every persisted path is under the package `resources/demo-music`.
 - The independent licence review of the pack remains a human gate (release checklist section 4).

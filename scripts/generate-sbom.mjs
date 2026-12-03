@@ -1,4 +1,5 @@
-// Generates a CycloneDX 1.6 JSON SBOM of the production dependencies plus the Electron runtime.
+// Generates a CycloneDX 1.6 JSON SBOM of the production dependencies, the Electron runtime and the bundled demo music
+// tracks (data components from docs/demo-music/provenance.json).
 // Usage: node scripts/generate-sbom.mjs [output-path]     (default bundle/sbom.cdx.json)
 // Needs "pnpm install" first. Local-only: reads node_modules via pnpm and git, makes no network call.
 // Deterministic: the serial number derives from the source commit (SBOM_COMMIT, else git HEAD) and the timestamp from
@@ -40,6 +41,10 @@ const toolVersion = JSON.parse(
   ),
 ).version;
 
+const provenance = JSON.parse(
+  readFileSync(join(root, 'docs', 'demo-music', 'provenance.json'), 'utf8'),
+);
+
 const json = buildSbomJson({
   inventory: pnpm(['list', '--prod', '--depth', 'Infinity', '--json']),
   licenses: pnpm(['licenses', 'list', '--prod', '--json']),
@@ -48,6 +53,7 @@ const json = buildSbomJson({
   commit,
   sourceDateEpoch,
   toolVersion,
+  demoTracks: provenance.tracks,
 });
 // Fail the build if the document does not satisfy the CycloneDX 1.6 JSON schema.
 const invalid = await new Validation.JsonStrictValidator(SBOM_SPEC.version).validate(json);

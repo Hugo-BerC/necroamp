@@ -1995,3 +1995,22 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## Bundled demo music
+
+The installers bundle 12 demo music tracks in `resources/demo-music` (and the separate `necroamp-demo-music.zip` release asset). They are not covered by the MIT License. Each track is dedicated to the public domain under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/) by its uploader on OpenGameArt.org. CC0 requires no attribution, and the credits below are a courtesy. The CC0 label is the uploader's declaration; OpenGameArt does not verify authorship. Audio files are unmodified and only renamed. The same table and SHA-256 values ship in `resources/demo-music/LICENSES.md` and `manifest.json`. The licence evidence is under `docs/demo-music/`.
+
+| # | Title | Artist | Format | License | Source | SHA-256 |
+|---|---|---|---|---|---|---|
+| 1 | The World Fell Silent | Tsorthan Grove | FLAC | CC0-1.0 | https://opengameart.org/content/the-world-fell-silent | 913f08686683a064dfadaf5804927366f27db0d939d0f2201874f46a66dd2981 |
+| 2 | Dark Alleys, Dark Times | section31 | OGG | CC0-1.0 | https://opengameart.org/content/dark-alleys-dark-times | 2dc627e46b531add8bdd5f5eae8813d364ef6918ce73cda3eb36590c51144dcd |
+| 3 | Dark City | cinameng | MP3 | CC0-1.0 | https://opengameart.org/content/dark-city-0 | bdc353f5f9961fb499fce07c0d30ae8ea746d74a78e860a500cf2e4d38b60694 |
+| 4 | Vampire's Piano | TAD | WAV | CC0-1.0 | https://opengameart.org/content/vampires-piano | 9317c1dc40359347056441367351a0f0acec6c4355f0a3026815369119f4fead |
+| 5 | Morbid Technology | Tsorthan Grove | FLAC | CC0-1.0 | https://opengameart.org/content/morbid-technology | f3c5c002b30019c61c7169f01b7eccc65cfddf23d710e3a86e25fd8095153bb0 |
+| 6 | Great Labyrinth (Orchestral dungeon music) | MintoDog | OGG | CC0-1.0 | https://opengameart.org/content/great-labyrinthorchestral-dungeon-music | 0ff2f4830a23bd0075cd4d5d124e6a79f1a547dddc0faf6fb660c98c95545a3e |
+| 7 | The 9th Circle | Joth | MP3 | CC0-1.0 | https://opengameart.org/content/the-9th-circle | c25b845f8a022a1e628673f2afa0ec79cd70eb5ec4f499f40a93297b887ad4f9 |
+| 8 | Orbital Graveyard | vitalezzz | WAV | CC0-1.0 | https://opengameart.org/content/orbital-graveyard | eb97e0a2a2eab90dfee485557fcd4620c4306c99e2c4e05be6cb30eae2c401bf |
+| 9 | Corrupted Minds | vitalezzz | FLAC | CC0-1.0 | https://opengameart.org/content/corrupted-minds | d1984eb3c5f38fd17d40ebfaa8a679ddc25ec675c08c4754e5c1d46c5f790fcb |
+| 10 | Dark Theme | JaggedStone | OGG | CC0-1.0 | https://opengameart.org/content/dark-theme | 9a31b27f7db7e60e382345c9ec2127f3859efd730c3f640a7b2f2d5b24d91dc4 |
+| 11 | Abandon Hope | cinameng | MP3 | CC0-1.0 | https://opengameart.org/content/abandon-hope | 81c158973eb2ab52db54b2d6ed89519cc86533d6ca5f8dc27ce8a62147b4f476 |
+| 12 | Ambience of a Fallen Age | Umplix | WAV | CC0-1.0 | https://opengameart.org/content/ambience-of-a-fallen-age | 17b2dfc02c7a3feb5ef8f46a575fbe1636684dbff3a769989cdd393bad225734 |

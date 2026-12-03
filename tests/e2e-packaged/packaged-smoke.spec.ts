@@ -323,7 +323,7 @@ test.describe('packaged executable: runtime (harness build; renderer-observable,
     expect(g).toMatchObject({ require: 'undefined', process: 'undefined', ipc: false });
     expect(g.keys).toEqual(['app', 'github', 'library', 'menu', 'playlist', 'skins', 'window']);
     const info = await page.evaluate(() => window.necroamp.app.getInfo());
-    expect(JSON.stringify(info)).toContain('1.0.0-beta.1');
+    expect(JSON.stringify(info)).toContain('1.0.0-beta.2');
   });
 
   test('DevTools stay closed after F12 and Ctrl+Shift+I (production policy)', async ({
