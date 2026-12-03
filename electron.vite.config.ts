@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'electron-vite';
 import type { Plugin } from 'vite';
+import { resolveBuildClientId } from './src/main/github/client-id-build';
 import { buildMetaCspTag } from './src/main/security/meta-csp-tag';
 
 // Single alias table. tsconfig `paths` and vitest.config.ts mirror it (R2.2).
@@ -22,9 +23,20 @@ const metaCspPlugin = (): Plugin => ({
   },
 });
 
+// Official GitHub App client ID (ADR 0018). Public identifier, embedded in the main bundle only.
+// Official release builds (NECROAMP_RELEASE_BUILD=true, set by the release workflow) fail without it.
+const clientIdBuild = resolveBuildClientId(
+  process.env['NECROAMP_GITHUB_CLIENT_ID'],
+  process.env['NECROAMP_RELEASE_BUILD'] === 'true',
+  'NECROAMP_GITHUB_CLIENT_ID',
+);
+if (!clientIdBuild.ok) throw new Error(clientIdBuild.error);
+if (clientIdBuild.warning !== null) console.warn(`[necroamp] ${clientIdBuild.warning}`);
+
 export default defineConfig({
   main: {
     resolve: { alias },
+    define: { __NECROAMP_GITHUB_CLIENT_ID__: JSON.stringify(clientIdBuild.value) },
     build: {
       outDir: 'out/main',
       // music-metadata and @octokit/request are ESM-only and the main bundle is CommonJS (ADR 0002 section 6), so it is

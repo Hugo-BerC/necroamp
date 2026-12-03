@@ -170,3 +170,6 @@ test-results-packaged/
 
 # Reproducibility measurement scratch directory (scripts/check-reproducibility.mjs)
 /dist-repro/
+
+# Demo music pack: downloaded audio is never committed
+dist-demo/

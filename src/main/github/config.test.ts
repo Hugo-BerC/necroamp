@@ -8,22 +8,25 @@ describe('clientIdEnv', () => {
     expect(resolveClientId(clientIdEnv(env, true), '')).toBeNull();
   });
   it('cannot be redirected by the environment when packaged (NG-03)', () => {
-    expect(resolveClientId(clientIdEnv(env, true))).toBe(BUILT_IN_CLIENT_ID);
-    expect(resolveClientId(clientIdEnv(env, true))).not.toBe('Iv1.abcdef123');
+    expect(resolveClientId(clientIdEnv(env, true), 'Iv23liBuiltIn')).toBe('Iv23liBuiltIn');
+    expect(resolveClientId(clientIdEnv(env, true), 'Iv23liBuiltIn')).not.toBe('Iv1.abcdef123');
   });
   it('honors only the client ID variable when unpackaged', () => {
     expect(clientIdEnv(env, false)).toEqual({ [CLIENT_ID_ENV]: 'Iv1.abcdef123' });
     expect(resolveClientId(clientIdEnv(env, false), '')).toBe('Iv1.abcdef123');
   });
-  it('resolves to the committed NecroAmp GitHub App client ID when packaged', () => {
-    expect(BUILT_IN_CLIENT_ID).toBe('Iv23lion6tLtCujLgv1X');
-    expect(resolveClientId(clientIdEnv(env, true))).toBe('Iv23lion6tLtCujLgv1X');
-    expect(resolveClientId({})).toBe('Iv23lion6tLtCujLgv1X');
+  it('has no built-in ID unless the build injected one (ADR 0018)', () => {
+    expect(BUILT_IN_CLIENT_ID).toBe('');
+    expect(resolveClientId(clientIdEnv(env, true))).toBeNull();
+    expect(resolveClientId({})).toBeNull();
+  });
+  it('resolves to an injected built-in ID when packaged', () => {
+    expect(resolveClientId(clientIdEnv(env, true), 'Iv23liBuiltIn')).toBe('Iv23liBuiltIn');
   });
   it('falls back to the built-in ID when the unpackaged variable is malformed', () => {
-    expect(resolveClientId(clientIdEnv({ [CLIENT_ID_ENV]: 'bad id' }, false))).toBe(
-      BUILT_IN_CLIENT_ID,
-    );
+    expect(
+      resolveClientId(clientIdEnv({ [CLIENT_ID_ENV]: 'bad id' }, false), 'Iv23liBuiltIn'),
+    ).toBe('Iv23liBuiltIn');
   });
 });
 

@@ -1,0 +1,602 @@
+{
+  "collection": "NecroAmp demo music pack",
+  "schemaVersion": 1,
+  "sourceSite": "OpenGameArt.org",
+  "verificationMethod": "Per-item OpenGameArt page snapshot showing CC0 licence, plus CC0 1.0 legal code. No audio content-fingerprint (Content ID) check was possible; residual risks are listed in residualRisks.",
+  "residualRisks": [
+    "OpenGameArt licence labels are uploader declarations; the platform does not verify authorship.",
+    "Content ID registration cannot be checked from outside the platform; authors with their own YouTube channels (e.g. ruskerdax) were excluded to reduce this risk, but zero risk cannot be proven.",
+    "FLAC and WAV files were checked for brick-wall lowpass signatures (12-20 kHz band energy decays smoothly), which is a heuristic, not proof of lossless origin."
+  ],
+  "tracks": [
+    {
+      "order": 1,
+      "id": "the-world-fell-silent",
+      "title": "The World Fell Silent",
+      "artist": "Tsorthan Grove",
+      "artistProfileUrl": "https://opengameart.org/users/tsorthan-grove",
+      "sourceUrl": "https://opengameart.org/content/the-world-fell-silent",
+      "downloadUrl": "https://opengameart.org/sites/default/files/the_world_fell_silent.flac",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/the-world-fell-silent.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'Tsorthan Grove'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2026-11-12T11:03:02-08:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/the-world-fell-silent--the_world_fell_silent.flac",
+      "originalFileName": "the_world_fell_silent.flac",
+      "originalSha256": "913f08686683a064dfadaf5804927366f27db0d939d0f2201874f46a66dd2981",
+      "originalSizeBytes": 21586724,
+      "format": "FLAC",
+      "distributedFileName": "01-tsorthan-grove-the-world-fell-silent.flac",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "913f08686683a064dfadaf5804927366f27db0d939d0f2201874f46a66dd2981",
+      "distributedSizeBytes": 21586724,
+      "probe": {
+        "container": "flac",
+        "codec": "flac",
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "bitsPerSample": 24,
+        "bitRate": 986962,
+        "durationSeconds": 175
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from the_world_fell_silent.flac to 01-tsorthan-grove-the-world-fell-silent.flac. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "id": "dark-alleys-dark-times",
+      "title": "Dark Alleys, Dark Times",
+      "artist": "section31",
+      "artistProfileUrl": "https://opengameart.org/users/section31",
+      "sourceUrl": "https://opengameart.org/content/dark-alleys-dark-times",
+      "downloadUrl": "https://opengameart.org/sites/default/files/S31-Dark_Alleys_Dark_Times.ogg",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/dark-alleys-dark-times.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'section31'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2022-10-17T09:05:36-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/dark-alleys-dark-times--S31-Dark_Alleys_Dark_Times.ogg",
+      "originalFileName": "S31-Dark_Alleys_Dark_Times.ogg",
+      "originalSha256": "2dc627e46b531add8bdd5f5eae8813d364ef6918ce73cda3eb36590c51144dcd",
+      "originalSizeBytes": 6659988,
+      "format": "OGG",
+      "distributedFileName": "02-section31-dark-alleys-dark-times.ogg",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "2dc627e46b531add8bdd5f5eae8813d364ef6918ce73cda3eb36590c51144dcd",
+      "distributedSizeBytes": 6659988,
+      "probe": {
+        "container": "ogg",
+        "codec": "vorbis",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": null,
+        "bitRate": 254374,
+        "durationSeconds": 209.5
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from S31-Dark_Alleys_Dark_Times.ogg to 02-section31-dark-alleys-dark-times.ogg. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "dark-city-0",
+      "title": "Dark City",
+      "artist": "cinameng",
+      "artistProfileUrl": "https://opengameart.org/users/cinameng",
+      "sourceUrl": "https://opengameart.org/content/dark-city-0",
+      "downloadUrl": "https://opengameart.org/sites/default/files/darkcity_1.mp3",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/dark-city-0.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'cinameng'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2020-10-07T14:58:24-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/dark-city-0--darkcity_1.mp3",
+      "originalFileName": "darkcity_1.mp3",
+      "originalSha256": "bdc353f5f9961fb499fce07c0d30ae8ea746d74a78e860a500cf2e4d38b60694",
+      "originalSizeBytes": 4800260,
+      "format": "MP3",
+      "distributedFileName": "03-cinameng-dark-city.mp3",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "bdc353f5f9961fb499fce07c0d30ae8ea746d74a78e860a500cf2e4d38b60694",
+      "distributedSizeBytes": 4800260,
+      "probe": {
+        "container": "mp3",
+        "codec": "mp3",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": null,
+        "bitRate": 320000,
+        "durationSeconds": 120
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from darkcity_1.mp3 to 03-cinameng-dark-city.mp3. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "vampires-piano",
+      "title": "Vampire's Piano",
+      "artist": "TAD",
+      "artistProfileUrl": "https://opengameart.org/users/tad",
+      "sourceUrl": "https://opengameart.org/content/vampires-piano",
+      "downloadUrl": "https://opengameart.org/sites/default/files/vampires_piano_1.wav",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/vampires-piano.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'TAD'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2020-07-19T11:13:04-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/vampires-piano--vampires_piano_1.wav",
+      "originalFileName": "vampires_piano_1.wav",
+      "originalSha256": "9317c1dc40359347056441367351a0f0acec6c4355f0a3026815369119f4fead",
+      "originalSizeBytes": 15797472,
+      "format": "WAV",
+      "distributedFileName": "04-tad-vampire-s-piano.wav",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "9317c1dc40359347056441367351a0f0acec6c4355f0a3026815369119f4fead",
+      "distributedSizeBytes": 15797472,
+      "probe": {
+        "container": "wav",
+        "codec": "pcm_s16le",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": 16,
+        "bitRate": 1413971,
+        "durationSeconds": 89.4
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from vampires_piano_1.wav to 04-tad-vampire-s-piano.wav. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "id": "morbid-technology",
+      "title": "Morbid Technology",
+      "artist": "Tsorthan Grove",
+      "artistProfileUrl": "https://opengameart.org/users/tsorthan-grove",
+      "sourceUrl": "https://opengameart.org/content/morbid-technology",
+      "downloadUrl": "https://opengameart.org/sites/default/files/morbid_technology.flac",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/morbid-technology.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'Tsorthan Grove'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2026-11-14T10:21:22-08:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/morbid-technology--morbid_technology.flac",
+      "originalFileName": "morbid_technology.flac",
+      "originalSha256": "f3c5c002b30019c61c7169f01b7eccc65cfddf23d710e3a86e25fd8095153bb0",
+      "originalSizeBytes": 18163066,
+      "format": "FLAC",
+      "distributedFileName": "05-tsorthan-grove-morbid-technology.flac",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "f3c5c002b30019c61c7169f01b7eccc65cfddf23d710e3a86e25fd8095153bb0",
+      "distributedSizeBytes": 18163066,
+      "probe": {
+        "container": "flac",
+        "codec": "flac",
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "bitsPerSample": 24,
+        "bitRate": 1030224,
+        "durationSeconds": 141
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from morbid_technology.flac to 05-tsorthan-grove-morbid-technology.flac. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "id": "great-labyrinthorchestral-dungeon-music",
+      "title": "Great Labyrinth (Orchestral dungeon music)",
+      "artist": "MintoDog",
+      "artistProfileUrl": "https://opengameart.org/users/mintodog",
+      "sourceUrl": "https://opengameart.org/content/great-labyrinthorchestral-dungeon-music",
+      "downloadUrl": "https://opengameart.org/sites/default/files/great_labyrinth_bpm160_0.ogg",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/great-labyrinthorchestral-dungeon-music.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'MintoDog'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2023-07-30T00:19:32-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/great-labyrinthorchestral-dungeon-music--great_labyrinth_bpm160_0.ogg",
+      "originalFileName": "great_labyrinth_bpm160_0.ogg",
+      "originalSha256": "0ff2f4830a23bd0075cd4d5d124e6a79f1a547dddc0faf6fb660c98c95545a3e",
+      "originalSizeBytes": 3927574,
+      "format": "OGG",
+      "distributedFileName": "06-mintodog-great-labyrinth-orchestral-dungeon-music.ogg",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "0ff2f4830a23bd0075cd4d5d124e6a79f1a547dddc0faf6fb660c98c95545a3e",
+      "distributedSizeBytes": 3927574,
+      "probe": {
+        "container": "ogg",
+        "codec": "vorbis",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": null,
+        "bitRate": 236689,
+        "durationSeconds": 132.8
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from great_labyrinth_bpm160_0.ogg to 06-mintodog-great-labyrinth-orchestral-dungeon-music.ogg. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "id": "the-9th-circle",
+      "title": "The 9th Circle",
+      "artist": "Joth",
+      "artistProfileUrl": "https://opengameart.org/users/joth",
+      "sourceUrl": "https://opengameart.org/content/the-9th-circle",
+      "downloadUrl": "https://opengameart.org/sites/default/files/The_9th_Circle_V2.mp3",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/the-9th-circle.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'Joth'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2017-10-18T09:55:19-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/the-9th-circle--The_9th_Circle_V2.mp3",
+      "originalFileName": "The_9th_Circle_V2.mp3",
+      "originalSha256": "c25b845f8a022a1e628673f2afa0ec79cd70eb5ec4f499f40a93297b887ad4f9",
+      "originalSizeBytes": 3418822,
+      "format": "MP3",
+      "distributedFileName": "07-joth-the-9th-circle.mp3",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "c25b845f8a022a1e628673f2afa0ec79cd70eb5ec4f499f40a93297b887ad4f9",
+      "distributedSizeBytes": 3418822,
+      "probe": {
+        "container": "mp3",
+        "codec": "mp3",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": null,
+        "bitRate": 160257,
+        "durationSeconds": 170.7
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from The_9th_Circle_V2.mp3 to 07-joth-the-9th-circle.mp3. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "id": "orbital-graveyard",
+      "title": "Orbital Graveyard",
+      "artist": "vitalezzz",
+      "artistProfileUrl": "https://opengameart.org/users/vitalezzz",
+      "sourceUrl": "https://opengameart.org/content/orbital-graveyard",
+      "downloadUrl": "https://opengameart.org/sites/default/files/orbital_graveyard.wav",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/orbital-graveyard.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'vitalezzz'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2024-05-10T09:00:50-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/orbital-graveyard--orbital_graveyard.wav",
+      "originalFileName": "orbital_graveyard.wav",
+      "originalSha256": "eb97e0a2a2eab90dfee485557fcd4620c4306c99e2c4e05be6cb30eae2c401bf",
+      "originalSizeBytes": 56097182,
+      "format": "WAV",
+      "distributedFileName": "08-vitalezzz-orbital-graveyard.wav",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "eb97e0a2a2eab90dfee485557fcd4620c4306c99e2c4e05be6cb30eae2c401bf",
+      "distributedSizeBytes": 56097182,
+      "probe": {
+        "container": "wav",
+        "codec": "pcm_s24le",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": 24,
+        "bitRate": 2116805,
+        "durationSeconds": 212
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from orbital_graveyard.wav to 08-vitalezzz-orbital-graveyard.wav. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "id": "corrupted-minds",
+      "title": "Corrupted Minds",
+      "artist": "vitalezzz",
+      "artistProfileUrl": "https://opengameart.org/users/vitalezzz",
+      "sourceUrl": "https://opengameart.org/content/corrupted-minds",
+      "downloadUrl": "https://opengameart.org/sites/default/files/corrupted_minds.flac",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/corrupted-minds.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'vitalezzz'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2024-11-27T11:06:37-08:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/corrupted-minds--corrupted_minds.flac",
+      "originalFileName": "corrupted_minds.flac",
+      "originalSha256": "d1984eb3c5f38fd17d40ebfaa8a679ddc25ec675c08c4754e5c1d46c5f790fcb",
+      "originalSizeBytes": 38280358,
+      "format": "FLAC",
+      "distributedFileName": "09-vitalezzz-corrupted-minds.flac",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "d1984eb3c5f38fd17d40ebfaa8a679ddc25ec675c08c4754e5c1d46c5f790fcb",
+      "distributedSizeBytes": 38280358,
+      "probe": {
+        "container": "flac",
+        "codec": "flac",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": 24,
+        "bitRate": 1547385,
+        "durationSeconds": 197.9
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from corrupted_minds.flac to 09-vitalezzz-corrupted-minds.flac. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "id": "dark-theme",
+      "title": "Dark Theme",
+      "artist": "JaggedStone",
+      "artistProfileUrl": "https://opengameart.org/users/jaggedstone",
+      "sourceUrl": "https://opengameart.org/content/dark-theme",
+      "downloadUrl": "https://opengameart.org/sites/default/files/theme_0.ogg",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/dark-theme.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'JaggedStone'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2014-10-17T22:41:17-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/dark-theme--theme_0.ogg",
+      "originalFileName": "theme_0.ogg",
+      "originalSha256": "9a31b27f7db7e60e382345c9ec2127f3859efd730c3f640a7b2f2d5b24d91dc4",
+      "originalSizeBytes": 1006663,
+      "format": "OGG",
+      "distributedFileName": "10-jaggedstone-dark-theme.ogg",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": "Page text: \"A dark/spooky theme that I used in an abandonded project.\" Uploader JaggedStone; 2014 upload.",
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "9a31b27f7db7e60e382345c9ec2127f3859efd730c3f640a7b2f2d5b24d91dc4",
+      "distributedSizeBytes": 1006663,
+      "probe": {
+        "container": "ogg",
+        "codec": "vorbis",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": null,
+        "bitRate": 130285,
+        "durationSeconds": 61.8
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from theme_0.ogg to 10-jaggedstone-dark-theme.ogg. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "id": "abandon-hope",
+      "title": "Abandon Hope",
+      "artist": "cinameng",
+      "artistProfileUrl": "https://opengameart.org/users/cinameng",
+      "sourceUrl": "https://opengameart.org/content/abandon-hope",
+      "downloadUrl": "https://opengameart.org/sites/default/files/abandon_hope_4.mp3",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/abandon-hope.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'cinameng'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2021-09-18T08:47:42-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/abandon-hope--abandon_hope_4.mp3",
+      "originalFileName": "abandon_hope_4.mp3",
+      "originalSha256": "81c158973eb2ab52db54b2d6ed89519cc86533d6ca5f8dc27ce8a62147b4f476",
+      "originalSizeBytes": 4800260,
+      "format": "MP3",
+      "distributedFileName": "11-cinameng-abandon-hope.mp3",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "81c158973eb2ab52db54b2d6ed89519cc86533d6ca5f8dc27ce8a62147b4f476",
+      "distributedSizeBytes": 4800260,
+      "probe": {
+        "container": "mp3",
+        "codec": "mp3",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": null,
+        "bitRate": 320000,
+        "durationSeconds": 120
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from abandon_hope_4.mp3 to 11-cinameng-abandon-hope.mp3. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "id": "ambience-of-a-fallen-age",
+      "title": "Ambience of a Fallen Age",
+      "artist": "Umplix",
+      "artistProfileUrl": "https://opengameart.org/users/umplix",
+      "sourceUrl": "https://opengameart.org/content/ambience-of-a-fallen-age",
+      "downloadUrl": "https://opengameart.org/sites/default/files/the_abyss.wav",
+      "licence": "CC0 1.0 Universal (Public Domain Dedication)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licenceEvidence": {
+        "oga_page_snapshot": "dist-demo/evidence/ambience-of-a-fallen-age.oga-page.html",
+        "declaration": "OpenGameArt page lists license 'CC0' (links to creativecommons.org/publicdomain/zero/1.0/) for the submission by uploader 'Umplix'",
+        "legalcode": "dist-demo/evidence/cc0-1.0-legalcode.txt",
+        "deed": "dist-demo/evidence/cc0-1.0-deed.html"
+      },
+      "rightsScope": "CC0 waives copyright and related rights worldwide (composition and recording, including synchronisation / audiovisual use) to the extent permitted by law, as declared by the uploader who describes the work as their own; uploader identity and sole authorship are not independently verifiable beyond the OpenGameArt account.",
+      "uploadedOnSource": "2022-04-29T07:43:50-07:00",
+      "acquisitionDate": "2026-12-02",
+      "originalFile": "dist-demo/originals/ambience-of-a-fallen-age--the_abyss.wav",
+      "originalFileName": "the_abyss.wav",
+      "originalSha256": "17b2dfc02c7a3feb5ef8f46a575fbe1636684dbff3a769989cdd393bad225734",
+      "originalSizeBytes": 38986070,
+      "format": "WAV",
+      "distributedFileName": "12-umplix-ambience-of-a-fallen-age.wav",
+      "conversions": [],
+      "attributionRequired": false,
+      "sourceNotes": null,
+      "artwork": null,
+      "artworkNote": "No album artwork published with this item on the source page and none embedded in the file.",
+      "distributedSha256": "17b2dfc02c7a3feb5ef8f46a575fbe1636684dbff3a769989cdd393bad225734",
+      "distributedSizeBytes": 38986070,
+      "probe": {
+        "container": "wav",
+        "codec": "pcm_s24le",
+        "sampleRateHz": 44100,
+        "channels": 2,
+        "bitsPerSample": 24,
+        "bitRate": 2119688,
+        "durationSeconds": 147.1
+      },
+      "modifications": [
+        {
+          "kind": "rename-only",
+          "description": "File copied byte-for-byte; renamed from the_abyss.wav to 12-umplix-ambience-of-a-fallen-age.wav. Audio and tags untouched.",
+          "ffmpegCommand": null
+        }
+      ]
+    }
+  ],
+  "builtBy": "scripts/demo-pack/build-pack.mjs"
+}

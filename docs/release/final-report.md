@@ -65,7 +65,7 @@ Unsigned and ad-hoc builds are acceptable for this beta under the task statement
 | RR-5 unsigned builds | Accepted for this beta, documented | `signing-assessment.md` |
 | PK-1 | `evaluateSwitchPolicy` rejects debug, certificate-bypass and sandbox-disabling switches in packaged builds with exit 78. Review finding SEC-RC-01 (Chromium also accepts `-name` and `/name`) is fixed: all three prefixes are normalized, and unit, property and shipped-binary tests cover each form. The forbidden list grew from 15 to 28 names. Harness builds (never distributed) read the allow flag from the integrity-checked asar | `switch-policy.ts` |
 | PK-2 | `--user-data-dir` stays allowed (invoking user's own data) | ADR 0017 |
-| NG-03 | Packaged builds ignore `NECROAMP_GITHUB_CLIENT_ID` (`clientIdEnv`). `BUILT_IN_CLIENT_ID` is the public NecroAmp GitHub App client ID (`Iv23lion6tLtCujLgv1X`) | `github/config.ts` |
+| NG-03 | Packaged builds ignore `NECROAMP_GITHUB_CLIENT_ID` (`clientIdEnv`). `BUILT_IN_CLIENT_ID` holds the public NecroAmp GitHub App client ID injected at build time (ADR 0018), empty when the build had none | `github/config.ts` |
 | F-3 | Accepted permanently for packaged builds (renderer served from inside `app.asar`); `media://` keeps a same-user residual | ADR 0017 |
 | minimatch GHSA-g3hv-75wg-m249, cross-spawn GHSA-ghv9-86vm-4v8m | Both dev-tooling-only. pnpm overrides to 11.0.9 and 7.1.2; build, harness build and packaged tests pass; audit clean | `pnpm-workspace.yaml` |
 | Credential storage | Reviewed, no change: ciphertext only through `safeStorage`, session-only on Linux without a keyring, no token in logs | `github-token-store.ts` |
