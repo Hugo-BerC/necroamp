@@ -1057,8 +1057,12 @@
             "value": 56
           },
           {
+            "kind": "px",
+            "value": 84
+          },
+          {
             "kind": "minmax",
-            "min": 220,
+            "min": 136,
             "maxFr": 1
           },
           {
@@ -1100,12 +1104,12 @@
           }
         ],
         "areas": [
-          [".", "track-info", "track-info", "playlist"],
-          [".", "visualization", "visualization", "playlist"],
-          [".", "visualization", "visualization", "equalizer"],
-          [".", "seek", "volume", "equalizer"],
-          [".", "transport", "transport", "equalizer"],
-          ["status", "status", "status", "status"]
+          [".", "artwork", "track-info", "track-info", "playlist"],
+          [".", "visualization", "visualization", "visualization", "playlist"],
+          [".", "visualization", "visualization", "visualization", "equalizer"],
+          [".", "seek", "seek", "volume", "equalizer"],
+          [".", "transport", "transport", "transport", "equalizer"],
+          ["status", "status", "status", "status", "status"]
         ],
         "gap": 8,
         "padding": 14
@@ -1119,7 +1123,7 @@
           },
           {
             "kind": "px",
-            "value": 96
+            "value": 120
           },
           {
             "kind": "minmax",
@@ -1133,13 +1137,13 @@
           {
             "kind": "minmax",
             "min": 300,
-            "maxFr": 0.9
+            "maxFr": 0.97
           }
         ],
         "rows": [
           {
             "kind": "px",
-            "value": 96
+            "value": 120
           },
           {
             "kind": "minmax",
@@ -1184,7 +1188,7 @@
           },
           {
             "kind": "px",
-            "value": 120
+            "value": 156
           },
           {
             "kind": "minmax",
@@ -1204,16 +1208,16 @@
         "rows": [
           {
             "kind": "px",
-            "value": 112
+            "value": 156
           },
           {
             "kind": "minmax",
-            "min": 120,
+            "min": 98,
             "maxFr": 0.4
           },
           {
             "kind": "minmax",
-            "min": 100,
+            "min": 78,
             "maxFr": 0.6
           },
           {

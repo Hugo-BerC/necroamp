@@ -92,6 +92,10 @@
       "path": "assets/controls/switch-off.webp",
       "type": "webp"
     },
+    "gothic-arcade": {
+      "path": "assets/decor/gothic-arcade.svg",
+      "type": "svg"
+    },
     "mist-a": {
       "path": "assets/decor/mist-a.webp",
       "type": "webp"
@@ -487,6 +491,13 @@
           "position": "bottom",
           "opacity": 1,
           "blend": "normal"
+        },
+        {
+          "asset": "gothic-arcade",
+          "size": "tile",
+          "position": "center",
+          "opacity": 1,
+          "blend": "screen"
         }
       ],
       "frame": {
@@ -498,10 +509,10 @@
           "left": 48
         },
         "width": {
-          "top": 16,
-          "right": 16,
-          "bottom": 16,
-          "left": 16
+          "top": 10,
+          "right": 10,
+          "bottom": 10,
+          "left": 10
         },
         "fill": false,
         "repeat": "round"
@@ -961,8 +972,8 @@
           },
           {
             "kind": "minmax",
-            "min": 80,
-            "maxFr": 0.8
+            "min": 116,
+            "maxFr": 1.15
           },
           {
             "kind": "px",
@@ -970,8 +981,8 @@
           },
           {
             "kind": "minmax",
-            "min": 190,
-            "maxFr": 1.6
+            "min": 172,
+            "maxFr": 1.5
           },
           {
             "kind": "px",
@@ -1018,7 +1029,7 @@
           {
             "kind": "minmax",
             "min": 96,
-            "maxFr": 0.8
+            "maxFr": 1.15
           },
           {
             "kind": "px",
@@ -1027,7 +1038,7 @@
           {
             "kind": "minmax",
             "min": 240,
-            "maxFr": 1.6
+            "maxFr": 1.5
           },
           {
             "kind": "px",
@@ -1074,7 +1085,7 @@
           {
             "kind": "minmax",
             "min": 96,
-            "maxFr": 0.8
+            "maxFr": 1.15
           },
           {
             "kind": "px",
@@ -1083,7 +1094,7 @@
           {
             "kind": "minmax",
             "min": 200,
-            "maxFr": 1.6
+            "maxFr": 1.5
           },
           {
             "kind": "px",
@@ -1270,11 +1281,11 @@
     "allowToggle": true,
     "spectrum": {
       "style": "segments",
-      "bars": 32,
+      "bars": 48,
       "barGap": 2,
-      "segmentHeight": 4,
+      "segmentHeight": 5,
       "peakHold": true,
-      "mirror": true,
+      "mirror": false,
       "stops": [
         {
           "at": 0,
@@ -1295,7 +1306,7 @@
       ]
     },
     "waveform": {
-      "style": "line",
+      "style": "filled",
       "lineWidth": 2,
       "color": "glow",
       "glowRadius": 8

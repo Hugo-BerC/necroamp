@@ -329,3 +329,22 @@
   grid-row: 2;
   min-width: 0;
 }
+/* Biomechanical Nightmare only (final polish): artist and album share one ellipsis, so a narrow
+   playlist shows "Artist · Alb…" instead of clipping each field separately; header text sits on
+   the relief texture, so it gets full text color and a dark halo. */
+:global([data-skin='biomechanical-nightmare']) .root[data-variant='two-line'] .meta {
+  display: block;
+  text-overflow: ellipsis;
+}
+:global([data-skin='biomechanical-nightmare']) .root[data-variant='two-line'] .artist,
+:global([data-skin='biomechanical-nightmare']) .root[data-variant='two-line'] .album {
+  overflow: visible;
+}
+:global([data-skin='biomechanical-nightmare']) .root[data-variant='two-line'] .album::before {
+  margin-inline: var(--na-space-2);
+}
+:global([data-skin='biomechanical-nightmare']) .header,
+:global([data-skin='biomechanical-nightmare']) .count {
+  color: var(--na-color-text);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 90%);
+}

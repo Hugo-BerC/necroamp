@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+<defs>
+<radialGradient id="hub" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#d6d2c4"/><stop offset="0.6" stop-color="#6b675e"/><stop offset="1" stop-color="#17161a"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a867b"/><stop offset="1" stop-color="#1a191c"/></linearGradient>
+</defs>
+<circle cx="28" cy="28" r="22" fill="#050505" fill-opacity="0.55"/>
+<path d="M28 28L28 6M28 28L48.9 21.2M28 28L40.9 45.8M28 28L15.1 45.8M28 28L7.1 21.2" stroke="#050405" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M28 28L28 6M28 28L48.9 21.2M28 28L40.9 45.8M28 28L15.1 45.8M28 28L7.1 21.2" stroke="#7a776d" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<circle cx="28" cy="28" r="24" fill="none" stroke="#050405" stroke-width="6"/>
+<circle cx="28" cy="28" r="24" fill="none" stroke="url(#rim)" stroke-width="4"/>
+<circle cx="28" cy="28" r="25.5" fill="none" stroke="#fff" stroke-opacity="0.12"/>
+<circle cx="28" cy="28" r="8" fill="url(#hub)" stroke="#050405"/>
+<circle cx="28" cy="28" r="2.4" fill="#17110a"/>
+<circle cx="28" cy="4.5" r="2.2" fill="#c2452a"/>
+</svg>
