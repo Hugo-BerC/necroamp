@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="68" height="32" viewBox="0 0 68 32">
+<title>Bakelite lever handle with chipped paint</title>
 <defs>
-<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5a1c"/><stop offset="0.5" stop-color="#5a2b0a"/><stop offset="1" stop-color="#1f0e04"/></linearGradient>
-<linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dc92"/><stop offset="0.5" stop-color="#8f7230"/><stop offset="1" stop-color="#2b1f0b"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a24"/><stop offset="0.5" stop-color="#2d1a0f"/><stop offset="1" stop-color="#0f0805"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a07a"/><stop offset="0.5" stop-color="#6a5236"/><stop offset="1" stop-color="#1c140c"/></linearGradient>
+<filter id="chip" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.3 0.2" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0.6 0 0 0 0 0.25 0 0 0 0 0.08 2.8 0 0 0 -1.5"/></filter>
 </defs>
 <rect x="1" y="3" width="66" height="26" rx="6" fill="#050405"/>
 <rect x="3" y="5" width="62" height="22" rx="5" fill="url(#bk)"/>
-<path d="M14 7V25M20 7V25M26 7V25M42 7V25M48 7V25M54 7V25" stroke="#000" stroke-opacity="0.45" fill="none"/>
-<rect x="32.5" y="5" width="3" height="22" fill="#f2b134"/>
+<rect x="3" y="5" width="62" height="22" rx="5" filter="url(#chip)" opacity="0.6"/>
+<path d="M14 7V25M20 7V25M26 7V25M42 7V25M48 7V25M54 7V25" stroke="#000" stroke-opacity="0.5" fill="none"/>
+<rect x="32.5" y="5" width="3" height="22" fill="#a07a2a"/>
 <rect x="3" y="5" width="7" height="22" rx="3" fill="url(#br)"/><rect x="58" y="5" width="7" height="22" rx="3" fill="url(#br)"/>
-<path d="M8 7H60" stroke="#fff" stroke-opacity="0.25" fill="none"/>
+<path d="M8 7H60" stroke="#fff" stroke-opacity="0.18" fill="none"/>
+<path d="M36 22L38 22L37.4 28Z" fill="#5a0b0b" fill-opacity="0.9"/>
 </svg>

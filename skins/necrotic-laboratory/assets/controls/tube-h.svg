@@ -1,11 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="16" viewBox="0 0 64 16">
-<defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15141a"/><stop offset="0.3" stop-color="#8a867b"/><stop offset="0.45" stop-color="#d0ccbf"/><stop offset="0.7" stop-color="#4a4944"/><stop offset="1" stop-color="#111012"/></linearGradient></defs>
-<rect x="9" y="0" width="46" height="16" fill="#17231c"/>
-<rect x="12" y="4" width="40" height="8" fill="#070d08"/>
+<title>Graduated glass sight tube, horizontal</title>
+<defs>
+<linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1210"/><stop offset="0.3" stop-color="#8a6e4a"/><stop offset="0.45" stop-color="#c9ad7c"/><stop offset="0.7" stop-color="#5a4430"/><stop offset="1" stop-color="#150e0c"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8e0cc" stop-opacity="0.35"/><stop offset="0.25" stop-color="#e8e0cc" stop-opacity="0.04"/><stop offset="1" stop-color="#e8e0cc" stop-opacity="0.12"/></linearGradient>
+<filter id="rust" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 0.5 0 0 0 0 0.2 0 0 0 0 0.06 2.6 0 0 0 -1.15"/></filter>
+</defs>
+<rect x="9" y="0" width="46" height="16" fill="#1d1613"/>
+<rect x="12" y="4" width="40" height="8" fill="#0a0504"/>
+<rect x="12" y="4" width="40" height="8" fill="url(#gl)"/>
 <path d="M12 4.5H52M12 11.5H52" stroke="#000" stroke-opacity="0.7" fill="none"/>
-<path d="M12 1.2H52" stroke="#cfe4d6" stroke-opacity="0.5" stroke-width="1.2" fill="none"/>
-<path d="M12 14.6H52" stroke="#cfe4d6" stroke-opacity="0.25" fill="none"/>
-<rect x="9" y="2" width="3" height="12" fill="#14110a"/><rect x="52" y="2" width="3" height="12" fill="#14110a"/>
-<rect x="0" y="0" width="9" height="16" rx="2" fill="url(#br)"/><rect x="55" y="0" width="9" height="16" rx="2" fill="url(#br)"/>
-<path d="M3.5 1V15M60.5 1V15" stroke="#000" stroke-opacity="0.45" fill="none"/>
+<path d="M16 1V3.5M24 1V3.5M32 1V3.5M40 1V3.5M48 1V3.5" stroke="#b8a888" stroke-opacity="0.55" fill="none"/>
+<path d="M20 12.5V15M28 12.5V15M36 12.5V15M44 12.5V15" stroke="#b8a888" stroke-opacity="0.35" fill="none"/>
+<path d="M12 5H52" stroke="#fff" stroke-opacity="0.18" stroke-width="1.2" fill="none"/>
+<rect x="9" y="2" width="3" height="12" fill="#0e0907"/><rect x="52" y="2" width="3" height="12" fill="#0e0907"/>
+<rect x="0" y="0" width="9" height="16" rx="2" fill="url(#cap)"/><rect x="55" y="0" width="9" height="16" rx="2" fill="url(#cap)"/>
+<rect x="0" y="0" width="9" height="16" rx="2" filter="url(#rust)" opacity="0.8"/><rect x="55" y="0" width="9" height="16" rx="2" filter="url(#rust)" opacity="0.8"/>
+<path d="M3.5 1V15M60.5 1V15" stroke="#000" stroke-opacity="0.5" fill="none"/>
 </svg>
