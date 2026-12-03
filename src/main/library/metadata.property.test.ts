@@ -2,7 +2,7 @@ import fc from 'fast-check';
 import { describe, expect, it, vi } from 'vitest';
 import { trackInfoSchema } from '@shared/ipc';
 import { MAX_ARTWORK_BYTES, createArtworkStore, sniffImageType } from './artwork';
-import { UNKNOWN_ARTIST, createMetadataReader, pickPicture, type ParseAudioFile } from './metadata';
+import { UNKNOWN_ARTIST, createMetadataReader, type ParseAudioFile } from './metadata';
 import { createMediaRegistry } from './media-registry';
 import { cleanText } from './text';
 import { createTrackFactory } from './track-info';
@@ -287,33 +287,6 @@ describe('createMetadataReader', () => {
     });
     await reader('/home/secret/x.mp3');
     expect(JSON.stringify(calls)).not.toMatch(/secret|boom/);
-  });
-});
-
-describe('pickPicture', () => {
-  it('returns null or a member of the input that passes the size and image gate', () => {
-    const blob = fc.oneof(
-      fc.uint8Array({ maxLength: 40 }),
-      fc.constant(Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1])),
-      fc.constant(Uint8Array.from([0xff, 0xd8, 0xff, 1, 2])),
-    );
-    const pictures = fc.array(
-      fc.record({ data: blob, type: fc.oneof(fc.constant('Cover (front)'), fc.string()) }),
-      { maxLength: 5 },
-    );
-    fc.assert(
-      fc.property(pictures, (list) => {
-        const picked = pickPicture(list);
-        if (picked === null) {
-          expect(list.some((p) => sniffImageType(p.data) !== null)).toBe(false);
-        } else {
-          expect(list.some((p) => p.data === picked)).toBe(true);
-          expect(sniffImageType(picked)).not.toBeNull();
-          expect(picked.byteLength).toBeLessThanOrEqual(MAX_ARTWORK_BYTES);
-        }
-      }),
-      RUNS,
-    );
   });
 });
 

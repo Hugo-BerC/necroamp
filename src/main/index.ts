@@ -34,7 +34,6 @@ import { acquireSingleInstance, focusOrCreateWindow } from './lifecycle/single-i
 import { E2E_USER_DATA_ENV, resolveUserDataOverride } from './lifecycle/user-data-override';
 import { createArtworkStore } from './library/artwork';
 import { createMediaRegistry } from './library/media-registry';
-import { createFolderCoverFinder } from './library/folder-cover';
 import { createMetadataReader } from './library/metadata';
 import { createPlaylistPersistence } from './library/playlist-persistence';
 import { createLogger } from './logging/logger';
@@ -328,11 +327,7 @@ if (
         github: { service: github, openLink },
         getWindowControls: () => windowControls,
         registry: mediaRegistry,
-        metadata: createMetadataReader({
-          parseFile,
-          log,
-          findFolderCover: createFolderCoverFinder({ fs, path }),
-        }),
+        metadata: createMetadataReader({ parseFile, log }),
         artwork: artworkStore,
         playlistPersistence: createPlaylistPersistence({
           fs: {
