@@ -1212,12 +1212,12 @@
           },
           {
             "kind": "minmax",
-            "min": 120,
+            "min": 98,
             "maxFr": 0.4
           },
           {
             "kind": "minmax",
-            "min": 100,
+            "min": 78,
             "maxFr": 0.6
           },
           {
