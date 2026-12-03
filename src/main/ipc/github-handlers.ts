@@ -18,8 +18,6 @@ import {
   githubListBranchesResponseSchema,
   githubListDirRequestSchema,
   githubListDirResponseSchema,
-  githubListMyReposRequestSchema,
-  githubListMyReposResponseSchema,
   githubListRunsRequestSchema,
   githubListRunsResponseSchema,
   githubListWorkflowsRequestSchema,
@@ -120,13 +118,6 @@ export function registerGithubHandlers(deps: GithubHandlerDeps): () => void {
       requestSchema: githubListRunsRequestSchema,
       responseSchema: githubListRunsResponseSchema,
       handler: async ([request]) => ({ ok: true, data: await github.listRuns(request) }),
-    }),
-    registerHandler({
-      ...common,
-      channel: IPC_CHANNELS.githubListMyRepos,
-      requestSchema: githubListMyReposRequestSchema,
-      responseSchema: githubListMyReposResponseSchema,
-      handler: async ([request]) => ({ ok: true, data: await github.listMyRepos(request) }),
     }),
     registerHandler({
       ...common,

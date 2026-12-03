@@ -14,7 +14,6 @@ import {
   type GithubGetRepoRequest,
   type GithubListBranchesRequest,
   type GithubListDirRequest,
-  type GithubListMyReposRequest,
   type GithubListRunsRequest,
   type GithubListWorkflowsRequest,
   type GithubOpenExternalRequest,
@@ -129,6 +128,8 @@ function pageInfo(page: number, link: string | null, total: number | null, perPa
 function safeSummaries(repos: readonly UpstreamRepo[]): RepoSummary[] {
   const items: RepoSummary[] = [];
   for (const repo of repos) {
+    // Public-only product scope (ADR 0019): private repositories are never listed.
+    if (repo.private) continue;
     try {
       items.push(mapRepoSummary(repo));
     } catch {
@@ -299,6 +300,35 @@ export function createGithubService(deps: GithubServiceDeps) {
     };
   }
 
+  /**
+   * Public-only gate (ADR 0019). Resolves repository metadata once (cached, shared with
+   * `getRepo`) and reports a private repository as NOT_FOUND, signed in or not, so no contents,
+   * README, branch, workflow or run request is ever sent for it.
+   */
+  async function resolveRepo(
+    ctx: CallContext,
+    owner: string,
+    repo: string,
+  ): Promise<Fetched<RepoDetail>> {
+    const result = await cachedGet<RepoDetail>(ctx, {
+      url: endpoints.repo(owner, repo),
+      resource: 'core',
+      ttlMs: GITHUB_LIMITS.listTtlMs,
+      parse: (data) => mapRepoDetail(upstreamRepoSchema.parse(data)),
+    });
+    if (result.ok && result.data.value.isPrivate) return fail('NOT_FOUND');
+    return result;
+  }
+
+  async function publicGate(
+    ctx: CallContext,
+    owner: string,
+    repo: string,
+  ): Promise<GithubOutcome<never> | null> {
+    const result = await resolveRepo({ requestId: ctx.requestId, scope: ctx.scope }, owner, repo);
+    return result.ok ? null : result;
+  }
+
   function segmentsOf(path: string): readonly string[] {
     const parsed = normalizeRepoPath(path);
     if (!parsed.ok) throw new DomainFailure('UNSUPPORTED');
@@ -397,18 +427,15 @@ export function createGithubService(deps: GithubServiceDeps) {
     async getRepo(
       req: GithubGetRepoRequest,
     ): Promise<GithubOutcome<{ repo: RepoDetail; meta: DataMeta }>> {
-      const result = await cachedGet(req, {
-        url: endpoints.repo(req.owner, req.repo),
-        resource: 'core',
-        ttlMs: GITHUB_LIMITS.listTtlMs,
-        parse: (data) => mapRepoDetail(upstreamRepoSchema.parse(data)),
-      });
+      const result = await resolveRepo(req, req.owner, req.repo);
       return result.ok
         ? { ok: true, data: { repo: result.data.value, meta: result.data.meta } }
         : result;
     },
 
     async listBranches(req: GithubListBranchesRequest): Promise<GithubOutcome<Paged<Branch>>> {
+      const blocked = await publicGate(req, req.owner, req.repo);
+      if (blocked !== null) return blocked;
       const result = await cachedGet(req, {
         url: endpoints.branches(req.owner, req.repo, req.page),
         resource: 'core',
@@ -428,6 +455,8 @@ export function createGithubService(deps: GithubServiceDeps) {
       } catch {
         return fail('UNSUPPORTED');
       }
+      const blocked = await publicGate(req, req.owner, req.repo);
+      if (blocked !== null) return blocked;
       type Listing = Pick<DirListing, 'entries' | 'truncated' | 'empty'>;
       const result = await cachedGet<Listing>(req, {
         url: endpoints.contents(req.owner, req.repo, segments, req.ref),
@@ -474,6 +503,8 @@ export function createGithubService(deps: GithubServiceDeps) {
         return fail('UNSUPPORTED');
       }
       if (segments.length === 0) return fail('UNSUPPORTED');
+      const blocked = await publicGate(req, req.owner, req.repo);
+      if (blocked !== null) return blocked;
       return fetchFile(
         req,
         { owner: req.owner, repo: req.repo, ref: req.ref },
@@ -489,6 +520,8 @@ export function createGithubService(deps: GithubServiceDeps) {
       } catch {
         return fail('UNSUPPORTED');
       }
+      const blocked = await publicGate(req, req.owner, req.repo);
+      if (blocked !== null) return blocked;
       return fetchFile(
         req,
         { owner: req.owner, repo: req.repo, ref: req.ref },
@@ -500,6 +533,8 @@ export function createGithubService(deps: GithubServiceDeps) {
     async listWorkflows(
       req: GithubListWorkflowsRequest,
     ): Promise<GithubOutcome<{ items: Workflow[]; meta: DataMeta }>> {
+      const blocked = await publicGate(req, req.owner, req.repo);
+      if (blocked !== null) return blocked;
       const result = await cachedGet(req, {
         url: endpoints.workflows(req.owner, req.repo),
         resource: 'core',
@@ -512,6 +547,8 @@ export function createGithubService(deps: GithubServiceDeps) {
     },
 
     async listRuns(req: GithubListRunsRequest): Promise<GithubOutcome<Paged<WorkflowRun>>> {
+      const blocked = await publicGate(req, req.owner, req.repo);
+      if (blocked !== null) return blocked;
       const result = await cachedGet(req, {
         url: endpoints.runs(req.owner, req.repo, req.page, req.workflowId, req.branch),
         resource: 'core',
@@ -521,23 +558,6 @@ export function createGithubService(deps: GithubServiceDeps) {
           return {
             items: mapRuns(body),
             hasNext: pageInfo(req.page, link, body.total_count, GITHUB_LIMITS.perPageDefault),
-          };
-        },
-      });
-      return paged(result, req.page);
-    },
-
-    async listMyRepos(req: GithubListMyReposRequest): Promise<GithubOutcome<Paged<RepoSummary>>> {
-      const result = await cachedGet(req, {
-        url: endpoints.myRepos(req.page),
-        resource: 'core',
-        ttlMs: GITHUB_LIMITS.listTtlMs,
-        requiresAuth: true,
-        parse: (data, link) => {
-          const body = upstreamRepoSchema.array().max(100).parse(data);
-          return {
-            items: safeSummaries(body),
-            hasNext: pageInfo(req.page, link, null, GITHUB_LIMITS.perPageDefault),
           };
         },
       });

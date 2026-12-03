@@ -3,20 +3,21 @@ Branch `feature/necrogit`, commits `9232ba5` to `a640586` (base `b70dc9d`). Deci
 This note records what was built. Evidence labels follow the QA report: mocked, live, human. No live or human check has been run.
 
 ## What it does
-NecroGit is an optional, read-only GitHub workspace. A user can browse public repositories without signing in, read source files and READMEs, and inspect GitHub Actions runs. Signing in with a GitHub App device flow adds access to the user's repositories. The workspace opens over the player shell. The mini player stays visible, and playback, playlist, equalizer and skin state are not touched.
+NecroGit is an optional, read-only GitHub workspace. A user can browse public repositories without signing in, read source files and READMEs, and inspect GitHub Actions runs. NecroGit is public-only (ADR 0019): it never lists or reads private repositories, and there is no My Repositories list. Signing in with a GitHub App device flow shows the account name and raises the rate limit. A repository reported as private is treated as not found, signed in or not. The workspace opens over the player shell. The mini player stays visible, and playback, playlist, equalizer and skin state are not touched.
 
 ## Process boundaries
 | Process | Owns | Files |
 |---|---|---|
 | Shared | Zod contracts, error codes, limits, name and path validation | `src/shared/github/*`, channels in `src/shared/ipc/channels.ts` |
 | Main | All network access, auth, token storage, cache, rate limits, external links | `src/main/github/**`, `src/main/ipc/github-handlers.ts`, `src/main/credentials/github-token-store.ts`, `src/main/window/{external-link,github-net-session,system-browser}.ts` |
-| Preload | Frozen `necroamp.github` group, 15 allow-listed channels, second Zod validation | `src/preload/create-necroamp-api.ts`, `bridge-types.ts` |
+| Preload | Frozen `necroamp.github` group, 14 allow-listed channels, second Zod validation | `src/preload/create-necroamp-api.ts`, `bridge-types.ts` |
 | Renderer | Workspace UI and state, no credentials, no network | `src/renderer/features/github/*`, `src/renderer/stores/necrogit-store.ts`, `src/renderer/app/bridge/github-client.ts` |
 
 ## Main-process service
 - **Client.** `GithubApiClient` is our interface over `@octokit/request`, with `request.fetch` set to the guarded transport. No Octokit plugin retries, throttles or paginates. The token is passed per call and not held by the Octokit instance (ADR 0011).
 - **Guarded transport** (`transport/guarded-transport.ts`, `destinations.ts`). HTTPS only, no userinfo or port. `api.github.com` GET on listed path prefixes. `github.com` POST on the two device-flow paths. 15 s timeout, caller abort, response size cap (content-length and streamed), `redirect: 'manual'` with at most one redirect that is checked against the allow-list again, `authorization` dropped for any other host.
 - **Network session.** Requests use the non-persistent `necrogit-net` partition with deny-all permission handlers and `credentials: 'omit'`. The default session carries no GitHub traffic.
+- **Public-only gate.** Before contents, README, branches, workflows or runs, the service resolves repository metadata once (cached, shared with `getRepo`) and returns `NOT_FOUND` for `private: true`. Search drops private entries.
 - **Cache and limits.** In-memory response cache partitioned by identity and bounded in size. Rate-limit state is tracked from response headers and surfaces a reset time. Pagination is bounded. A request registry gives every call an id so the renderer can cancel it.
 - **Offline.** Network failures map to an offline error. Cached data stays readable.
 - **Auth** (`auth/`). States: signed out, awaiting authorization (user code, verification URL, expiry), signed in (login, persistence kind), with cancel, expiry and sign-out. Sign-out clears memory, the stored blob and the authenticated cache partition. The client ID is public: the committed `BUILT_IN_CLIENT_ID` (NecroAmp GitHub App), or `NECROAMP_GITHUB_CLIENT_ID` in unpackaged builds only (see NG-03). No client secret exists.
@@ -24,7 +25,7 @@ NecroGit is an optional, read-only GitHub workspace. A user can browse public re
 - **External links.** The renderer sends structured targets. Main builds GitHub URLs and opens them through the single `shell.openExternal` site: https only, length cap, confirm dialog for hosts outside `github.com`.
 
 ## IPC
-15 `github:*` channels, all registered through `registerHandler`, so every call passes sender validation first. Request and response payloads are strict Zod schemas, and main re-parses upstream responses before returning them. No channel carries a token.
+14 `github:*` channels, all registered through `registerHandler`, so every call passes sender validation first. Request and response payloads are strict Zod schemas, and main re-parses upstream responses before returning them. No channel carries a token.
 
 ## Renderer
 - `necrogit-store.ts` holds selected repository, ref, path stack, open file, runs filter and scroll state. It lives outside any skin component, so it survives skin switches and closing the workspace (ADR 0014). It holds no credentials.

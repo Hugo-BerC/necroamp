@@ -62,9 +62,6 @@ export interface GithubClient {
   readonly searchRepos: (
     req: Envelope & { query: string; page: number },
   ) => Promise<ClientResult<Paged<RepoSummary>>>;
-  readonly listMyRepos: (
-    req: Envelope & { page: number },
-  ) => Promise<ClientResult<Paged<RepoSummary>>>;
   readonly getRepo: (
     req: Envelope & { owner: string; repo: string; refresh?: boolean },
   ) => Promise<ClientResult<{ readonly repo: RepoDetail; readonly meta: DataMeta }>>;
@@ -138,7 +135,6 @@ export interface ListSlice<T> {
 
 export type Panel = 'explorer' | 'viewer' | 'actions';
 export type ViewerMode = 'file' | 'readme';
-export type RepoListMode = 'search' | 'mine';
 
 export interface RepoSelection {
   readonly owner: string;
@@ -154,10 +150,8 @@ export interface NecrogitState {
   readonly authError: UiError | null;
   /** Narrow-layout tab. Wide layouts show all three panes. */
   readonly panel: Panel;
-  readonly listMode: RepoListMode;
   readonly query: string;
   readonly search: ListSlice<RepoSummary>;
-  readonly myRepos: ListSlice<RepoSummary>;
   readonly selection: RepoSelection | null;
   readonly repo: Slice<RepoDetail>;
   readonly branches: ListSlice<Branch>;
@@ -183,12 +177,9 @@ export interface NecrogitState {
   readonly init: () => Promise<void>;
   readonly dispose: () => void;
   readonly setPanel: (panel: Panel) => void;
-  readonly setListMode: (mode: RepoListMode) => void;
   readonly setQuery: (query: string) => void;
   readonly runSearch: () => Promise<void>;
   readonly loadMoreSearch: () => Promise<void>;
-  readonly loadMyRepos: () => Promise<void>;
-  readonly loadMoreMyRepos: () => Promise<void>;
   /** Parses `owner/repo` or a github.com URL. Returns `false` for text that is not a repository. */
   readonly selectRepoFromText: (text: string) => Promise<boolean>;
   readonly selectRepo: (owner: string, repo: string) => Promise<void>;
@@ -398,7 +389,7 @@ export function createNecrogitStore(
       return null;
     }
     inflight.delete(key);
-    if (generationAtStart !== generation && key !== 'search' && key !== 'mine') {
+    if (generationAtStart !== generation && key !== 'search') {
       return null;
     }
     return result;
@@ -408,7 +399,7 @@ export function createNecrogitStore(
   function abortRepoRequests(): void {
     generation += 1;
     for (const [key, id] of [...inflight.entries()]) {
-      if (key !== 'search' && key !== 'mine') {
+      if (key !== 'search') {
         void client.cancel(id);
         inflight.delete(key);
       }
@@ -419,16 +410,11 @@ export function createNecrogitStore(
     const fail = (error: UiError | undefined): UiError => error ?? { code: 'FAILED' };
 
     function applyState(next: GithubState): void {
-      const wasSignedIn = get().auth?.status === 'signedIn';
-      const nowSignedIn = next.auth.status === 'signedIn';
       set({
         auth: next.auth,
         rateLimit: next.rateLimit,
         online: next.online,
         authBusy: next.auth.status === 'pending' ? get().authBusy : false,
-        ...(wasSignedIn && !nowSignedIn
-          ? { myRepos: idleList<RepoSummary>(), listMode: 'search' as const }
-          : {}),
       });
     }
 
@@ -541,27 +527,24 @@ export function createNecrogitStore(
       });
     }
 
-    async function loadList(key: 'search' | 'mine', page: number): Promise<void> {
-      const field = key === 'search' ? 'search' : 'myRepos';
-      const previous = get()[field];
+    async function loadList(key: 'search', page: number): Promise<void> {
+      const previous = get().search;
       const append = page > 1;
       set({
-        [field]: append
+        search: append
           ? { ...previous, loadingMore: true }
           : { ...previous, status: 'loading', error: null, loadingMore: false },
-      } as Pick<NecrogitState, 'search' | 'myRepos'>);
+      });
       const query = get().query.trim();
       const result = await request(key, (envelope) =>
-        key === 'search'
-          ? client.searchRepos({ ...envelope, query, page })
-          : client.listMyRepos({ ...envelope, page }),
+        client.searchRepos({ ...envelope, query, page }),
       );
       if (result === null) return;
       set({
-        [field]: result.ok
+        search: result.ok
           ? pagedList(previous, result.data, append)
           : errorList(result.error, { ...previous, page }),
-      } as Pick<NecrogitState, 'search' | 'myRepos'>);
+      });
     }
 
     async function revealDir(path: string): Promise<void> {
@@ -586,10 +569,8 @@ export function createNecrogitStore(
       authBusy: false,
       authError: null,
       panel: 'explorer',
-      listMode: 'search',
       query: '',
       search: idleList<RepoSummary>(),
-      myRepos: idleList<RepoSummary>(),
       selection: null,
       ...INITIAL_REPO_STATE,
       scroll: {},
@@ -620,29 +601,17 @@ export function createNecrogitStore(
       setPanel: (panel) => {
         set({ panel });
       },
-      setListMode: (listMode) => {
-        set({ listMode });
-      },
       setQuery: (query) => {
         set({ query });
       },
       runSearch: async () => {
         if (get().query.trim() === '') return;
-        set({ listMode: 'search' });
         await loadList('search', 1);
       },
       loadMoreSearch: async () => {
         const { search } = get();
         if (!search.hasNext || search.loadingMore) return;
         await loadList('search', search.page + 1);
-      },
-      loadMyRepos: async () => {
-        await loadList('mine', 1);
-      },
-      loadMoreMyRepos: async () => {
-        const { myRepos } = get();
-        if (!myRepos.hasNext || myRepos.loadingMore) return;
-        await loadList('mine', myRepos.page + 1);
       },
 
       selectRepoFromText: async (text) => {
@@ -764,8 +733,7 @@ export function createNecrogitStore(
       refresh: async () => {
         const state = get();
         if (state.selection === null) {
-          if (state.listMode === 'mine') await loadList('mine', 1);
-          else if (state.query.trim() !== '') await loadList('search', 1);
+          if (state.query.trim() !== '') await loadList('search', 1);
           return;
         }
         const detail = await loadRepoMeta(true);
@@ -847,11 +815,7 @@ export function createNecrogitStore(
       signOut: async () => {
         const result = await client.signOut();
         if (result.ok) {
-          set({
-            auth: { status: 'signedOut' },
-            myRepos: idleList<RepoSummary>(),
-            listMode: 'search',
-          });
+          set({ auth: { status: 'signedOut' } });
         } else {
           set({ authError: fail(result.error) });
         }

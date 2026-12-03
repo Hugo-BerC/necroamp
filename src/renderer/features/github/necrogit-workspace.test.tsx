@@ -123,7 +123,7 @@ describe('NecroGit workspace: repository chooser', () => {
                 owner: 'octo',
                 name: 'hello',
                 description: 'Greets',
-                isPrivate: true,
+                isPrivate: false,
                 isFork: false,
                 isArchived: false,
                 stars: 12,
@@ -142,7 +142,7 @@ describe('NecroGit workspace: repository chooser', () => {
     await userEvent.type(screen.getByLabelText(T.explorer.searchLabel), 'hello');
     await userEvent.click(screen.getByRole('button', { name: T.explorer.search }));
     const list = await screen.findByRole('list', { name: T.explorer.resultsLabel });
-    expect(within(list).getByText(T.explorer.privateBadge)).toBeInTheDocument();
+    expect(within(list).queryByText(/private/i)).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: T.loadMore }));
     await userEvent.click(
       within(list).getByRole('button', { name: T.explorer.openRepo('octo/hello') }),
@@ -163,9 +163,8 @@ describe('NecroGit workspace: repository chooser', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(T.errors.RATE_LIMITED);
   });
 
-  it('offers the signed-in user repositories only when signed in', async () => {
+  it('offers no My Repositories list when signed in and keeps search available', async () => {
     const { client } = await mount({}, false);
-    expect(screen.queryByRole('button', { name: T.explorer.modeMine })).toBeNull();
     act(() => {
       client.emit({
         auth: { status: 'signedIn', login: 'octo', persistence: 'secure' },
@@ -173,13 +172,11 @@ describe('NecroGit workspace: repository chooser', () => {
         online: true,
       });
     });
-    await userEvent.click(await screen.findByRole('button', { name: T.explorer.modeMine }));
-    expect(
-      await screen.findByRole('button', { name: T.explorer.openRepo('octo/mine') }),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /my repositories/i })).toBeNull();
+    expect(screen.getByLabelText(T.explorer.searchLabel)).toBeInTheDocument();
+    expect(client.getRepo).not.toHaveBeenCalled();
   });
 });
-
 describe('NecroGit workspace: errors and empty states', () => {
   it.each([
     ['NOT_FOUND', T.errors.NOT_FOUND],

@@ -16,8 +16,6 @@ import {
   githubListBranchesResponseSchema,
   githubListDirRequestSchema,
   githubListDirResponseSchema,
-  githubListMyReposRequestSchema,
-  githubListMyReposResponseSchema,
   githubListRunsRequestSchema,
   githubListRunsResponseSchema,
   githubListWorkflowsRequestSchema,
@@ -392,11 +390,6 @@ export function createNecroampApi(
       IPC_CHANNELS.githubListRuns,
       githubListRunsRequestSchema,
       githubListRunsResponseSchema,
-    ),
-    listMyRepos: withRequest(
-      IPC_CHANNELS.githubListMyRepos,
-      githubListMyReposRequestSchema,
-      githubListMyReposResponseSchema,
     ),
     openExternal: withRequest(
       IPC_CHANNELS.githubOpenExternal,

@@ -9,7 +9,6 @@ export const IPC_CHANNELS = {
   githubGetState: 'github:get-state',
   githubListBranches: 'github:list-branches',
   githubListDir: 'github:list-dir',
-  githubListMyRepos: 'github:list-my-repos',
   githubListRuns: 'github:list-runs',
   githubListWorkflows: 'github:list-workflows',
   githubOpenExternal: 'github:open-external',

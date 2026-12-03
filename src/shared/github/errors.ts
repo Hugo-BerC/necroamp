@@ -31,7 +31,7 @@ export const GITHUB_ERROR_MESSAGES: Readonly<Record<GithubErrorCode, string>> = 
   NOT_AUTHENTICATED: 'Sign in to GitHub to use this feature.',
   AUTH_EXPIRED: 'The GitHub authorization expired. Sign in again.',
   NOT_CONFIGURED: 'GitHub sign-in is not configured in this build.',
-  NOT_FOUND: 'GitHub could not find this item, or it is private.',
+  NOT_FOUND: 'GitHub could not find this item, or it is not public.',
   FORBIDDEN: 'GitHub denied access to this item.',
   RATE_LIMITED: 'The GitHub rate limit was reached. Try again later.',
   OFFLINE: 'GitHub cannot be reached. Check the network connection.',

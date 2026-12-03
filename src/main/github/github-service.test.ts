@@ -12,6 +12,9 @@ import {
 } from './__fixtures__/fake-fetch-data';
 import { createFakeFetch, hangingFetch, type Route } from './__fixtures__/fake-fetch';
 import { createGithubService } from './github-service';
+import { createMemoryTokenStore } from './auth/token-store';
+
+type Service = ReturnType<typeof createGithubService>;
 
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const loc = { owner: 'necro-test', repo: 'spectral-amp' } as const;
@@ -115,27 +118,34 @@ describe('github service: public browsing without sign-in', () => {
       'vendor',
     ]);
     expect(result.data.empty).toBe(false);
-    expect(fake.calls[0]?.url).toBe(
+    expect(fake.calls[1]?.url).toBe(
       'https://api.github.com/repos/necro-test/spectral-amp/contents?ref=main',
     );
   });
 
   it('percent-encodes path segments and the ref', async () => {
-    const { service, fake } = setup(() => ({ body: [] }));
+    const { service, fake } = setup((url) =>
+      url.pathname === '/repos/necro-test/spectral-amp' ? { body: repoFixture } : { body: [] },
+    );
     await service.listDir({ requestId: id(1), ...loc, ref: 'feature/a b', path: 'docs/my file#1' });
-    expect(fake.calls[0]?.url).toBe(
+    expect(fake.calls[1]?.url).toBe(
       'https://api.github.com/repos/necro-test/spectral-amp/contents/docs/my%20file%231?ref=feature%2Fa+b',
     );
   });
 
   it('returns an empty listing for an empty repository', async () => {
-    const { service } = setup(() => ({
-      status: 404,
-      body: { message: 'This repository is empty.' },
-    }));
+    const { service } = setup((url) =>
+      url.pathname === '/repos/necro-test/spectral-amp'
+        ? { body: repoFixture }
+        : { status: 404, body: { message: 'This repository is empty.' } },
+    );
     const result = await service.listDir({ requestId: id(1), ...loc, ref: 'main', path: '' });
     expect(result.ok && result.data).toMatchObject({ entries: [], empty: true });
-    const conflict = setup(() => ({ status: 409, body: { message: 'Git Repository is empty.' } }));
+    const conflict = setup((url) =>
+      url.pathname === '/repos/necro-test/spectral-amp'
+        ? { body: repoFixture }
+        : { status: 409, body: { message: 'Git Repository is empty.' } },
+    );
     const second = await conflict.service.listDir({
       requestId: id(2),
       ...loc,
@@ -207,7 +217,7 @@ describe('github service: public browsing without sign-in', () => {
       text: '# Hello',
       path: 'README.md',
     });
-    expect(fake.calls[0]?.url).toBe(
+    expect(fake.calls[1]?.url).toBe(
       'https://api.github.com/repos/necro-test/spectral-amp/readme?ref=main',
     );
   });
@@ -255,14 +265,81 @@ describe('github service: public browsing without sign-in', () => {
       error: { code: 'UPSTREAM_ERROR' },
     });
   });
+});
 
-  it('requires sign-in for my repositories without calling the network', async () => {
-    const { service, fake } = setup(routes);
-    expect(await service.listMyRepos({ requestId: id(1), page: 1 })).toMatchObject({
-      ok: false,
-      error: { code: 'NOT_AUTHENTICATED' },
+describe('github service: public-only scope (ADR 0019)', () => {
+  const privateRoutes: Route = (url, init) => {
+    if (url.pathname === '/repos/necro-test/spectral-amp')
+      return { body: { ...repoFixture, private: true } };
+    return routes(url, init);
+  };
+  const reads = [
+    ['getRepo', (s: Service) => s.getRepo({ requestId: id(1), ...loc })],
+    ['listBranches', (s: Service) => s.listBranches({ requestId: id(1), ...loc, page: 1 })],
+    ['listDir', (s: Service) => s.listDir({ requestId: id(1), ...loc, ref: 'main', path: '' })],
+    [
+      'getFile',
+      (s: Service) => s.getFile({ requestId: id(1), ...loc, ref: 'main', path: 'src/main.ts' }),
+    ],
+    ['getReadme', (s: Service) => s.getReadme({ requestId: id(1), ...loc, ref: 'main', dir: '' })],
+    ['listWorkflows', (s: Service) => s.listWorkflows({ requestId: id(1), ...loc })],
+    ['listRuns', (s: Service) => s.listRuns({ requestId: id(1), ...loc, page: 1 })],
+  ] as const;
+
+  it.each(reads)(
+    '%s reports a private repository as NOT_FOUND when signed out',
+    async (_n, run) => {
+      const { service, fake } = setup(privateRoutes);
+      expect(await run(service)).toMatchObject({ ok: false, error: { code: 'NOT_FOUND' } });
+      expect(fake.calls.map((c) => new URL(c.url).pathname)).toEqual([
+        '/repos/necro-test/spectral-amp',
+      ]);
+    },
+  );
+
+  it.each(reads)('%s reports a private repository as NOT_FOUND when signed in', async (_n, run) => {
+    const store = createMemoryTokenStore();
+    await store.write({ token: 'ghu_fake_test_token', login: 'octo', expiresAt: null });
+    const fake = createFakeFetch(privateRoutes);
+    const service = createGithubService({
+      fetch: fake.fetch,
+      clientId: 'Iv1.testclientid',
+      tokenStore: store,
+      now: () => 1_000_000,
     });
-    expect(fake.calls).toHaveLength(0);
+    await service.restore();
+    expect(service.getState().auth).toMatchObject({ status: 'signedIn' });
+    expect(await run(service)).toMatchObject({ ok: false, error: { code: 'NOT_FOUND' } });
+    expect(fake.calls.map((c) => new URL(c.url).pathname)).toEqual([
+      '/repos/necro-test/spectral-amp',
+    ]);
+  });
+
+  it('drops private repositories from search results', async () => {
+    const { service } = setup((url, init) =>
+      url.pathname === '/search/repositories'
+        ? {
+            body: {
+              ...searchFixture,
+              items: [repoFixture, { ...repoFixture, name: 'hidden', private: true }],
+            },
+            headers: { 'x-ratelimit-resource': 'search' },
+          }
+        : routes(url, init),
+    );
+    const result = await service.searchRepos({ requestId: id(1), query: 'amp', page: 1 });
+    expect(result.ok && result.data.items.map((r) => r.name)).toEqual(['spectral-amp']);
+  });
+
+  it('checks repository metadata once for several reads of a public repository', async () => {
+    const { service, fake } = setup(routes);
+    await service.listDir({ requestId: id(1), ...loc, ref: 'main', path: '' });
+    await service.getReadme({ requestId: id(2), ...loc, ref: 'main', dir: '' });
+    await service.listRuns({ requestId: id(3), ...loc, page: 1 });
+    const repoCalls = fake.calls.filter(
+      (c) => new URL(c.url).pathname === '/repos/necro-test/spectral-amp',
+    );
+    expect(repoCalls).toHaveLength(1);
   });
 });
 

@@ -80,7 +80,6 @@ New constants in `src/shared/ipc/channels.ts` (desktop-engineer). Request and re
 | `githubAuthStart` | `github:auth-start` | `[]` | `deviceFlowPrompt` | P1 |
 | `githubAuthCancel` | `github:auth-cancel` | `[]` | `{ ok }` | P1 |
 | `githubSignOut` | `github:sign-out` | `[]` | `{ ok }` | P1 |
-| `githubListMyRepos` | `github:list-my-repos` | `{ requestId, page }` | `{ items, page, hasNext }` | P1 |
 
 Push event in `IPC_EVENT_CHANNELS` (name `githubStateChanged`, `github:state-changed`): payload `{ auth, rateLimit, online }`, validated by the preload before delivery, as `skins:changed` is.
 

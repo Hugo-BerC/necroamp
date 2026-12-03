@@ -147,13 +147,6 @@ export const githubListRunsRequestSchema = z.tuple([
 export const githubListRunsResponseSchema = response(pagedSchema(workflowRunSchema));
 export type GithubListRunsRequest = z.infer<typeof githubListRunsRequestSchema>[0];
 
-/** `github:list-my-repos` (signed in). */
-export const githubListMyReposRequestSchema = z.tuple([
-  z.strictObject({ ...envelope, page: pageSchema }),
-]);
-export const githubListMyReposResponseSchema = response(pagedSchema(repoSummarySchema));
-export type GithubListMyReposRequest = z.infer<typeof githubListMyReposRequestSchema>[0];
-
 /** `github:open-external`: either a validated `https:` URL or a structured GitHub target. */
 // `shared` has no URL global. The shape check here is deliberately coarse (https scheme, no
 // userinfo, no whitespace or control characters). The main process re-parses with `URL`.
