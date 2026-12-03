@@ -30,7 +30,7 @@ All images below come from the real running application (development build of th
 | ------------------------------------------------------------------------------------------------- |
 | ![Necrotic Laboratory skin playing a demo track](docs/screenshots/readme/necrotic-laboratory.png) |
 
-The cover art in the playlist is original NecroAmp project artwork. Only macOS and Linux screenshots do not exist.
+The cover art in the playlist is original NecroAmp project artwork. All screenshots in this README were captured on Windows x64. No macOS or Linux screenshots exist yet.
 
 ### NecroGit (public repositories, anonymous)
 
@@ -40,7 +40,13 @@ Captured live against the public repository [Hugo-BerC/necroamp](https://github.
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
 | ![NecroGit public repository search](docs/screenshots/readme/necrogit-search.png) | ![NecroGit repository tree, README and GitHub Actions runs](docs/screenshots/readme/necrogit-repository.png) | ![NecroGit source viewer](docs/screenshots/readme/necrogit-source.png) |
 
-The banner at the top of each NecroGit screenshot reads "Sign-in is not set up in this build". That is accurate: the screenshots come from a local build made without the official GitHub App Client ID, which only official release builds embed. The signed-in state was not captured, because it needs a person to authorize the app in the browser.
+The banner at the top of each NecroGit screenshot reads "Sign-in is not set up in this build". That is accurate: the screenshots come from a local build made without the official GitHub App Client ID, which only official release builds embed. The sign-in entry point is shown separately below. The signed-in state was not captured, because it needs a person to authorize the app in the browser.
+
+| Sign-in entry point |
+| --- |
+| ![NecroGit sign-in entry point](docs/screenshots/readme/necrogit-sign-in.png) |
+
+That screenshot comes from a local build made with a placeholder GitHub App Client ID so the button appears. The button was never clicked and no GitHub request was made.
 
 ## Features
 

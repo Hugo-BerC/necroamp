@@ -118,4 +118,24 @@ test.describe('final readiness screenshots (opt-in)', () => {
       await shutdownApp(launched);
     }
   });
+  test('NecroGit: sign-in entry point (placeholder client ID, never clicked)', async () => {
+    test.skip(process.env['CI'] !== undefined, 'Capture only on a developer machine.');
+    test.skip(
+      process.env['NECROAMP_SCREENSHOT_SIGNIN'] !== '1',
+      'Needs a build made with a placeholder NECROAMP_GITHUB_CLIENT_ID; see docs/screenshots/README.md.',
+    );
+    const launched = await launchApp(undefined, SEED_ENV);
+    try {
+      const { app } = launched;
+      const page = await firstWindow(app);
+      await waitForSkin(page, 'foundation');
+      await setWindowSize(app, SIZE.width, SIZE.height);
+      await page.locator('[data-part="necrogit-toggle"]').click();
+      await expect(page.getByRole('button', { name: 'Sign in with GitHub' })).toBeVisible();
+      await page.waitForTimeout(600);
+      await page.screenshot({ path: path.join(OUT_DIR, 'necrogit-sign-in.png') });
+    } finally {
+      await shutdownApp(launched);
+    }
+  });
 });
