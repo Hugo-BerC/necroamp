@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useStore } from 'zustand';
 import type { RepoSummary } from '@shared/github';
 import { STRINGS } from '@renderer/app/strings/en';
@@ -26,7 +26,6 @@ function RepoRow({ repo }: { readonly repo: RepoSummary }) {
         <span className={styles.repoName}>{name}</span>
         <span className={styles.repoDescription}>{repo.description ?? ''}</span>
         <span className={styles.repoMeta}>
-          {repo.isPrivate ? <span className={styles.badge}>{T.explorer.privateBadge}</span> : null}
           {repo.isFork ? <span className={styles.badge}>{T.explorer.forkBadge}</span> : null}
           {repo.isArchived ? (
             <span className={styles.badge}>{T.explorer.archivedBadge}</span>
@@ -40,29 +39,19 @@ function RepoRow({ repo }: { readonly repo: RepoSummary }) {
   );
 }
 
-function RepoList({ mode }: { readonly mode: 'search' | 'mine' }) {
+function RepoList() {
   const store = useNecrogitStore();
-  const slice = useStore(store, (s) => (mode === 'search' ? s.search : s.myRepos));
+  const slice = useStore(store, (s) => s.search);
   const retry = (): void => {
-    void (mode === 'search' ? store.getState().runSearch() : store.getState().loadMyRepos());
+    void store.getState().runSearch();
   };
-  if (slice.status === 'idle') {
-    return (
-      <EmptyState>{mode === 'search' ? T.explorer.searchHint : T.explorer.mineHint}</EmptyState>
-    );
-  }
+  if (slice.status === 'idle') return <EmptyState>{T.explorer.searchHint}</EmptyState>;
   if (slice.status === 'loading') return <LoadingState />;
   if (slice.status === 'error' && slice.error !== null)
     return <ErrorState error={slice.error} onRetry={retry} />;
-  if (slice.status === 'empty') {
-    return (
-      <EmptyState>{mode === 'search' ? T.explorer.noResults : T.explorer.mineEmpty}</EmptyState>
-    );
-  }
+  if (slice.status === 'empty') return <EmptyState>{T.explorer.noResults}</EmptyState>;
   const loadMore = (): void => {
-    void (mode === 'search'
-      ? store.getState().loadMoreSearch()
-      : store.getState().loadMoreMyRepos());
+    void store.getState().loadMoreSearch();
   };
   return (
     <>
@@ -86,21 +75,12 @@ function RepoList({ mode }: { readonly mode: 'search' | 'mine' }) {
   );
 }
 
-/** Repository chooser: owner/name entry, search, and the signed-in user's repositories. */
+/** Repository chooser: owner/name entry and public repository search. */
 function Chooser() {
   const store = useNecrogitStore();
-  const auth = useStore(store, (s) => s.auth);
-  const listMode = useStore(store, (s) => s.listMode);
   const query = useStore(store, (s) => s.query);
-  const signedIn = auth?.status === 'signedIn';
   const [text, setText] = useState('');
   const [invalid, setInvalid] = useState(false);
-
-  useEffect(() => {
-    if (listMode === 'mine' && signedIn && store.getState().myRepos.status === 'idle') {
-      void store.getState().loadMyRepos();
-    }
-  }, [listMode, signedIn, store]);
 
   const openRepo = (event: FormEvent): void => {
     event.preventDefault();
@@ -147,58 +127,27 @@ function Chooser() {
         </p>
       ) : null}
 
-      <div role="group" aria-label={T.explorer.modeLabel} className={styles.segmented}>
-        <button
-          type="button"
-          className={styles.segment}
-          aria-pressed={listMode === 'search'}
-          onClick={() => {
-            store.getState().setListMode('search');
-          }}
-        >
-          {T.explorer.modeSearch}
-        </button>
-        {signedIn ? (
-          <button
-            type="button"
-            className={styles.segment}
-            aria-pressed={listMode === 'mine'}
-            onClick={() => {
-              store.getState().setListMode('mine');
+      <form onSubmit={search} className={styles.formRow} role="search">
+        <label className={styles.field}>
+          <span>{T.explorer.searchLabel}</span>
+          <input
+            type="search"
+            className={styles.input}
+            value={query}
+            placeholder={T.explorer.searchPlaceholder}
+            maxLength={256}
+            autoComplete="off"
+            spellCheck={false}
+            onChange={(event) => {
+              store.getState().setQuery(event.target.value);
             }}
-          >
-            {T.explorer.modeMine}
-          </button>
-        ) : null}
-      </div>
-
-      {listMode === 'search' || !signedIn ? (
-        <>
-          <form onSubmit={search} className={styles.formRow} role="search">
-            <label className={styles.field}>
-              <span>{T.explorer.searchLabel}</span>
-              <input
-                type="search"
-                className={styles.input}
-                value={query}
-                placeholder={T.explorer.searchPlaceholder}
-                maxLength={256}
-                autoComplete="off"
-                spellCheck={false}
-                onChange={(event) => {
-                  store.getState().setQuery(event.target.value);
-                }}
-              />
-            </label>
-            <button type="submit" className={styles.button} disabled={query.trim() === ''}>
-              {T.explorer.search}
-            </button>
-          </form>
-          <RepoList mode="search" />
-        </>
-      ) : (
-        <RepoList mode="mine" />
-      )}
+          />
+        </label>
+        <button type="submit" className={styles.button} disabled={query.trim() === ''}>
+          {T.explorer.search}
+        </button>
+      </form>
+      <RepoList />
     </div>
   );
 }
@@ -280,7 +229,6 @@ function RepoBrowser() {
             )}
           </ul>
           <ul className={styles.metaLine}>
-            {detail.isPrivate ? <li className={styles.badge}>{T.explorer.privateBadge}</li> : null}
             {detail.isArchived ? (
               <li className={styles.badge}>{T.explorer.archivedBadge}</li>
             ) : null}

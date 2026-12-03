@@ -38,7 +38,6 @@ export interface GithubBridge {
   readonly getReadme: (request: unknown) => Promise<unknown>;
   readonly listWorkflows: (request: unknown) => Promise<unknown>;
   readonly listRuns: (request: unknown) => Promise<unknown>;
-  readonly listMyRepos: (request: unknown) => Promise<unknown>;
   readonly openExternal: (request: unknown) => Promise<unknown>;
   readonly cancel: (request: unknown) => Promise<unknown>;
   readonly authStart: () => Promise<unknown>;

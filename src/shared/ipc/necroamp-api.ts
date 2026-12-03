@@ -10,6 +10,9 @@ export interface NecroampApi {
   readonly library: {
     readonly openFiles: (request: { readonly multiple: boolean }) => Promise<unknown>;
     readonly openFolder: () => Promise<unknown>;
+    readonly loadDemo: (request: {
+      readonly existingTrackIds: readonly string[];
+    }) => Promise<unknown>;
     readonly resolveTrack: (request: { readonly trackId: string }) => Promise<unknown>;
   };
   readonly playlist: {
@@ -25,7 +28,8 @@ export interface NecroampApi {
      */
     readonly onCommand: (
       listener: (command: {
-        readonly command: 'open-files' | 'open-folder' | 'clear-playlist' | 'open-skin-picker';
+        readonly command:
+          'open-files' | 'open-folder' | 'load-demo-music' | 'clear-playlist' | 'open-skin-picker';
       }) => void,
     ) => () => void;
     /** Reports whether the playlist has tracks. Resolves to `menuReportStateResponseSchema`. */

@@ -88,6 +88,57 @@ describe('generate-sbom', () => {
     expect(serialNumberFromCommit('f'.repeat(40))).not.toBe(serial);
   });
 
+  it('lists demo music tracks as CC0 data components with source URL and SHA-256', async () => {
+    const demoTracks = [
+      {
+        id: 'the-world-fell-silent',
+        title: 'The World Fell Silent',
+        artist: 'Tsorthan Grove',
+        sourceUrl: 'https://opengameart.org/content/the-world-fell-silent',
+        licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        originalSha256: '913f08686683a064dfadaf5804927366f27db0d939d0f2201874f46a66dd2981',
+        distributedFileName: '01-tsorthan-grove-the-world-fell-silent.flac',
+        format: 'FLAC',
+      },
+      {
+        id: 'second',
+        title: 'Second',
+        artist: 'Someone',
+        sourceUrl: 'https://opengameart.org/content/second',
+        licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        originalSha256: 'a'.repeat(64),
+        distributedFileName: '02-someone-second.mp3',
+        format: 'MP3',
+      },
+    ];
+    const json = buildSbomJson({ ...input, demoTracks });
+    expect(await new Validation.JsonStrictValidator(Spec.Version.v1dot6).validate(json)).toBeNull();
+    const bom = JSON.parse(json) as {
+      components: {
+        type: string;
+        name: string;
+        'bom-ref': string;
+        author?: string;
+        licenses?: { license: { id: string } }[];
+        hashes?: { alg: string; content: string }[];
+        externalReferences?: { type: string; url: string }[];
+      }[];
+      dependencies: { ref: string; dependsOn?: string[] }[];
+    };
+    const data = bom.components.filter((c) => c.type === 'data');
+    expect(data).toHaveLength(2);
+    const first = data.find((c) => c['bom-ref'] === 'demo-music:the-world-fell-silent');
+    expect(first?.author).toBe('Tsorthan Grove');
+    expect(first?.licenses?.[0]?.license.id).toBe('CC0-1.0');
+    expect(first?.hashes).toEqual([{ alg: 'SHA-256', content: demoTracks[0]?.originalSha256 }]);
+    expect(first?.externalReferences?.map((r) => r.url)).toContain(demoTracks[0]?.sourceUrl);
+    const root = bom.dependencies.find((d) => d.ref === 'pkg:npm/necroamp@1.0.0-beta.1');
+    expect(root?.dependsOn).toContain('demo-music:second');
+  });
+  it('lists no data component when no demo tracks are given', () => {
+    const bom = JSON.parse(buildSbomJson(input)) as { components: { type: string }[] };
+    expect(bom.components.filter((c) => c.type === 'data')).toHaveLength(0);
+  });
   it('flattens the pnpm tree into unique nodes', () => {
     const { nodes, roots } = flattenInventory(input.inventory);
     expect(nodes.size).toBe(4);

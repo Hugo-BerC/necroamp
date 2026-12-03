@@ -25,6 +25,8 @@ export interface PlaylistHandlerDeps {
   readonly registry: Pick<MediaRegistry, 'resolve'>;
   readonly tracks: TrackFactory;
   readonly persistence: PlaylistPersistence;
+  /** Maps a persisted bundled-demo path to its current install location. Other paths pass through. */
+  readonly remapPath?: (path: string) => Promise<string>;
   readonly isTrustedSender: (event: SenderEventLike) => boolean;
   readonly log: Logger;
   /** Platform whose path rules apply to persisted paths. Defaults to the current platform. */
@@ -49,10 +51,13 @@ export function registerPlaylistHandlers(deps: PlaylistHandlerDeps): () => void 
     log,
     handler: async (): Promise<PlaylistLoadResponse> => {
       const state = await persistence.loadState();
-      const paths = state.paths;
+      const remap = deps.remapPath ?? ((p: string) => Promise.resolve(p));
+      const paths: string[] = [];
+      for (const saved of state.paths.slice(0, MAX_TRACKS_PER_REQUEST))
+        paths.push(await remap(saved));
       // A rejected selectedPath is treated as a stale selection and never issues a token.
       const selectedPath = isLocalAbsolutePath(state.selectedPath, platform)
-        ? state.selectedPath
+        ? await remap(state.selectedPath as string)
         : null;
       const items: TrackInfo[] = [];
       let savedSelection: string | null = null;

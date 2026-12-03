@@ -36,8 +36,11 @@ export function makeUserData(): string {
   return path.normalize(mkdtempSync(path.join(tmpdir(), 'necroamp-e2e-')));
 }
 
-export async function launchApp(userData = makeUserData()): Promise<LaunchedApp> {
-  const env = launchEnv(userData);
+export async function launchApp(
+  userData = makeUserData(),
+  extraEnv: Readonly<Record<string, string>> = {},
+): Promise<LaunchedApp> {
+  const env = { ...launchEnv(userData), ...extraEnv };
   // The app path is the repository root, so main finds package.json and out/renderer.
   const cleanEnv = Object.fromEntries(
     Object.entries(env).filter((entry): entry is [string, string] => entry[1] !== undefined),

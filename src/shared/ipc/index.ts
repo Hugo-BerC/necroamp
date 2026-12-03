@@ -37,6 +37,8 @@ export type { NecroampApi } from './necroamp-api';
 export {
   MAX_TRACKS_PER_REQUEST,
   artworkUrlSchema,
+  loadDemoRequestSchema,
+  loadDemoResponseSchema,
   openFilesRequestSchema,
   openFilesResponseSchema,
   openFolderRequestSchema,
@@ -45,6 +47,8 @@ export {
   resolveTrackResponseSchema,
   trackInfoSchema,
   trackMediaUrlSchema,
+  type LoadDemoRequest,
+  type LoadDemoResponse,
   type OpenFilesRequest,
   type OpenFilesResponse,
   type OpenFolderRequest,

@@ -128,7 +128,6 @@ export function fakeClient(overrides: Partial<GithubClient> = {}): GithubClient 
       };
     }),
     searchRepos: vi.fn(() => Promise.resolve(ok(paged([repoSummary('hello')])))),
-    listMyRepos: vi.fn(() => Promise.resolve(ok(paged([repoSummary('mine')])))),
     getRepo: vi.fn(() => Promise.resolve(ok({ repo: repoDetail(), meta: META }))),
     listBranches: vi.fn(() =>
       Promise.resolve(

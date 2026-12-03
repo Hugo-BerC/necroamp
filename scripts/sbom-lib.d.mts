@@ -5,6 +5,16 @@ export function flattenInventory(inventory: readonly unknown[]): {
   roots: string[];
   project: unknown;
 };
+export interface DemoTrack {
+  id: string;
+  title: string;
+  artist: string;
+  sourceUrl: string;
+  licenceUrl: string;
+  originalSha256: string;
+  distributedFileName: string;
+  format: string;
+}
 export interface BuildSbomInput {
   inventory: readonly unknown[];
   licenses: Record<
@@ -16,5 +26,6 @@ export interface BuildSbomInput {
   commit: string;
   sourceDateEpoch: number;
   toolVersion: string;
+  demoTracks?: readonly DemoTrack[];
 }
 export function buildSbomJson(input: BuildSbomInput): string;

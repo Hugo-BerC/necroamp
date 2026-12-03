@@ -72,6 +72,7 @@ export type PlaylistNotice =
   | { readonly code: 'list-full' }
   | { readonly code: 'folder-empty' }
   | { readonly code: 'folder-truncated' }
+  | { readonly code: 'demo-unavailable' }
   | { readonly code: 'track-unavailable' }
   | { readonly code: 'all-failed' };
 
@@ -89,6 +90,8 @@ export interface PlaylistState {
   readonly addFiles: () => Promise<void>;
   /** Opens the native folder dialog and appends the audio files found, like ddFiles. */
   readonly addFolder: () => Promise<void>;
+  /** Appends the bundled demo tracks that are not in the playlist yet. Never starts playback. */
+  readonly addDemo: () => Promise<void>;
   /** Stops playback, empties the playlist and saves at once. Used by the native menu. */
   readonly clearAndSave: () => Promise<void>;
   /** Selects and plays the item at `index`. */
@@ -314,6 +317,24 @@ export function createPlaylistStore(
           return;
         }
         appendTracks(tracks, truncated);
+      },
+      addDemo: async () => {
+        if (library.loadDemo === undefined) {
+          set({ notice: { code: 'open-failed', reason: 'unavailable' } });
+          return;
+        }
+        const result = await library.loadDemo({
+          existingTrackIds: get().items.map((item) => item.trackId),
+        });
+        if (!result.ok) {
+          set({ notice: { code: 'open-failed', reason: result.reason } });
+          return;
+        }
+        if (!result.data.available) {
+          set({ notice: { code: 'demo-unavailable' } });
+          return;
+        }
+        appendTracks(result.data.tracks);
       },
       clearAndSave: async () => {
         port.unload();

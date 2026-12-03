@@ -17,7 +17,12 @@ describe('createNecroampApi exposure boundary', () => {
       'window',
       'github',
     ]);
-    expect(Object.keys(api.library)).toEqual(['openFiles', 'openFolder', 'resolveTrack']);
+    expect(Object.keys(api.library)).toEqual([
+      'openFiles',
+      'openFolder',
+      'loadDemo',
+      'resolveTrack',
+    ]);
     expect(Object.keys(api.menu)).toEqual(['onCommand', 'reportPlaylistState']);
     expect(Object.keys(api.playlist)).toEqual(['load', 'save']);
     expect(Object.keys(api.app)).toEqual(['getInfo']);

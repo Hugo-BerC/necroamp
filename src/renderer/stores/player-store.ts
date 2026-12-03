@@ -1,5 +1,10 @@
 import { createStore, type StoreApi } from 'zustand';
-import type { OpenFilesResponse, OpenFolderResponse, TrackInfo } from '@shared/ipc';
+import type {
+  LoadDemoResponse,
+  OpenFilesResponse,
+  OpenFolderResponse,
+  TrackInfo,
+} from '@shared/ipc';
 import {
   INITIAL_PLAYBACK_STATE,
   reducePlayback,
@@ -18,11 +23,19 @@ export type OpenFolderClientResult =
   | { readonly ok: true; readonly data: Extract<OpenFolderResponse, { ok: true }>['data'] }
   | { readonly ok: false; readonly reason: OpenFilesFailureReason };
 
+export type LoadDemoClientResult =
+  | { readonly ok: true; readonly data: Extract<LoadDemoResponse, { ok: true }>['data'] }
+  | { readonly ok: false; readonly reason: OpenFilesFailureReason };
+
 /** What the store needs from the bridge adapter. Tests pass a fake. */
 export interface LibraryClient {
   readonly openFiles: (request: { readonly multiple: boolean }) => Promise<LibraryClientResult>;
   /** Absent when the host has no folder support; the playlist then reports `unavailable`. */
   readonly openFolder?: () => Promise<OpenFolderClientResult>;
+  /** Absent when the host has no demo music support. Main skips tracks named in xistingTrackIds. */
+  readonly loadDemo?: (request: {
+    readonly existingTrackIds: readonly string[];
+  }) => Promise<LoadDemoClientResult>;
 }
 
 /** How the last track finished. `seq` increases on every outcome so observers can detect repeats. */

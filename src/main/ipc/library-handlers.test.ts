@@ -18,8 +18,7 @@ function setup(options: {
   let listener: Listener | undefined;
   const ipcMain: IpcMainLike = {
     handle: (channel, l) => {
-      expect(channel).toBe(IPC_CHANNELS.libraryOpenFiles);
-      listener = l;
+      if (channel === IPC_CHANNELS.libraryOpenFiles) listener = l;
     },
     removeHandler: vi.fn(),
   };
@@ -43,6 +42,101 @@ function setup(options: {
   };
 }
 
+function setupDemo(options: { trusted?: boolean; tracks?: string[] }) {
+  const listeners = new Map<string, Listener>();
+  const ipcMain: IpcMainLike = {
+    handle: (channel, l) => void listeners.set(channel, l),
+    removeHandler: vi.fn(),
+  };
+  const registry = createMediaRegistry();
+  const stat = vi.fn(() => Promise.resolve({ isFile: () => true }));
+  registerLibraryHandlers({
+    ipcMain,
+    showOpenDialog: vi.fn(() => Promise.resolve({ canceled: true, filePaths: [] })),
+    fs: { stat },
+    path,
+    registry,
+    demo: {
+      music: {
+        listTracks: () =>
+          Promise.resolve(
+            (options.tracks ?? []).map((p, i) => ({
+              path: p,
+              title: `Demo ${String(i)}`,
+              artist: 'Pack',
+            })),
+          ),
+        readCover: () => Promise.resolve(null),
+        remapPath: (p) => Promise.resolve(p),
+        describe: (p) => {
+          const index = (options.tracks ?? []).indexOf(p);
+          return Promise.resolve(
+            index === -1
+              ? null
+              : { title: `Demo ${String(index)}`, artist: 'Pack', coverPicture: null },
+          );
+        },
+      },
+      resolve: (token) => registry.resolve(token),
+    },
+    isTrustedSender: () => options.trusted ?? true,
+    log,
+  });
+  return {
+    invoke: (...args: unknown[]) =>
+      (listeners.get(IPC_CHANNELS.libraryLoadDemo) as Listener)(EVENT, ...args),
+    stat,
+    registry,
+  };
+}
+describe('library:load-demo handler', () => {
+  const A = path.join('demo', 'tracks', 'a.mp3');
+  const B = path.join('demo', 'tracks', 'b.flac');
+  it('rejects an untrusted sender before touching the filesystem', async () => {
+    const { invoke, stat } = setupDemo({ trusted: false, tracks: [A] });
+    expect(await invoke({ existingTrackIds: [] })).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_SENDER' },
+    });
+    expect(stat).not.toHaveBeenCalled();
+  });
+  it.each([
+    [],
+    [{}],
+    [{ existingTrackIds: ['nope'] }],
+    [{ existingTrackIds: [], path: '/x' }],
+    ['x'],
+  ])('rejects invalid payload %j', async (...args) => {
+    const { invoke, stat } = setupDemo({ tracks: [A] });
+    expect(await invoke(...args)).toMatchObject({ ok: false, error: { code: 'INVALID_PAYLOAD' } });
+    expect(stat).not.toHaveBeenCalled();
+  });
+  it('returns tokens and titles, never a path, and skips tracks already present', async () => {
+    const { invoke } = setupDemo({ tracks: [A, B] });
+    const first = (await invoke({ existingTrackIds: [] })) as {
+      ok: true;
+      data: { available: boolean; tracks: { trackId: string; title: string }[] };
+    };
+    expect(first.data.available).toBe(true);
+    expect(first.data.tracks.map((t) => t.title)).toEqual(['Demo 0', 'Demo 1']);
+    expect(JSON.stringify(first)).not.toContain(path.join('demo', 'tracks'));
+    const second = (await invoke({
+      existingTrackIds: [first.data.tracks[0]?.trackId],
+    })) as typeof first;
+    expect(second.data.tracks.map((t) => t.title)).toEqual(['Demo 1']);
+    const third = (await invoke({
+      existingTrackIds: first.data.tracks.map((t) => t.trackId),
+    })) as typeof first;
+    expect(third.data).toEqual({ tracks: [], available: true });
+  });
+  it('reports available false when the build has no demo pack', async () => {
+    const { invoke } = setupDemo({ tracks: [] });
+    expect(await invoke({ existingTrackIds: [] })).toEqual({
+      ok: true,
+      data: { tracks: [], available: false },
+    });
+  });
+});
 describe('library:open-files handler', () => {
   it('rejects an untrusted sender before opening the dialog (S4)', async () => {
     const { invoke, showOpenDialog } = setup({ trusted: false });

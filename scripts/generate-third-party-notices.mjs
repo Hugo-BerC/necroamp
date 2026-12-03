@@ -80,6 +80,21 @@ for (const e of entries) {
     );
   }
 }
+const demo = JSON.parse(readFileSync(join(root, 'docs', 'demo-music', 'provenance.json'), 'utf8'));
+out.push('');
+out.push('## Bundled demo music');
+out.push('');
+out.push(
+  `The installers bundle ${demo.tracks.length} demo music tracks in \`resources/demo-music\` (and the separate \`necroamp-demo-music.zip\` release asset). They are not covered by the MIT License. Each track is dedicated to the public domain under CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/) by its uploader on OpenGameArt.org. CC0 requires no attribution, and the credits below are a courtesy. The CC0 label is the uploader's declaration; OpenGameArt does not verify authorship. Audio files are unmodified and only renamed. The same table and SHA-256 values ship in \`resources/demo-music/LICENSES.md\` and \`manifest.json\`. The licence evidence is under \`docs/demo-music/\`.`,
+);
+out.push('');
+out.push('| # | Title | Artist | Format | License | Source | SHA-256 |');
+out.push('|---|---|---|---|---|---|---|');
+for (const t of demo.tracks) {
+  out.push(
+    `| ${t.order} | ${t.title} | ${t.artist} | ${t.format} | CC0-1.0 | ${t.sourceUrl} | ${t.originalSha256} |`,
+  );
+}
 out.push('');
 writeFileSync(join(root, 'THIRD_PARTY_NOTICES.md'), out.join('\n'), 'utf8');
 console.log(`Wrote THIRD_PARTY_NOTICES.md with ${entries.length} packages.`);

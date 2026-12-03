@@ -17,6 +17,7 @@ import {
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkDemoResources, findSecrets } from './installer-checks.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argIndex = process.argv.indexOf('--dist');
@@ -117,6 +118,35 @@ function checkContents(label, appRoot, resourcesDir) {
     label + ': app.asar has no test-only dependency, internal path or harness flag',
     found.length === 0,
     found.join(', '),
+  );
+  // Demo music (FEAT-002/003): resources/demo-music must hold the manifest, the licence documents and all tracks, and every
+  // track must still match the SHA-256 recorded in docs/demo-music/provenance.json. Fails when anything is missing or altered.
+  const provenance = JSON.parse(
+    readFileSync(path.join(root, 'docs', 'demo-music', 'provenance.json'), 'utf8'),
+  );
+  const demoProblems = checkDemoResources(path.join(resourcesDir, 'demo-music'), provenance);
+  record(
+    label +
+      ': resources/demo-music has the manifest, LICENSES.md and ' +
+      provenance.tracks.length +
+      ' unaltered tracks',
+    demoProblems.length === 0,
+    demoProblems.slice(0, 5).join('; '),
+  );
+  // Secret absence: no private key, GitHub token or client secret assignment in app.asar or in the unpacked build output.
+  const leaks = findSecrets(asar);
+  const outDir = path.join(root, 'out');
+  if (existsSync(outDir)) {
+    for (const rel of walk(outDir).filter((p) => /\.(js|cjs|mjs|css|html|json|map)$/.test(p))) {
+      for (const name of findSecrets(readFileSync(path.join(outDir, rel), 'utf8'))) {
+        leaks.push(`${name} in out/${rel}`);
+      }
+    }
+  }
+  record(
+    label + ': no client secret, private key or token pattern in app.asar or out/',
+    leaks.length === 0,
+    leaks.join(', '),
   );
   const needed = [
     'LICENSE',

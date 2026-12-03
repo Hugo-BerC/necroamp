@@ -1,6 +1,6 @@
 # Signing and notarization assessment
 
-Status: assessment for `1.0.0-beta.1`. Covers open decision 11 (code signing and notarization) and the Linux part of decision 12 in `.kiro/steering/structure.md`. Decision 11 remains a human decision. Nothing here is a human acceptance.
+Status: assessment for `1.0.0-beta.1`, unchanged for `1.0.0-beta.2`: the signing configuration did not change, so the per-platform table below still applies. Bundling the demo music adds no signing or notarization. The larger DMGs and installers (about 194 MiB more) take longer to notarize and upload if signing is added later. Covers open decision 11 (code signing and notarization) and the Linux part of decision 12 in `.kiro/steering/structure.md`. Decision 11 remains a human decision. Nothing here is a human acceptance.
 
 ## Constraints applied
 

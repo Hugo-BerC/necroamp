@@ -77,6 +77,7 @@ function libraryItems({ onCommand, clearPlaylistEnabled }: MenuOptions): MenuDes
   return [
     { label: 'Open Files…', accelerator: 'CommandOrControl+O', click: send('open-files') },
     { label: 'Open Folder…', accelerator: 'CommandOrControl+Shift+O', click: send('open-folder') },
+    { label: 'Load Demo Music', click: send('load-demo-music') },
     { type: 'separator' },
     {
       id: CLEAR_PLAYLIST_MENU_ID,

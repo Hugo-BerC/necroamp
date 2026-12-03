@@ -18,6 +18,9 @@ const need = (name) => {
   return value;
 };
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
+const provenance = JSON.parse(
+  readFileSync(path.join(root, 'docs', 'demo-music', 'provenance.json'), 'utf8'),
+);
 const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const listFiles = (exclude) =>
   readdirSync(bundle)
@@ -69,6 +72,12 @@ const metadata = {
   signingState: signing,
   packagedSmokeTest: smoke,
   sbom: 'sbom.cdx.json',
+  demoMusic: {
+    zip: 'necroamp-demo-music.zip',
+    checksumFile: 'necroamp-demo-music.zip.sha256',
+    tracks: provenance.tracks.length,
+    licence: 'CC0-1.0',
+  },
   published: false,
   files,
 };

@@ -116,7 +116,11 @@ describe('installIpcHandlers', () => {
   };
 
   it('registers only the app and library channels', () => {
-    expect(make(() => true).ipcMain.channels).toEqual(['app:get-info', 'library:open-files']);
+    expect(make(() => true).ipcMain.channels).toEqual([
+      'app:get-info',
+      'library:load-demo',
+      'library:open-files',
+    ]);
   });
 
   it('accepts the registered top frame on a trusted origin', async () => {
@@ -167,6 +171,6 @@ describe('installIpcHandlers', () => {
   it('removes the handler on dispose', () => {
     const { ipcMain, dispose } = make(() => true);
     dispose();
-    expect(ipcMain.removed).toEqual(['app:get-info', 'library:open-files']);
+    expect(ipcMain.removed).toEqual(['app:get-info', 'library:load-demo', 'library:open-files']);
   });
 });

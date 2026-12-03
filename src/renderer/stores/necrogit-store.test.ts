@@ -93,7 +93,7 @@ describe('necrogit store: connection state', () => {
     expect(JSON.stringify(store.getState())).not.toMatch(/token|client_?id|secret/i);
   });
 
-  it('clears the account list when the user signs out elsewhere', async () => {
+  it('keeps the public search results when the authorization expires', async () => {
     const { client, store } = setup();
     await store.getState().init();
     client.emit({
@@ -101,11 +101,11 @@ describe('necrogit store: connection state', () => {
       rateLimit: EMPTY_RATE_LIMIT_STATE,
       online: true,
     });
-    await store.getState().loadMyRepos();
-    expect(store.getState().myRepos.items).toHaveLength(1);
+    store.getState().setQuery('hello');
+    await store.getState().runSearch();
     client.emit({ ...SIGNED_OUT_STATE, auth: { status: 'expired' } });
-    expect(store.getState().myRepos.items).toHaveLength(0);
-    expect(store.getState().listMode).toBe('search');
+    expect(store.getState().auth).toEqual({ status: 'expired' });
+    expect(store.getState().search.items).toHaveLength(1);
   });
 
   it('unsubscribes and cancels requests on dispose', async () => {
@@ -179,12 +179,6 @@ describe('necrogit store: repository search', () => {
     await older;
     expect(store.getState().search.items.map((r) => r.name)).toEqual(['new']);
     expect(client.cancel).toHaveBeenCalledTimes(1);
-  });
-
-  it('lists the signed-in user repositories', async () => {
-    const { store } = setup();
-    await store.getState().loadMyRepos();
-    expect(store.getState().myRepos.items[0]?.name).toBe('mine');
   });
 });
 
@@ -442,13 +436,14 @@ describe('necrogit store: authentication and links', () => {
     expect(store.getState().authBusy).toBe(false);
   });
 
-  it('signs out and clears private lists', async () => {
+  it('signs out and keeps public search results', async () => {
     const { client, store } = setup();
-    await store.getState().loadMyRepos();
+    store.getState().setQuery('hello');
+    await store.getState().runSearch();
     await store.getState().signOut();
     expect(client.signOut).toHaveBeenCalled();
     expect(store.getState().auth).toEqual({ status: 'signedOut' });
-    expect(store.getState().myRepos.items).toHaveLength(0);
+    expect(store.getState().search.items).toHaveLength(1);
   });
 
   it('reports refused and failed links without throwing', async () => {

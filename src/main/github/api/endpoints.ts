@@ -60,12 +60,6 @@ export const endpoints = {
       { per_page: GITHUB_LIMITS.perPageDefault, page, branch },
     ),
   user: () => withQuery('/user', {}),
-  myRepos: (page: number) =>
-    withQuery('/user/repos', {
-      per_page: GITHUB_LIMITS.perPageDefault,
-      page,
-      sort: 'updated',
-    }),
 } as const;
 
 /** Public web URLs for `github:open-external` targets, built from validated parts. */

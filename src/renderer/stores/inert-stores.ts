@@ -42,6 +42,7 @@ export const INERT_PLAYLIST_STORE: PlaylistStore = createStore<PlaylistState>()(
   notice: null,
   addFiles: noneAsync,
   addFolder: noneAsync,
+  addDemo: noneAsync,
   clearAndSave: noneAsync,
   playIndex: noneAsync,
   next: noneAsync,

@@ -33,6 +33,8 @@ import { evaluateSwitchPolicy } from './lifecycle/switch-policy';
 import { acquireSingleInstance, focusOrCreateWindow } from './lifecycle/single-instance';
 import { E2E_USER_DATA_ENV, resolveUserDataOverride } from './lifecycle/user-data-override';
 import { createArtworkStore } from './library/artwork';
+import { createDemoMusic, DEMO_MARKER_FILE, resolveDemoDir } from './library/demo-music';
+import { seedDemoPlaylist } from './library/demo-seed';
 import { createMediaRegistry } from './library/media-registry';
 import { createMetadataReader } from './library/metadata';
 import { createPlaylistPersistence } from './library/playlist-persistence';
@@ -300,6 +302,49 @@ if (
       () => github.dispose(),
     );
     void github.restore();
+    const userDataDir = app.getPath('userData');
+    const playlistPersistence = createPlaylistPersistence({
+      fs: {
+        readFile: (p) => fs.readFile(p, 'utf8'),
+        writeFile: (p, data) => fs.writeFile(p, data, 'utf8'),
+        rename: (from, to) => fs.rename(from, to),
+        rm: (p) => fs.rm(p, { force: true }),
+      },
+      filePath: path.join(userDataDir, 'playlist.json'),
+      log,
+    });
+    const demoMusic = createDemoMusic({
+      fs: { readFile: (p) => fs.readFile(p) },
+      path,
+      dir: resolveDemoDir({
+        isPackaged: app.isPackaged,
+        appPath: app.getAppPath(),
+        resourcesPath: process.resourcesPath,
+        join: path.join,
+      }),
+      log,
+    });
+    // First-launch demo seeding (before the window loads the playlist). The e2e user-data override
+    // (never applied in a packaged build) disables it unless a test opts in.
+    const seedAllowed =
+      override.status !== 'applied' || process.env['NECROAMP_E2E_SEED_DEMO'] === '1';
+    if (seedAllowed) {
+      await seedDemoPlaylist({
+        fs: {
+          exists: (p) =>
+            fs.access(p).then(
+              () => true,
+              () => false,
+            ),
+          writeFile: (p, data) => fs.writeFile(p, data, 'utf8'),
+        },
+        playlistFile: path.join(userDataDir, 'playlist.json'),
+        markerFile: path.join(userDataDir, DEMO_MARKER_FILE),
+        demo: demoMusic,
+        persistence: playlistPersistence,
+        log,
+      });
+    }
     disposers.push(
       installIpcHandlers({
         ipcMain,
@@ -329,16 +374,8 @@ if (
         registry: mediaRegistry,
         metadata: createMetadataReader({ parseFile, log }),
         artwork: artworkStore,
-        playlistPersistence: createPlaylistPersistence({
-          fs: {
-            readFile: (p) => fs.readFile(p, 'utf8'),
-            writeFile: (p, data) => fs.writeFile(p, data, 'utf8'),
-            rename: (from, to) => fs.rename(from, to),
-            rm: (p) => fs.rm(p, { force: true }),
-          },
-          filePath: path.join(app.getPath('userData'), 'playlist.json'),
-          log,
-        }),
+        playlistPersistence,
+        demo: demoMusic,
       }),
     );
     appMenu = installAppMenu(Menu, {

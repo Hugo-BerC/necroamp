@@ -1,5 +1,5 @@
 # Demo music pack
-Status: built locally, not published. Nothing was uploaded, tagged or released (decision D6, rule 13). Publication needs explicit human authorization.
+Status: bundled into the installers by the build (FEAT-002) and still available as a standalone folder or zip. Nothing was uploaded, tagged or released (decision D6, rule 13). Publication needs explicit human authorization.
 
 This document replaces the description of the first 10-track build (Kevin MacLeod CC BY tracks, a CC BY-SA track, a derived WAV). That build was dropped. The shipped pack is the 12-track CC0 pack described here.
 
@@ -8,7 +8,8 @@ This document replaces the description of the first 10-track build (Kevin MacLeo
 - Every track is CC0 1.0, as declared by its uploader on OpenGameArt.org. CC0 needs no attribution; credits are a courtesy.
 - Files are the authors' originals. Nothing was converted or re-encoded, only renamed (`conversions` is empty for every track in `provenance.json`).
 - The pack is a folder for File > Open Folder. NecroAmp does not import M3U files. `necroamp-demo.m3u` is included for other players only.
-- The pack is not bundled in any installer, is not covered by the MIT licence of the source code or by `docs/assets.md`, and no audio is committed (`dist-demo/` is gitignored).
+- The audio is third-party CC0 material, not covered by the MIT licence of the source code. `docs/assets.md` links to the provenance record. No audio is committed (`dist-demo/` and `build-demo/` are gitignored).
+- Installers bundle the pack under `resources/demo-music` (about 214 MB unmodified). See `docs/release/demo-music-bundling-report.md` for the measured size cost.
 
 ## Tracks
 | # | Title | Artist | Format | Distributed file name |
@@ -34,6 +35,15 @@ Track 12 is published on OpenGameArt as "Ambience of a Fallen Age"; its audio fi
 - `docs/demo-music/README.md`: tooling and rebuild steps.
 - `scripts/demo-pack/build-pack.mjs`: the build script. Needs `dist-demo/originals` and `dist-demo/evidence` (untracked) and FFprobe.
 
+## Bundled in the app
+- Build: `scripts/demo-pack/fetch-originals.mjs` downloads and verifies the originals (`downloadUrl`, SHA-256 and size from `provenance.json`; fails closed, never substitutes). `scripts/demo-pack/stage-demo.mjs` copies them under their distributed names into `build-demo/demo-music` with `manifest.json` (schemaVersion 1), the licence documents, the evidence and an original cover. `extraResources` ships it as `resources/demo-music`. In CI the verified `dist-demo/originals` directory is cached with `actions/cache` keyed on `hashFiles('docs/demo-music/provenance.json')` (workflow wiring: FEAT-003).
+- Runtime: main resolves `process.resourcesPath/demo-music` (unpackaged development: `build-demo/demo-music`). It never reads `dist-demo` or a worktree. The manifest is parsed with a strict Zod schema (relative `tracks/<name>.<ext>` only, no traversal, at most 64 tracks).
+- First launch: when neither `playlist.json` nor the `demo-seed.json` marker exists in the user-data directory, main writes `playlist.json` with the 12 tracks and the first one selected, then the marker. It does not start playback. An existing `playlist.json` (including one with zero items, which means the user cleared it, or an unreadable one) or an existing marker means nothing is written. If saving fails no marker is written and the next launch retries.
+- Persisted paths: `playlist.json` stores absolute paths. When the install location changes (update to another directory, AppImage mount) demo paths are re-pointed to the current `resources/demo-music` on load.
+- File > Load Demo Music (`library:load-demo`): appends the demo tracks that are not in the playlist (deduplicated by path in main), keeps the current selection, selects the first track only when nothing was selected, and never plays.
+- Tracks show the manifest title and artist. They carry no embedded artwork, so the project cover (`scripts/demo-pack/cover.svg`) is used.
+- Test-only: with `NECROAMP_E2E_USER_DATA` applied (never in a packaged build) seeding is off unless `NECROAMP_E2E_SEED_DEMO=1`, so other e2e suites keep an empty playlist.
+- Download URLs: two `downloadUrl` values were corrected in `provenance.json` because the recorded URLs returned HTTP 404 (`dark-alleys-dark-times` and `the-9th-circle`). The replacements were taken from the saved OpenGameArt page snapshots and accepted only because the downloaded bytes match the recorded SHA-256 and size. No hash, licence or source URL changed.
 ## Artifacts (untracked, in `dist-demo/`)
 `necroamp-demo-music.zip` and `necroamp-demo-music.zip.sha256`. The zip holds the tracks, `necroamp-demo.m3u`, `README.md`, `LICENSES.md`, `provenance.json`, `evidence/` and `SHA256SUMS`. Release checklist section 4 lists the verification already done.
 

@@ -48,7 +48,7 @@ Verification tags: U unit, P property, I integration, E Playwright, S static or 
 - R4.5 Breadcrumbs show the path and navigate by segment. Refresh bypasses the cache for the current view. E.
 - R4.6 Loading, empty, error, offline, rate-limited and not-found states exist for every list and view, with a retry control where meaningful. Each is a distinct accessible text. E, R.
 - R4.7 A private or missing repository without sign-in gives `NOT_FOUND` text that mentions that private repositories need sign-in and the App installation (P1). U.
-- R4.8 With sign-in (P1), a "my repositories" list shows the repositories the token can access, paginated. M for real, U/I with mocks.
+- R4.8 (superseded by ADR 0019) NecroGit is public-only. There is no "my repositories" list, and private repositories are reported as not found.
 
 ## R5 Source and README viewer (P0)
 

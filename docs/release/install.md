@@ -1,6 +1,6 @@
 # Install, build and release instructions
 
-Applies to `1.0.0-beta.1`. No GitHub Release exists yet, so there is no download link. Publication needs explicit human authorization (`release-process.md`). Until then, get installers from a CI run artifact (see "Get an installer") or build from source.
+Applies to `1.0.0-beta.2`. The installers bundle 12 demo tracks, so the app has music on first launch (see "Demo music"). No GitHub Release exists yet, so there is no download link. Publication needs explicit human authorization (`release-process.md`). Until then, get installers from a CI run artifact (see "Get an installer") or build from source.
 
 Signing state of every installer: no purchased code-signing certificate and no Apple Developer account are used. Your operating system will warn you. This is expected for this beta. Evidence and plan: `signing-assessment.md`. Known gaps: `known-limitations.md`.
 
@@ -8,22 +8,25 @@ Signing state of every installer: no purchased code-signing certificate and no A
 
 | Platform | File | Signing state |
 |---|---|---|
-| Windows x64 | `NecroAmp-Setup-1.0.0-beta.1-win-x64.exe` (NSIS), `NecroAmp-1.0.0-beta.1-win-x64-portable.exe` | unsigned (observed: `Get-AuthenticodeSignature` returned NotSigned) |
-| macOS Apple silicon | `NecroAmp-1.0.0-beta.1-mac-arm64.dmg` | ad-hoc signed per build configuration, not notarized (not checked with `codesign`) |
-| macOS Intel | `NecroAmp-1.0.0-beta.1-mac-x64.dmg` | ad-hoc signed per build configuration, not notarized (not checked with `codesign`) |
-| Linux x64 | `NecroAmp-1.0.0-beta.1-linux-x64.AppImage`, `NecroAmp-1.0.0-beta.1-linux-x64.deb` | unsigned |
+| Windows x64 | `NecroAmp-Setup-1.0.0-beta.2-win-x64.exe` (NSIS), `NecroAmp-1.0.0-beta.2-win-x64-portable.exe` | unsigned (observed: `Get-AuthenticodeSignature` returned NotSigned) |
+| macOS Apple silicon | `NecroAmp-1.0.0-beta.2-mac-arm64.dmg` | ad-hoc signed per build configuration, not notarized (not checked with `codesign`) |
+| macOS Intel | `NecroAmp-1.0.0-beta.2-mac-x64.dmg` | ad-hoc signed per build configuration, not notarized (not checked with `codesign`) |
+| Linux x64 | `NecroAmp-1.0.0-beta.2-linux-x64.AppImage`, `NecroAmp-1.0.0-beta.2-linux-x64.deb` | unsigned |
 
-Pending: a public download location. Today the installers exist only as workflow artifacts (GitHub Actions, "Release build", artifact `release-bundle-1.0.0-beta.1`, kept 30 days). Signed in to GitHub with repository access, download one with `gh run download <run-id> --repo Hugo-BerC/necroamp -n release-bundle-1.0.0-beta.1`. Run IDs: `ci-execution-evidence.md`.
+Pending: a public download location. Today the installers exist only as workflow artifacts (GitHub Actions, "Release build", artifact `release-bundle-1.0.0-beta.2`, kept 30 days). Signed in to GitHub with repository access, download one with `gh run download <run-id> --repo Hugo-BerC/necroamp -n release-bundle-1.0.0-beta.2`. Run IDs: `ci-execution-evidence.md`.
+
+## Demo music
+Every installer carries 12 CC0-licensed tracks (MP3, FLAC, WAV, OGG) in its `resources/demo-music` folder. On the first launch with no saved playlist, NecroAmp loads them, selects the first track and does not start playing. It does this once: a playlist you saved or cleared is never touched, and the tracks are never duplicated. File, Load Demo Music adds them again on request. No network is needed. The installers are about 200 MB larger because of the audio (Windows NSIS 327,047,329 bytes with the tracks against 123,371,902 bytes without, see `demo-music-bundling-report.md`). `necroamp-demo-music.zip` is the same pack as a separate download for use with other players. Licences and credits: `LICENSES.md` in the app resources and `THIRD_PARTY_NOTICES.md`.
 
 ## Verify the download
 
 Compare the SHA-256 of the file with `SHA256SUMS.txt` from the same bundle.
 
-- Windows PowerShell: `Get-FileHash -Algorithm SHA256 .\NecroAmp-Setup-1.0.0-beta.1-win-x64.exe`
+- Windows PowerShell: `Get-FileHash -Algorithm SHA256 .\NecroAmp-Setup-1.0.0-beta.2-win-x64.exe`
 - Linux: `sha256sum -c SHA256SUMS.txt`
 - macOS: `shasum -a 256 -c SHA256SUMS.txt`
 
-`SHA256SUMS.txt` covers every file in the bundle (installers, `sbom.cdx.json`, `release-metadata.json`, `RELEASE_NOTES.md`, the dependency inventory and licenses, and the per-platform `smoke-*.txt`), so `sha256sum -c SHA256SUMS.txt` verifies the whole bundle. In PowerShell, run this loop in the bundle folder:
+`SHA256SUMS.txt` covers every file in the bundle (installers, `necroamp-demo-music.zip` and its `.sha256`, `sbom.cdx.json`, `release-metadata.json`, `RELEASE_NOTES.md`, the dependency inventory and licenses, and the per-platform `smoke-*.txt`), so `sha256sum -c SHA256SUMS.txt` verifies the whole bundle. In PowerShell, run this loop in the bundle folder:
 
 ```
 Get-Content .\SHA256SUMS.txt | ForEach-Object {
@@ -37,7 +40,7 @@ Get-Content .\SHA256SUMS.txt | ForEach-Object {
 
 ## Windows (x64)
 
-1. Run `NecroAmp-Setup-1.0.0-beta.1-win-x64.exe`. The installer is per-user, lets you pick the install folder and creates Start menu and desktop shortcuts. Or run the portable `.exe` directly: it needs no installation and writes no uninstall entry.
+1. Run `NecroAmp-Setup-1.0.0-beta.2-win-x64.exe`. The installer is per-user, lets you pick the install folder and creates Start menu and desktop shortcuts. Or run the portable `.exe` directly: it needs no installation and writes no uninstall entry.
 2. Microsoft Defender SmartScreen shows "Windows protected your PC" with publisher "Unknown publisher". Choose **More info**, then **Run anyway**. The browser may also warn on download.
 3. Managed computers (AppLocker, WDAC, SmartScreen set to block) can refuse unsigned files. NecroAmp does not work around that.
 
@@ -60,14 +63,14 @@ No macOS installer has been launched by hand. The CI release build mounts each D
 AppImage (no installation):
 
 ```
-chmod +x NecroAmp-1.0.0-beta.1-linux-x64.AppImage
-./NecroAmp-1.0.0-beta.1-linux-x64.AppImage
+chmod +x NecroAmp-1.0.0-beta.2-linux-x64.AppImage
+./NecroAmp-1.0.0-beta.2-linux-x64.AppImage
 ```
 
 DEB (Debian, Ubuntu and derivatives):
 
 ```
-sudo apt install ./NecroAmp-1.0.0-beta.1-linux-x64.deb
+sudo apt install ./NecroAmp-1.0.0-beta.2-linux-x64.deb
 ```
 
 AppImages need FUSE 2 (`libfuse2`) on some distributions. On systems that restrict unprivileged user namespaces (for example Ubuntu 24.04 with its AppArmor policy), the AppImage may fail to start because Electron's sandbox helper cannot be set up. Use the DEB there. Do not run with `--no-sandbox`: it disables a renderer protection. Neither behavior was tested here (pending). Linux has no signature gate, so no OS warning is expected. Without a system keyring (Secret Service or kwallet), GitHub sign-in cannot store a token: storage fails closed and never writes a plain-text token.

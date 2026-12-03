@@ -25,6 +25,8 @@ describe('shared IPC public surface', () => {
         'resolveTrackRequestSchema',
         'resolveTrackResponseSchema',
         'artworkUrlSchema',
+        'loadDemoRequestSchema',
+        'loadDemoResponseSchema',
         'openFilesRequestSchema',
         'openFilesResponseSchema',
         'selectedTrackIdSchema',

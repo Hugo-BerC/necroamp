@@ -20,7 +20,6 @@ describe('github bridge', () => {
       'getReadme',
       'listWorkflows',
       'listRuns',
-      'listMyRepos',
       'openExternal',
       'cancel',
       'authStart',

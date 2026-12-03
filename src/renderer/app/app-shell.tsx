@@ -150,6 +150,7 @@ export function buildMenus(options: {
   readonly activeId: string;
   readonly onOpenFiles: () => void;
   readonly onOpenFolder: () => void;
+  readonly onLoadDemo: () => void;
   readonly onClear: () => void;
   readonly onSelectSkin: (id: string) => void;
   readonly onOpenPicker: () => void;
@@ -172,6 +173,12 @@ export function buildMenus(options: {
         id: 'open-folder',
         label: STRINGS.menu.openFolder,
         onSelect: options.onOpenFolder,
+      },
+      {
+        kind: 'item',
+        id: 'load-demo-music',
+        label: STRINGS.menu.loadDemoMusic,
+        onSelect: options.onLoadDemo,
       },
       { kind: 'separator', id: 'file-sep' },
       {
@@ -296,6 +303,9 @@ function SkinnedShell({
     },
     onOpenFolder: () => {
       void playlistStore?.getState().addFolder();
+    },
+    onLoadDemo: () => {
+      void playlistStore?.getState().addDemo();
     },
     onClear: () => {
       void playlistStore?.getState().clearAndSave();

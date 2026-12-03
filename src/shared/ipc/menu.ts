@@ -5,6 +5,7 @@ import { ipcResultSchema } from './result';
 export const MENU_COMMANDS = [
   'open-files',
   'open-folder',
+  'load-demo-music',
   'clear-playlist',
   'open-skin-picker',
 ] as const;

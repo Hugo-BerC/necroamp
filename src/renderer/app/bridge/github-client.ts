@@ -8,7 +8,6 @@ import {
   githubGetStateResponseSchema,
   githubListBranchesResponseSchema,
   githubListDirResponseSchema,
-  githubListMyReposResponseSchema,
   githubListRunsResponseSchema,
   githubListWorkflowsResponseSchema,
   githubOkResponseSchema,
@@ -136,7 +135,6 @@ export function createGithubClient(host: BridgeHost): GithubClient {
       }
     },
     searchRepos: (req) => outcome('searchRepos', githubSearchReposResponseSchema, req),
-    listMyRepos: (req) => outcome('listMyRepos', githubListMyReposResponseSchema, req),
     getRepo: (req) => outcome('getRepo', githubGetRepoResponseSchema, req),
     listBranches: (req) => outcome('listBranches', githubListBranchesResponseSchema, req),
     listDir: (req) => outcome('listDir', githubListDirResponseSchema, req),

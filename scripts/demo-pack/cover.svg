@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Original NecroAmp project artwork, MIT licensed. No third-party imagery and no text, so the
+       render does not depend on installed fonts. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="62%">
+      <stop offset="0" stop-color="#16382c"/>
+      <stop offset="0.55" stop-color="#0b1a16"/>
+      <stop offset="1" stop-color="#050908"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dffb8"/>
+      <stop offset="1" stop-color="#1f8a5b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+  <circle cx="512" cy="470" r="360" fill="none" stroke="#1f8a5b" stroke-opacity="0.35" stroke-width="3"/>
+  <circle cx="512" cy="470" r="300" fill="none" stroke="#7dffb8" stroke-opacity="0.18" stroke-width="2"/>
+  <circle cx="512" cy="470" r="240" fill="none" stroke="#1f8a5b" stroke-opacity="0.3" stroke-width="2"/>
+  <!-- Monogram N built from three polygons -->
+  <polygon points="332,250 410,250 410,690 332,690" fill="url(#bar)"/>
+  <polygon points="614,250 692,250 692,690 614,690" fill="url(#bar)"/>
+  <polygon points="332,250 410,250 692,690 614,690" fill="#c9ffe3"/>
+  <!-- Equalizer bars -->
+  <g fill="url(#bar)" fill-opacity="0.85">
+    <rect x="212" y="840" width="36" height="60"/>
+    <rect x="272" y="800" width="36" height="100"/>
+    <rect x="332" y="770" width="36" height="130"/>
+    <rect x="392" y="815" width="36" height="85"/>
+    <rect x="452" y="745" width="36" height="155"/>
+    <rect x="512" y="790" width="36" height="110"/>
+    <rect x="572" y="760" width="36" height="140"/>
+    <rect x="632" y="820" width="36" height="80"/>
+    <rect x="692" y="785" width="36" height="115"/>
+    <rect x="752" y="845" width="36" height="55"/>
+  </g>
+  <rect x="212" y="912" width="600" height="4" fill="#1f8a5b" fill-opacity="0.6"/>
+</svg>

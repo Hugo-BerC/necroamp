@@ -68,9 +68,10 @@ describe('packaging security config', () => {
     }
   });
 
-  it('copies the built-in skins and the license notices outside the archive', () => {
+  it('copies the built-in skins, the staged demo music and the license notices outside the archive', () => {
     expect(build.extraResources).toEqual([
       { from: 'skins', to: 'skins', filter: ['**/*'] },
+      { from: 'build-demo/demo-music', to: 'demo-music', filter: ['**/*'] },
       { from: 'LICENSE', to: 'LICENSE' },
       { from: 'THIRD_PARTY_NOTICES.md', to: 'THIRD_PARTY_NOTICES.md' },
     ]);

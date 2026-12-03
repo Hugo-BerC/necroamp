@@ -16,8 +16,6 @@ import {
   githubListBranchesResponseSchema,
   githubListDirRequestSchema,
   githubListDirResponseSchema,
-  githubListMyReposRequestSchema,
-  githubListMyReposResponseSchema,
   githubListRunsRequestSchema,
   githubListRunsResponseSchema,
   githubListWorkflowsRequestSchema,
@@ -41,6 +39,8 @@ import {
   menuReportStateResponseSchema,
   openFilesRequestSchema,
   openFilesResponseSchema,
+  loadDemoRequestSchema,
+  loadDemoResponseSchema,
   openFolderRequestSchema,
   openFolderResponseSchema,
   playlistLoadRequestSchema,
@@ -162,6 +162,15 @@ export function createNecroampApi(
     return call(IPC_CHANNELS.libraryOpenFolder, [], openFolderResponseSchema);
   };
 
+  const loadDemo = async (...args: unknown[]): Promise<unknown> => {
+    const request = loadDemoRequestSchema.safeParse(args);
+    if (!request.success) return invalidPayload();
+    return call(
+      IPC_CHANNELS.libraryLoadDemo,
+      [{ existingTrackIds: [...request.data[0].existingTrackIds] }],
+      loadDemoResponseSchema,
+    );
+  };
   const resolveTrack = async (...args: unknown[]): Promise<unknown> => {
     const request = resolveTrackRequestSchema.safeParse(args);
     if (!request.success) return invalidPayload();
@@ -393,11 +402,6 @@ export function createNecroampApi(
       githubListRunsRequestSchema,
       githubListRunsResponseSchema,
     ),
-    listMyRepos: withRequest(
-      IPC_CHANNELS.githubListMyRepos,
-      githubListMyReposRequestSchema,
-      githubListMyReposResponseSchema,
-    ),
     openExternal: withRequest(
       IPC_CHANNELS.githubOpenExternal,
       githubOpenExternalRequestSchema,
@@ -432,7 +436,7 @@ export function createNecroampApi(
       ),
   } as GithubBridge);
   const app = Object.freeze({ getInfo });
-  const library = Object.freeze({ openFiles, openFolder, resolveTrack });
+  const library = Object.freeze({ openFiles, openFolder, loadDemo, resolveTrack });
   const playlist = Object.freeze({ load: playlistLoad, save: playlistSave });
   const menu = Object.freeze({ onCommand, reportPlaylistState });
   return Object.freeze({ app, library, playlist, menu, skins, window: windowBridge, github });
