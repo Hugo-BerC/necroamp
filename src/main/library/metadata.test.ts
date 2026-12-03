@@ -81,4 +81,44 @@ describe('createMetadataReader', () => {
     const result = await reader(() => Promise.resolve({} as never))('x');
     expect(result.parsed).toBe(false);
   });
+  const JPEG = Uint8Array.from([0xff, 0xd8, 0xff, 9, 9]);
+  it('prefers the front cover over an earlier back cover', async () => {
+    const result = await reader(() =>
+      Promise.resolve({
+        common: {
+          picture: [
+            { data: JPEG, type: 'Cover (back)' },
+            { data: PNG, type: 'Cover (front)' },
+          ],
+        },
+        format: {},
+      }),
+    )('a.mp3');
+    expect(result.picture).toBe(PNG);
+  });
+  it('skips an invalid or oversized first picture and uses the next valid one', async () => {
+    const big = new Uint8Array(MAX_ARTWORK_BYTES + 1);
+    big.set(PNG);
+    const result = await reader(() =>
+      Promise.resolve({
+        common: { picture: [{ data: big }, { data: Uint8Array.from([1, 2, 3]) }, { data: JPEG }] },
+        format: {},
+      }),
+    )('a.mp3');
+    expect(result.picture).toBe(JPEG);
+  });
+  it('uses the folder cover only when no embedded picture is usable', async () => {
+    const findFolderCover = vi.fn(() => Promise.resolve(JPEG));
+    const make = (picture: { data: Uint8Array }[]) =>
+      createMetadataReader({
+        parseFile: () => Promise.resolve({ common: { picture }, format: {} }),
+        log,
+        findFolderCover,
+      });
+    expect((await make([])('a.mp3')).picture).toBe(JPEG);
+    expect(findFolderCover).toHaveBeenCalledWith('a.mp3');
+    findFolderCover.mockClear();
+    expect((await make([{ data: PNG }])('a.mp3')).picture).toBe(PNG);
+    expect(findFolderCover).not.toHaveBeenCalled();
+  });
 });
