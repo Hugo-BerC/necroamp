@@ -42,8 +42,8 @@ Captured live against the public repository [Hugo-BerC/necroamp](https://github.
 
 The banner at the top of each NecroGit screenshot reads "Sign-in is not set up in this build". That is accurate: the screenshots come from a local build made without the official GitHub App Client ID, which only official release builds embed. The sign-in entry point is shown separately below. The signed-in state was not captured, because it needs a person to authorize the app in the browser.
 
-| Sign-in entry point |
-| --- |
+| Sign-in entry point                                                           |
+| ----------------------------------------------------------------------------- |
 | ![NecroGit sign-in entry point](docs/screenshots/readme/necrogit-sign-in.png) |
 
 That screenshot comes from a local build made with a placeholder GitHub App Client ID so the button appears. The button was never clicked and no GitHub request was made.
