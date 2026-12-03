@@ -230,6 +230,14 @@ Author: NecroAmp contributors (SVG written by an AI coding agent in Kiro under t
 
 Regenerate with `node scripts/generate-icons.mjs`.
 
+## Demo music cover (`scripts/demo-pack/cover.svg`)
+| Path | Author | Source | License |
+|---|---|---|---|
+| `scripts/demo-pack/cover.svg` | NecroAmp contributors (SVG written by an AI coding agent in Kiro under the project owner's direction) | Original vector artwork: an `N` monogram, concentric rings and equalizer bars. No text, no third-party imagery, no photographs. | MIT |
+| `build-demo/demo-music/cover.png` (generated, untracked) | Same | Rendered from the SVG by `scripts/demo-pack/stage-demo.mjs` with `sharp`, 1024 px, about 100 KB | MIT |
+The cover is shown for demo tracks that carry no embedded artwork (none of the 12 do). Provenance of AI-authored artwork follows open decision 14.
+## Bundled demo music (third-party, CC0, not covered by the MIT licence)
+The 12 audio files shipped under `resources/demo-music/tracks/` are third-party works dedicated to the public domain under CC0 1.0 by their uploaders on OpenGameArt.org. They are separate from the MIT-licensed source and are never committed. The authoritative per-track record (author, source URL, download URL, licence, SHA-256, size, evidence) is `docs/demo-music/provenance.json`. The installed copy carries `LICENSES.md`, `provenance.json` and `evidence/` next to the audio. See `docs/engineering/demo-music-pack.md`.
 ## NecroGit runtime dependencies
 Added to `package.json` since `b70dc9d`. Versions and licenses read from `node_modules/<name>/package.json`. All are exact pins. Transitive licenses were not audited (see `docs/security/necrogit-security-review.md`).
 | Package | Version | License | Use |

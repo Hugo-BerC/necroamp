@@ -75,14 +75,19 @@ export interface PackagedApp {
  * itself writes (schemaVersion 1), so startup restore loads them. It replaces the dialog stub used in development-mode
  * tests, which needs a main-process handle the hardened binary does not offer.
  */
-export async function launchPackaged(seedPlaylist: readonly string[] = []): Promise<PackagedApp> {
+export async function launchPackaged(
+  seedPlaylist: readonly string[] = [],
+  options: { readonly firstRun?: boolean; readonly userData?: string } = {},
+): Promise<PackagedApp> {
   const exe = harnessExecutable();
   if (!existsSync(exe))
     throw new Error(`Harness executable not found: ${exe}. Run "pnpm package:harness" first.`);
   const profile = path.normalize(mkdtempSync(path.join(tmpdir(), 'necroamp-pk-')));
-  const userData = path.join(profile, 'user-data');
+  const userData = options.userData ?? path.join(profile, 'user-data');
   mkdirSync(userData, { recursive: true });
-  if (seedPlaylist.length > 0) {
+  // The app seeds the bundled demo music on a first run (no playlist.json). Every suite that does not test
+  // that starts as a user who cleared the playlist: an empty playlist.json keeps its tracks out of the way.
+  if (options.firstRun !== true) {
     writeFileSync(
       path.join(userData, 'playlist.json'),
       JSON.stringify({ schemaVersion: 1, items: seedPlaylist.map((p) => ({ path: p })) }),
@@ -158,7 +163,8 @@ export async function launchPackaged(seedPlaylist: readonly string[] = []): Prom
   return { browser, profile, child, logs, exe, exit };
 }
 
-export async function shutdownPackaged(p: PackagedApp): Promise<void> {
+/** Stops the app and keeps its profile, so a test can relaunch on the same user data. */
+export async function stopPackaged(p: PackagedApp): Promise<void> {
   if (!exited(p.child)) {
     await Promise.race([
       p.browser.close().catch(() => undefined),
@@ -166,6 +172,9 @@ export async function shutdownPackaged(p: PackagedApp): Promise<void> {
     ]);
     await killTree(p.child, p.exit);
   }
+}
+export async function shutdownPackaged(p: PackagedApp): Promise<void> {
+  await stopPackaged(p);
   rmSync(p.profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }
 
