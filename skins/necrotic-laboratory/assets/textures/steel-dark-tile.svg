@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
 <title>Soot-dark rusted steel tile</title>
 <defs>
-<filter id="rust" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.06" numOctaves="4" seed="12" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.45 0 0 0 0 0.2 0 0 0 0 0.08 2.4 0 0 0 -1.2"/></filter>
-<filter id="grit" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.7 0 0 0 0 0.65 0 0 0 0 0.58 1.4 0 0 0 -0.7"/></filter>
+<linearGradient id="run" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3512" stop-opacity="0.6"/><stop offset="1" stop-color="#7a3512" stop-opacity="0"/></linearGradient>
+<filter id="fleck" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="2" seed="12" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.45 0 0 0 0 0.2 0 0 0 0 0.08 3.2 0 0 0 -1.8"/></filter>
+<filter id="grit" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.7 0 0 0 0 0.68 0 0 0 0 0.62 1.4 0 0 0 -0.78"/></filter>
 </defs>
-<rect width="128" height="128" fill="#1a1512"/>
-<rect width="128" height="128" filter="url(#rust)" opacity="0.4"/>
-<rect width="128" height="128" filter="url(#grit)" opacity="0.18"/>
+<rect width="128" height="128" fill="#1b1a18"/>
+<rect width="128" height="128" filter="url(#fleck)" opacity="0.7"/>
+<rect width="128" height="128" filter="url(#grit)" opacity="0.2"/>
+<path d="M0 0.5H128M0.5 0V128" stroke="#050403" stroke-opacity="0.8"/><path d="M0 1.5H128M1.5 0V128" stroke="#b8b09c" stroke-opacity="0.1"/>
+<path d="M10 0L14 0L12 40L9 70Z" fill="url(#run)"/><path d="M90 0L93 0L92 30L90 54Z" fill="url(#run)"/>
+<circle cx="8" cy="8" r="2.6" fill="#090706"/><circle cx="8" cy="8" r="1.8" fill="#62574a"/><circle cx="120" cy="120" r="2.6" fill="#090706"/><circle cx="120" cy="120" r="1.8" fill="#62574a"/>
 </svg>

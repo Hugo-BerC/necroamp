@@ -203,6 +203,10 @@
     "lab-instruments": {
       "path": "assets/scene/lab-instruments.svg",
       "type": "svg"
+    },
+    "blood-splatter": {
+      "path": "assets/scene/blood-splatter.svg",
+      "type": "svg"
     }
   },
   "icons": {
@@ -1313,6 +1317,24 @@
           "widthPercent": 70,
           "heightPercent": 100,
           "fit": "stretch"
+        }
+      },
+      {
+        "asset": "blood-splatter",
+        "target": "volume",
+        "anchor": "top-right",
+        "offsetX": -2,
+        "offsetY": -1,
+        "width": 200,
+        "height": 140,
+        "opacity": 0.95,
+        "blend": "normal",
+        "layer": "above",
+        "motion": "none",
+        "sizing": {
+          "heightPercent": 90,
+          "widthPercent": 30,
+          "fit": "contain"
         }
       }
     ]

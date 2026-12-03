@@ -166,10 +166,10 @@ Details: `skins/necrotic-laboratory/LICENSE-ASSETS.md`. All art is original hand
 | Path | Author | Source | License | Size |
 | --- | --- | --- | --- | --- |
 | `skins/necrotic-laboratory/assets/backgrounds/app-bg.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1907 B |
-| `skins/necrotic-laboratory/assets/backgrounds/art-placeholder.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1341 B |
+| `skins/necrotic-laboratory/assets/backgrounds/art-placeholder.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1032 B |
 | `skins/necrotic-laboratory/assets/backgrounds/titlebar-shade.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 352 B |
 | `skins/necrotic-laboratory/assets/backgrounds/titlebar-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1703 B |
-| `skins/necrotic-laboratory/assets/backgrounds/vis-bg.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1969 B |
+| `skins/necrotic-laboratory/assets/backgrounds/vis-bg.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1340 B |
 | `skins/necrotic-laboratory/assets/controls/face-bulb-hot.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1367 B |
 | `skins/necrotic-laboratory/assets/controls/face-bulb.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1367 B |
 | `skins/necrotic-laboratory/assets/controls/face-plate.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 643 B |
@@ -205,15 +205,16 @@ Details: `skins/necrotic-laboratory/LICENSE-ASSETS.md`. All art is original hand
 | `skins/necrotic-laboratory/assets/icons/shuffle.svg` | NecroAmp contributors | Original SVG, hand-written | MIT | 383 B |
 | `skins/necrotic-laboratory/assets/icons/stop.svg` | NecroAmp contributors | Original SVG, hand-written | MIT | 344 B |
 | `skins/necrotic-laboratory/assets/icons/volume.svg` | NecroAmp contributors | Original SVG, hand-written | MIT | 332 B |
-| `skins/necrotic-laboratory/43468 B |
-| `skins/necrotic-laboratory/assets/scene/lab-bench.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 20749 B |
+| `skins/necrotic-laboratory/assets/preview.webp` | NecroAmp contributors | Screenshot of this skin, 640 px, produced with sharp on 2026-12-03 | MIT | 39256 B |
+| `skins/necrotic-laboratory/assets/scene/lab-bench.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 62740 B |
+| `skins/necrotic-laboratory/assets/scene/blood-splatter.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 4245 B |
 | `skins/necrotic-laboratory/assets/scene/lab-instruments.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 4684 B |
 | `skins/necrotic-laboratory/assets/scene/light-olive.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 334 B |
 | `skins/necrotic-laboratory/assets/scene/light-amber.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 333 B |
-| `skins/necrotic-laboratory/assets/textures/fluid-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1010 B |
+| `skins/necrotic-laboratory/assets/textures/fluid-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1224 B |
 | `skins/necrotic-laboratory/assets/textures/grain-tile.webp` | NecroAmp contributors | Original procedural noise | MIT | 6874 B |
-| `skins/necrotic-laboratory/assets/textures/steel-dark-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 850 B |
-| `skins/necrotic-laboratory/assets/textures/steel-plate-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 2828 B |
+| `skins/necrotic-laboratory/assets/textures/steel-dark-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 1469 B |
+| `skins/necrotic-laboratory/assets/textures/steel-plate-tile.svg` | NecroAmp contributors (written by an AI coding agent in Kiro) | Original SVG, hand-written; no reference imagery | MIT | 6135 B |
 
 ## Application icons (`resources/`)
 
@@ -269,4 +270,4 @@ Each bundled skin directory carries its own license record. `skins/morgul-revena
 ## Third-party runtime dependencies
 Every production dependency and its license text is listed in `THIRD_PARTY_NOTICES.md` (generated by `node scripts/generate-third-party-notices.mjs`). The table in "NecroGit runtime dependencies" above is a subset.
 
-Redesign 2026-12-03: textures, frames, backgrounds, sight tubes, valve and gauge thumbs and the bottom scene were rewritten as hand-written SVG with procedural filters, method and date recorded in skins/necrotic-laboratory/LICENSE-ASSETS.md. Open decision 14 is resolved for this skin by the SVG-only choice (no AI raster assets); sizes above are current.
+Redesign 2026-12-03: textures, frames, backgrounds, sight tubes, valve and gauge thumbs and the bottom scene were rewritten as hand-written SVG with procedural filters, method and date recorded in skins/necrotic-laboratory/LICENSE-ASSETS.md. Open decision 14 is resolved for this skin by the SVG-only choice (no AI raster assets); sizes above are current. Review pass 2026-12-03: textures, backgrounds and the bench scene were redrawn with crisp vector seams, bolts, rust runs and blood stains, and `scene/blood-splatter.svg` was added; method and date are in LICENSE-ASSETS.md.

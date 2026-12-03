@@ -1,22 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
 <title>Corroded steel plate tile</title>
 <defs>
-<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#352c27"/><stop offset="0.5" stop-color="#2b2420"/><stop offset="1" stop-color="#241e1b"/></linearGradient>
-<filter id="brush" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.003 0.55" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.75 0 0 0 0 0.68 0 0 0 0 0.6 1.1 0 0 0 -0.55"/></filter>
-<filter id="rust" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="4" seed="9" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.55 0 0 0 0 0.24 0 0 0 0 0.08 1.9 0 0 0 -0.9"/></filter>
-<filter id="streak" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.004" numOctaves="3" seed="31" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.3 0 0 0 0 0.12 0 0 0 0 0.05 2.2 0 0 0 -1.1"/></filter>
-<filter id="pit" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3 0 0 0 -1.55"/></filter>
-<filter id="relief" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="5" stitchTiles="stitch" result="n"/><feDiffuseLighting in="n" surfaceScale="1.6" diffuseConstant="1.1" lighting-color="#b9a58e"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting></filter>
-<filter id="blood" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="4" seed="63" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.32 0 0 0 0 0.03 0 0 0 0 0.03 3.4 0 0 0 -1.95"/></filter>
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#383733"/><stop offset="0.5" stop-color="#2e2d2a"/><stop offset="1" stop-color="#262522"/></linearGradient>
+<linearGradient id="run" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3f14" stop-opacity="0.75"/><stop offset="1" stop-color="#6a2e10" stop-opacity="0"/></linearGradient>
+<filter id="brush" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.01 0.9" numOctaves="1" seed="4" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.8 0 0 0 0 0.78 0 0 0 0 0.72 1.4 0 0 0 -0.7"/></filter>
+<filter id="pit" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="17" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.02 0 0 0 0 0.01 0 0 0 0 0 3.4 0 0 0 -1.7"/></filter>
+<filter id="fleck" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="2" seed="9" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0.5 0 0 0 0 0.22 0 0 0 0 0.07 3.4 0 0 0 -1.85"/></filter>
 </defs>
 <rect width="256" height="256" fill="url(#base)"/>
-<rect width="256" height="256" filter="url(#relief)" opacity="0.22"/>
 <rect width="256" height="256" filter="url(#brush)" opacity="0.2"/>
-<rect width="256" height="256" filter="url(#rust)" opacity="0.38"/>
-<rect width="256" height="256" filter="url(#streak)" opacity="0.4"/>
-<rect width="256" height="256" filter="url(#blood)" opacity="0.28"/>
+<rect width="256" height="256" filter="url(#fleck)" opacity="0.8"/>
 <rect width="256" height="256" filter="url(#pit)" opacity="0.5"/>
-<path d="M0 128.5H256" stroke="#0b0807" stroke-opacity="0.75"/>
-<path d="M0 129.5H256" stroke="#b4a48e" stroke-opacity="0.12"/>
-<g fill="#16110f" stroke="#7b6f60" stroke-opacity="0.35"><circle cx="40" cy="120" r="2.2"/><circle cx="110" cy="120" r="2.2"/><circle cx="180" cy="120" r="2.2"/><circle cx="40" cy="137" r="2.2"/><circle cx="110" cy="137" r="2.2"/><circle cx="180" cy="137" r="2.2"/></g>
+<path d="M0 0.5H256M0 128.5H256M0.5 0V256M128.5 0V256" stroke="#050403" stroke-opacity="0.9" stroke-width="2"/>
+<path d="M0 2H256M0 130H256M2 0V256M130 0V256" stroke="#b8b09c" stroke-opacity="0.14"/>
+<path d="M0 122.5H256M0 250.5H256M122.5 0V256M250.5 0V256" stroke="#050403" stroke-opacity="0.35"/>
+<g stroke="#c8c0aa" stroke-opacity="0.2" stroke-width="0.6" fill="none"><path d="M30 60L74 54M160 40L212 47M60 190L99 183M180 210L240 200M200 90L226 96M20 100L52 97M140 176L190 170M90 70L120 78M44 226L86 222M210 150L240 158"/></g>
+<g stroke="#000" stroke-opacity="0.45" stroke-width="0.7" fill="none"><path d="M31 61L75 55M161 41L213 48M61 191L100 184M181 211L241 201"/></g>
+<path d="M17 200L19 190L44 205L38 214Z" fill="#050403" fill-opacity="0.0"/>
+<rect x="30" y="18" width="34" height="2" fill="#090706" fill-opacity="0.6"/>
+<path d="M0 0H0" />
+<g>
+<path d="M12 20L20 20L18 70L14 110L10 70Z" fill="url(#run)" opacity="0.8"/>
+<path d="M108 20L116 20L113 90L111 110Z" fill="url(#run)" opacity="0.7"/>
+<path d="M236 148L244 148L242 200L238 236L235 200Z" fill="url(#run)" opacity="0.8"/>
+<path d="M140 148L147 148L145 180L143 214Z" fill="url(#run)" opacity="0.6"/>
+<path d="M80 130L86 130L84 160L82 190Z" fill="url(#run)" opacity="0.5"/>
+</g>
+<path d="M196 129L198.4 129L197.8 150Q197.6 156 196.2 156Q194.8 156 195 150Z" fill="#4a0808" fill-opacity="0.88"/>
+<path d="M197 129V150" stroke="#a82e24" stroke-opacity="0.3" stroke-width="0.6"/>
+<path d="M60 129L61.4 129L61 140Q60.7 143.4 60 143.4Q59.4 143.4 59.6 140Z" fill="#4a0808" fill-opacity="0.8"/>
+<ellipse cx="197" cy="158" rx="2.6" ry="2" fill="#4a0808" fill-opacity="0.8"/>
+<g fill="#4a0808" fill-opacity="0.7"><circle cx="190" cy="165" r="0.9"/><circle cx="203" cy="170" r="1.1"/><circle cx="198" cy="178" r="0.7"/></g>
+<circle cx='16' cy='16' r='3.2' fill='#090706'/><circle cx='16' cy='16' r='2.4' fill='#76695a'/><circle cx='15.28' cy='15.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='112' cy='16' r='3.2' fill='#090706'/><circle cx='112' cy='16' r='2.4' fill='#76695a'/><circle cx='111.28' cy='15.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='144' cy='16' r='3.2' fill='#090706'/><circle cx='144' cy='16' r='2.4' fill='#76695a'/><circle cx='143.28' cy='15.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='240' cy='16' r='3.2' fill='#090706'/><circle cx='240' cy='16' r='2.4' fill='#76695a'/><circle cx='239.28' cy='15.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='16' cy='112' r='3.2' fill='#090706'/><circle cx='16' cy='112' r='2.4' fill='#76695a'/><circle cx='15.28' cy='111.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='112' cy='112' r='3.2' fill='#090706'/><circle cx='112' cy='112' r='2.4' fill='#76695a'/><circle cx='111.28' cy='111.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='144' cy='112' r='3.2' fill='#090706'/><circle cx='144' cy='112' r='2.4' fill='#76695a'/><circle cx='143.28' cy='111.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='240' cy='112' r='3.2' fill='#090706'/><circle cx='240' cy='112' r='2.4' fill='#76695a'/><circle cx='239.28' cy='111.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='16' cy='144' r='3.2' fill='#090706'/><circle cx='16' cy='144' r='2.4' fill='#76695a'/><circle cx='15.28' cy='143.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='112' cy='144' r='3.2' fill='#090706'/><circle cx='112' cy='144' r='2.4' fill='#76695a'/><circle cx='111.28' cy='143.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='144' cy='144' r='3.2' fill='#090706'/><circle cx='144' cy='144' r='2.4' fill='#76695a'/><circle cx='143.28' cy='143.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='240' cy='144' r='3.2' fill='#090706'/><circle cx='240' cy='144' r='2.4' fill='#76695a'/><circle cx='239.28' cy='143.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='16' cy='240' r='3.2' fill='#090706'/><circle cx='16' cy='240' r='2.4' fill='#76695a'/><circle cx='15.28' cy='239.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='112' cy='240' r='3.2' fill='#090706'/><circle cx='112' cy='240' r='2.4' fill='#76695a'/><circle cx='111.28' cy='239.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='144' cy='240' r='3.2' fill='#090706'/><circle cx='144' cy='240' r='2.4' fill='#76695a'/><circle cx='143.28' cy='239.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/><circle cx='240' cy='240' r='3.2' fill='#090706'/><circle cx='240' cy='240' r='2.4' fill='#76695a'/><circle cx='239.28' cy='239.28' r='0.84' fill='#d2c2a6' fill-opacity='0.55'/>
 </svg>
