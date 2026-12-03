@@ -1,6 +1,7 @@
 import type { Logger } from '../logging/logger';
 import { isTrustedSender, type SenderEventLike } from '../security/sender-validation';
 import type { ArtworkStore } from '../library/artwork';
+import type { DemoMusic } from '../library/demo-music';
 import type { MediaRegistry } from '../library/media-registry';
 import type { MetadataReader } from '../library/metadata';
 import type { PlaylistPersistence } from '../library/playlist-persistence';
@@ -34,6 +35,8 @@ export interface InstallIpcDeps {
   readonly registry: MediaRegistry;
   readonly metadata?: MetadataReader;
   readonly artwork?: Pick<ArtworkStore, 'put'>;
+  /** Bundled demo music: library:load-demo and the persisted-path remap on playlist restore. */
+  readonly demo?: DemoMusic;
   /** Enables library:open-folder (with playlistPersistence): directory listing capability. */
   readonly folder?: {
     readonly fs: FolderHandlerDeps['fs'];
@@ -58,6 +61,7 @@ export function installIpcHandlers(deps: InstallIpcDeps): () => void {
   const { ipcMain, app, platform, trusted, isRegisteredSender, log } = deps;
   const { showOpenDialog, fs, path, registry, metadata, artwork, playlistPersistence } = deps;
   const { setClearPlaylistEnabled } = deps;
+  const demoMusic = deps.demo;
   const senderCheck = (event: SenderEventLike): boolean =>
     isTrustedSender(event, trusted, isRegisteredSender);
 
@@ -71,12 +75,22 @@ export function installIpcHandlers(deps: InstallIpcDeps): () => void {
       registry,
       metadata,
       artwork,
+      ...(deps.demo === undefined
+        ? {}
+        : { demo: { music: deps.demo, resolve: (token: string) => registry.resolve(token) } }),
       isTrustedSender: senderCheck,
       log,
     }),
   ];
   if (playlistPersistence !== undefined) {
-    const tracks = createTrackFactory({ fs, path, registry, metadata, artwork });
+    const tracks = createTrackFactory({
+      fs,
+      path,
+      registry,
+      metadata,
+      artwork,
+      demoInfo: demoMusic,
+    });
     disposers.push(
       registerTrackHandlers({ ipcMain, registry, tracks, isTrustedSender: senderCheck, log }),
       registerPlaylistHandlers({
@@ -84,13 +98,21 @@ export function installIpcHandlers(deps: InstallIpcDeps): () => void {
         registry,
         tracks,
         persistence: playlistPersistence,
+        ...(demoMusic === undefined ? {} : { remapPath: (p: string) => demoMusic.remapPath(p) }),
         isTrustedSender: senderCheck,
         log,
       }),
     );
   }
   if (playlistPersistence !== undefined && deps.folder !== undefined) {
-    const tracks = createTrackFactory({ fs, path, registry, metadata, artwork });
+    const tracks = createTrackFactory({
+      fs,
+      path,
+      registry,
+      metadata,
+      artwork,
+      demoInfo: demoMusic,
+    });
     disposers.push(
       registerFolderHandlers({
         ipcMain,

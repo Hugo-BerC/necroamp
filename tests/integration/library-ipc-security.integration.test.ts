@@ -213,7 +213,12 @@ describe('preload API surface', () => {
       'skins',
       'window',
     ]);
-    expect(Object.keys(api.library).sort()).toEqual(['openFiles', 'openFolder', 'resolveTrack']);
+    expect(Object.keys(api.library).sort()).toEqual([
+      'loadDemo',
+      'openFiles',
+      'openFolder',
+      'resolveTrack',
+    ]);
     expect(Object.keys(api.playlist).sort()).toEqual(['load', 'save']);
     const everyName = JSON.stringify([
       ...Object.keys(api),

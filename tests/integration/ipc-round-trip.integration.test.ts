@@ -75,8 +75,12 @@ describe('preload <-> main IPC round trip', () => {
 
   it('registers exactly the app and library channels and the disposer removes them', () => {
     const { listeners, removed, dispose } = wire(null, null);
-    expect([...listeners.keys()]).toEqual(['app:get-info', 'library:open-files']);
+    expect([...listeners.keys()]).toEqual([
+      'app:get-info',
+      'library:load-demo',
+      'library:open-files',
+    ]);
     dispose();
-    expect(removed).toEqual(['app:get-info', 'library:open-files']);
+    expect(removed).toEqual(['app:get-info', 'library:load-demo', 'library:open-files']);
   });
 });

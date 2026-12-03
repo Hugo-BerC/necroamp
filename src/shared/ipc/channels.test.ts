@@ -19,6 +19,7 @@ describe('IPC_CHANNELS', () => {
       githubOpenExternal: 'github:open-external',
       githubSearchRepos: 'github:search-repos',
       githubSignOut: 'github:sign-out',
+      libraryLoadDemo: 'library:load-demo',
       libraryOpenFiles: 'library:open-files',
       libraryOpenFolder: 'library:open-folder',
       libraryResolveTrack: 'library:resolve-track',

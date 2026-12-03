@@ -173,3 +173,6 @@ test-results-packaged/
 
 # Demo music pack: downloaded audio is never committed
 dist-demo/
+
+# Staged demo music for packaging (scripts/demo-pack/stage-demo.mjs). Audio is never committed.
+build-demo/

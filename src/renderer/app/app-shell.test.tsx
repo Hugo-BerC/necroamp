@@ -233,6 +233,7 @@ describe('buildMenus', () => {
     activeId: 'foundation',
     onOpenFiles: noop,
     onOpenFolder: noop,
+    onLoadDemo: noop,
     onClear: noop,
     onSelectSkin: noop,
     onOpenPicker: noop,

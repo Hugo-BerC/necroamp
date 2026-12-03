@@ -20,6 +20,9 @@ export function connectNativeMenu(
       case 'open-folder':
         void state.addFolder();
         break;
+      case 'load-demo-music':
+        void state.addDemo();
+        break;
       case 'clear-playlist':
         void state.clearAndSave();
         break;

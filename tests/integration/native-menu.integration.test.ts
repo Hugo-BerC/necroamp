@@ -82,6 +82,7 @@ describe('application menu template per platform', () => {
     expect(labels(file?.submenu)).toEqual([
       'Open Files…',
       'Open Folder…',
+      'Load Demo Music',
       'Clear Playlist',
       'quit',
     ]);
@@ -95,6 +96,7 @@ describe('application menu template per platform', () => {
     expect(labels(file?.submenu)).toEqual([
       'Open Files…',
       'Open Folder…',
+      'Load Demo Music',
       'Clear Playlist',
       'close',
     ]);
@@ -129,10 +131,12 @@ describe('application menu template per platform', () => {
       expect(clear?.enabled).toBe(false);
       items.find((i) => i.label === 'Open Files…')?.click?.();
       items.find((i) => i.label === 'Open Folder…')?.click?.();
+      items.find((i) => i.label === 'Load Demo Music')?.click?.();
       clear?.click?.();
       expect(onCommand.mock.calls.map(([c]) => c)).toEqual([
         'open-files',
         'open-folder',
+        'load-demo-music',
         'clear-playlist',
       ]);
     },

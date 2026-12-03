@@ -56,8 +56,7 @@ async function authorise(files: string[], registry: ReturnType<typeof createMedi
   let listener: ((event: SenderEventLike, ...args: unknown[]) => Promise<unknown>) | undefined;
   const ipcMain: IpcMainLike = {
     handle: (channel, l) => {
-      expect(channel).toBe(IPC_CHANNELS.libraryOpenFiles);
-      listener = l;
+      if (channel === IPC_CHANNELS.libraryOpenFiles) listener = l;
     },
     removeHandler: () => undefined,
   };

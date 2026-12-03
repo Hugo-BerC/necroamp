@@ -7,6 +7,11 @@ import { UNKNOWN_ARTIST } from './metadata';
 import { isLocalAbsolutePath, type PathPlatform } from './local-path';
 import { cleanText } from './text';
 
+export interface DemoTrackInfo {
+  readonly title: string;
+  readonly artist: string;
+  readonly coverPicture: Uint8Array | null;
+}
 export interface TrackFactoryDeps {
   readonly fs: { stat(path: string): Promise<{ isFile(): boolean }> };
   readonly path: { basename(path: string, suffix?: string): string; extname(path: string): string };
@@ -14,6 +19,8 @@ export interface TrackFactoryDeps {
   /** Absent in tests that only exercise authorization. Then only file-name info is returned. */
   readonly metadata?: MetadataReader;
   readonly artwork?: Pick<ArtworkStore, 'put'>;
+  /** Bundled demo tracks: authoritative title and artist, and a cover for files without one. */
+  readonly demoInfo?: { describe(path: string): Promise<DemoTrackInfo | null> };
   /** Platform for localOnly checks. Defaults to the current platform. */
   readonly platform?: PathPlatform;
 }
@@ -26,7 +33,10 @@ export interface TrackFactory {
    */
   fromPath(
     filePath: string,
-    options?: { readonly allowMissing?: boolean; readonly localOnly?: boolean },
+    options?: {
+      readonly allowMissing?: boolean;
+      readonly localOnly?: boolean;
+    },
   ): Promise<TrackInfo | 'full' | null>;
 }
 
@@ -54,14 +64,22 @@ export function createTrackFactory(deps: TrackFactoryDeps): TrackFactory {
       const token = registry.issue(filePath);
       if (token === null) return 'full';
       const info = available && metadata !== undefined ? await metadata(filePath) : null;
-      const artToken =
-        info?.picture != null && artwork !== undefined ? artwork.put(info.picture) : null;
+      const demo = available ? ((await deps.demoInfo?.describe(filePath)) ?? null) : null;
+      const picture = info?.picture ?? demo?.coverPicture ?? null;
+      const artToken = picture !== null && artwork !== undefined ? artwork.put(picture) : null;
+      const demoTitle = demo === null ? '' : cleanText(demo.title, 256);
+      const demoArtist = demo === null ? '' : cleanText(demo.artist, 256);
       return {
         trackId: token,
         mediaUrl: `media://track/${token}`,
         fileName,
-        title: info !== null && info.title !== '' ? info.title : baseTitle,
-        artist: info?.artist ?? UNKNOWN_ARTIST,
+        title:
+          demoTitle !== ''
+            ? demoTitle
+            : info !== null && info.title !== ''
+              ? info.title
+              : baseTitle,
+        artist: demoArtist !== '' ? demoArtist : (info?.artist ?? UNKNOWN_ARTIST),
         album: info?.album ?? '',
         durationSec: info?.durationSec ?? null,
         artworkUrl: artToken === null ? null : `media://art/${artToken}`,

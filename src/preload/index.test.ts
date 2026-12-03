@@ -33,6 +33,7 @@ describe('preload entry', () => {
     expect(Object.keys(api['library'] as object)).toEqual([
       'openFiles',
       'openFolder',
+      'loadDemo',
       'resolveTrack',
     ]);
     expect(Object.keys(api['menu'] as object)).toEqual(['onCommand', 'reportPlaylistState']);

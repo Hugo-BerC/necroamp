@@ -28,6 +28,7 @@ describe('buildMenuTemplate', () => {
     expect(file.map((i) => i.label)).toEqual([
       'Open Files…',
       'Open Folder…',
+      'Load Demo Music',
       undefined,
       'Clear Playlist',
       undefined,
@@ -139,13 +140,19 @@ describe('File menu commands', () => {
     const { items, onCommand } = fileItems('win32');
     items[0]?.click?.();
     items[1]?.click?.();
-    items[3]?.click?.();
-    expect(onCommand.mock.calls).toEqual([['open-files'], ['open-folder'], ['clear-playlist']]);
+    items[2]?.click?.();
+    items[4]?.click?.();
+    expect(onCommand.mock.calls).toEqual([
+      ['open-files'],
+      ['open-folder'],
+      ['load-demo-music'],
+      ['clear-playlist'],
+    ]);
   });
 
   it('starts Clear Playlist disabled and honors the initial state', () => {
-    expect(fileItems('win32').items[3]).toMatchObject({ id: 'clear-playlist', enabled: false });
-    expect(fileItems('win32', vi.fn(), true).items[3]?.enabled).toBe(true);
+    expect(fileItems('win32').items[4]).toMatchObject({ id: 'clear-playlist', enabled: false });
+    expect(fileItems('win32', vi.fn(), true).items[4]?.enabled).toBe(true);
   });
 
   it('does not throw when no command sink is given', () => {

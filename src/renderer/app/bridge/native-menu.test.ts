@@ -84,6 +84,14 @@ const folderOk = (tracks: TrackInfo[], over = {}): OpenFolderClientResult => ({
 });
 
 describe('native menu wiring', () => {
+  it('routes load-demo-music to the playlist demo action', async () => {
+    const ctx = setup(folderOk([]));
+    ctx.send({ command: 'load-demo-music' });
+    await flush();
+    // The fake library has no demo support, so the store reports it instead of adding tracks.
+    expect(ctx.store.getState().notice).toEqual({ code: 'open-failed', reason: 'unavailable' });
+    expect(ctx.store.getState().items).toHaveLength(0);
+  });
   it('opens the skin picker on the View menu command', () => {
     const ctx = setup(folderOk([]));
     ctx.send({ command: 'open-skin-picker' });

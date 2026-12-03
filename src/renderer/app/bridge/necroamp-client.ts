@@ -15,6 +15,7 @@ import {
   menuCommandSchema,
   menuReportStateResponseSchema,
   openFilesResponseSchema,
+  loadDemoResponseSchema,
   openFolderResponseSchema,
   playlistLoadResponseSchema,
   playlistSaveResponseSchema,
@@ -23,6 +24,7 @@ import type { AppInfoClient, AppInfoClientResult } from '@renderer/stores/app-in
 import type {
   LibraryClient,
   LibraryClientResult,
+  LoadDemoClientResult,
   OpenFolderClientResult,
 } from '@renderer/stores/player-store';
 import type {
@@ -130,6 +132,31 @@ export function createLibraryClient(host: BridgeHost): LibraryClient {
         return { ok: false, reason: 'rejected' };
       }
       const parsed = openFilesResponseSchema.safeParse(raw);
+      if (!parsed.success) {
+        return { ok: false, reason: 'invalid-response' };
+      }
+      if (!parsed.data.ok) {
+        return { ok: false, reason: 'ipc-error' };
+      }
+      return { ok: true, data: parsed.data.data };
+    },
+    loadDemo: async (request): Promise<LoadDemoClientResult> => {
+      const bridge = host.necroamp;
+      const library = isRecord(bridge) ? bridge['library'] : undefined;
+      if (!isRecord(library) || typeof library['loadDemo'] !== 'function') {
+        return { ok: false, reason: 'unavailable' };
+      }
+      let raw: unknown;
+      try {
+        raw = await Promise.resolve(
+          (library['loadDemo'] as (r: unknown) => unknown)({
+            existingTrackIds: [...request.existingTrackIds],
+          }),
+        );
+      } catch {
+        return { ok: false, reason: 'rejected' };
+      }
+      const parsed = loadDemoResponseSchema.safeParse(raw);
       if (!parsed.success) {
         return { ok: false, reason: 'invalid-response' };
       }

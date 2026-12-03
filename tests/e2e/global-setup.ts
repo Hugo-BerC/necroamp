@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
@@ -14,7 +15,20 @@ function newestSourceMtime(dir: string): number {
   return newest;
 }
 
+// The demo seeding specs need the staged pack (build-demo/demo-music). Fetch and verify it when missing.
+function ensureDemoStaged(): void {
+  if (existsSync(path.join(root, 'build-demo', 'demo-music', 'manifest.json'))) return;
+  for (const script of ['fetch-originals.mjs', 'stage-demo.mjs']) {
+    const result = spawnSync(process.execPath, [path.join('scripts', 'demo-pack', script)], {
+      cwd: root,
+      stdio: 'inherit',
+      timeout: 15 * 60_000,
+    });
+    if (result.status !== 0) throw new Error(`Demo music staging failed in ${script}.`);
+  }
+}
 export default function globalSetup(): void {
+  ensureDemoStaged();
   const missing = REQUIRED.filter((file) => !existsSync(path.join(root, file)));
   if (missing.length > 0) {
     throw new Error(`Missing build output (${missing.join(', ')}). Run "pnpm build" first.`);

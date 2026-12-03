@@ -31,6 +31,21 @@ export const openFilesResponseSchema = ipcResultSchema(
 );
 export type OpenFilesResponse = z.infer<typeof openFilesResponseSchema>;
 
+/**
+ * `library:load-demo`: the renderer names the tracks it already holds so main can skip demo tracks
+ * that are present. `available` is false when this build ships no demo music.
+ */
+export const loadDemoRequestSchema = z.tuple([
+  z.strictObject({ existingTrackIds: z.array(z.uuid()).max(MAX_TRACKS_PER_REQUEST) }),
+]);
+export type LoadDemoRequest = z.infer<typeof loadDemoRequestSchema>;
+export const loadDemoResponseSchema = ipcResultSchema(
+  z.strictObject({
+    tracks: z.array(trackInfoSchema).max(MAX_TRACKS_PER_REQUEST),
+    available: z.boolean(),
+  }),
+);
+export type LoadDemoResponse = z.infer<typeof loadDemoResponseSchema>;
 /** `library:resolve-track`: the renderer names a token it already holds, never a path. */
 export const resolveTrackRequestSchema = z.tuple([z.strictObject({ trackId: z.uuid() })]);
 export type ResolveTrackRequest = z.infer<typeof resolveTrackRequestSchema>;

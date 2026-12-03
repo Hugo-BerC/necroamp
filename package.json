@@ -28,8 +28,10 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:packaged": "playwright test -c playwright.packaged.config.ts",
-    "package": "electron-vite build && electron-builder --publish never",
-    "package:harness": "electron-vite build && electron-builder --dir --publish never -c.directories.output=dist-harness -c.extraMetadata.necroampTestHarness=true"
+    "demo:fetch": "node scripts/demo-pack/fetch-originals.mjs",
+    "demo:stage": "node scripts/demo-pack/stage-demo.mjs",
+    "package": "pnpm demo:fetch && pnpm demo:stage && electron-vite build && electron-builder --publish never",
+    "package:harness": "pnpm demo:fetch && pnpm demo:stage && electron-vite build && electron-builder --dir --publish never -c.directories.output=dist-harness -c.extraMetadata.necroampTestHarness=true"
   },
   "build": {
     "appId": "io.github.hugo-berc.necroamp",
@@ -53,6 +55,13 @@
       {
         "from": "skins",
         "to": "skins",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "build-demo/demo-music",
+        "to": "demo-music",
         "filter": [
           "**/*"
         ]
