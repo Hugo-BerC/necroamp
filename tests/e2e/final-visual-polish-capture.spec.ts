@@ -16,7 +16,8 @@ import {
 // Run: pnpm build, then NECROAMP_CAPTURE_SCREENSHOTS=1 NECROAMP_CAPTURE_PHASE=after pnpm exec playwright test tests/e2e/final-visual-polish-capture.spec.ts
 const CAPTURE = process.env['NECROAMP_CAPTURE_SCREENSHOTS'] === '1';
 const PHASE = process.env['NECROAMP_CAPTURE_PHASE'] ?? 'before';
-if (!/^[a-z-]+$/.test(PHASE)) throw new Error('NECROAMP_CAPTURE_PHASE must be lowercase letters and dashes');
+if (!/^[a-z-]+$/.test(PHASE))
+  throw new Error('NECROAMP_CAPTURE_PHASE must be lowercase letters and dashes');
 const OUT_DIR = path.join(REPO_ROOT, 'docs', 'design', 'final-visual-polish', PHASE);
 const SIZES = [
   { width: 880, height: 640 },
@@ -50,7 +51,9 @@ test.describe('final visual polish capture (opt-in)', () => {
         await page.mouse.move(2, 2);
         // Let layout, the skin fade and the visualizer settle. Pixel content is never asserted.
         await page.waitForTimeout(1200);
-        await page.screenshot({ path: path.join(OUT_DIR, `${id}-${content.width}x${content.height}.png`) });
+        await page.screenshot({
+          path: path.join(OUT_DIR, `${id}-${content.width}x${content.height}.png`),
+        });
       }
     });
   }

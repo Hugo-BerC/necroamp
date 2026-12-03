@@ -268,27 +268,15 @@
       "size3": 15,
       "size4": 20,
       "ui": {
-        "families": [
-          "Trebuchet MS",
-          "Verdana",
-          "Tahoma"
-        ],
+        "families": ["Trebuchet MS", "Verdana", "Tahoma"],
         "generic": "sans-serif"
       },
       "mono": {
-        "families": [
-          "Courier New",
-          "Consolas",
-          "Menlo"
-        ],
+        "families": ["Courier New", "Consolas", "Menlo"],
         "generic": "monospace"
       },
       "display": {
-        "families": [
-          "Bahnschrift Condensed",
-          "Arial Narrow",
-          "Segoe UI"
-        ],
+        "families": ["Bahnschrift Condensed", "Arial Narrow", "Segoe UI"],
         "generic": "sans-serif"
       },
       "displayTransform": "none",
@@ -1112,42 +1100,12 @@
           }
         ],
         "areas": [
-          [
-            "artwork",
-            "track-info",
-            "track-info",
-            "track-info"
-          ],
-          [
-            "artwork",
-            "visualization",
-            "visualization",
-            "visualization"
-          ],
-          [
-            "transport",
-            "transport",
-            "seek",
-            "volume"
-          ],
-          [
-            "playlist",
-            "playlist",
-            "equalizer",
-            "equalizer"
-          ],
-          [
-            ".",
-            ".",
-            ".",
-            "."
-          ],
-          [
-            "status",
-            "status",
-            "status",
-            "status"
-          ]
+          ["artwork", "track-info", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization", "visualization"],
+          ["transport", "transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer", "equalizer"],
+          [".", ".", ".", "."],
+          ["status", "status", "status", "status"]
         ],
         "gap": 6,
         "padding": 10
@@ -1199,36 +1157,12 @@
           }
         ],
         "areas": [
-          [
-            "artwork",
-            "track-info",
-            "track-info"
-          ],
-          [
-            "artwork",
-            "visualization",
-            "visualization"
-          ],
-          [
-            "transport",
-            "seek",
-            "volume"
-          ],
-          [
-            "playlist",
-            "playlist",
-            "equalizer"
-          ],
-          [
-            ".",
-            ".",
-            "."
-          ],
-          [
-            "status",
-            "status",
-            "status"
-          ]
+          ["artwork", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization"],
+          ["transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer"],
+          [".", ".", "."],
+          ["status", "status", "status"]
         ],
         "gap": 6,
         "padding": 10
@@ -1280,36 +1214,12 @@
           }
         ],
         "areas": [
-          [
-            "artwork",
-            "track-info",
-            "track-info"
-          ],
-          [
-            "artwork",
-            "visualization",
-            "visualization"
-          ],
-          [
-            "transport",
-            "seek",
-            "volume"
-          ],
-          [
-            "playlist",
-            "playlist",
-            "equalizer"
-          ],
-          [
-            ".",
-            ".",
-            "."
-          ],
-          [
-            "status",
-            "status",
-            "status"
-          ]
+          ["artwork", "track-info", "track-info"],
+          ["artwork", "visualization", "visualization"],
+          ["transport", "seek", "volume"],
+          ["playlist", "playlist", "equalizer"],
+          [".", ".", "."],
+          ["status", "status", "status"]
         ],
         "gap": 6,
         "padding": 10
