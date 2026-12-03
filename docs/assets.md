@@ -254,6 +254,17 @@ No font files are bundled. Skins and the application refer to font family names 
 ## Sounds
 No sound files are bundled. NecroAmp ships no audio notification sounds (open decision 15, feature not implemented). Test audio (tagged MP3, tagged WAV, long WAV, Vorbis) is generated synthetically at test time by `tests/fixtures/audio/*.ts` into the OS temp directory. It is not stored in the repository and is not packaged.
 
+## AI reference images (`docs/design/references/`)
+| File | Used for | Source | Status |
+|---|---|---|---|
+| `docs/design/references/morgul.png` | Morgul Revenant raster art | Generated with ChatGPT (OpenAI image generation), supplied by the project author | Not shipped. Source for `scripts/skins/build-morgul-revenant.mjs` |
+| `docs/design/references/alienskin.png` | Biomechanical Nightmare raster art | Generated with ChatGPT (OpenAI image generation), supplied by the project author | Not shipped. Source for `scripts/skins/build-biomechanical-nightmare.mjs` |
+| `docs/design/references/zombieskin.png` | Necrotic Laboratory raster art | Generated with ChatGPT (OpenAI image generation), supplied by the project author | Not shipped. Source for `scripts/skins/build-necrotic-laboratory.mjs` |
+
+The author stated that these images were generated with ChatGPT. The prompts and generation dates are not recorded in the repository.
+
+### OpenAI terms and AI-provenance disclosure (open decision 14)
+This is a project note, not legal advice. OpenAI's terms of use describe who holds rights in generated output and may change over time. Before release, the maintainer must re-read the current terms at https://openai.com/policies/terms-of-use/, confirm that they allow the intended use (including redistribution under the MIT license), and record the result and the date here. Until then, the `MIT (rights in the AI-generated reference pending author confirmation)` wording in the rows above stays. Raster skin art derived from these images is disclosed as AI-generated in the skin license records. The README does not yet carry this disclosure. Open decision 14 in `structure.md` remains open. No human decision on it is recorded here.
 ## Bundled skin license records
 Each bundled skin directory carries its own license record. `skins/morgul-revenant/` has `LICENSE-ASSETS.md` and `PROVENANCE.md`. `skins/analog-1984/` has `LICENSE-ASSETS.md`. Both skins are installed with the application as `resources/skins/` (`extraResources` in `package.json`).
 

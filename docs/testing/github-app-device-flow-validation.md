@@ -2,7 +2,7 @@
 
 - Date of run: 2026-12-01
 - Commit: `e3591689055ad5685dea7005c1bfa51bdc2bb73c`, branch `feature/ci-cd-packaging`
-- GitHub App client ID: `Iv23lion6tLtCujLgv1X` (public). No client secret, private key or PAT was used or created.
+- GitHub App client ID: the public NecroAmp GitHub App client ID (value not reproduced here; ADR 0018). No client secret, private key or PAT was used or created.
 - GitHub was not stubbed. Every result below came from the real github.com API, observed in this run.
 - Driver: `tests/manual/github-device-flow.mjs` (manual, human-in-the-loop, not part of any automated suite).
 - Human steps: the human entered the user code at `https://github.com/login/device` and authorized the app, once for dev mode and once for the packaged app ("done" / "Done"). The human did not name a private repository and did not answer the revocation question.

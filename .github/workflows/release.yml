@@ -7,7 +7,7 @@ name: Release build
 #   - workflow_dispatch (requires repository write access; rehearsal build of the selected ref)
 #   - pull_request limited by a paths filter (rehearsal: builds the merge ref with the package.json version and only
 #     uploads artifacts and checksums; the tag and main-ancestry checks apply to tag pushes only)
-# Never triggered by pull_request_target or schedule. No secrets are used by any job.
+# Never triggered by pull_request_target or schedule. The only secret is NECROAMP_GITHUB_CLIENT_ID (a public identifier, ADR 0018). It is passed to the two build steps on tag pushes only; pull_request and workflow_dispatch rehearsals build with it empty (warning, sign-in shows not set up) and the release guard is off.
 on:
   push:
     tags: ['v*']
@@ -170,6 +170,8 @@ jobs:
       - name: Build and package (${{ matrix.arch }}, publish never)
         env:
           ARCH: ${{ matrix.arch }}
+          NECROAMP_RELEASE_BUILD: ${{ github.event_name == 'push' && 'true' || 'false' }}
+          NECROAMP_GITHUB_CLIENT_ID: ${{ github.event_name == 'push' && secrets.NECROAMP_GITHUB_CLIENT_ID || '' }}
         run: |
           if [ "$RUNNER_OS" = "macOS" ]; then
             pnpm package --mac "dmg:$ARCH"
@@ -183,6 +185,8 @@ jobs:
       - name: Build test harness (${{ matrix.arch }}, never published)
         env:
           ARCH: ${{ matrix.arch }}
+          NECROAMP_RELEASE_BUILD: ${{ github.event_name == 'push' && 'true' || 'false' }}
+          NECROAMP_GITHUB_CLIENT_ID: ${{ github.event_name == 'push' && secrets.NECROAMP_GITHUB_CLIENT_ID || '' }}
         run: pnpm package:harness "--$ARCH"
       - name: Allow user namespaces for the Chromium sandbox (Linux runner)
         if: ${{ runner.os == 'Linux' }}
